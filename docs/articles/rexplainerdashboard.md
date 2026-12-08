@@ -1,0 +1,181 @@
+# Explaining a model with rexplainerdashboard
+
+This vignette explains one classifier step by step with the explainer’s
+methods. Everything shown here is also in the dashboard; the methods are
+for when you want the numbers, or a plot in a report. The code of the
+plots is shown but not run here, to keep this page small: run it in R to
+see them.
+
+## A model and an explainer
+
+The bundled titanic data is one-hot encoded: `Sex_female`, `Sex_male`, …
+. `cats` turns each group of columns back into one feature for the
+explanation.
+
+``` r
+library(rexplainerdashboard)
+library(xgboost)
+
+d<-titanic_survive()
+model<-xgb.train(params=list(objective="binary:logistic",max_depth=3,eta=0.3,nthread=1),
+                 data=xgb.DMatrix(as.matrix(d$X_train),label=d$y_train),nrounds=50)
+explainer<-build_explainer(model,d$X_test,d$y_test,type="classifier",
+                           labels=c("Not survived","Survived"),cats=c("Sex","Deck","Embarked"),
+                           descriptions=feature_descriptions,target="Survival",
+                           index_name="Passenger")
+explainer
+#> <ClassifierExplainer> n = 200, features = 8, SHAP: xgboost (logodds)
+```
+
+The SHAP values of an xgboost model are on the log-odds scale; for
+probability-scale values build the explainer with `shap = "kernel"`
+(slower).
+
+## How good is the model?
+
+``` r
+explainer$metrics_descriptions(cutoff=0.5)
+#>      Metric Value                                                Description
+#> 1  accuracy 0.820                  Fraction of predictions that were correct
+#> 2 precision 0.776 Of the predicted positives, the fraction actually positive
+#> 3    recall 0.712  Of the actual positives, the fraction correctly predicted
+#> 4        f1 0.743                      Harmonic mean of precision and recall
+#> 5   roc_auc 0.830                                   Area under the ROC curve
+#> 6    pr_auc 0.808                      Area under the Precision-Recall curve
+#> 7  log_loss 0.470     Negative log-likelihood of the predicted probabilities
+explainer$confusion_matrix(cutoff=0.5)
+#>               Actual
+#> Predicted      Not survived Survived
+#>   Not survived          112       21
+#>   Survived               15       52
+```
+
+``` r
+explainer$plot_roc_auc(cutoff=0.5)
+explainer$plot_lift_curve(cutoff=0.5)
+```
+
+## What drives the predictions?
+
+Mean absolute SHAP value and permutation importance (the drop in ROC AUC
+when a feature is shuffled):
+
+``` r
+explainer$get_importances_df("shap",topx=5)
+#>          Feature MeanAbsShap
+#> 1            Sex   1.1592245
+#> 2           Fare   0.5242076
+#> 3 PassengerClass   0.4492810
+#> 4            Age   0.4340129
+#> 5           Deck   0.3171343
+explainer$get_importances_df("permutation",topx=5)
+#>                                Feature  Importance
+#> 1                                  Sex 0.224517312
+#> 2                       PassengerClass 0.091705318
+#> 3                                 Fare 0.065462194
+#> 4                                 Deck 0.023406321
+#> 5 No_of_parents_plus_children_on_board 0.006773811
+```
+
+``` r
+explainer$plot_shap_summary(topx=8)
+explainer$plot_dependence("Age",color_col="Sex")
+explainer$plot_interactions("Sex")
+```
+
+## One passenger
+
+The contributions start at the average prediction and add up to this
+passenger’s prediction (log-odds):
+
+``` r
+passenger<-"Palsson, Master. Gosta Leonard"
+explainer$prediction_result_df(index=passenger)
+#>          Label Probability Observed
+#> 1 Not survived       0.941        *
+#> 2     Survived       0.059
+explainer$get_contrib_summary_df(index=passenger,topx=5)
+#>                                     Reason Effect
+#> 1                    Average of population -0.493
+#> 2 No_of_siblings_plus_spouses_on_board = 3 -2.517
+#> 3                                  Age = 2 +0.927
+#> 4                               Sex = male -0.749
+#> 5 No_of_parents_plus_children_on_board = 1 +0.547
+#> 6                            Deck = Unkown -0.250
+#> 7              Other features combined (3) -0.243
+#> 8                         Final prediction -2.777
+```
+
+The same passenger explained for the other class, without changing the
+explainer: every contribution changes sign.
+
+``` r
+explainer$get_contrib_summary_df(index=passenger,topx=3,pos_label="Not survived")
+#>                                     Reason Effect
+#> 1                    Average of population  0.493
+#> 2 No_of_siblings_plus_spouses_on_board = 3 +2.517
+#> 3                                  Age = 2 -0.927
+#> 4                               Sex = male +0.749
+#> 5              Other features combined (5) -0.053
+#> 6                         Final prediction  2.777
+```
+
+## What if?
+
+Change the encoded row and explain it again: here the boy travels first
+class. Compare the prediction and the contributions with those above.
+
+``` r
+row<-explainer$get_X_row(index=passenger)
+row$PassengerClass<-1
+explainer$prediction_result_df(X_row=row)
+#>          Label Probability Observed
+#> 1 Not survived       0.937         
+#> 2     Survived       0.063
+explainer$get_contrib_summary_df(X_row=row,topx=3)
+#>                                     Reason Effect
+#> 1                    Average of population -0.493
+#> 2 No_of_siblings_plus_spouses_on_board = 3 -2.488
+#> 3                               Sex = male -1.110
+#> 4                                  Age = 2 +0.903
+#> 5              Other features combined (5) +0.496
+#> 6                         Final prediction -2.692
+```
+
+Partial dependence: the average prediction when every passenger gets the
+same age.
+
+``` r
+pdp<-explainer$pdp_df("Age",n_grid_points=6)
+data.frame(Age=pdp$grid,average=round(unname(pdp$pdp),3))
+#>     Age average
+#> 1  0.42   0.418
+#> 2 18.00   0.352
+#> 3 24.00   0.347
+#> 4 32.00   0.386
+#> 5 41.00   0.252
+#> 6 63.00   0.235
+```
+
+## Inside the trees
+
+``` r
+get_decisionpath_summary_df(explainer,tree_idx=1,index=passenger)
+#>   Step                 Description
+#> 1    1          Sex_female = 0 < 1
+#> 2    2        Deck_Unkown = 1 >= 1
+#> 3    3      Fare = 21.08 < 52.5542
+#> 4    4 Leaf: value added = -0.3191
+```
+
+## The dashboard and a report
+
+``` r
+ExplainerDashboard(explainer,title="Titanic survival")
+ExplainerDashboard(explainer,simple=TRUE)
+save_dashboard_html(explainer,"titanic-report.html")
+```
+
+A regression model works the same way, with `type = "regression"`; see
+[`titanic_fare()`](../reference/titanic_fare.md) and
+`shiny::runApp(system.file("examples", "regression", package = "rexplainerdashboard"))`.

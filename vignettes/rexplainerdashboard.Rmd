@@ -1,0 +1,123 @@
+---
+title: "Explaining a model with rexplainerdashboard"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Explaining a model with rexplainerdashboard}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>",eval=requireNamespace("xgboost",quietly=TRUE))
+```
+
+This vignette explains one classifier step by step with the explainer's
+methods. Everything shown here is also in the dashboard; the methods are for
+when you want the numbers, or a plot in a report. The code of the plots is
+shown but not run here, to keep this page small: run it in R to see them.
+
+## A model and an explainer
+
+The bundled titanic data is one-hot encoded: `Sex_female`, `Sex_male`, ... .
+`cats` turns each group of columns back into one feature for the explanation.
+
+```{r model}
+library(rexplainerdashboard)
+library(xgboost)
+
+d<-titanic_survive()
+model<-xgb.train(params=list(objective="binary:logistic",max_depth=3,eta=0.3,nthread=1),
+                 data=xgb.DMatrix(as.matrix(d$X_train),label=d$y_train),nrounds=50)
+explainer<-build_explainer(model,d$X_test,d$y_test,type="classifier",
+                           labels=c("Not survived","Survived"),cats=c("Sex","Deck","Embarked"),
+                           descriptions=feature_descriptions,target="Survival",
+                           index_name="Passenger")
+explainer
+```
+
+The SHAP values of an xgboost model are on the log-odds scale; for
+probability-scale values build the explainer with `shap = "kernel"` (slower).
+
+## How good is the model?
+
+```{r metrics}
+explainer$metrics_descriptions(cutoff=0.5)
+explainer$confusion_matrix(cutoff=0.5)
+```
+
+```{r metrics-plots, eval = FALSE}
+explainer$plot_roc_auc(cutoff=0.5)
+explainer$plot_lift_curve(cutoff=0.5)
+```
+
+## What drives the predictions?
+
+Mean absolute SHAP value and permutation importance (the drop in ROC AUC when
+a feature is shuffled):
+
+```{r importances}
+explainer$get_importances_df("shap",topx=5)
+explainer$get_importances_df("permutation",topx=5)
+```
+
+```{r importance-plots, eval = FALSE}
+explainer$plot_shap_summary(topx=8)
+explainer$plot_dependence("Age",color_col="Sex")
+explainer$plot_interactions("Sex")
+```
+
+## One passenger
+
+The contributions start at the average prediction and add up to this
+passenger's prediction (log-odds):
+
+```{r one-row}
+passenger<-"Palsson, Master. Gosta Leonard"
+explainer$prediction_result_df(index=passenger)
+explainer$get_contrib_summary_df(index=passenger,topx=5)
+```
+
+The same passenger explained for the other class, without changing the
+explainer: every contribution changes sign.
+
+```{r other-class}
+explainer$get_contrib_summary_df(index=passenger,topx=3,pos_label="Not survived")
+```
+
+## What if?
+
+Change the encoded row and explain it again: here the boy travels first
+class. Compare the prediction and the contributions with those above.
+
+```{r what-if}
+row<-explainer$get_X_row(index=passenger)
+row$PassengerClass<-1
+explainer$prediction_result_df(X_row=row)
+explainer$get_contrib_summary_df(X_row=row,topx=3)
+```
+
+Partial dependence: the average prediction when every passenger gets the same
+age.
+
+```{r pdp}
+pdp<-explainer$pdp_df("Age",n_grid_points=6)
+data.frame(Age=pdp$grid,average=round(unname(pdp$pdp),3))
+```
+
+## Inside the trees
+
+```{r trees}
+get_decisionpath_summary_df(explainer,tree_idx=1,index=passenger)
+```
+
+## The dashboard and a report
+
+```{r dashboard, eval = FALSE}
+ExplainerDashboard(explainer,title="Titanic survival")
+ExplainerDashboard(explainer,simple=TRUE)
+save_dashboard_html(explainer,"titanic-report.html")
+```
+
+A regression model works the same way, with `type = "regression"`; see
+`titanic_fare()` and `shiny::runApp(system.file("examples", "regression",
+package = "rexplainerdashboard"))`.
