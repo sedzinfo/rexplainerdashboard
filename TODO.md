@@ -12,9 +12,9 @@ for comparing or restoring (made before the package was renamed).
 
 ## Status
 
-- `R CMD check --no-manual` with tests and the vignette: **Status: OK** (0
-  errors, 0 warnings, 0 notes). At the start: 3 warnings, 2 notes, and
-  `devtools::test()` could not start.
+- `R CMD check --no-manual` with tests, the vignette and the examples of all 194
+  help pages: **Status: OK** (0 errors, 0 warnings, 0 notes; 2026-12-08). At the
+  start: 3 warnings, 2 notes, and `devtools::test()` could not start.
 - Tests: 425 expectations in 38 tests, 10 files (24 expectations at the start),
   all passing, none skipped (xgboost, lightgbm, ranger and randomForest are
   installed here).
@@ -67,7 +67,7 @@ for comparing or restoring (made before the package was renamed).
   explainer's background data; an edited row gives the same values as the stored
   row.
 - [x] B4. PDP of a one-hot group matched "male" to both `Sex_female` and
-  `Sex_male`. One function (`cat_level_cols()`) now maps levels to columns
+  `Sex_male`. One function (`get_cat_level_cols()`) now maps levels to columns
   everywhere.
 - [x] B5. Waterfall: the "prediction" bar had height 0 and with fewer features
   shown the bars did not add up. Now an "other features (n)" bar and a real
@@ -85,12 +85,12 @@ for comparing or restoring (made before the package was renamed).
 - [x] B10. xgboost multiclass failed at construction (probability matrix
   flattened).
 - [x] B11. xgboost decision path ignored the tree's `Missing` branch.
-- [x] B12. `n_trees()` counted trees, not boosting rounds.
+- [x] B12. `get_n_trees()` counted trees, not boosting rounds.
 - [x] B13. Permutation importance shuffled one-hot columns one by one and was not
   reproducible. Groups are now shuffled as one feature, with a seed (the user's
   random stream is restored), 5 repeats, R-squared for regression (as Python).
 - [x] B14. The -999 missing-value fill was drawn as data. Now left out of
-  dependence plots, grey in the SHAP summary, shown as "missing" in tables, and
+  dependence plots, gray in the SHAP summary, shown as "missing" in tables, and
   left out of the what-if default (median).
 - [x] B15. "Random" with an empty filter raised an error in the observer; now a
   notice.
@@ -139,7 +139,7 @@ Minor:
 - [x] F3. "Feature Interactions" tab (xgboost, ranger, randomForest): mean
   |interaction| bars or dots per feature, click to show the pair's interaction
   dependence plot.
-- [x] F4. `ExplainerDashboard(explainer, simple = TRUE)`: one page.
+- [x] F4. `run_app(explainer, simple = TRUE)`: one page.
 - [x] F5. Static HTML report: `save_dashboard_html(explainer, "report.html")`:
   importances, performance (metrics table and plots), SHAP summary and
   dependence, three example predictions. One self-contained file (~4.5 MB,
@@ -185,8 +185,8 @@ Minor:
   `return()` at the end of every named function (280 added), lines of at most
   100 characters with continued lines under their bracket, `%>%` chains (no
   `|>`; `%>%` imported from plotly), the `####` banner of rwf above every
-  function. Repeated UI pieces became helpers (`two_columns()`,
-  `features_input()`, `feature_select()`, `widget_column()`); long strings were
+  function. Repeated UI pieces became helpers (`build_two_columns()`,
+  `build_features_input()`, `build_feature_select()`, `build_widget_column()`); long strings were
   cut at full stops; long nested or inline-if expressions were named once.
   Checked: every layout step parses to the same code as before; 425 test
   expectations pass; `R CMD check` Status OK; both demo apps render every tab
@@ -204,18 +204,88 @@ Minor:
   the script, site, PDF and tarball out of the package, as in snp. pkgdown also
   turned TODO.md into a page of the site (`docs/TODO.html`).
 - [x] Aesthetics of the dashboard (asked for 2026-11-30), following the dataviz
-  guide: Bootstrap 5 with flatly (`dashboard_theme()`), every view in a card with
+  guide: Bootstrap 5 with flatly (`get_dashboard_theme()`), every view in a card with
   a title and a one-line note, the class selector in the navbar, shorter tab names
-  so it fits; plot colours from the validated palette (checked with its
-  validator: the 3 scatter colours and the blue ramp pass), solid hairline grid,
-  2px lines, 8px markers, grey reference lines, labels only on totals; a
+  so it fits; plot colors from the validated palette (checked with its
+  validator: the 3 scatter colors and the blue ramp pass), solid hairline grid,
+  2px lines, 8px markers, gray reference lines, labels only on totals; a
   horizontal waterfall; a large probability instead of the 2-slice pie; striped
-  compact tables; dependence colours capped at 3 categories plus "other".
+  compact tables; dependence colors capped at 3 categories plus "other".
   Checked: tests, `R CMD check` Status OK, every tab in Chrome without errors,
   clicking still links the plots. Not done: a dark mode, rounded bar ends
   (plotly.js 2.25 here has no `barcornerradius`).
-- [ ] The folder is not under git. `git init` before the next round of changes.
+- [x] Under git since 2026-12-08 (sedzinfo/rexplainerdashboard, private).
 - [ ] Version: NEWS.md lists all changes under 0.1.0, the version in DESCRIPTION
   (never released); bump it when you release.
 - roxygen2 8 replaced `RoxygenNote: 7.3.2` in DESCRIPTION by
   `Config/roxygen2/version: 8.1.1`.
+
+## 6. AGENTS.md (sedzinfo) rules
+
+Checked on 2026-12-08 against `~/GitHub/sedzinfo/AGENTS.md`.
+
+- [x] Compact spacing, `if(`, banners of 90 `#`, explicit `return()`, double quotes,
+  `TRUE`/`FALSE`, two-space indent, long calls aligned under the first argument,
+  `pkg::fun()` calls.
+- [x] `for (` with a space (36 lines; the restyle tools in `dev/` now write it so).
+- [x] American spelling (color, gray, normalize, visualizations).
+- [x] Oege Dijk as `c("ctb","cph")` in DESCRIPTION, and an `## Acknowledgments`
+  section in the README.
+- [x] Function arguments named in the examples of the README, the vignette and the
+  example apps.
+- [x] README in the standard layout (What it does, Features, Installation in three
+  steps with pak, Usage, Screenshots, badges) and 8 screenshots, 3840 x 2160, in
+  `man/figures/` (left out of the package build, as in golemworldbank).
+- [x] `.gitignore` with `.RData` and `.Rhistory`.
+- [x] Function names start with a verb (2026-12-08, the user's request: "this is the
+  cheapest moment"): `run_app()` (was `ExplainerDashboard()`), `plot_*()` (were
+  `plotly_*()`), `get_n_trees()`, `get_dashboard_theme()`, `get_titanic_survival()`,
+  `get_titanic_fare()`, `get_titanic_embarked()`, `get_titanic_names()`, the tab modules
+  `mod_tab_*()` (were `composite_*()`), and verbs for the internal helpers and the R6
+  methods (`compute_metrics()`, `report_metrics()`, `compute_pdp_df()`,
+  `compute_confusion_matrix()`, `get_prediction_result_df()`, ...). The map of old to new
+  names: 95 functions and 32 methods, renamed with R's parser so only code names changed.
+  The R6 classes, the `mod_*` modules, the data objects and the tab ids kept their names.
+- [x] Full roxygen for every function, internal ones too: `@title`, `@description`,
+  `@param`, `@return`, `@examples` that run, `@export` or `@keywords internal`, and
+  `@importFrom` for the `pkg::fun()` calls (generated from the code). 194 help pages; the
+  examples run in `R CMD check` (about 10 s in all). New `build_demo_explainer()` builds a
+  small titanic explainer in one line (glm, lm, or a tree model), so every example is
+  short; examples that need xgboost, lightgbm, ranger or randomForest use `@examplesIf`.
+  The plain notes above the functions became their descriptions and details, nothing left
+  out; the grouped pages (`composites`, `mod_shap`, `plots`, ...) became plain comments.
+- [ ] Private R6 methods have plain comments (what, arguments, return) instead of
+  roxygen: roxygen stops with "can't find matching R6 method" on `#'` above a private
+  method.
+- [ ] `plot_y_vs_feature()` on a category with missing values: plotly warns "Ignoring 1
+  observations" when the plot is drawn (the passenger of the titanic data without a sex).
+  Leave the rows out, or show them as "missing"?
+- [ ] Golem layout for the dashboard (`app_ui.R`, `app_server.R`, `run_app.R`, one
+  `mod_*.R` per tab, `fct_*.R`, `utils_helpers.R`)? The package builds dashboards
+  for any model rather than being one app; decide whether the rule applies.
+- [ ] Deleted on 2026-11-29 although AGENTS.md says to list such code instead:
+  the unused helpers `preds_to_margin()`, `noncat_cols()`, `is_cat_col()`,
+  `hideable()`, `winsorize()`, `round_df_numeric()` and `.safe_names()`. They are in
+  the backup tarball; restore them if you want them back.
+- [ ] README line of links (live app, Help pages) and the R-universe, Workflow
+  Status and R-CMD-check badges: none of these exists yet (the repository is
+  private, so it has no GitHub Pages site and no R-universe build).
+
+
+## 7. Found on 2026-12-09
+
+- [ ] Factor columns. A model fitted on a data frame with factors (`Sex`, `Embarked`)
+  instead of one-hot columns works for SHAP, importances, contributions, the dependence
+  and summary plots and what-if (checked with glm, ranger and randomForest), but the
+  partial dependence plot of a factor fails: "(unordered) factors are not allowed", from
+  `quantile()` in `compute_pdp_df()`. The PDP starts at the most important feature, so
+  with such data the Predictions and What if tabs can open on that error. Dependence
+  plots also show a factor as dots instead of the box plots of one-hot groups. Fix:
+  treat factor and character columns as categories wherever `cats` is checked, and keep
+  the levels when `set_feature_value()` sets a value.
+- [ ] Phones (AGENTS.md: "Sites and apps work on phones too"), checked at 390 x 844 in
+  headless Chrome. The cards stack and the navbar folds into a menu, but long feature
+  names (`No_of_siblings_plus_spouses_on_board`) take most of the width of the bar
+  charts, so the bars are squeezed and the axis title is cut off; the feature
+  descriptions table and the classification plot are wider than the screen; the notes
+  "show it on the right" are wrong when the cards stack.

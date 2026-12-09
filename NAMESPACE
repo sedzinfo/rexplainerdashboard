@@ -2,33 +2,20 @@
 
 export(BaseExplainer)
 export(ClassifierExplainer)
-export(ExplainerDashboard)
 export(RegressionExplainer)
+export(build_demo_explainer)
 export(build_explainer)
 export(build_tree_network)
-export(composite_classifier_stats_server)
-export(composite_classifier_stats_ui)
-export(composite_decision_trees_server)
-export(composite_decision_trees_ui)
-export(composite_importances_server)
-export(composite_importances_ui)
-export(composite_individual_predictions_server)
-export(composite_individual_predictions_ui)
-export(composite_interactions_server)
-export(composite_interactions_ui)
-export(composite_regression_stats_server)
-export(composite_regression_stats_ui)
-export(composite_shap_dependence_server)
-export(composite_shap_dependence_ui)
-export(composite_simple_server)
-export(composite_simple_ui)
-export(composite_whatif_server)
-export(composite_whatif_ui)
 export(compute_shap)
-export(dashboard_theme)
 export(feature_descriptions)
+export(get_dashboard_theme)
 export(get_decisionpath_df)
 export(get_decisionpath_summary_df)
+export(get_n_trees)
+export(get_titanic_embarked)
+export(get_titanic_fare)
+export(get_titanic_names)
+export(get_titanic_survival)
 export(get_tree_predictions)
 export(get_tree_table)
 export(mod_classification_server)
@@ -89,36 +76,146 @@ export(mod_shap_dependence_server)
 export(mod_shap_dependence_ui)
 export(mod_shap_summary_server)
 export(mod_shap_summary_ui)
+export(mod_tab_classifier_performance_server)
+export(mod_tab_classifier_performance_ui)
+export(mod_tab_dependence_server)
+export(mod_tab_dependence_ui)
+export(mod_tab_importances_server)
+export(mod_tab_importances_ui)
+export(mod_tab_interactions_server)
+export(mod_tab_interactions_ui)
+export(mod_tab_overview_server)
+export(mod_tab_overview_ui)
+export(mod_tab_predictions_server)
+export(mod_tab_predictions_ui)
+export(mod_tab_regression_performance_server)
+export(mod_tab_regression_performance_ui)
+export(mod_tab_trees_server)
+export(mod_tab_trees_ui)
+export(mod_tab_whatif_server)
+export(mod_tab_whatif_ui)
 export(mod_tree_predictions_server)
 export(mod_tree_predictions_ui)
-export(n_trees)
-export(plotly_classification_plot)
-export(plotly_confusion_matrix)
-export(plotly_contribution_plot)
-export(plotly_cumulative_precision_plot)
-export(plotly_dependence_plot)
-export(plotly_importances_plot)
-export(plotly_lift_curve)
-export(plotly_pdp)
-export(plotly_pr_auc_curve)
-export(plotly_precision_plot)
-export(plotly_predicted_vs_actual)
-export(plotly_residuals_plot)
-export(plotly_roc_auc_curve)
-export(plotly_shap_scatter_plot)
-export(plotly_tree_predictions)
-export(plotly_y_vs_feature)
+export(plot_classification)
+export(plot_confusion_matrix)
+export(plot_contributions)
+export(plot_cumulative_precision)
+export(plot_dependence)
+export(plot_importances)
+export(plot_lift_curve)
+export(plot_pdp)
+export(plot_pr_auc)
+export(plot_precision)
+export(plot_predicted_vs_actual)
+export(plot_residuals)
+export(plot_roc_auc)
+export(plot_shap_summary)
+export(plot_tree_predictions)
+export(plot_y_vs_feature)
 export(predict_model)
+export(run_app)
 export(save_dashboard_html)
 export(titanic_cats)
-export(titanic_embarked)
-export(titanic_fare)
-export(titanic_names)
-export(titanic_survive)
 importFrom(R6,R6Class)
-importFrom(plotly,"%>%")
+importFrom(bslib,
+  breakpoints,
+  bs_add_rules,
+  bs_theme,
+  card,
+  card_body,
+  card_header,
+  font_collection,
+  layout_columns,
+  nav_item,
+  nav_panel,
+  nav_spacer,
+  page_navbar
+)
+importFrom(htmltools,
+  renderTags,
+  resolveDependencies,
+  save_html,
+  tagList,
+  tags
+)
+importFrom(kernelshap,kernelshap)
+importFrom(plotly,
+  "%>%",
+  add_trace,
+  config,
+  event_data,
+  event_register,
+  layout,
+  plot_ly,
+  plotlyOutput,
+  plotly_build,
+  renderPlotly
+)
+importFrom(shapviz,
+  get_baseline,
+  get_shap_interactions,
+  get_shap_values,
+  shapviz
+)
+importFrom(shiny,
+  NS,
+  actionButton,
+  checkboxInput,
+  column,
+  div,
+  fluidRow,
+  h5,
+  icon,
+  moduleServer,
+  numericInput,
+  observeEvent,
+  reactive,
+  reactiveVal,
+  renderTable,
+  renderUI,
+  req,
+  selectInput,
+  selectizeInput,
+  shinyApp,
+  showNotification,
+  sliderInput,
+  span,
+  tableOutput,
+  tagList,
+  uiOutput,
+  updateNumericInput,
+  updateSelectInput,
+  updateSelectizeInput
+)
 importFrom(stats,
+  aggregate,
+  ave,
+  binomial,
+  coef,
+  cor,
+  glm,
+  lm,
+  median,
   predict,
   quantile,
-  sd
+  sd,
+  setNames
+)
+importFrom(treeshap,
+  randomForest.unify,
+  ranger.unify,
+  treeshap
+)
+importFrom(utils,
+  head,
+  read.csv,
+  tail
+)
+importFrom(visNetwork,
+  renderVisNetwork,
+  visEdges,
+  visHierarchicalLayout,
+  visNetwork,
+  visNetworkOutput,
+  visOptions
 )

@@ -1,53 +1,52 @@
 ##########################################################################################
-# EXPLAINER DASHBOARD
+# RUN APP
 ##########################################################################################
-#' Build a full interactive Shiny dashboard for an explainer
-#'
-#' The R/Shiny equivalent of Python's `ExplainerDashboard(explainer, tabs=[...])`:
-#' assembles a `navbarPage` of tabs (one per composite), with a single
-#' positive-class dropdown shared across every tab (the R port's equivalent
-#' of the Python library's `PosLabelConnector`). The dropdown's value is
-#' passed to the explainer's methods, never stored in it, so several users
-#' can open the same app at once.
-#'
-#' @param explainer a ClassifierExplainer/RegressionExplainer from [build_explainer()]
-#' @param tabs character vector of tab identifiers to include, in order. One
-#'   or more of `"importances"`, `"model_summary"`, `"contributions"`,
-#'   `"whatif"`, `"shap_dependence"`, `"interactions"`, `"decision_trees"`.
-#'   Defaults to all tabs applicable to the explainer: `"model_summary"` needs
-#'   `y`, `"interactions"` an xgboost, ranger or randomForest model and
-#'   `"decision_trees"` a tree ensemble.
-#' @param title dashboard title shown in the navbar
-#' @param bootstrap a `bslib::bs_theme()` object; `NULL` for [dashboard_theme()]
-#' @param simple one page with the main views instead of tabs (Python's `simple=True`)
-#' @return a `shiny.appobj` - run it with `shiny::runApp()`, or just print/auto-print it
+#' @title Run the explainer dashboard
+#' @description Builds the Shiny app of the dashboard, which runs when printed: one tab per view
+#'   and one class selector for every tab.
+#' @details The R counterpart of `ExplainerDashboard(explainer, tabs=[...])` in Python. The class
+#'   selector at the right of the navbar is passed to the methods of the explainer, never stored in
+#'   it, so several users can open the same app at once.
+#' @param explainer a `ClassifierExplainer` or `RegressionExplainer` from [build_explainer()]
+#' @param tabs tabs to show, in order: "importances", "model_summary", "contributions", "whatif",
+#'   "shap_dependence", "interactions" and "decision_trees"; `NULL` for the tabs that fit the
+#'   explainer: "model_summary" needs `y`, "interactions" an xgboost, ranger or randomForest model,
+#'   and "decision_trees" a tree model
+#' @param title title in the navbar
+#' @param bootstrap a `bslib::bs_theme()`; `NULL` for [get_dashboard_theme()]
+#' @param simple one page with the main views instead of tabs, as `simple=True` in Python
+#' @return a Shiny app object; printing it runs the app, as does `shiny::runApp()`
+#' @importFrom bslib nav_item nav_panel nav_spacer page_navbar
+#' @importFrom shiny shinyApp
 #' @export
-ExplainerDashboard<-function(explainer,tabs=NULL,title="Model Explainer",bootstrap=NULL,
-                             simple=FALSE) {
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' app<-run_app(explainer=explainer,title="Titanic survival")
+#' if(interactive()) app
+run_app<-function(explainer,tabs=NULL,title="Model Explainer",bootstrap=NULL,simple=FALSE) {
   is_clf<-inherits(explainer,"ClassifierExplainer")
-  theme<-bootstrap%||%dashboard_theme()
+  theme<-bootstrap%||%get_dashboard_theme()
   # the positive class, at the right end of the navbar
   right<-list(bslib::nav_spacer())
   if(is_clf)
     right<-c(right,list(bslib::nav_item(mod_pos_label_ui("pos_label",explainer))))
 
   if(isTRUE(simple)) {
-    panel<-bslib::nav_panel("Overview",composite_simple_ui("simple",explainer))
+    panel<-bslib::nav_panel("Overview",mod_tab_overview_ui("simple",explainer))
     ui<-do.call(bslib::page_navbar,c(list(title=title,theme=theme,fillable=FALSE,panel),right))
     server<-function(input,output,session) {
       pos_label<-mod_pos_label_server("pos_label",explainer)
-      composite_simple_server("simple",explainer,pos_label=pos_label)
+      mod_tab_overview_server("simple",explainer,pos_label=pos_label)
     }
     return(shiny::shinyApp(ui,server))
   }
 
-  tabs<-tabs%||%default_tabs(explainer)
-  summary_ui<-if(is_clf) composite_classifier_stats_ui else composite_regression_stats_ui
-  composite_ui<-list(importances=composite_importances_ui,model_summary=summary_ui,
-                     contributions=composite_individual_predictions_ui,whatif=composite_whatif_ui,
-                     shap_dependence=composite_shap_dependence_ui,
-                     interactions=composite_interactions_ui,
-                     decision_trees=composite_decision_trees_ui)
+  tabs<-tabs%||%get_default_tabs(explainer)
+  summary_ui<-if(is_clf) mod_tab_classifier_performance_ui else mod_tab_regression_performance_ui
+  composite_ui<-list(importances=mod_tab_importances_ui,model_summary=summary_ui,
+                     contributions=mod_tab_predictions_ui,whatif=mod_tab_whatif_ui,
+                     shap_dependence=mod_tab_dependence_ui,interactions=mod_tab_interactions_ui,
+                     decision_trees=mod_tab_trees_ui)
   # short names, so the tabs and the class selector fit on one line of the navbar
   tab_titles<-c(importances="Importances",model_summary="Performance",contributions="Predictions",
                 whatif="What if",shap_dependence="Dependence",interactions="Interactions",
@@ -65,23 +64,30 @@ ExplainerDashboard<-function(explainer,tabs=NULL,title="Model Explainer",bootstr
               c(list(title=title,id="dashboard_tabs",theme=theme,fillable=FALSE),panels,right))
   server<-function(input,output,session) {
     pos_label<-mod_pos_label_server("pos_label",explainer)
-    for(tab_id in tabs)
-      composite_server(tab_id,is_clf)(tab_id,explainer,pos_label=pos_label)
+    for (tab_id in tabs)
+      get_tab_server(tab_id,is_clf)(tab_id,explainer,pos_label=pos_label)
   }
   result<-shiny::shinyApp(ui,server)
   return(result)
 }
 
 ##########################################################################################
-# DEFAULT TABS
+# GET DEFAULT TABS
 ##########################################################################################
-# the tabs a dashboard shows when `tabs` is not given
-default_tabs<-function(explainer) {
+#' @title Get the default tabs
+#' @description Gets the tabs that fit an explainer, for when `tabs` is not given.
+#' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
+#' @return character vector of tab ids
+#' @keywords internal
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' rexplainerdashboard:::get_default_tabs(explainer=explainer)
+get_default_tabs<-function(explainer) {
   tabs<-"importances"
   if(!is.null(explainer$y))
     tabs<-c(tabs,"model_summary")
   tabs<-c(tabs,"contributions","whatif","shap_dependence")
-  if(explainer$interactions_available())
+  if(explainer$check_interactions_available())
     tabs<-c(tabs,"interactions")
   if(isTRUE(explainer$is_tree_explainer))
     tabs<-c(tabs,"decision_trees")
@@ -89,15 +95,26 @@ default_tabs<-function(explainer) {
 }
 
 ##########################################################################################
-# COMPOSITE SERVER
+# GET TAB SERVER
 ##########################################################################################
-# server function of a tab
-composite_server<-function(tab_id,is_clf) {
-  stats_server<-if(is_clf) composite_classifier_stats_server else composite_regression_stats_server
-  result<-switch(tab_id,importances=composite_importances_server,model_summary=stats_server,
-                 contributions=composite_individual_predictions_server,
-                 whatif=composite_whatif_server,shap_dependence=composite_shap_dependence_server,
-                 interactions=composite_interactions_server,
-                 decision_trees=composite_decision_trees_server)
+#' @title Get the server of a tab
+#' @description Gets the module server function of one tab.
+#' @param tab_id id of the tab, such as "importances"
+#' @param is_clf `TRUE` for a classifier
+#' @return module server function
+#' @keywords internal
+#' @examples
+#' server<-rexplainerdashboard:::get_tab_server(tab_id="importances",is_clf=TRUE)
+#' identical(server,mod_tab_importances_server)
+get_tab_server<-function(tab_id,is_clf) {
+  stats_server<-if(is_clf) {
+    mod_tab_classifier_performance_server
+  } else {
+    mod_tab_regression_performance_server
+  }
+  result<-switch(tab_id,importances=mod_tab_importances_server,model_summary=stats_server,
+                 contributions=mod_tab_predictions_server,whatif=mod_tab_whatif_server,
+                 shap_dependence=mod_tab_dependence_server,interactions=mod_tab_interactions_server,
+                 decision_trees=mod_tab_trees_server)
   return(result)
 }

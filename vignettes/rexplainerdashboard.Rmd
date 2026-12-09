@@ -25,10 +25,10 @@ The bundled titanic data is one-hot encoded: `Sex_female`, `Sex_male`, ... .
 library(rexplainerdashboard)
 library(xgboost)
 
-d<-titanic_survive()
+d<-get_titanic_survival()
 model<-xgb.train(params=list(objective="binary:logistic",max_depth=3,eta=0.3,nthread=1),
-                 data=xgb.DMatrix(as.matrix(d$X_train),label=d$y_train),nrounds=50)
-explainer<-build_explainer(model,d$X_test,d$y_test,type="classifier",
+                 data=xgb.DMatrix(data=as.matrix(d$X_train),label=d$y_train),nrounds=50)
+explainer<-build_explainer(model=model,X=d$X_test,y=d$y_test,type="classifier",
                            labels=c("Not survived","Survived"),cats=c("Sex","Deck","Embarked"),
                            descriptions=feature_descriptions,target="Survival",
                            index_name="Passenger")
@@ -41,8 +41,8 @@ probability-scale values build the explainer with `shap = "kernel"` (slower).
 ## How good is the model?
 
 ```{r metrics}
-explainer$metrics_descriptions(cutoff=0.5)
-explainer$confusion_matrix(cutoff=0.5)
+explainer$report_metrics(cutoff=0.5)
+explainer$compute_confusion_matrix(cutoff=0.5)
 ```
 
 ```{r metrics-plots, eval = FALSE}
@@ -56,14 +56,14 @@ Mean absolute SHAP value and permutation importance (the drop in ROC AUC when
 a feature is shuffled):
 
 ```{r importances}
-explainer$get_importances_df("shap",topx=5)
-explainer$get_importances_df("permutation",topx=5)
+explainer$get_importances_df(kind="shap",topx=5)
+explainer$get_importances_df(kind="permutation",topx=5)
 ```
 
 ```{r importance-plots, eval = FALSE}
 explainer$plot_shap_summary(topx=8)
-explainer$plot_dependence("Age",color_col="Sex")
-explainer$plot_interactions("Sex")
+explainer$plot_dependence(col="Age",color_col="Sex")
+explainer$plot_interactions(col="Sex")
 ```
 
 ## One passenger
@@ -73,7 +73,7 @@ passenger's prediction (log-odds):
 
 ```{r one-row}
 passenger<-"Palsson, Master. Gosta Leonard"
-explainer$prediction_result_df(index=passenger)
+explainer$get_prediction_result_df(index=passenger)
 explainer$get_contrib_summary_df(index=passenger,topx=5)
 ```
 
@@ -92,7 +92,7 @@ class. Compare the prediction and the contributions with those above.
 ```{r what-if}
 row<-explainer$get_X_row(index=passenger)
 row$PassengerClass<-1
-explainer$prediction_result_df(X_row=row)
+explainer$get_prediction_result_df(X_row=row)
 explainer$get_contrib_summary_df(X_row=row,topx=3)
 ```
 
@@ -100,24 +100,24 @@ Partial dependence: the average prediction when every passenger gets the same
 age.
 
 ```{r pdp}
-pdp<-explainer$pdp_df("Age",n_grid_points=6)
-data.frame(Age=pdp$grid,average=round(unname(pdp$pdp),3))
+pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=6)
+data.frame(Age=pdp$grid,average=round(x=unname(pdp$pdp),digits=3))
 ```
 
 ## Inside the trees
 
 ```{r trees}
-get_decisionpath_summary_df(explainer,tree_idx=1,index=passenger)
+get_decisionpath_summary_df(explainer=explainer,tree_idx=1,index=passenger)
 ```
 
 ## The dashboard and a report
 
 ```{r dashboard, eval = FALSE}
-ExplainerDashboard(explainer,title="Titanic survival")
-ExplainerDashboard(explainer,simple=TRUE)
-save_dashboard_html(explainer,"titanic-report.html")
+run_app(explainer=explainer,title="Titanic survival")
+run_app(explainer=explainer,simple=TRUE)
+save_dashboard_html(explainer=explainer,file="titanic-report.html")
 ```
 
 A regression model works the same way, with `type = "regression"`; see
-`titanic_fare()` and `shiny::runApp(system.file("examples", "regression",
+`get_titanic_fare()` and `shiny::runApp(system.file("examples", "regression",
 package = "rexplainerdashboard"))`.

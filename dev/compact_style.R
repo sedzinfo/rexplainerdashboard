@@ -26,7 +26,8 @@ token_text <- function(lines, t) {
 new_gap <- function(a, b, gap) {
   if (a == "COMMENT" || b == "COMMENT") return(max(1, gap))
   if (a %in% c("ELSE", "IN") || b %in% c("ELSE", "IN")) return(1)
-  if (a %in% c("IF", "FOR", "WHILE") && b == "'('") return(0)
+  if (a == "FOR" && b == "'('") return(1)
+  if (a %in% c("IF", "WHILE") && b == "'('") return(0)
   if (b == "'{'") return(if (a == "','") 0 else if (a %in% c("')'", "REPEAT")) 1 else gap)
   if (a %in% compact || b %in% compact) {
     if (a == "LT" && b == "'-'") return(1)

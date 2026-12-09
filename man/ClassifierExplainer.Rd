@@ -2,11 +2,185 @@
 % Please edit documentation in R/explainer-classifier.R
 \name{ClassifierExplainer}
 \alias{ClassifierExplainer}
-\title{ClassifierExplainer: wraps a fitted classifier for explanation and dashboards}
+\title{Explain a classifier}
 \description{
-You will not normally construct this directly - use \code{\link[=build_explainer]{build_explainer()}}.
-See \link{BaseExplainer} for the methods shared with regression explainers and
-for how \code{pos_label} works.
+Explains a fitted classifier: its predicted probabilities, its performance and its
+SHAP values.
+}
+\details{
+Build one with \code{\link[=build_explainer]{build_explainer()}} (\code{type="classifier"}) or \code{\link[=build_demo_explainer]{build_demo_explainer()}}.
+It inherits the fields and methods of \link{BaseExplainer}, which also tells how \code{pos_label} works.
+}
+\examples{
+explainer<-build_demo_explainer(type="classifier")
+explainer$labels
+explainer$report_metrics(cutoff=0.5)
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$new()`
+## ------------------------------------------------
+
+d<-get_titanic_survival()
+cols<-c("Age","Fare","Sex_female")
+model<-stats::glm(y~.,data=cbind(d$X_train[,cols],y=d$y_train),family=stats::binomial())
+explainer<-ClassifierExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
+                                   labels=c("Not survived","Survived"),pos_label="Survived")
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$get_pred_probas()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_pred_probas(pos_label="Survived"))
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$get_y_binary()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_y_binary(pos_label="Survived"))
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$get_random_index()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_random_index(y_values=1,pred_proba_min=0.5)
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$get_prediction_result_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$compute_cutoff_from_percentile()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$compute_cutoff_from_percentile(percentile=0.25)
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$compute_percentile_from_cutoff()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$compute_percentile_from_cutoff(cutoff=0.5)
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$compute_metrics()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$compute_metrics(cutoff=0.5)
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$report_metrics()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$report_metrics(cutoff=0.5)
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$compute_roc_auc_curve()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+roc<-explainer$compute_roc_auc_curve()
+roc$score
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$compute_pr_auc_curve()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+pr<-explainer$compute_pr_auc_curve()
+pr$score
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$get_precision_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_precision_df(bin_size=0.2)
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$get_liftcurve_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_liftcurve_df())
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$get_classification_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_classification_df(cutoff=0.5)
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$compute_confusion_matrix()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$compute_confusion_matrix(cutoff=0.5)
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$plot_roc_auc()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_roc_auc(cutoff=0.5)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$plot_pr_auc()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_pr_auc(cutoff=0.5)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$plot_confusion_matrix()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_confusion_matrix(cutoff=0.5,percentage=FALSE)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$plot_precision()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_precision(bin_size=0.2,cutoff=0.5)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$plot_lift_curve()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_lift_curve(cutoff=0.5)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$plot_cumulative_precision()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_cumulative_precision(cutoff=0.5)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `ClassifierExplainer$plot_classification()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_classification(cutoff=0.5,percentage=TRUE)
+if(interactive()) fig
 }
 \section{Super class}{
 \code{\link[rexplainerdashboard:BaseExplainer]{BaseExplainer}} -> \code{ClassifierExplainer}
@@ -14,9 +188,9 @@ for how \code{pos_label} works.
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{
-    \item{\code{labels}}{display names of the classes}
+    \item{\code{labels}}{names of the classes}
 
-    \item{\code{y_values}}{the values in \code{y} that stand for each class, in the order of \code{labels}}
+    \item{\code{y_values}}{the values of \code{y} that stand for each class, in the order of \code{labels}}
   }
   \if{html}{\out{</div>}}
 }
@@ -37,20 +211,20 @@ for how \code{pos_label} works.
 \subsection{Public methods}{
   \itemize{
     \item \href{#method-ClassifierExplainer-initialize}{\code{ClassifierExplainer$new()}}
-    \item \href{#method-ClassifierExplainer-pred_probas}{\code{ClassifierExplainer$pred_probas()}}
-    \item \href{#method-ClassifierExplainer-y_binary}{\code{ClassifierExplainer$y_binary()}}
-    \item \href{#method-ClassifierExplainer-random_index}{\code{ClassifierExplainer$random_index()}}
-    \item \href{#method-ClassifierExplainer-prediction_result_df}{\code{ClassifierExplainer$prediction_result_df()}}
-    \item \href{#method-ClassifierExplainer-cutoff_from_percentile}{\code{ClassifierExplainer$cutoff_from_percentile()}}
-    \item \href{#method-ClassifierExplainer-percentile_from_cutoff}{\code{ClassifierExplainer$percentile_from_cutoff()}}
-    \item \href{#method-ClassifierExplainer-metrics}{\code{ClassifierExplainer$metrics()}}
-    \item \href{#method-ClassifierExplainer-metrics_descriptions}{\code{ClassifierExplainer$metrics_descriptions()}}
-    \item \href{#method-ClassifierExplainer-roc_auc_curve}{\code{ClassifierExplainer$roc_auc_curve()}}
-    \item \href{#method-ClassifierExplainer-pr_auc_curve}{\code{ClassifierExplainer$pr_auc_curve()}}
+    \item \href{#method-ClassifierExplainer-get_pred_probas}{\code{ClassifierExplainer$get_pred_probas()}}
+    \item \href{#method-ClassifierExplainer-get_y_binary}{\code{ClassifierExplainer$get_y_binary()}}
+    \item \href{#method-ClassifierExplainer-get_random_index}{\code{ClassifierExplainer$get_random_index()}}
+    \item \href{#method-ClassifierExplainer-get_prediction_result_df}{\code{ClassifierExplainer$get_prediction_result_df()}}
+    \item \href{#method-ClassifierExplainer-compute_cutoff_from_percentile}{\code{ClassifierExplainer$compute_cutoff_from_percentile()}}
+    \item \href{#method-ClassifierExplainer-compute_percentile_from_cutoff}{\code{ClassifierExplainer$compute_percentile_from_cutoff()}}
+    \item \href{#method-ClassifierExplainer-compute_metrics}{\code{ClassifierExplainer$compute_metrics()}}
+    \item \href{#method-ClassifierExplainer-report_metrics}{\code{ClassifierExplainer$report_metrics()}}
+    \item \href{#method-ClassifierExplainer-compute_roc_auc_curve}{\code{ClassifierExplainer$compute_roc_auc_curve()}}
+    \item \href{#method-ClassifierExplainer-compute_pr_auc_curve}{\code{ClassifierExplainer$compute_pr_auc_curve()}}
     \item \href{#method-ClassifierExplainer-get_precision_df}{\code{ClassifierExplainer$get_precision_df()}}
     \item \href{#method-ClassifierExplainer-get_liftcurve_df}{\code{ClassifierExplainer$get_liftcurve_df()}}
     \item \href{#method-ClassifierExplainer-get_classification_df}{\code{ClassifierExplainer$get_classification_df()}}
-    \item \href{#method-ClassifierExplainer-confusion_matrix}{\code{ClassifierExplainer$confusion_matrix()}}
+    \item \href{#method-ClassifierExplainer-compute_confusion_matrix}{\code{ClassifierExplainer$compute_confusion_matrix()}}
     \item \href{#method-ClassifierExplainer-plot_roc_auc}{\code{ClassifierExplainer$plot_roc_auc()}}
     \item \href{#method-ClassifierExplainer-plot_pr_auc}{\code{ClassifierExplainer$plot_pr_auc()}}
     \item \href{#method-ClassifierExplainer-plot_confusion_matrix}{\code{ClassifierExplainer$plot_confusion_matrix()}}
@@ -64,15 +238,21 @@ for how \code{pos_label} works.
 \if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="calculate_properties"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-calculate_properties'><code>BaseExplainer$calculate_properties()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="columns_ranked_by_shap"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-columns_ranked_by_shap'><code>BaseExplainer$columns_ranked_by_shap()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="description"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-description'><code>BaseExplainer$description()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="description_list"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-description_list'><code>BaseExplainer$description_list()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="check_index"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-check_index'><code>BaseExplainer$check_index()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="check_interactions_available"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-check_interactions_available'><code>BaseExplainer$check_interactions_available()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_mean_abs_shap_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_mean_abs_shap_df'><code>BaseExplainer$compute_mean_abs_shap_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_pdp_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_pdp_df'><code>BaseExplainer$compute_pdp_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_permutation_importances"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_permutation_importances'><code>BaseExplainer$compute_permutation_importances()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_shap_interactions_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_shap_interactions_cats'><code>BaseExplainer$compute_shap_interactions_cats()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="dump"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-dump'><code>BaseExplainer$dump()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_X_cats_row"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_X_cats_row'><code>BaseExplainer$get_X_cats_row()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_X_row"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_X_row'><code>BaseExplainer$get_X_row()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_col"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_col'><code>BaseExplainer$get_col()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_columns_ranked_by_shap"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_columns_ranked_by_shap'><code>BaseExplainer$get_columns_ranked_by_shap()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_contrib_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_contrib_df'><code>BaseExplainer$get_contrib_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_contrib_summary_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_contrib_summary_df'><code>BaseExplainer$get_contrib_summary_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_description"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_description'><code>BaseExplainer$get_description()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_description_list"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_description_list'><code>BaseExplainer$get_description_list()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_descriptions_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_descriptions_df'><code>BaseExplainer$get_descriptions_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_idx"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_idx'><code>BaseExplainer$get_idx()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_idx_sample"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_idx_sample'><code>BaseExplainer$get_idx_sample()</code></a></span></li>
@@ -81,17 +261,14 @@ for how \code{pos_label} works.
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_index_list"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_index_list'><code>BaseExplainer$get_index_list()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_interactions_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_interactions_df'><code>BaseExplainer$get_interactions_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_mean_abs_shap_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_mean_abs_shap_df'><code>BaseExplainer$get_mean_abs_shap_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_ordered_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_ordered_cats'><code>BaseExplainer$get_ordered_cats()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_permutation_importances_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_permutation_importances_df'><code>BaseExplainer$get_permutation_importances_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_base_value"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_base_value'><code>BaseExplainer$get_shap_base_value()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_row"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_row'><code>BaseExplainer$get_shap_row()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_values_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_values_df'><code>BaseExplainer$get_shap_values_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_values_df_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_values_df_cats'><code>BaseExplainer$get_shap_values_df_cats()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_top_shap_interactions"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_top_shap_interactions'><code>BaseExplainer$get_top_shap_interactions()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_y"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_y'><code>BaseExplainer$get_y()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="index_exists"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-index_exists'><code>BaseExplainer$index_exists()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="interactions_available"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-interactions_available'><code>BaseExplainer$interactions_available()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="mean_abs_shap_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-mean_abs_shap_df'><code>BaseExplainer$mean_abs_shap_df()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="ordered_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-ordered_cats'><code>BaseExplainer$ordered_cats()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="pdp_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-pdp_df'><code>BaseExplainer$pdp_df()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="permutation_importances"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-permutation_importances'><code>BaseExplainer$permutation_importances()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_contributions"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_contributions'><code>BaseExplainer$plot_contributions()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_dependence"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_dependence'><code>BaseExplainer$plot_dependence()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_importances"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_importances'><code>BaseExplainer$plot_importances()</code></a></span></li>
@@ -100,16 +277,13 @@ for how \code{pos_label} works.
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_pdp"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_pdp'><code>BaseExplainer$plot_pdp()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_shap_summary"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_shap_summary'><code>BaseExplainer$plot_shap_summary()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="print"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-print'><code>BaseExplainer$print()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="shap_interactions_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-shap_interactions_cats'><code>BaseExplainer$shap_interactions_cats()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="shap_values_df_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-shap_values_df_cats'><code>BaseExplainer$shap_values_df_cats()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="top_shap_interactions"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-top_shap_interactions'><code>BaseExplainer$top_shap_interactions()</code></a></span></li>
 </ul>
 </details>}}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ClassifierExplainer-initialize"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-initialize}{}}}
 \subsection{\code{ClassifierExplainer$new()}}{
-  Construct a classifier explainer. Prefer \code{\link[=build_explainer]{build_explainer()}}.
+  Creates a classifier explainer; \code{\link[=build_explainer]{build_explainer()}} is the usual way.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$new(
@@ -133,63 +307,107 @@ for how \code{pos_label} works.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{model, X, y, cats, X_background, shap}}{see \link{BaseExplainer}}
-      \item{\code{labels}}{display names of the classes, in the order of \code{sort(unique(y))}}
-      \item{\code{descriptions, index_name, target, units, na_fill, predict_fn}}{see \link{BaseExplainer}}
-      \item{\code{pos_label}}{the class explained by default (label or number);
-defaults to the last class}
+      \item{\code{model}}{a fitted classifier}
+      \item{\code{X}}{data frame of the encoded features the model takes}
+      \item{\code{y}}{observed classes, optional}
+      \item{\code{labels}}{names of the classes in the order of \code{sort(unique(y))}}
+      \item{\code{cats}}{one-hot groups, see \link{BaseExplainer}}
+      \item{\code{X_background}}{reference data for SHAP; \code{NULL} for \code{X}}
+      \item{\code{shap}}{SHAP method; "guess" picks one from the class of the model}
+      \item{\code{descriptions}}{named list: feature -> description}
+      \item{\code{index_name}}{what one row is called, such as "Passenger"}
+      \item{\code{target}}{name of the outcome}
+      \item{\code{units}}{units of the outcome; not used by classifiers}
+      \item{\code{na_fill}}{value that stands for a missing value in \code{X}}
+      \item{\code{predict_fn}}{\verb{function(model,X)} that gives the probabilities; \code{NULL} for
+\code{\link[=predict_model]{predict_model()}}}
+      \item{\code{pos_label}}{the class explained by default, a label or a number; \code{NULL} for the last
+class}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    a new classifier explainer
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{d<-get_titanic_survival()
+cols<-c("Age","Fare","Sex_female")
+model<-stats::glm(y~.,data=cbind(d$X_train[,cols],y=d$y_train),family=stats::binomial())
+explainer<-ClassifierExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
+                                   labels=c("Not survived","Survived"),pos_label="Survived")
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-pred_probas"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-pred_probas}{}}}
-\subsection{\code{ClassifierExplainer$pred_probas()}}{
-  Predicted probability of class \code{pos_label} for every row.
+\if{html}{\out{<a id="method-ClassifierExplainer-get_pred_probas"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-get_pred_probas}{}}}
+\subsection{\code{ClassifierExplainer$get_pred_probas()}}{
+  Gets the predicted probability of class \code{pos_label} for every row.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$pred_probas(pos_label = NULL)}
+    \preformatted{ClassifierExplainer$get_pred_probas(pos_label = NULL)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    numeric vector of probabilities
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_pred_probas(pos_label="Survived"))
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-y_binary"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-y_binary}{}}}
-\subsection{\code{ClassifierExplainer$y_binary()}}{
-  1 where the observed class is \code{pos_label}, else 0.
+\if{html}{\out{<a id="method-ClassifierExplainer-get_y_binary"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-get_y_binary}{}}}
+\subsection{\code{ClassifierExplainer$get_y_binary()}}{
+  Gets 1 where the observed class is \code{pos_label} and 0 elsewhere.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$y_binary(pos_label = NULL)}
+    \preformatted{ClassifierExplainer$get_y_binary(pos_label = NULL)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    numeric vector of 0 and 1
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_y_binary(pos_label="Survived"))
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-random_index"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-random_index}{}}}
-\subsection{\code{ClassifierExplainer$random_index()}}{
-  A random row name, optionally among rows with some observed
-classes or a range of predicted probabilities.
+\if{html}{\out{<a id="method-ClassifierExplainer-get_random_index"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-get_random_index}{}}}
+\subsection{\code{ClassifierExplainer$get_random_index()}}{
+  Picks a random row name, optionally among the rows of some observed classes or
+within a range of predicted probabilities.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$random_index(
+    \preformatted{ClassifierExplainer$get_random_index(
   y_values = NULL,
   pred_proba_min = NULL,
   pred_proba_max = NULL,
@@ -201,106 +419,70 @@ classes or a range of predicted probabilities.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{y_values}}{observed values to choose from (see the \code{y_values} field)}
-      \item{\code{pred_proba_min, pred_proba_max}}{range of the predicted probability of \code{pos_label}}
-      \item{\code{pos_label}}{class (label or number)}
-      \item{\code{...}}{ignored}
+      \item{\code{y_values}}{observed values to choose from, see the field \code{y_values}}
+      \item{\code{pred_proba_min}}{lowest predicted probability of \code{pos_label}}
+      \item{\code{pred_proba_max}}{highest predicted probability of \code{pos_label}}
+      \item{\code{pos_label}}{class, a label or a number}
+      \item{\code{...}}{not used}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    row name
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_random_index(y_values=1,pred_proba_min=0.5)
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-prediction_result_df"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-prediction_result_df}{}}}
-\subsection{\code{ClassifierExplainer$prediction_result_df()}}{
-  Predicted probability of every class for one row.
+\if{html}{\out{<a id="method-ClassifierExplainer-get_prediction_result_df"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-get_prediction_result_df}{}}}
+\subsection{\code{ClassifierExplainer$get_prediction_result_df()}}{
+  Gets the predicted probability of every class for one row.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$prediction_result_df(index = NULL, X_row = NULL, round = 3)}
+    \preformatted{ClassifierExplainer$get_prediction_result_df(
+  index = NULL,
+  X_row = NULL,
+  round = 3
+)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{index}}{a row name}
-      \item{\code{X_row}}{a 1-row data.frame of encoded columns (what-if)}
+      \item{\code{X_row}}{data frame with one row of encoded features (what-if)}
       \item{\code{round}}{number of decimals}
     }
     \if{html}{\out{</div>}}
   }
-}
-
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-cutoff_from_percentile"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-cutoff_from_percentile}{}}}
-\subsection{\code{ClassifierExplainer$cutoff_from_percentile()}}{
-  Cutoff that marks the top \code{percentile} share of rows as positive.
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$cutoff_from_percentile(percentile, pos_label = NULL)}
-    \if{html}{\out{</div>}}
+  \subsection{Returns}{
+    data frame with \code{Label}, \code{Probability} and \code{Observed} (a star at the observed class)
   }
-  \subsection{Arguments}{
-    \if{html}{\out{<div class="arguments">}}
-    \describe{
-      \item{\code{percentile}}{share of rows, 0 to 1}
-      \item{\code{pos_label}}{class (label or number)}
-    }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-percentile_from_cutoff"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-percentile_from_cutoff}{}}}
-\subsection{\code{ClassifierExplainer$percentile_from_cutoff()}}{
-  Share of rows with a predicted probability of at least \code{cutoff}.
+\if{html}{\out{<a id="method-ClassifierExplainer-compute_cutoff_from_percentile"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-compute_cutoff_from_percentile}{}}}
+\subsection{\code{ClassifierExplainer$compute_cutoff_from_percentile()}}{
+  Computes the cutoff that marks the top \code{percentile} share of rows as positive.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$percentile_from_cutoff(cutoff, pos_label = NULL)}
-    \if{html}{\out{</div>}}
-  }
-  \subsection{Arguments}{
-    \if{html}{\out{<div class="arguments">}}
-    \describe{
-      \item{\code{cutoff}}{probability cutoff}
-      \item{\code{pos_label}}{class (label or number)}
-    }
-    \if{html}{\out{</div>}}
-  }
-}
-
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-metrics"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-metrics}{}}}
-\subsection{\code{ClassifierExplainer$metrics()}}{
-  Performance metrics at a probability cutoff.
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$metrics(cutoff = 0.5, pos_label = NULL)}
-    \if{html}{\out{</div>}}
-  }
-  \subsection{Arguments}{
-    \if{html}{\out{<div class="arguments">}}
-    \describe{
-      \item{\code{cutoff}}{probability cutoff for "positive"}
-      \item{\code{pos_label}}{class (label or number)}
-    }
-    \if{html}{\out{</div>}}
-  }
-}
-
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-metrics_descriptions"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-metrics_descriptions}{}}}
-\subsection{\code{ClassifierExplainer$metrics_descriptions()}}{
-  The metrics as a table with a description of each.
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$metrics_descriptions(
-  cutoff = 0.5,
-  round = 3,
+    \preformatted{ClassifierExplainer$compute_cutoff_from_percentile(
+  percentile,
   pos_label = NULL
 )}
     \if{html}{\out{</div>}}
@@ -308,49 +490,173 @@ classes or a range of predicted probabilities.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{cutoff}}{probability cutoff for "positive"}
+      \item{\code{percentile}}{share of rows, from 0 to 1}
+      \item{\code{pos_label}}{class, a label or a number}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    probability cutoff
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$compute_cutoff_from_percentile(percentile=0.25)
+}
+    \if{html}{\out{</div>}}
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-ClassifierExplainer-compute_percentile_from_cutoff"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-compute_percentile_from_cutoff}{}}}
+\subsection{\code{ClassifierExplainer$compute_percentile_from_cutoff()}}{
+  Computes the share of rows with a predicted probability of at least \code{cutoff}.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClassifierExplainer$compute_percentile_from_cutoff(cutoff, pos_label = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{cutoff}}{probability cutoff}
+      \item{\code{pos_label}}{class, a label or a number}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    share of rows, from 0 to 1
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$compute_percentile_from_cutoff(cutoff=0.5)
+}
+    \if{html}{\out{</div>}}
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-ClassifierExplainer-compute_metrics"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-compute_metrics}{}}}
+\subsection{\code{ClassifierExplainer$compute_metrics()}}{
+  Computes the performance metrics at a probability cutoff.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClassifierExplainer$compute_metrics(cutoff = 0.5, pos_label = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{cutoff}}{probability cutoff for a positive prediction}
+      \item{\code{pos_label}}{class, a label or a number}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    named list: accuracy, precision, recall, f1, roc_auc, pr_auc and log_loss
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$compute_metrics(cutoff=0.5)
+}
+    \if{html}{\out{</div>}}
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-ClassifierExplainer-report_metrics"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-report_metrics}{}}}
+\subsection{\code{ClassifierExplainer$report_metrics()}}{
+  Reports the metrics as a table with a description of each.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClassifierExplainer$report_metrics(cutoff = 0.5, round = 3, pos_label = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{cutoff}}{probability cutoff for a positive prediction}
       \item{\code{round}}{number of decimals}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with \code{Metric}, \code{Value} and \code{Description}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$report_metrics(cutoff=0.5)
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-roc_auc_curve"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-roc_auc_curve}{}}}
-\subsection{\code{ClassifierExplainer$roc_auc_curve()}}{
-  ROC curve: false and true positive rate at every threshold
-(thresholds decreasing; the first point, threshold \code{Inf}, is (0, 0)).
+\if{html}{\out{<a id="method-ClassifierExplainer-compute_roc_auc_curve"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-compute_roc_auc_curve}{}}}
+\subsection{\code{ClassifierExplainer$compute_roc_auc_curve()}}{
+  Computes the ROC curve: the false and true positive rates at every threshold.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$roc_auc_curve(pos_label = NULL)}
+    \preformatted{ClassifierExplainer$compute_roc_auc_curve(pos_label = NULL)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    The thresholds decrease; the first point, at the threshold \code{Inf}, is (0, 0).
+  }
+  \subsection{Returns}{
+    list with \code{fpr}, \code{tpr}, \code{thresholds} and \code{score} (the area under the curve)
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+roc<-explainer$compute_roc_auc_curve()
+roc$score
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-pr_auc_curve"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-pr_auc_curve}{}}}
-\subsection{\code{ClassifierExplainer$pr_auc_curve()}}{
-  Precision-recall curve and average precision (\code{score}).
+\if{html}{\out{<a id="method-ClassifierExplainer-compute_pr_auc_curve"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-compute_pr_auc_curve}{}}}
+\subsection{\code{ClassifierExplainer$compute_pr_auc_curve()}}{
+  Computes the precision-recall curve and the average precision.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$pr_auc_curve(pos_label = NULL)}
+    \preformatted{ClassifierExplainer$compute_pr_auc_curve(pos_label = NULL)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    list with \code{precision}, \code{recall}, \code{thresholds} and \code{score} (the average precision)
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+pr<-explainer$compute_pr_auc_curve()
+pr$score
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -359,7 +665,7 @@ classes or a range of predicted probabilities.
 \if{html}{\out{<a id="method-ClassifierExplainer-get_precision_df"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-get_precision_df}{}}}
 \subsection{\code{ClassifierExplainer$get_precision_df()}}{
-  Observed share of positives per bin of predicted probability.
+  Gets the observed share of positives per bin of predicted probability.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$get_precision_df(
@@ -373,9 +679,20 @@ classes or a range of predicted probabilities.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{bin_size}}{width of the bins}
-      \item{\code{quantiles}}{number of equally filled bins instead of fixed widths}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{quantiles}}{number of equally filled bins instead of bins of one width; \code{NULL} for one
+width}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with \code{p_min}, \code{p_max}, \code{p_avg}, \code{precision} and \code{count} per bin
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_precision_df(bin_size=0.2)
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -384,8 +701,8 @@ classes or a range of predicted probabilities.
 \if{html}{\out{<a id="method-ClassifierExplainer-get_liftcurve_df"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-get_liftcurve_df}{}}}
 \subsection{\code{ClassifierExplainer$get_liftcurve_df()}}{
-  Rows sorted by predicted probability with cumulative
-counts: the data of the lift and cumulative precision plots.
+  Gets the rows sorted by predicted probability with cumulative counts: the data
+of the lift and cumulative precision plots.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$get_liftcurve_df(pos_label = NULL)}
@@ -394,8 +711,19 @@ counts: the data of the lift and cumulative precision plots.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with \code{pred_proba}, \code{percentage}, \code{cumulative_percentage_pos}, \code{pos_rate},
+\code{lift} and \code{y}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_liftcurve_df())
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -404,7 +732,7 @@ counts: the data of the lift and cumulative precision plots.
 \if{html}{\out{<a id="method-ClassifierExplainer-get_classification_df"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-get_classification_df}{}}}
 \subsection{\code{ClassifierExplainer$get_classification_df()}}{
-  Counts of each observed class below and above the cutoff.
+  Counts the rows of each observed class below and above the cutoff.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$get_classification_df(cutoff = 0.5, pos_label = NULL)}
@@ -414,22 +742,31 @@ counts: the data of the lift and cumulative precision plots.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{cutoff}}{probability cutoff}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with \code{group}, \code{label} and \code{count}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_classification_df(cutoff=0.5)
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClassifierExplainer-confusion_matrix"></a>}}
-\if{latex}{\out{\hypertarget{method-ClassifierExplainer-confusion_matrix}{}}}
-\subsection{\code{ClassifierExplainer$confusion_matrix()}}{
-  Confusion matrix: 2 x 2 of \code{pos_label} against the other
-class(es), or (\code{binary = FALSE}) k x k of all classes, each row predicted
-as its most probable class.
+\if{html}{\out{<a id="method-ClassifierExplainer-compute_confusion_matrix"></a>}}
+\if{latex}{\out{\hypertarget{method-ClassifierExplainer-compute_confusion_matrix}{}}}
+\subsection{\code{ClassifierExplainer$compute_confusion_matrix()}}{
+  Computes a confusion matrix: 2 x 2 of \code{pos_label} against the other classes, or
+k x k of all classes.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$confusion_matrix(
+    \preformatted{ClassifierExplainer$compute_confusion_matrix(
   cutoff = 0.5,
   pos_label = NULL,
   binary = TRUE
@@ -440,9 +777,22 @@ as its most probable class.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{cutoff}}{probability cutoff (2 x 2 only)}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
       \item{\code{binary}}{2 x 2 (\code{TRUE}) or all classes (\code{FALSE})}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    With \code{binary=FALSE} each row is predicted as its most probable class.
+  }
+  \subsection{Returns}{
+    matrix of counts with the predicted classes in rows and the observed ones in columns
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$compute_confusion_matrix(cutoff=0.5)
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -451,7 +801,7 @@ as its most probable class.
 \if{html}{\out{<a id="method-ClassifierExplainer-plot_roc_auc"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-plot_roc_auc}{}}}
 \subsection{\code{ClassifierExplainer$plot_roc_auc()}}{
-  ROC curve with the point of the cutoff.
+  Plots the ROC curve with the point of the cutoff.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$plot_roc_auc(cutoff = 0.5, pos_label = NULL)}
@@ -461,8 +811,19 @@ as its most probable class.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{cutoff}}{probability cutoff}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_roc_auc(cutoff=0.5)
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -471,7 +832,7 @@ as its most probable class.
 \if{html}{\out{<a id="method-ClassifierExplainer-plot_pr_auc"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-plot_pr_auc}{}}}
 \subsection{\code{ClassifierExplainer$plot_pr_auc()}}{
-  Precision-recall curve with the point of the cutoff.
+  Plots the precision-recall curve with the point of the cutoff.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$plot_pr_auc(cutoff = 0.5, pos_label = NULL)}
@@ -481,8 +842,19 @@ as its most probable class.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{cutoff}}{probability cutoff}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_pr_auc(cutoff=0.5)
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -491,7 +863,7 @@ as its most probable class.
 \if{html}{\out{<a id="method-ClassifierExplainer-plot_confusion_matrix"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-plot_confusion_matrix}{}}}
 \subsection{\code{ClassifierExplainer$plot_confusion_matrix()}}{
-  Confusion matrix heatmap.
+  Plots the confusion matrix as a heatmap.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$plot_confusion_matrix(
@@ -506,10 +878,21 @@ as its most probable class.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{cutoff}}{probability cutoff}
-      \item{\code{percentage}}{show percentages instead of counts}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{percentage}}{percentages instead of counts}
+      \item{\code{pos_label}}{class, a label or a number}
       \item{\code{binary}}{2 x 2 (\code{TRUE}) or all classes (\code{FALSE})}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_confusion_matrix(cutoff=0.5,percentage=FALSE)
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -518,7 +901,7 @@ as its most probable class.
 \if{html}{\out{<a id="method-ClassifierExplainer-plot_precision"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-plot_precision}{}}}
 \subsection{\code{ClassifierExplainer$plot_precision()}}{
-  Observed share of positives per bin of predicted probability.
+  Plots the observed share of positives per bin of predicted probability.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$plot_precision(
@@ -533,8 +916,19 @@ as its most probable class.
     \describe{
       \item{\code{bin_size}}{width of the bins}
       \item{\code{cutoff}}{probability cutoff}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_precision(bin_size=0.2,cutoff=0.5)
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -543,7 +937,8 @@ as its most probable class.
 \if{html}{\out{<a id="method-ClassifierExplainer-plot_lift_curve"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-plot_lift_curve}{}}}
 \subsection{\code{ClassifierExplainer$plot_lift_curve()}}{
-  Lift (cumulative gains) curve.
+  Plots the lift curve: the share of the positives found as the highest
+predictions are taken first.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$plot_lift_curve(cutoff = 0.5, pos_label = NULL)}
@@ -553,8 +948,19 @@ as its most probable class.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{cutoff}}{probability cutoff, drawn as a vertical line}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_lift_curve(cutoff=0.5)
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -563,7 +969,7 @@ as its most probable class.
 \if{html}{\out{<a id="method-ClassifierExplainer-plot_cumulative_precision"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-plot_cumulative_precision}{}}}
 \subsection{\code{ClassifierExplainer$plot_cumulative_precision()}}{
-  Cumulative precision of the highest scored rows.
+  Plots the cumulative precision of the rows with the highest predictions.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$plot_cumulative_precision(cutoff = 0.5, pos_label = NULL)}
@@ -573,8 +979,19 @@ as its most probable class.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{cutoff}}{probability cutoff, drawn as a vertical line}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_cumulative_precision(cutoff=0.5)
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -583,7 +1000,7 @@ as its most probable class.
 \if{html}{\out{<a id="method-ClassifierExplainer-plot_classification"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-plot_classification}{}}}
 \subsection{\code{ClassifierExplainer$plot_classification()}}{
-  Observed classes below and above the cutoff.
+  Plots the observed classes below and above the cutoff.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$plot_classification(
@@ -598,8 +1015,19 @@ as its most probable class.
     \describe{
       \item{\code{cutoff}}{probability cutoff}
       \item{\code{percentage}}{percentages within each group instead of counts}
-      \item{\code{pos_label}}{class (label or number)}
+      \item{\code{pos_label}}{class, a label or a number}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_classification(cutoff=0.5,percentage=TRUE)
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }

@@ -17,14 +17,14 @@ cached<-function(name,code) {
 # SURV DATA
 ##########################################################################################
 surv_data<-function() {
-  result<-cached("surv",titanic_survive())
+  result<-cached("surv",get_titanic_survival())
   return(result)
 }
 ##########################################################################################
 # FARE DATA
 ##########################################################################################
 fare_data<-function() {
-  result<-cached("fare",titanic_fare())
+  result<-cached("fare",get_titanic_fare())
   return(result)
 }
 
@@ -50,7 +50,7 @@ xgb_classifier<-function() {
 rf_classifier<-function() {
   result<-cached("rf_clf",{
     d<-surv_data()
-    model<-with_seed(1,randomForest::randomForest(x=d$X_train,y=factor(d$y_train),ntree=30))
+    model<-run_with_seed(1,randomForest::randomForest(x=d$X_train,y=factor(d$y_train),ntree=30))
     build_explainer(model,d$X_test,d$y_test,type="classifier",labels=c("Not survived","Survived"),
                     cats=titanic_cats)
   })
@@ -117,7 +117,7 @@ glm_classifier<-function() {
 ##########################################################################################
 xgb_multiclass<-function() {
   result<-cached("xgb_multi",{
-    d<-titanic_embarked()
+    d<-get_titanic_embarked()
     model<-xgboost::xgb.train(params=list(objective="multi:softprob",num_class=3,max_depth=3,
                                           nthread=1),
                               data=xgboost::xgb.DMatrix(as.matrix(d$X_train),label=d$y_train),
@@ -148,7 +148,7 @@ lgb_classifier<-function() {
 ##########################################################################################
 # a row whose predicted probability is strictly between 0 and 1
 mid_index<-function(explainer) {
-  p<-explainer$pred_probas()
+  p<-explainer$get_pred_probas()
   result<-explainer$get_index_list()[which(p>0.2&p<0.8)[1]]
   return(result)
 }

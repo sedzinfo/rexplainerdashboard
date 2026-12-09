@@ -1,17 +1,23 @@
-#' Decision-tree Shiny modules (xgboost, lightgbm, ranger and randomForest models)
-#' @name mod_decisiontree
-#' @param id module id
-#' @param explainer an explainer of a tree-ensemble model
-#' @param index reactive() of a stored index
-#' @param pos_label reactive() of the positive class (classifiers), or NULL
-NULL
+# Decision-tree Shiny modules (xgboost, lightgbm, ranger and randomForest models)
 
 ##########################################################################################
 # MOD TREE PREDICTIONS UI
 ##########################################################################################
-#' @describeIn mod_decisiontree UI: bar chart of every individual tree's
-#' prediction for one observation, click a bar to highlight that tree
+#' @title Build the tree predictions UI
+#' @description Builds the UI of the bar chart of the predictions of the individual trees.
+#' @param id module id
+#' @return a shiny tag
+#' @importFrom plotly plotlyOutput
+#' @importFrom shiny NS
 #' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' ui<-bslib::page_fluid(mod_tree_predictions_ui(id="trees"))
+#' server<-function(input,output,session) {
+#'   index<-shiny::reactive(explainer$get_index(idx=3))
+#'   mod_tree_predictions_server(id="trees",explainer=explainer,index=index)
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_tree_predictions_ui<-function(id) {
   result<-plotly::plotlyOutput(shiny::NS(id,"plot"))
   return(result)
@@ -19,8 +25,24 @@ mod_tree_predictions_ui<-function(id) {
 ##########################################################################################
 # MOD TREE PREDICTIONS SERVER
 ##########################################################################################
-#' @describeIn mod_decisiontree server: returns a reactive highlighted tree index (1-based)
+#' @title Run the tree predictions server
+#' @description Runs the bar chart of the prediction of every tree for one row; a click on a bar
+#'   picks that tree.
+#' @param id module id
+#' @param explainer an explainer of a tree model
+#' @param index reactive of a row name
+#' @param pos_label reactive of the positive class (classifiers), or `NULL`
+#' @return reactive of the picked tree, from 1
+#' @importFrom shiny moduleServer observeEvent reactiveVal req
 #' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
+#' shiny::testServer(app=mod_tree_predictions_server,args=args,expr={
+#'   # the plot, as plotly JSON
+#'   json<-output$plot
+#'   session$returned()
+#' })
 mod_tree_predictions_server<-function(id,explainer,index,pos_label=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     src<-session$ns("plot")
@@ -34,11 +56,11 @@ mod_tree_predictions_server<-function(id,explainer,index,pos_label=NULL) {
       tdf<-get_tree_predictions(explainer,index=index(),pos_label=pl)
       idx<-explainer$get_idx(index())
       is_clf<-inherits(explainer,"ClassifierExplainer")
-      final_pred<-if(is_clf) explainer$pred_probas(pl)[idx] else explainer$preds[idx]
-      plotly_tree_predictions(tdf,final_prediction=final_pred,highlight_tree=highlight(),source=src)
+      final_pred<-if(is_clf) explainer$get_pred_probas(pl)[idx] else explainer$preds[idx]
+      plot_tree_predictions(tdf,final_prediction=final_pred,highlight_tree=highlight(),source=src)
     })
-    shiny::observeEvent(if(drawn()) plot_click(src,session),{
-      ed<-plot_click(src,session)
+    shiny::observeEvent(if(drawn()) get_plot_click(src,session),{
+      ed<-get_plot_click(src,session)
       tree<-suppressWarnings(as.integer(ed$customdata[1]))
       if(length(tree)==1&&!is.na(tree))
         highlight(tree)
@@ -51,8 +73,21 @@ mod_tree_predictions_server<-function(id,explainer,index,pos_label=NULL) {
 ##########################################################################################
 # MOD DECISIONPATH TABLE UI
 ##########################################################################################
-#' @describeIn mod_decisiontree UI: decision-path table for one tree/observation
+#' @title Build the decision path UI
+#' @description Builds the UI of the decision path of one row in one tree: a table.
+#' @param id module id
+#' @return a shiny tag
+#' @importFrom shiny NS tableOutput
 #' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' ui<-bslib::page_fluid(mod_decisionpath_table_ui(id="path"))
+#' server<-function(input,output,session) {
+#'   index<-shiny::reactive(explainer$get_index(idx=3))
+#'   mod_decisionpath_table_server(id="path",explainer=explainer,index=index,
+#'                                 tree_idx=shiny::reactive(1))
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_decisionpath_table_ui<-function(id) {
   result<-shiny::tableOutput(shiny::NS(id,"table"))
   return(result)
@@ -60,9 +95,24 @@ mod_decisionpath_table_ui<-function(id) {
 ##########################################################################################
 # MOD DECISIONPATH TABLE SERVER
 ##########################################################################################
-#' @describeIn mod_decisiontree server
-#' @param tree_idx reactive() of the (1-based) tree index to show
+#' @title Run the decision path server
+#' @description Runs the table of the splits that one row meets in one tree.
+#' @param id module id
+#' @param explainer an explainer of a tree model
+#' @param index reactive of a row name
+#' @param tree_idx reactive of the tree, from 1
+#' @param pos_label reactive of the positive class (classifiers), or `NULL`
+#' @return nothing useful; the module fills `output$table`
+#' @importFrom shiny moduleServer req
 #' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)),
+#'            tree_idx=shiny::reactive(1))
+#' shiny::testServer(app=mod_decisionpath_table_server,args=args,expr={
+#'   # the table, as HTML
+#'   html<-output$table
+#' })
 mod_decisionpath_table_server<-function(id,explainer,index,tree_idx,pos_label=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     output$table<-render_table({
@@ -77,9 +127,23 @@ mod_decisionpath_table_server<-function(id,explainer,index,tree_idx,pos_label=NU
 ##########################################################################################
 # MOD DECISIONPATH GRAPH UI
 ##########################################################################################
-#' @describeIn mod_decisiontree UI: interactive tree diagram (visNetwork
-#' approximation of Python's dtreeviz SVG - see package README)
+#' @title Build the tree diagram UI
+#' @description Builds the UI of the diagram of one tree: an interactive network.
+#' @details The diagram approximates the dtreeviz picture of the Python library.
+#' @param id module id
+#' @return a shiny tag
+#' @importFrom shiny NS
+#' @importFrom visNetwork visNetworkOutput
 #' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' ui<-bslib::page_fluid(mod_decisionpath_graph_ui(id="graph"))
+#' server<-function(input,output,session) {
+#'   index<-shiny::reactive(explainer$get_index(idx=3))
+#'   mod_decisionpath_graph_server(id="graph",explainer=explainer,index=index,
+#'                                 tree_idx=shiny::reactive(1))
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_decisionpath_graph_ui<-function(id) {
   result<-visNetwork::visNetworkOutput(shiny::NS(id,"graph"),height="500px")
   return(result)
@@ -87,8 +151,26 @@ mod_decisionpath_graph_ui<-function(id) {
 ##########################################################################################
 # MOD DECISIONPATH GRAPH SERVER
 ##########################################################################################
-#' @describeIn mod_decisiontree server
+#' @title Run the tree diagram server
+#' @description Runs the diagram of one tree, with the path of one row in orange.
+#' @param id module id
+#' @param explainer an explainer of a tree model
+#' @param index reactive of a row name
+#' @param tree_idx reactive of the tree, from 1
+#' @param pos_label reactive of the positive class (classifiers), or `NULL`
+#' @return nothing useful; the module fills `output$graph`
+#' @importFrom plotly %>%
+#' @importFrom shiny moduleServer req
+#' @importFrom visNetwork renderVisNetwork visEdges visHierarchicalLayout visNetwork visOptions
 #' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)),
+#'            tree_idx=shiny::reactive(1))
+#' shiny::testServer(app=mod_decisionpath_graph_server,args=args,expr={
+#'   # the diagram, as JSON
+#'   json<-output$graph
+#' })
 mod_decisionpath_graph_server<-function(id,explainer,index,tree_idx,pos_label=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     output$graph<-visNetwork::renderVisNetwork({

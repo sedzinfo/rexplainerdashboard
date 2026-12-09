@@ -1,36 +1,61 @@
-#' SHAP Shiny modules: summary, dependence, contributions
-#'
-#' `mod_shap_summary_server()` and `mod_shap_dependence_server()` replicate
-#' the Python library's `ShapSummaryDependenceConnector`: clicking a point
-#' (detailed mode) or bar (aggregate mode) in the summary plot updates which
-#' feature/observation the dependence plot shows - via
-#' `plotly::event_data("plotly_click", source=)` reading `customdata`
-#' (packed as `"feature::index"`) rather than parsing hover text.
-#' @name mod_shap
-#' @param id module id
-#' @param explainer a ClassifierExplainer or RegressionExplainer
-#' @param pos_label reactive() of the positive class (classifiers), or NULL
-NULL
+# SHAP Shiny modules: summary, dependence, contributions
+#
+# `mod_shap_summary_server()` and `mod_shap_dependence_server()` replicate
+# the Python library's `ShapSummaryDependenceConnector`: clicking a point
+# (detailed mode) or bar (aggregate mode) in the summary plot updates which
+# feature/observation the dependence plot shows - via
+# `plotly::event_data("plotly_click", source=)` reading `customdata`
+# (packed as `"feature::index"`) rather than parsing hover text.
 
 ##########################################################################################
 # MOD SHAP SUMMARY UI
 ##########################################################################################
-#' @describeIn mod_shap UI: SHAP summary (aggregate bar / detailed beeswarm)
+#' @title Build the SHAP summary UI
+#' @description Builds the UI of the SHAP summary: the summary type, the number of features and a
+#'   plot.
+#' @param id module id
+#' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
+#' @return a shiny tag list
+#' @importFrom plotly plotlyOutput
+#' @importFrom shiny NS selectInput tagList
 #' @export
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' ui<-bslib::page_fluid(mod_shap_summary_ui(id="summary",explainer=explainer))
+#' server<-function(input,output,session) {
+#'   mod_shap_summary_server(id="summary",explainer=explainer)
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_shap_summary_ui<-function(id,explainer) {
   ns<-shiny::NS(id)
   type_input<-shiny::selectInput(ns("summary_type"),"Summary type:",
                                  choices=c("aggregate","detailed"))
-  result<-shiny::tagList(two_columns(NULL,type_input,NULL,features_input(ns("depth"),explainer)),
+  result<-shiny::tagList(build_two_columns(NULL,type_input,NULL,
+                                           build_features_input(ns("depth"),explainer)),
                          plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
 # MOD SHAP SUMMARY SERVER
 ##########################################################################################
-#' @describeIn mod_shap server: returns a reactive list(feature=, index=) of the
-#' last clicked point (index is NULL in aggregate mode - no per-observation dots)
+#' @title Run the SHAP summary server
+#' @description Runs the SHAP summary, as bars of the mean absolute SHAP values or as a dot per row,
+#'   and returns the last click.
+#' @details It replaces the `ShapSummaryDependenceConnector` of the Python library: a click on a
+#'   bar or a dot tells [mod_shap_dependence_server()] which feature and row to show.
+#' @param id module id
+#' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
+#' @param pos_label reactive of the positive class (classifiers), or `NULL`
+#' @return reactive of `list(feature=,index=)` of the last click; `index` is `NULL` for a bar
+#' @importFrom shiny moduleServer reactive reactiveVal req
 #' @export
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' shiny::testServer(app=mod_shap_summary_server,args=list(explainer=explainer),expr={
+#'   session$setInputs(summary_type="detailed",depth=5)
+#'   # the plot, as plotly JSON
+#'   json<-output$plot
+#' })
 mod_shap_summary_server<-function(id,explainer,pos_label=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     src<-session$ns("plot")
@@ -44,7 +69,7 @@ mod_shap_summary_server<-function(id,explainer,pos_label=NULL) {
     })
     shiny::reactive({
       shiny::req(drawn())
-      ed<-plot_click(src,session)
+      ed<-get_plot_click(src,session)
       shiny::req(ed)
       parse_click(ed$customdata)
     })
@@ -53,12 +78,26 @@ mod_shap_summary_server<-function(id,explainer,pos_label=NULL) {
 }
 
 ##########################################################################################
-# PLOT CLICK
+# GET PLOT CLICK
 ##########################################################################################
-# The last click on a plot. Read it only once the plot has been drawn: plotly
-# warns (after the flush) about a click source whose plot does not exist yet,
-# which is the case for every plot on a tab that has not been opened.
-plot_click<-function(source,session) {
+#' @title Get the last click on a plot
+#' @description Gets the last click on the plotly plot of a source id.
+#' @details Read it only once the plot has been drawn: plotly warns, after the flush, about a click
+#'   source whose plot does not exist yet, which is the case for every plot on a tab that has not
+#'   been opened.
+#' @param source plotly source id of the plot
+#' @param session shiny session
+#' @return data frame of the clicked point, or `NULL` before a click
+#' @importFrom plotly event_data
+#' @keywords internal
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' shiny::testServer(app=mod_shap_summary_server,args=list(explainer=explainer),expr={
+#'   session$setInputs(summary_type="aggregate",depth=5)
+#'   json<-output$plot
+#'   rexplainerdashboard:::get_plot_click(source=session$ns("plot"),session=session)
+#' })
+get_plot_click<-function(source,session) {
   result<-plotly::event_data("plotly_click",source=source,session=session)
   return(result)
 }
@@ -66,8 +105,16 @@ plot_click<-function(source,session) {
 ##########################################################################################
 # PARSE CLICK
 ##########################################################################################
-# list(feature =, index =) from the customdata of a clicked point: "feature::index"
-# (SHAP summary dots) or a bare feature name (importance bars)
+#' @title Parse a clicked point
+#' @description Gets the feature and the row of a clicked point from its `customdata`.
+#' @details The dots of the SHAP summary hold "feature::index", the bars of the importances only
+#'   the feature.
+#' @param customdata `customdata` of the clicked point
+#' @return list with `feature` and `index`; `index` is `NULL` for a bar
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::parse_click(customdata="Age::Palsson, Master. Gosta Leonard")
+#' rexplainerdashboard:::parse_click(customdata="Age")
 parse_click<-function(customdata) {
   cd<-as.character(customdata)[1]
   if(grepl("::",cd,fixed=TRUE)) {
@@ -81,22 +128,50 @@ parse_click<-function(customdata) {
 ##########################################################################################
 # MOD SHAP DEPENDENCE UI
 ##########################################################################################
-#' @describeIn mod_shap UI: SHAP dependence plot + controls
+#' @title Build the SHAP dependence UI
+#' @description Builds the UI of the SHAP dependence plot: a feature, a feature for the color and a
+#'   plot.
+#' @param id module id
+#' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
+#' @return a shiny tag list
+#' @importFrom plotly plotlyOutput
+#' @importFrom shiny NS tagList
 #' @export
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' ui<-bslib::page_fluid(mod_shap_dependence_ui(id="dependence",explainer=explainer))
+#' server<-function(input,output,session) {
+#'   mod_shap_dependence_server(id="dependence",explainer=explainer)
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_shap_dependence_ui<-function(id,explainer) {
   ns<-shiny::NS(id)
-  color_input<-feature_select(ns("color_col"),explainer,"Color by:",none=TRUE)
-  result<-shiny::tagList(two_columns(NULL,feature_select(ns("col"),explainer),NULL,color_input),
+  color_input<-build_feature_select(ns("color_col"),explainer,"Color by:",none=TRUE)
+  result<-shiny::tagList(build_two_columns(NULL,build_feature_select(ns("col"),explainer),NULL,
+                                           color_input),
                          plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
 # MOD SHAP DEPENDENCE SERVER
 ##########################################################################################
-#' @describeIn mod_shap server
-#' @param click optional reactive() of `list(feature=, index=)` from
-#'   [mod_shap_summary_server()] - selecting the feature/observation to show
+#' @title Run the SHAP dependence server
+#' @description Runs the SHAP dependence plot of a feature; a click in the SHAP summary picks the
+#'   feature, the color and the row to mark.
+#' @param id module id
+#' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
+#' @param pos_label reactive of the positive class (classifiers), or `NULL`
+#' @param click reactive of `list(feature=,index=)` from [mod_shap_summary_server()], or `NULL`
+#' @return nothing useful; the module fills `output$plot`
+#' @importFrom shiny moduleServer observeEvent req updateSelectInput
 #' @export
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' shiny::testServer(app=mod_shap_dependence_server,args=list(explainer=explainer),expr={
+#'   session$setInputs(col="Age",color_col="Sex")
+#'   # the plot, as plotly JSON
+#'   json<-output$plot
+#' })
 mod_shap_dependence_server<-function(id,explainer,pos_label=NULL,click=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     if(!is.null(click)) {
@@ -104,8 +179,8 @@ mod_shap_dependence_server<-function(id,explainer,pos_label=NULL,click=NULL) {
         sel<-click()
         if(!is.null(sel$feature)&&sel$feature%in%names(explainer$X_cats)) {
           shiny::updateSelectInput(session,"col",selected=sel$feature)
-          top<-explainer$top_shap_interactions(sel$feature,topx=1,
-                                               pos_label=read_reactive(pos_label))
+          top<-explainer$get_top_shap_interactions(sel$feature,topx=1,
+                                                   pos_label=read_reactive(pos_label))
           shiny::updateSelectInput(session,"color_col",selected=if(length(top)) top else "None")
         }
       })
@@ -125,23 +200,53 @@ mod_shap_dependence_server<-function(id,explainer,pos_label=NULL,click=NULL) {
 ##########################################################################################
 # MOD CONTRIBUTIONS GRAPH UI
 ##########################################################################################
-#' @describeIn mod_shap UI: SHAP contribution waterfall for one observation
+#' @title Build the contributions plot UI
+#' @description Builds the UI of the contributions to one prediction: the number of features, the
+#'   order and a plot.
+#' @param id module id
+#' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
+#' @return a shiny tag list
+#' @importFrom plotly plotlyOutput
+#' @importFrom shiny NS selectInput tagList
 #' @export
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' ui<-bslib::page_fluid(mod_contributions_graph_ui(id="contrib",explainer=explainer))
+#' server<-function(input,output,session) {
+#'   index<-shiny::reactive(explainer$get_index(idx=3))
+#'   mod_contributions_graph_server(id="contrib",explainer=explainer,index=index)
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_contributions_graph_ui<-function(id,explainer) {
   ns<-shiny::NS(id)
   sort_input<-shiny::selectInput(ns("sort"),"Sort:",
                                  choices=c("abs","high-to-low","low-to-high","importance"))
-  result<-shiny::tagList(two_columns(NULL,features_input(ns("depth"),explainer),NULL,sort_input),
+  result<-shiny::tagList(build_two_columns(NULL,build_features_input(ns("depth"),explainer),NULL,
+                                           sort_input),
                          plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
 # MOD CONTRIBUTIONS GRAPH SERVER
 ##########################################################################################
-#' @describeIn mod_shap server
-#' @param index reactive() of a stored index (mutually exclusive with `X_row`)
-#' @param X_row reactive() of a 1-row encoded data.frame
+#' @title Run the contributions plot server
+#' @description Runs the waterfall of the contributions of the features to one prediction.
+#' @param id module id
+#' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
+#' @param index reactive of a row name; or give `X_row`
+#' @param X_row reactive of a data frame with one row of encoded features
+#' @param pos_label reactive of the positive class (classifiers), or `NULL`
+#' @return nothing useful; the module fills `output$plot`
+#' @importFrom shiny moduleServer req
 #' @export
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
+#' shiny::testServer(app=mod_contributions_graph_server,args=args,expr={
+#'   session$setInputs(depth=4,sort="abs")
+#'   # the plot, as plotly JSON
+#'   json<-output$plot
+#' })
 mod_contributions_graph_server<-function(id,explainer,index=NULL,X_row=NULL,pos_label=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     output$plot<-render_figure({
@@ -158,8 +263,20 @@ mod_contributions_graph_server<-function(id,explainer,index=NULL,X_row=NULL,pos_
 ##########################################################################################
 # MOD CONTRIBUTIONS TABLE UI
 ##########################################################################################
-#' @describeIn mod_shap UI: SHAP contributions as a table
+#' @title Build the contributions table UI
+#' @description Builds the UI of the contributions to one prediction as a table.
+#' @param id module id
+#' @return a shiny tag
+#' @importFrom shiny NS tableOutput
 #' @export
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' ui<-bslib::page_fluid(mod_contributions_table_ui(id="contrib"))
+#' server<-function(input,output,session) {
+#'   index<-shiny::reactive(explainer$get_index(idx=3))
+#'   mod_contributions_table_server(id="contrib",explainer=explainer,index=index)
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_contributions_table_ui<-function(id) {
   result<-shiny::tableOutput(shiny::NS(id,"table"))
   return(result)
@@ -167,8 +284,23 @@ mod_contributions_table_ui<-function(id) {
 ##########################################################################################
 # MOD CONTRIBUTIONS TABLE SERVER
 ##########################################################################################
-#' @describeIn mod_shap server
+#' @title Run the contributions table server
+#' @description Runs the table of the contributions of the features to one prediction.
+#' @param id module id
+#' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
+#' @param index reactive of a row name; or give `X_row`
+#' @param X_row reactive of a data frame with one row of encoded features
+#' @param pos_label reactive of the positive class (classifiers), or `NULL`
+#' @return nothing useful; the module fills `output$table`
+#' @importFrom shiny moduleServer req
 #' @export
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
+#' shiny::testServer(app=mod_contributions_table_server,args=args,expr={
+#'   # the table, as HTML
+#'   html<-output$table
+#' })
 mod_contributions_table_server<-function(id,explainer,index=NULL,X_row=NULL,pos_label=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     output$table<-render_table({
@@ -184,24 +316,54 @@ mod_contributions_table_server<-function(id,explainer,index=NULL,X_row=NULL,pos_
 ##########################################################################################
 # MOD INTERACTION SUMMARY UI
 ##########################################################################################
-#' @describeIn mod_shap UI: SHAP interaction summary for one feature (bars or dots)
+#' @title Build the interaction summary UI
+#' @description Builds the UI of the SHAP interaction summary of one feature: the feature, the
+#'   summary type, the number of features and a plot.
+#' @param id module id
+#' @param explainer an explainer of an xgboost, ranger or randomForest model
+#' @return a shiny tag list
+#' @importFrom plotly plotlyOutput
+#' @importFrom shiny column fluidRow NS selectInput tagList
 #' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' ui<-bslib::page_fluid(mod_interaction_summary_ui(id="summary",explainer=explainer))
+#' server<-function(input,output,session) {
+#'   mod_interaction_summary_server(id="summary",explainer=explainer)
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_interaction_summary_ui<-function(id,explainer) {
   ns<-shiny::NS(id)
   type_input<-shiny::selectInput(ns("summary_type"),"Summary type:",
                                  choices=c("aggregate","detailed"))
-  controls<-shiny::fluidRow(shiny::column(6,feature_select(ns("col"),explainer)),
+  controls<-shiny::fluidRow(shiny::column(6,build_feature_select(ns("col"),explainer)),
                             shiny::column(3,type_input),
-                            shiny::column(3,features_input(ns("depth"),explainer,"Features:")))
+                            shiny::column(3,
+                                          build_features_input(ns("depth"),explainer,"Features:")))
   result<-shiny::tagList(controls,plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
 # MOD INTERACTION SUMMARY SERVER
 ##########################################################################################
-#' @describeIn mod_shap server: returns a reactive list(col =, feature =, index =):
-#' the selected feature and the last clicked partner feature / observation
+#' @title Run the interaction summary server
+#' @description Runs the SHAP interaction summary of one feature, as bars or as dots, and returns
+#'   the selection.
+#' @param id module id
+#' @param explainer an explainer of an xgboost, ranger or randomForest model
+#' @param pos_label reactive of the positive class (classifiers), or `NULL`
+#' @return reactive of `list(col=,feature=,index=)`: the chosen feature and the feature and row of
+#'   the last click
+#' @importFrom plotly %>% layout
+#' @importFrom shiny moduleServer reactive reactiveVal req
 #' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' shiny::testServer(app=mod_interaction_summary_server,args=list(explainer=explainer),expr={
+#'   session$setInputs(col="Sex",summary_type="aggregate",depth=4)
+#'   # the plot, as plotly JSON
+#'   json<-output$plot
+#' })
 mod_interaction_summary_server<-function(id,explainer,pos_label=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     src<-session$ns("plot")
@@ -211,24 +373,22 @@ mod_interaction_summary_server<-function(id,explainer,pos_label=NULL) {
       on.exit(drawn(TRUE),add=TRUE)
       pl<-read_reactive(pos_label)
       if(identical(input$summary_type,"detailed")) {
-        A<-explainer$shap_interactions_cats(pl)
+        A<-explainer$compute_shap_interactions_cats(pl)
         shown<-explainer$get_interactions_df(input$col,topx=input$depth,pos_label=pl)$Feature
         inter<-as.data.frame(A[,input$col,shown,drop=TRUE])
         if(length(shown)==1)
           names(inter)<-shown
-        plotly_shap_scatter_plot(explainer$X_cats[dimnames(A)[[1]],shown,drop=FALSE],inter,
-                                 source=src,na_fill=explainer$na_fill,
-                                 model_output=explainer$model_output) %>%
+        plot_shap_summary(explainer$X_cats[dimnames(A)[[1]],shown,drop=FALSE],inter,source=src,
+                          na_fill=explainer$na_fill,model_output=explainer$model_output) %>%
           plotly::layout(title=paste("SHAP interaction values of",input$col))
       } else {
-        plotly_importances_plot(explainer$get_interactions_df(input$col,topx=input$depth,
-                                                              pos_label=pl),
-                                descriptions=unlist(explainer$descriptions),source=src,
-                                title=paste("Mean absolute SHAP interaction with",input$col))
+        plot_importances(explainer$get_interactions_df(input$col,topx=input$depth,pos_label=pl),
+                         descriptions=unlist(explainer$descriptions),source=src,
+                         title=paste("Mean absolute SHAP interaction with",input$col))
       }
     })
     shiny::reactive({
-      ed<-if(drawn()) plot_click(src,session)
+      ed<-if(drawn()) get_plot_click(src,session)
       sel<-if(is.null(ed)) list(feature=NULL,index=NULL) else parse_click(ed$customdata)
       c(list(col=input$col),sel)
     })
@@ -239,24 +399,52 @@ mod_interaction_summary_server<-function(id,explainer,pos_label=NULL) {
 ##########################################################################################
 # MOD INTERACTION DEPENDENCE UI
 ##########################################################################################
-#' @describeIn mod_shap UI: SHAP interaction dependence plot
+#' @title Build the interaction dependence UI
+#' @description Builds the UI of the SHAP interaction dependence plot: two features and a plot.
+#' @param id module id
+#' @param explainer an explainer of an xgboost, ranger or randomForest model
+#' @return a shiny tag list
+#' @importFrom plotly plotlyOutput
+#' @importFrom shiny NS tagList
 #' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' ui<-bslib::page_fluid(mod_interaction_dependence_ui(id="dependence",explainer=explainer))
+#' server<-function(input,output,session) {
+#'   mod_interaction_dependence_server(id="dependence",explainer=explainer)
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_interaction_dependence_ui<-function(id,explainer) {
   ns<-shiny::NS(id)
-  cols<-explainer$columns_ranked_by_shap()
-  second<-feature_select(ns("interact_col"),explainer,"Interaction with:",
-                         selected=cols[min(2,length(cols))])
-  result<-shiny::tagList(two_columns(NULL,feature_select(ns("col"),explainer),NULL,second),
+  cols<-explainer$get_columns_ranked_by_shap()
+  second<-build_feature_select(ns("interact_col"),explainer,"Interaction with:",
+                               selected=cols[min(2,length(cols))])
+  result<-shiny::tagList(build_two_columns(NULL,build_feature_select(ns("col"),explainer),NULL,
+                                           second),
                          plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
 # MOD INTERACTION DEPENDENCE SERVER
 ##########################################################################################
-#' @describeIn mod_shap server
-#' @param selection optional reactive() of `list(col =, feature =, index =)` from
-#'   [mod_interaction_summary_server()]
+#' @title Run the interaction dependence server
+#' @description Runs the SHAP interaction dependence plot of a pair of features; a selection in the
+#'   interaction summary picks the pair.
+#' @param id module id
+#' @param explainer an explainer of an xgboost, ranger or randomForest model
+#' @param pos_label reactive of the positive class (classifiers), or `NULL`
+#' @param selection reactive of `list(col=,feature=,index=)` from
+#'   [mod_interaction_summary_server()], or `NULL`
+#' @return nothing useful; the module fills `output$plot`
+#' @importFrom shiny moduleServer observeEvent req updateSelectInput
 #' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' shiny::testServer(app=mod_interaction_dependence_server,args=list(explainer=explainer),expr={
+#'   session$setInputs(col="Age",interact_col="Sex")
+#'   # the plot, as plotly JSON
+#'   json<-output$plot
+#' })
 mod_interaction_dependence_server<-function(id,explainer,pos_label=NULL,selection=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     if(!is.null(selection)) {

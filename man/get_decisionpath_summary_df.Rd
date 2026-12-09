@@ -2,7 +2,7 @@
 % Please edit documentation in R/explainer-trees.R
 \name{get_decisionpath_summary_df}
 \alias{get_decisionpath_summary_df}
-\title{Human-readable decision path (one row of text per split)}
+\title{Describe the decision path of a row}
 \usage{
 get_decisionpath_summary_df(
   explainer,
@@ -14,18 +14,27 @@ get_decisionpath_summary_df(
 )
 }
 \arguments{
-\item{explainer}{a ClassifierExplainer/RegressionExplainer built on a tree model}
+\item{explainer}{an explainer of a tree model}
 
-\item{tree_idx}{1-based tree (forests) or boosting round (boosters)}
+\item{tree_idx}{tree (forests) or boosting round (boosters), from 1}
 
-\item{index}{stored row index, or supply \code{X_row} directly}
+\item{index}{row name; or give \code{X_row}}
 
-\item{X_row}{a 1-row data.frame of encoded columns}
+\item{X_row}{data frame with one row of encoded features}
 
 \item{round}{number of decimals}
 
 \item{pos_label}{class (classifiers)}
 }
+\value{
+data frame with \code{Step} and \code{Description}
+}
 \description{
-Human-readable decision path (one row of text per split)
+Describes each split of the decision path of one row in one line of text.
+}
+\examples{
+\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
+explainer<-build_demo_explainer(type="classifier",model="xgboost")
+get_decisionpath_summary_df(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
+\dontshow{\}) # examplesIf}
 }

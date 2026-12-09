@@ -2,7 +2,10 @@
 % Please edit documentation in R/datasets.R
 \name{feature_descriptions}
 \alias{feature_descriptions}
-\title{Feature descriptions for the bundled titanic demo data}
+\title{Describe the titanic features}
+\format{
+named list: feature name -> description
+}
 \source{
 The Python 'explainerdashboard' library by Oege Dijk (MIT license),
 \url{https://github.com/oegedijk/explainerdashboard}; see \code{inst/COPYRIGHTS}.
@@ -11,5 +14,10 @@ The Python 'explainerdashboard' library by Oege Dijk (MIT license),
 feature_descriptions
 }
 \description{
-Feature descriptions for the bundled titanic demo data
+Describes each feature of the titanic demo data in one sentence.
+}
+\examples{
+feature_descriptions$Age
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_description(col="PassengerClass")
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/export.R
 \name{save_dashboard_html}
 \alias{save_dashboard_html}
-\title{Save a static HTML report of an explainer}
+\title{Save a dashboard as HTML}
 \usage{
 save_dashboard_html(
   explainer,
@@ -17,32 +17,39 @@ save_dashboard_html(
 )
 }
 \arguments{
-\item{explainer}{a ClassifierExplainer or RegressionExplainer}
+\item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer}}
 
 \item{file}{path of the \code{.html} file to write}
 
-\item{title}{page title}
+\item{title}{title of the page}
 
-\item{index}{row names whose contributions are shown; default: the rows
-with the lowest, the middle and the highest prediction}
+\item{index}{row names whose contributions are shown; \code{NULL} for the rows with the lowest, the
+middle and the highest prediction}
 
 \item{topx}{number of features in the importance and contribution plots}
 
-\item{n_dependence}{number of dependence plots (most important features first)}
+\item{n_dependence}{number of dependence plots, most important features first}
 
 \item{cutoff}{probability cutoff of the classifier views}
 
-\item{pos_label}{class to explain (classifiers); default: the explainer's own}
+\item{pos_label}{class to explain (classifiers); \code{NULL} for the explainer's own}
 
-\item{selfcontained}{\code{TRUE}: one file with every script inside (about 4 MB,
-mostly plotly.js). \code{FALSE}: the scripts go to a folder \verb{<file>_files}
-next to the file.}
+\item{selfcontained}{\code{TRUE}: one file with every script inside (about 4 MB, mostly plotly.js);
+\code{FALSE}: the scripts go to a folder \verb{<file>_files} next to the file}
 }
 \value{
 the path of the file, invisibly
 }
 \description{
-The R counterpart of Python's \code{ExplainerDashboard.to_html()}/\code{save_html()}:
-one HTML page with the main views of the dashboard as plotly figures. Zoom
-and hover work; there is no server, so there are no dropdowns or click links.
+Saves the main views of an explainer as plotly figures in one HTML page.
+}
+\details{
+The R counterpart of \code{to_html()} and \code{save_html()} in Python. Zoom and hover work;
+without a server there are no dropdowns or click links.
+}
+\examples{
+explainer<-build_demo_explainer(type="classifier")
+file<-tempfile(fileext=".html")
+save_dashboard_html(explainer=explainer,file=file,title="Titanic survival",selfcontained=FALSE)
+file.exists(file)
 }

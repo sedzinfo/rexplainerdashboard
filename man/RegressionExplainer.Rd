@@ -2,10 +2,70 @@
 % Please edit documentation in R/explainer-regression.R
 \name{RegressionExplainer}
 \alias{RegressionExplainer}
-\title{RegressionExplainer: wraps a fitted regression model for explanation and dashboards}
+\title{Explain a regression model}
 \description{
-You will not normally construct this directly - use \code{\link[=build_explainer]{build_explainer()}}.
-See \link{BaseExplainer} for the shared methods.
+Explains a fitted regression model: its predictions, its performance and its SHAP
+values.
+}
+\details{
+Build one with \code{\link[=build_explainer]{build_explainer()}} (\code{type="regression"}) or \code{\link[=build_demo_explainer]{build_demo_explainer()}}.
+It inherits the fields and methods of \link{BaseExplainer}.
+}
+\examples{
+explainer<-build_demo_explainer(type="regression")
+explainer$report_metrics()
+
+## ------------------------------------------------
+## Method `RegressionExplainer$get_random_index()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="regression")
+explainer$get_random_index(y_min=50)
+
+## ------------------------------------------------
+## Method `RegressionExplainer$get_prediction_result_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="regression")
+explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+
+## ------------------------------------------------
+## Method `RegressionExplainer$compute_metrics()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="regression")
+explainer$compute_metrics()
+
+## ------------------------------------------------
+## Method `RegressionExplainer$report_metrics()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="regression")
+explainer$report_metrics(round=2)
+
+## ------------------------------------------------
+## Method `RegressionExplainer$plot_predicted_vs_actual()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="regression")
+fig<-explainer$plot_predicted_vs_actual()
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `RegressionExplainer$plot_residuals()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="regression")
+fig<-explainer$plot_residuals(vs_actual=TRUE,residuals="ratio")
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `RegressionExplainer$plot_y_vs_feature()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="regression")
+fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed")
+if(interactive()) fig
 }
 \section{Super class}{
 \code{\link[rexplainerdashboard:BaseExplainer]{BaseExplainer}} -> \code{RegressionExplainer}
@@ -22,10 +82,10 @@ See \link{BaseExplainer} for the shared methods.
 \section{Methods}{
 \subsection{Public methods}{
   \itemize{
-    \item \href{#method-RegressionExplainer-random_index}{\code{RegressionExplainer$random_index()}}
-    \item \href{#method-RegressionExplainer-prediction_result_df}{\code{RegressionExplainer$prediction_result_df()}}
-    \item \href{#method-RegressionExplainer-metrics}{\code{RegressionExplainer$metrics()}}
-    \item \href{#method-RegressionExplainer-metrics_descriptions}{\code{RegressionExplainer$metrics_descriptions()}}
+    \item \href{#method-RegressionExplainer-get_random_index}{\code{RegressionExplainer$get_random_index()}}
+    \item \href{#method-RegressionExplainer-get_prediction_result_df}{\code{RegressionExplainer$get_prediction_result_df()}}
+    \item \href{#method-RegressionExplainer-compute_metrics}{\code{RegressionExplainer$compute_metrics()}}
+    \item \href{#method-RegressionExplainer-report_metrics}{\code{RegressionExplainer$report_metrics()}}
     \item \href{#method-RegressionExplainer-plot_predicted_vs_actual}{\code{RegressionExplainer$plot_predicted_vs_actual()}}
     \item \href{#method-RegressionExplainer-plot_residuals}{\code{RegressionExplainer$plot_residuals()}}
     \item \href{#method-RegressionExplainer-plot_y_vs_feature}{\code{RegressionExplainer$plot_y_vs_feature()}}
@@ -35,15 +95,21 @@ See \link{BaseExplainer} for the shared methods.
 \if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="calculate_properties"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-calculate_properties'><code>BaseExplainer$calculate_properties()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="columns_ranked_by_shap"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-columns_ranked_by_shap'><code>BaseExplainer$columns_ranked_by_shap()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="description"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-description'><code>BaseExplainer$description()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="description_list"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-description_list'><code>BaseExplainer$description_list()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="check_index"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-check_index'><code>BaseExplainer$check_index()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="check_interactions_available"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-check_interactions_available'><code>BaseExplainer$check_interactions_available()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_mean_abs_shap_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_mean_abs_shap_df'><code>BaseExplainer$compute_mean_abs_shap_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_pdp_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_pdp_df'><code>BaseExplainer$compute_pdp_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_permutation_importances"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_permutation_importances'><code>BaseExplainer$compute_permutation_importances()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_shap_interactions_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_shap_interactions_cats'><code>BaseExplainer$compute_shap_interactions_cats()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="dump"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-dump'><code>BaseExplainer$dump()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_X_cats_row"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_X_cats_row'><code>BaseExplainer$get_X_cats_row()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_X_row"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_X_row'><code>BaseExplainer$get_X_row()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_col"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_col'><code>BaseExplainer$get_col()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_columns_ranked_by_shap"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_columns_ranked_by_shap'><code>BaseExplainer$get_columns_ranked_by_shap()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_contrib_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_contrib_df'><code>BaseExplainer$get_contrib_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_contrib_summary_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_contrib_summary_df'><code>BaseExplainer$get_contrib_summary_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_description"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_description'><code>BaseExplainer$get_description()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_description_list"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_description_list'><code>BaseExplainer$get_description_list()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_descriptions_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_descriptions_df'><code>BaseExplainer$get_descriptions_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_idx"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_idx'><code>BaseExplainer$get_idx()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_idx_sample"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_idx_sample'><code>BaseExplainer$get_idx_sample()</code></a></span></li>
@@ -52,18 +118,15 @@ See \link{BaseExplainer} for the shared methods.
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_index_list"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_index_list'><code>BaseExplainer$get_index_list()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_interactions_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_interactions_df'><code>BaseExplainer$get_interactions_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_mean_abs_shap_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_mean_abs_shap_df'><code>BaseExplainer$get_mean_abs_shap_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_ordered_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_ordered_cats'><code>BaseExplainer$get_ordered_cats()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_permutation_importances_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_permutation_importances_df'><code>BaseExplainer$get_permutation_importances_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_base_value"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_base_value'><code>BaseExplainer$get_shap_base_value()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_row"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_row'><code>BaseExplainer$get_shap_row()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_values_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_values_df'><code>BaseExplainer$get_shap_values_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_values_df_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_values_df_cats'><code>BaseExplainer$get_shap_values_df_cats()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_top_shap_interactions"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_top_shap_interactions'><code>BaseExplainer$get_top_shap_interactions()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_y"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_y'><code>BaseExplainer$get_y()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="index_exists"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-index_exists'><code>BaseExplainer$index_exists()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="initialize"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-initialize'><code>BaseExplainer$initialize()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="interactions_available"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-interactions_available'><code>BaseExplainer$interactions_available()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="mean_abs_shap_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-mean_abs_shap_df'><code>BaseExplainer$mean_abs_shap_df()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="ordered_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-ordered_cats'><code>BaseExplainer$ordered_cats()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="pdp_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-pdp_df'><code>BaseExplainer$pdp_df()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="permutation_importances"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-permutation_importances'><code>BaseExplainer$permutation_importances()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_contributions"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_contributions'><code>BaseExplainer$plot_contributions()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_dependence"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_dependence'><code>BaseExplainer$plot_dependence()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_importances"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_importances'><code>BaseExplainer$plot_importances()</code></a></span></li>
@@ -72,20 +135,17 @@ See \link{BaseExplainer} for the shared methods.
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_pdp"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_pdp'><code>BaseExplainer$plot_pdp()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_shap_summary"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_shap_summary'><code>BaseExplainer$plot_shap_summary()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="print"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-print'><code>BaseExplainer$print()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="shap_interactions_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-shap_interactions_cats'><code>BaseExplainer$shap_interactions_cats()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="shap_values_df_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-shap_values_df_cats'><code>BaseExplainer$shap_values_df_cats()</code></a></span></li>
-  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="top_shap_interactions"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-top_shap_interactions'><code>BaseExplainer$top_shap_interactions()</code></a></span></li>
 </ul>
 </details>}}
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-RegressionExplainer-random_index"></a>}}
-\if{latex}{\out{\hypertarget{method-RegressionExplainer-random_index}{}}}
-\subsection{\code{RegressionExplainer$random_index()}}{
-  A random row name, optionally within a range of observed
-or predicted values.
+\if{html}{\out{<a id="method-RegressionExplainer-get_random_index"></a>}}
+\if{latex}{\out{\hypertarget{method-RegressionExplainer-get_random_index}{}}}
+\subsection{\code{RegressionExplainer$get_random_index()}}{
+  Picks a random row name, optionally within a range of observed or predicted
+values.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{RegressionExplainer$random_index(
+    \preformatted{RegressionExplainer$get_random_index(
   y_min = NULL,
   y_max = NULL,
   pred_min = NULL,
@@ -97,55 +157,91 @@ or predicted values.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{y_min, y_max}}{range of the observed value}
-      \item{\code{pred_min, pred_max}}{range of the predicted value}
-      \item{\code{...}}{ignored}
+      \item{\code{y_min}}{lowest observed value}
+      \item{\code{y_max}}{highest observed value}
+      \item{\code{pred_min}}{lowest predicted value}
+      \item{\code{pred_max}}{highest predicted value}
+      \item{\code{...}}{not used}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    row name
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="regression")
+explainer$get_random_index(y_min=50)
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-RegressionExplainer-prediction_result_df"></a>}}
-\if{latex}{\out{\hypertarget{method-RegressionExplainer-prediction_result_df}{}}}
-\subsection{\code{RegressionExplainer$prediction_result_df()}}{
-  Predicted (and observed) value of one row.
+\if{html}{\out{<a id="method-RegressionExplainer-get_prediction_result_df"></a>}}
+\if{latex}{\out{\hypertarget{method-RegressionExplainer-get_prediction_result_df}{}}}
+\subsection{\code{RegressionExplainer$get_prediction_result_df()}}{
+  Gets the predicted and the observed value of one row.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{RegressionExplainer$prediction_result_df(index = NULL, X_row = NULL, round = 3)}
+    \preformatted{RegressionExplainer$get_prediction_result_df(
+  index = NULL,
+  X_row = NULL,
+  round = 3
+)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{index}}{a row name}
-      \item{\code{X_row}}{a 1-row data.frame of encoded columns (what-if)}
+      \item{\code{X_row}}{data frame with one row of encoded features (what-if)}
       \item{\code{round}}{number of decimals}
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    data frame with \code{target}, \code{Predicted} and \code{Observed}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="regression")
+explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
 }
-
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-RegressionExplainer-metrics"></a>}}
-\if{latex}{\out{\hypertarget{method-RegressionExplainer-metrics}{}}}
-\subsection{\code{RegressionExplainer$metrics()}}{
-  Performance metrics.
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{RegressionExplainer$metrics()}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-RegressionExplainer-metrics_descriptions"></a>}}
-\if{latex}{\out{\hypertarget{method-RegressionExplainer-metrics_descriptions}{}}}
-\subsection{\code{RegressionExplainer$metrics_descriptions()}}{
-  The metrics as a table with a description of each.
+\if{html}{\out{<a id="method-RegressionExplainer-compute_metrics"></a>}}
+\if{latex}{\out{\hypertarget{method-RegressionExplainer-compute_metrics}{}}}
+\subsection{\code{RegressionExplainer$compute_metrics()}}{
+  Computes the performance metrics of the predictions.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{RegressionExplainer$metrics_descriptions(round = 3)}
+    \preformatted{RegressionExplainer$compute_metrics()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    named list: mse, rmse, mae, mape and r2
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="regression")
+explainer$compute_metrics()
+}
+    \if{html}{\out{</div>}}
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-RegressionExplainer-report_metrics"></a>}}
+\if{latex}{\out{\hypertarget{method-RegressionExplainer-report_metrics}{}}}
+\subsection{\code{RegressionExplainer$report_metrics()}}{
+  Reports the metrics as a table with a description of each.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{RegressionExplainer$report_metrics(round = 3)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -153,6 +249,16 @@ or predicted values.
     \describe{
       \item{\code{round}}{number of decimals}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with \code{Metric}, \code{Value} and \code{Description}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="regression")
+explainer$report_metrics(round=2)
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -161,10 +267,21 @@ or predicted values.
 \if{html}{\out{<a id="method-RegressionExplainer-plot_predicted_vs_actual"></a>}}
 \if{latex}{\out{\hypertarget{method-RegressionExplainer-plot_predicted_vs_actual}{}}}
 \subsection{\code{RegressionExplainer$plot_predicted_vs_actual()}}{
-  Predicted against observed values.
+  Plots the predicted against the observed values.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{RegressionExplainer$plot_predicted_vs_actual()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="regression")
+fig<-explainer$plot_predicted_vs_actual()
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -173,7 +290,7 @@ or predicted values.
 \if{html}{\out{<a id="method-RegressionExplainer-plot_residuals"></a>}}
 \if{latex}{\out{\hypertarget{method-RegressionExplainer-plot_residuals}{}}}
 \subsection{\code{RegressionExplainer$plot_residuals()}}{
-  Residuals against the predicted or observed values.
+  Plots the residuals against the predicted or the observed values.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{RegressionExplainer$plot_residuals(
@@ -190,13 +307,24 @@ or predicted values.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="regression")
+fig<-explainer$plot_residuals(vs_actual=TRUE,residuals="ratio")
+if(interactive()) fig
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-RegressionExplainer-plot_y_vs_feature"></a>}}
 \if{latex}{\out{\hypertarget{method-RegressionExplainer-plot_y_vs_feature}{}}}
 \subsection{\code{RegressionExplainer$plot_y_vs_feature()}}{
-  Observed, predicted or residual values against one feature.
+  Plots the observed, predicted or residual values against one feature.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{RegressionExplainer$plot_y_vs_feature(
@@ -211,6 +339,17 @@ or predicted values.
       \item{\code{col}}{feature name}
       \item{\code{display}}{"observed", "predicted", "difference", "ratio" or "log-ratio"}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="regression")
+fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed")
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }

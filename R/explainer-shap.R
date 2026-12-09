@@ -1,16 +1,21 @@
 ##########################################################################################
 # PREDICT MODEL
 ##########################################################################################
-#' Default prediction function of an explainer
-#'
-#' Returns numeric predictions (regression), the probability of the second
-#' class (binary xgboost/lightgbm/glm) or a matrix with one probability column
-#' per class (randomForest, ranger probability forests, multiclass boosters).
-#' Pass your own `predict_fn = function(model, X)` to [build_explainer()] for
-#' any other model class.
+#' @title Predict with a fitted model
+#' @description Predicts with any of the supported models in the form the explainers use.
+#' @details It gives numbers for regression, the probability of the second class for binary
+#'   xgboost, lightgbm and glm models, and a matrix with one probability column per class for
+#'   randomForest, ranger probability forests and multiclass boosters. For any other model class,
+#'   pass your own `predict_fn=function(model,X)` to [build_explainer()].
 #' @param m a fitted model
-#' @param X data.frame of the encoded feature columns
+#' @param X data frame of encoded features
+#' @return numeric vector, or matrix with one column per class
+#' @importFrom stats predict
 #' @export
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' p<-predict_model(m=explainer$model,X=explainer$X)
+#' head(p)
 predict_model<-function(m,X) {
   if(inherits(m,c("xgb.Booster","lgb.Booster"))) {
     p<-stats::predict(m,as.matrix(X))
@@ -32,15 +37,17 @@ predict_model<-function(m,X) {
 ##########################################################################################
 # GUESS SHAP METHOD
 ##########################################################################################
-#' Guess the appropriate SHAP backend for a fitted model
-#'
-#' Mirrors the Python library's `guess_shap()` decision table: tree models get
-#' an exact tree-SHAP algorithm, linear models with an identity link get exact
-#' linear SHAP, and anything else falls back to the model-agnostic (slower)
-#' kernel SHAP.
+#' @title Guess the SHAP method
+#' @description Guesses the SHAP method that fits the class of a model.
+#' @details It follows the `guess_shap()` table of the Python library: tree models get exact tree
+#'   SHAP, linear models with an identity link exact linear SHAP, and any other model kernel SHAP,
+#'   which is slower.
 #' @param model a fitted model
-#' @return one of "xgboost", "lightgbm", "ranger", "randomForest", "linear", "kernel"
+#' @return "xgboost", "lightgbm", "ranger", "randomForest", "linear" or "kernel"
 #' @keywords internal
+#' @examples
+#' model<-stats::lm(mpg~wt,data=mtcars)
+#' rexplainerdashboard:::guess_shap_method(model=model)
 guess_shap_method<-function(model) {
   if(inherits(model,"xgb.Booster"))
     return("xgboost")
@@ -61,11 +68,20 @@ guess_shap_method<-function(model) {
 }
 
 ##########################################################################################
-# SHAP OUTPUT SCALE
+# GET SHAP OUTPUT SCALE
 ##########################################################################################
-# Scale the SHAP values of a backend are on: boosters explain the raw margin
-# (log-odds for classifiers), the other backends explain predict_fn's output.
-shap_output_scale<-function(method,is_classifier) {
+#' @title Get the scale of the SHAP values
+#' @description Gets the scale that the SHAP values of a method are on.
+#' @details Boosters explain the raw margin, log-odds for classifiers; the other methods explain
+#'   the output of `predict_fn`.
+#' @param method SHAP method, see [compute_shap()]
+#' @param is_classifier `TRUE` for a classifier
+#' @return "raw", "logodds" or "probability"
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::get_shap_output_scale(method="xgboost",is_classifier=TRUE)
+#' rexplainerdashboard:::get_shap_output_scale(method="kernel",is_classifier=TRUE)
+get_shap_output_scale<-function(method,is_classifier) {
   if(!is_classifier)
     return("raw")
   result<-if(method%in%c("xgboost","lightgbm")) "logodds" else "probability"
@@ -75,28 +91,33 @@ shap_output_scale<-function(method,is_classifier) {
 ##########################################################################################
 # COMPUTE SHAP
 ##########################################################################################
-#' Compute SHAP values for a fitted model, dispatching to the right backend
-#'
-#' @param model a fitted model object (xgb.Booster, lgb.Booster, ranger,
-#'   randomForest, lm/glm, or anything else via the model-agnostic fallback)
-#' @param X data.frame of feature values (the *encoded*, model-ready columns)
-#' @param X_background reference data: the tree covers for ranger and
-#'   randomForest, the mean for linear models and the background for kernel
-#'   SHAP. Defaults to `X` (kernel SHAP: 50 evenly spaced rows of `X`). Pass it
-#'   when `X` is a single what-if row.
-#' @param method one of "guess", "xgboost", "lightgbm", "ranger",
-#'   "randomForest", "linear", "kernel"
-#' @param pred_wrapper `function(model, newdata)` returning the predictions SHAP
-#'   should explain (a vector, or a matrix with one column per class); defaults
-#'   to [predict_model()]
-#' @param interactions also compute SHAP interaction values (xgboost, ranger
-#'   and randomForest only)
-#' @param unified ranger/randomForest: the model as unified by
-#'   `treeshap::ranger.unify()`/`randomForest.unify()` on `X_background`, to
-#'   skip unifying again (explainers keep it for what-if rows)
-#' @return a `shapviz` object, or an `mshapviz` object (one per class) for
-#'   multiclass models (see the `shapviz` package)
+#' @title Compute SHAP values
+#' @description Computes the SHAP values of a fitted model with the method that fits it.
+#' @param model a fitted model: xgb.Booster, lgb.Booster, ranger, randomForest, lm or glm, or any
+#'   other model through kernel SHAP
+#' @param X data frame of encoded features
+#' @param X_background reference data: the tree covers of ranger and randomForest, the means of a
+#'   linear model and the background of kernel SHAP; `NULL` for `X` (kernel SHAP: 50 evenly spaced
+#'   rows of `X`); pass it when `X` is one what-if row
+#' @param method "guess", "xgboost", "lightgbm", "ranger", "randomForest", "linear" or "kernel"
+#' @param pred_wrapper `function(model,newdata)` that gives the predictions to explain, a vector or
+#'   a matrix with one column per class; `NULL` for [predict_model()]
+#' @param interactions also compute SHAP interaction values (xgboost, ranger and randomForest)
+#' @param unified ranger or randomForest: the model unified by `treeshap::ranger.unify()` or
+#'   `treeshap::randomForest.unify()` on `X_background`, so it is not unified again
+#' @return a `shapviz` object, or an `mshapviz` object with one `shapviz` per class for multiclass
+#'   models
+#' @importFrom kernelshap kernelshap
+#' @importFrom shapviz shapviz
+#' @importFrom stats coef setNames
+#' @importFrom treeshap treeshap
 #' @export
+#' @examples
+#' d<-get_titanic_fare()
+#' cols<-c("Age","PassengerClass")
+#' model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
+#' sv<-compute_shap(model=model,X=d$X_test[1:20,cols],method="linear")
+#' head(shapviz::get_shap_values(sv))
 compute_shap<-function(model,X,X_background=NULL,method="guess",pred_wrapper=NULL,
                        interactions=FALSE,unified=NULL) {
   if(identical(method,"guess"))
@@ -124,7 +145,7 @@ compute_shap<-function(model,X,X_background=NULL,method="guess",pred_wrapper=NUL
       ts<-treeshap::treeshap(unified,X,interactions=interactions,verbose=FALSE)
       # treeshap values add up to f(x) minus the mean prediction over the data
       # the tree covers came from, which is `ref` (binary: second class)
-      baseline<-mean(class_probability(p_ref,2))
+      baseline<-mean(get_class_probability(p_ref,2))
       if(interactions)
         return(shapviz::shapviz(ts,X=X,baseline=baseline))
       return(shapviz::shapviz(as.matrix(ts$shaps),X=X,baseline=baseline))
@@ -163,7 +184,19 @@ compute_shap<-function(model,X,X_background=NULL,method="guess",pred_wrapper=NUL
 ##########################################################################################
 # UNIFY FOREST
 ##########################################################################################
-# treeshap's representation of a forest, with node covers from `ref`
+#' @title Unify a forest for treeshap
+#' @description Converts a ranger or randomForest model into the form that treeshap reads.
+#' @param model a ranger or randomForest model
+#' @param ref data frame that gives the node covers
+#' @param method "ranger" or "randomForest"
+#' @return a `model_unified` object of treeshap
+#' @importFrom treeshap randomForest.unify ranger.unify
+#' @keywords internal
+#' @examplesIf requireNamespace("ranger",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="regression",model="ranger")
+#' unified<-rexplainerdashboard:::unify_forest(model=explainer$model,ref=explainer$X,
+#'                                             method="ranger")
+#' class(unified)
 unify_forest<-function(model,ref,method) {
   if(method=="ranger")
     return(treeshap::ranger.unify(model,ref))

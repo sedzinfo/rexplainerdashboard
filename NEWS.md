@@ -3,16 +3,16 @@
 ## New
 
 * A new look: Bootstrap 5 (flatly, as the pkgdown sites) with every view in a card,
-  the positive class at the right of the navbar, the colours of a validated
-  colour-blind-safe palette (blue/red for the sign of a SHAP value, one-hue blue
+  the positive class at the right of the navbar, the colors of a validated
+  color-blind-safe palette (blue/red for the sign of a SHAP value, one-hue blue
   for magnitudes), a horizontal waterfall, the predicted probability as one large
-  number instead of a pie chart, striped tables. `dashboard_theme()` is the default
+  number instead of a pie chart, striped tables. `get_dashboard_theme()` is the default
   theme; pass your own `bslib::bs_theme()` as `bootstrap`.
 * `explainer$plot_*()` methods: every view of the dashboard as a plotly figure
   for the console, RStudio or Quarto.
 * Feature Interactions tab (SHAP interaction values; xgboost, ranger,
   randomForest), with click-linked summary and dependence plots.
-* `ExplainerDashboard(simple = TRUE)`: the main views on one page.
+* `run_app(simple = TRUE)`: the main views on one page.
 * `save_dashboard_html()`: a static, self-contained HTML report (Python's
   `to_html()`).
 * Decision paths and tree diagrams for ranger and lightgbm (were xgboost and
@@ -21,7 +21,7 @@
 * `cats` accepts plain prefixes: `cats = c("Sex", "Deck")`.
 * Explainers work without `y` (the dashboard leaves out the performance tab).
 * `units` and `model_output` fields; plot axes state the SHAP scale.
-* Multiclass models: a k x k confusion matrix (`confusion_matrix(binary = FALSE)`,
+* Multiclass models: a k x k confusion matrix (`compute_confusion_matrix(binary = FALSE)`,
   an "All classes" checkbox in the dashboard).
 * Large data: scatter plots draw at most 2 000/5 000 evenly spaced rows
   (keeping a highlighted row), SHAP interactions use at most
@@ -42,7 +42,7 @@
 * randomForest per-tree predictions were always 0 with `labels =`; ranger
   per-tree predictions crashed for probability forests; ranger classification
   forests without `probability = TRUE` are refused.
-* xgboost multiclass explainers failed; `n_trees()` counted trees, not rounds;
+* xgboost multiclass explainers failed; `get_n_trees()` counted trees, not rounds;
   xgboost decision paths ignored the `Missing` branch.
 * Permutation importance shuffles a one-hot group as one feature and is
   reproducible (seeded, the caller's random stream is kept).
@@ -52,6 +52,12 @@
 
 ## Package
 
+* Every function name starts with a verb: `run_app()`, `plot_*()`,
+  `get_titanic_survival()`, `explainer$compute_metrics()`, `explainer$report_metrics()`,
+  ...; the tab modules are `mod_tab_*()`.
+* Every function has a help page with examples, and `R CMD check` runs them all.
+* `build_demo_explainer()`: a small explainer of the titanic data in one line, for
+  examples and tests.
 * NAMESPACE and help pages generated with roxygen2; internal helpers are no
   longer exported. `LICENSE` file added. Unused `DALEX` and `shinyjs` imports
   removed. Demo apps moved to `inst/examples/`. `R CMD check` passes cleanly.

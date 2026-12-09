@@ -1,12 +1,17 @@
-#' @importFrom R6 R6Class
-#' @importFrom plotly %>%
-#' @importFrom stats predict quantile sd
-NULL
-
 ##########################################################################################
 # %||%
 ##########################################################################################
-# base R has %||% only from R 4.4 on; this package supports R >= 4.1
+#' @title Use a default for NULL
+#' @description Returns `a`, or `b` when `a` is `NULL`.
+#' @details Base R has this operator only from R 4.4 on; this package supports R 4.1 and later.
+#' @param a a value or `NULL`
+#' @param b the value to use when `a` is `NULL`
+#' @return `a`, or `b` when `a` is `NULL`
+#' @name null-default
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::`%||%`(a=NULL,b="default")
+#' rexplainerdashboard:::`%||%`(a="given",b="default")
 `%||%`<-function(a,b) {
   result<-if(is.null(a)) b else a
   return(result)
@@ -15,18 +20,26 @@ NULL
 ##########################################################################################
 # NORMALIZE CATS
 ##########################################################################################
-# Normalise the `cats` argument into a named list: group name -> one-hot
-# columns present in X. Accepts the forms the Python library accepts: NULL, a
-# character vector of prefixes (c("Sex", "Deck"): every column starting with
-# "Sex_" becomes the group Sex), or a list of named groups
-# (list(Gender = c("Sex_female", "Sex_male"))), unnamed prefixes allowed too.
+#' @title Normalize the categorical groups
+#' @description Turns the `cats` argument into a named list of the one-hot columns of each group.
+#' @details It takes the forms the Python library takes: `NULL`, prefixes such as
+#'   `c("Sex","Deck")` (every column that starts with `Sex_` joins the group `Sex`), or a list of
+#'   named groups such as `list(Gender=c("Sex_female","Sex_male"))`, unnamed prefixes allowed too.
+#'   Columns that are not in `X` are left out, and a group without columns gives a warning.
+#' @param cats `NULL`, a character vector of prefixes, or a list of groups
+#' @param X data frame of encoded features
+#' @return named list: group -> its one-hot columns in `X`
+#' @keywords internal
+#' @examples
+#' X<-get_titanic_survival()$X_test
+#' rexplainerdashboard:::normalize_cats(cats=c("Sex","Deck"),X=X)
 normalize_cats<-function(cats,X) {
   if(is.null(cats)||length(cats)==0)
     return(list())
   cats<-as.list(cats)
   nms<-names(cats)%||%rep("",length(cats))
   out<-list()
-  for(i in seq_along(cats)) {
+  for (i in seq_along(cats)) {
     if(nzchar(nms[i])) {
       group<-nms[i]
       cols<-as.character(cats[[i]])
@@ -45,13 +58,21 @@ normalize_cats<-function(cats,X) {
 }
 
 ##########################################################################################
-# CAT LEVEL COLS
+# GET CAT LEVEL COLS
 ##########################################################################################
-# Level label -> one-hot column of one categorical group. The label is the
-# column name without its "<group>_" prefix (Sex_male -> male); a column
-# without that prefix keeps its full name. merge_categoricals(), the PDP grid
-# and the what-if editor all map levels to columns through this function.
-cat_level_cols<-function(cats,group) {
+#' @title Get the column of each level
+#' @description Maps each level of a categorical group to its one-hot column.
+#' @details The level is the column name without the prefix `<group>_` (`Sex_male` gives
+#'   `male`); a column without that prefix keeps its full name. `merge_categoricals()`, the PDP
+#'   grid and the what-if editor all map levels to columns with this function.
+#' @param cats named list of one-hot groups
+#' @param group name of one group
+#' @return named character vector: level -> column
+#' @importFrom stats setNames
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::get_cat_level_cols(cats=titanic_cats,group="Sex")
+get_cat_level_cols<-function(cats,group) {
   cols<-cats[[group]]
   prefix<-paste0(group,"_")
   lvls<-ifelse(startsWith(cols,prefix),substring(cols,nchar(prefix)+1),cols)
@@ -62,14 +83,22 @@ cat_level_cols<-function(cats,group) {
 ##########################################################################################
 # MERGE CATEGORICALS
 ##########################################################################################
-# Merge one-hot encoded columns of X back into one factor column per group of
-# `cats`. A row with none of the group's columns set gets NA.
+#' @title Merge one-hot columns into factors
+#' @description Merges the one-hot columns of each group into one factor column.
+#' @details A row with none of the columns of a group set gets `NA`.
+#' @param X data frame of encoded features
+#' @param cats named list of one-hot groups
+#' @return `X` with one factor column per group instead of its one-hot columns
+#' @keywords internal
+#' @examples
+#' X<-get_titanic_survival()$X_test[1:3,]
+#' rexplainerdashboard:::merge_categoricals(X=X,cats=titanic_cats)
 merge_categoricals<-function(X,cats) {
   if(length(cats)==0)
     return(X)
   X_cats<-X
-  for(group in names(cats)) {
-    lc<-cat_level_cols(cats,group)
+  for (group in names(cats)) {
+    lc<-get_cat_level_cols(cats,group)
     lc<-lc[lc%in%names(X)]
     if(length(lc)==0)
       next
@@ -86,11 +115,19 @@ merge_categoricals<-function(X,cats) {
 ##########################################################################################
 # MERGE SHAP COLUMNS
 ##########################################################################################
-# Add up the SHAP columns of each one-hot group into one column per group:
-# SHAP values are additive, so a group's value is the sum of its columns.
+#' @title Add up the SHAP values of each group
+#' @description Adds up the SHAP columns of each one-hot group into one column.
+#' @details SHAP values are additive, so the value of a group is the sum of its columns.
+#' @param S matrix or data frame of SHAP values of the encoded columns
+#' @param cats named list of one-hot groups
+#' @return data frame with one column per feature
+#' @keywords internal
+#' @examples
+#' S<-data.frame(Age=c(0.1,-0.2),Sex_female=c(0.3,-0.1),Sex_male=c(0.2,-0.1))
+#' rexplainerdashboard:::merge_shap_columns(S=S,cats=list(Sex=c("Sex_female","Sex_male")))
 merge_shap_columns<-function(S,cats) {
   S<-as.data.frame(S)
-  for(group in names(cats)) {
+  for (group in names(cats)) {
     cols<-intersect(cats[[group]],names(S))
     if(length(cols)==0)
       next
@@ -103,6 +140,16 @@ merge_shap_columns<-function(S,cats) {
 ##########################################################################################
 # RESOLVE POS LABEL
 ##########################################################################################
+#' @title Get the number of a class
+#' @description Turns a class label or number into the number of the class.
+#' @param explainer a `ClassifierExplainer`
+#' @param pos_label a label, a number, or `NULL` for the explainer's own `pos_label`
+#' @return class number, from 1 to the number of classes
+#' @keywords internal
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' rexplainerdashboard:::resolve_pos_label(explainer=explainer,pos_label="Not survived")
+#' rexplainerdashboard:::resolve_pos_label(explainer=explainer,pos_label=NULL)
 resolve_pos_label<-function(explainer,pos_label) {
   if(is.null(pos_label))
     return(explainer$pos_label)
@@ -119,11 +166,20 @@ resolve_pos_label<-function(explainer,pos_label) {
 }
 
 ##########################################################################################
-# CLASS PROBABILITY
+# GET CLASS PROBABILITY
 ##########################################################################################
-# Probability of class `pl` from a prediction: a matrix has one column per
-# class; a vector is the probability of the second of two classes.
-class_probability<-function(p,pl) {
+#' @title Get the probability of one class
+#' @description Gets the probability of class `pl` from a prediction.
+#' @details A matrix has one column per class; a vector is the probability of the second of two
+#'   classes.
+#' @param p matrix of probabilities, or the probabilities of the second class
+#' @param pl class number
+#' @return numeric vector of probabilities
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::get_class_probability(p=c(0.2,0.9),pl=1)
+#' rexplainerdashboard:::get_class_probability(p=matrix(c(0.8,0.1,0.2,0.9),ncol=2),pl=2)
+get_class_probability<-function(p,pl) {
   if(is.matrix(p))
     return(p[,pl])
   p<-as.numeric(p)
@@ -132,11 +188,20 @@ class_probability<-function(p,pl) {
 }
 
 ##########################################################################################
-# WITH SEED
+# RUN WITH SEED
 ##########################################################################################
-# Evaluate `code` with a fixed seed and put the caller's random stream back
-# afterwards: reproducible results without changing the user's RNG state.
-with_seed<-function(seed,code) {
+#' @title Run code with a fixed seed
+#' @description Runs code with a fixed seed and puts the random stream of the caller back
+#'   afterwards.
+#' @details The results are reproducible, and the random numbers of the user do not change.
+#' @param seed seed for `set.seed()`, or `NULL` to run the code as it is
+#' @param code code to run
+#' @return the value of `code`
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::run_with_seed(seed=1,code=sample(10,3))
+#' rexplainerdashboard:::run_with_seed(seed=1,code=sample(10,3))
+run_with_seed<-function(seed,code) {
   if(is.null(seed))
     return(code)
   had_seed<-exists(".Random.seed",envir=globalenv(),inherits=FALSE)
@@ -154,8 +219,15 @@ with_seed<-function(seed,code) {
 ##########################################################################################
 # SPREAD ROWS
 ##########################################################################################
-# Up to n evenly spaced rows of X: a background sample that is the same on
-# every run, without drawing from the random stream.
+#' @title Pick evenly spaced rows
+#' @description Picks up to `n` evenly spaced rows of a data frame.
+#' @details The background sample is the same on every run, and the random stream is not used.
+#' @param X data frame
+#' @param n number of rows; `NULL` for all rows
+#' @return data frame of at most `n` rows of `X`
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::spread_rows(X=mtcars,n=4)
 spread_rows<-function(X,n=50) {
   if(is.null(n)||nrow(X)<=n)
     return(X)
@@ -166,8 +238,16 @@ spread_rows<-function(X,n=50) {
 ##########################################################################################
 # SPREAD JITTER
 ##########################################################################################
-# Evenly spread offsets in [-width, width] (golden-ratio sequence) for the
-# SHAP summary: points keep their place between re-renders.
+#' @title Spread offsets evenly
+#' @description Generates evenly spread offsets between `-width` and `width` from a golden-ratio
+#'   sequence.
+#' @details The dots of the SHAP summary keep their place when the plot is drawn again.
+#' @param n number of offsets
+#' @param width largest offset
+#' @return numeric vector of `n` offsets
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::spread_jitter(n=5,width=0.35)
 spread_jitter<-function(n,width=0.35) {
   result<-((seq_len(n)*0.6180339887)%%1-0.5)*2*width
   return(result)
@@ -176,7 +256,15 @@ spread_jitter<-function(n,width=0.35) {
 ##########################################################################################
 # FORMAT VALUE
 ##########################################################################################
-# Show a feature value; the na_fill sentinel is shown as "missing".
+#' @title Format a feature value
+#' @description Formats one feature value as text, with the `na_fill` value shown as "missing".
+#' @param v a feature value
+#' @param na_fill value that stands for a missing value
+#' @return character string
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::format_value(v=3.14159265,na_fill=-999)
+#' rexplainerdashboard:::format_value(v=-999,na_fill=-999)
 format_value<-function(v,na_fill=NULL) {
   if(is.numeric(v)) {
     if(!is.null(na_fill)&&!is.na(v)&&v==na_fill)
@@ -190,7 +278,14 @@ format_value<-function(v,na_fill=NULL) {
 ##########################################################################################
 # READ REACTIVE
 ##########################################################################################
-# Value of an optional reactive argument of a module (NULL when not given).
+#' @title Read an optional reactive
+#' @description Reads the value of an optional reactive argument of a module.
+#' @param r a reactive, or `NULL`
+#' @return the value of `r`, or `NULL`
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::read_reactive(r=NULL)
+#' shiny::isolate(rexplainerdashboard:::read_reactive(r=shiny::reactive(5)))
 read_reactive<-function(r) {
   result<-if(is.null(r)) NULL else r()
   return(result)

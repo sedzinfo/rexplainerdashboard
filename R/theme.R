@@ -1,28 +1,38 @@
 ##########################################################################################
-# DASHBOARD THEME
+# GET DASHBOARD THEME
 ##########################################################################################
-#' Look of the dashboard
-#'
-#' The default theme of [ExplainerDashboard()]: Bootstrap 5 with the flatly theme (as the
-#' pkgdown sites), the system font, white cards on a light grey page. Pass your own
-#' `bslib::bs_theme()` as `bootstrap` to [ExplainerDashboard()] to change it.
+#' @title Get the dashboard theme
+#' @description Gets the look of the dashboard: Bootstrap 5 with the flatly theme, the system font,
+#'   and white cards on a light gray page.
+#' @details It is the default theme of [run_app()], as on the pkgdown sites. To change it, pass your
+#'   own `bslib::bs_theme()` as `bootstrap` to [run_app()].
 #' @return a `bslib::bs_theme()` object
+#' @importFrom bslib bs_add_rules bs_theme font_collection
 #' @export
-dashboard_theme<-function() {
+#' @examples
+#' theme<-get_dashboard_theme()
+#' bslib::theme_bootswatch(theme)
+get_dashboard_theme<-function() {
   font<-bslib::font_collection("system-ui","-apple-system","Segoe UI","Roboto","Helvetica Neue",
                                "Arial","sans-serif")
   theme<-bslib::bs_theme(version=5,bootswatch="flatly",base_font=font,heading_font=font,
                          font_scale=0.9)
-  result<-bslib::bs_add_rules(theme,dashboard_css())
+  result<-bslib::bs_add_rules(theme,generate_dashboard_css())
   return(result)
 }
 
 ##########################################################################################
-# DASHBOARD CSS
+# GENERATE DASHBOARD CSS
 ##########################################################################################
-# page plane light grey, cards white with a hairline border, notes and labels in the
-# secondary ink of the plots
-dashboard_css<-function() {
+#' @title Generate the dashboard CSS
+#' @description Generates the CSS rules of the dashboard.
+#' @details The page is light gray, the cards white with a hairline border, and notes and labels
+#'   have the secondary ink of the plots.
+#' @return character string of CSS rules
+#' @keywords internal
+#' @examples
+#' cat(rexplainerdashboard:::generate_dashboard_css())
+generate_dashboard_css<-function() {
   result<-paste("body { background-color: #f5f6f8; }",
                 ".card { border: 1px solid #e7e7e7; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }",
                 ".card-header { background-color: #ffffff; font-weight: 600;",
@@ -40,50 +50,99 @@ dashboard_css<-function() {
 }
 
 ##########################################################################################
-# PANEL CARD
+# BUILD PANEL CARD
 ##########################################################################################
-# a card with a header (and an optional note under it) around one part of the dashboard;
-# it can be opened full screen
-panel_card<-function(title,...,note=NULL,full_screen=TRUE) {
+#' @title Build a panel card
+#' @description Builds a card with a header, and an optional note under it, around one part of the
+#'   dashboard.
+#' @details The card can be opened full screen.
+#' @param title header of the card
+#' @param ... content of the card
+#' @param note text under the header; `NULL` for none
+#' @param full_screen let the card open full screen
+#' @return a `bslib::card()`
+#' @importFrom bslib card card_body card_header
+#' @importFrom shiny div
+#' @keywords internal
+#' @examples
+#' card<-rexplainerdashboard:::build_panel_card(title="Feature importances",shiny::p("A plot"),
+#'                                              note="How much each feature moves the predictions")
+build_panel_card<-function(title,...,note=NULL,full_screen=TRUE) {
   heading<-shiny::div(shiny::div(title),if(!is.null(note)) shiny::div(class="ed-note",note))
   result<-bslib::card(bslib::card_header(heading),bslib::card_body(...),full_screen=full_screen)
   return(result)
 }
 
 ##########################################################################################
-# CARD ROW
+# BUILD CARD ROW
 ##########################################################################################
-# cards side by side on a wide screen, one below the other on a narrow one
-card_row<-function(...,widths=c(6,6)) {
+#' @title Build a row of cards
+#' @description Builds a row of cards, side by side on a wide screen and one below the other on a
+#'   narrow one.
+#' @param ... cards
+#' @param widths widths of the cards on a wide screen, out of 12
+#' @return a `bslib::layout_columns()`
+#' @importFrom bslib breakpoints layout_columns
+#' @keywords internal
+#' @examples
+#' left<-rexplainerdashboard:::build_panel_card(title="Left",shiny::p("one"))
+#' right<-rexplainerdashboard:::build_panel_card(title="Right",shiny::p("two"))
+#' row<-rexplainerdashboard:::build_card_row(left,right,widths=c(7,5))
+build_card_row<-function(...,widths=c(6,6)) {
   result<-bslib::layout_columns(...,col_widths=bslib::breakpoints(sm=12,lg=widths))
   return(result)
 }
 
 ##########################################################################################
-# CONTROL BAR
+# BUILD CONTROL BAR
 ##########################################################################################
-# a card without a header for the controls that change every view of a tab
-control_bar<-function(...) {
+#' @title Build a control bar
+#' @description Builds a card without a header for the controls that change every view of a tab.
+#' @param ... inputs
+#' @return a `bslib::card()`
+#' @importFrom bslib card card_body
+#' @keywords internal
+#' @examples
+#' cutoff<-shiny::sliderInput(inputId="cutoff",label="Cutoff:",min=0,max=1,value=0.5)
+#' bar<-rexplainerdashboard:::build_control_bar(cutoff)
+build_control_bar<-function(...) {
   result<-bslib::card(class="ed-controls",bslib::card_body(...))
   return(result)
 }
 
 ##########################################################################################
-# HERO NUMBER
+# BUILD HERO NUMBER
 ##########################################################################################
-# one number large, with what it is under it
-hero_number<-function(value,label) {
+#' @title Build a large number
+#' @description Builds one large number with what it is under it.
+#' @param value the number, as text
+#' @param label what the number is
+#' @return a `shiny::div()`
+#' @importFrom shiny div
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::build_hero_number(value="72%",label="predicted probability of Survived")
+build_hero_number<-function(value,label) {
   result<-shiny::div(class="ed-hero",shiny::div(class="ed-hero-value",value),
                      shiny::div(class="ed-hero-label",label))
   return(result)
 }
 
 ##########################################################################################
-# DASHBOARD FIGURE
+# STYLE DASHBOARD FIGURE
 ##########################################################################################
-# a plot inside a dashboard card: the card header names it, so no plot title; small margins
-# and a plotly toolbar without the buttons this dashboard does not use
-dashboard_figure<-function(fig) {
+#' @title Style a dashboard figure
+#' @description Prepares a plotly figure for a dashboard card: no title, small margins, and a
+#'   toolbar without the buttons the dashboard does not use.
+#' @details The header of the card names the plot, so the plot needs no title.
+#' @param fig a plotly figure
+#' @return the styled figure
+#' @importFrom plotly %>% config layout
+#' @keywords internal
+#' @examples
+#' fig<-plotly::plot_ly(x=1:3,y=c(2,1,3),type="bar")
+#' fig<-rexplainerdashboard:::style_dashboard_figure(fig=fig)
+style_dashboard_figure<-function(fig) {
   unused<-c("select2d","lasso2d","autoScale2d","hoverClosestCartesian","hoverCompareCartesian",
             "toggleSpikelines")
   result<-fig %>%
@@ -95,11 +154,27 @@ dashboard_figure<-function(fig) {
 ##########################################################################################
 # RENDER FIGURE
 ##########################################################################################
-# plotly::renderPlotly() for the dashboard: the figure gets the dashboard look
+#' @title Render a dashboard figure
+#' @description Renders a plotly figure in Shiny with the look of the dashboard.
+#' @details The counterpart of `plotly::renderPlotly()`: the figure goes through
+#'   `style_dashboard_figure()` first.
+#' @param expr expression that gives a plotly figure
+#' @param env environment to evaluate `expr` in
+#' @param quoted `expr` is already quoted
+#' @return a render function for `plotly::plotlyOutput()`
+#' @importFrom plotly renderPlotly
+#' @keywords internal
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' ui<-bslib::page_fluid(plotly::plotlyOutput(outputId="plot"))
+#' server<-function(input,output,session) {
+#'   output$plot<-rexplainerdashboard:::render_figure(explainer$plot_importances(kind="shap"))
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 render_figure<-function(expr,env=parent.frame(),quoted=FALSE) {
   if(!quoted)
     expr<-substitute(expr)
-  styled<-as.call(list(dashboard_figure,expr))
+  styled<-as.call(list(style_dashboard_figure,expr))
   result<-plotly::renderPlotly(styled,env=env,quoted=TRUE)
   return(result)
 }
@@ -107,7 +182,22 @@ render_figure<-function(expr,env=parent.frame(),quoted=FALSE) {
 ##########################################################################################
 # RENDER TABLE
 ##########################################################################################
-# shiny::renderTable() for the dashboard: striped, compact, the width of its card
+#' @title Render a dashboard table
+#' @description Renders a table in Shiny with the look of the dashboard: striped, compact and as
+#'   wide as its card.
+#' @param expr expression that gives a data frame
+#' @param env environment to evaluate `expr` in
+#' @param quoted `expr` is already quoted
+#' @return a render function for `shiny::tableOutput()`
+#' @importFrom shiny renderTable
+#' @keywords internal
+#' @examples
+#' explainer<-build_demo_explainer(type="classifier")
+#' ui<-bslib::page_fluid(shiny::tableOutput(outputId="table"))
+#' server<-function(input,output,session) {
+#'   output$table<-rexplainerdashboard:::render_table(explainer$report_metrics(cutoff=0.5))
+#' }
+#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 render_table<-function(expr,env=parent.frame(),quoted=FALSE) {
   if(!quoted)
     expr<-substitute(expr)

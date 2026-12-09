@@ -2,7 +2,7 @@
 % Please edit documentation in R/build_explainer.R
 \name{build_explainer}
 \alias{build_explainer}
-\title{Build a ClassifierExplainer or RegressionExplainer for a fitted model}
+\title{Build an explainer}
 \usage{
 build_explainer(
   model,
@@ -15,33 +15,42 @@ build_explainer(
 )
 }
 \arguments{
-\item{model}{a fitted model (xgb.Booster, lgb.Booster, ranger, randomForest,
-lm/glm, or anything else exposing a \code{predict()} method; for other model
-classes pass \code{predict_fn})}
+\item{model}{a fitted model: xgb.Booster, lgb.Booster, ranger, randomForest, lm or glm, or any
+other model with a \code{predict()} method; for other model classes pass \code{predict_fn}}
 
-\item{X}{data.frame of encoded feature columns the model was trained on}
+\item{X}{data frame of the encoded features the model was trained on}
 
-\item{y}{optional response vector (needed for performance metrics and
-permutation importances)}
+\item{y}{observed outcome, optional; the performance views and the permutation importances
+need it}
 
 \item{type}{"classifier" or "regression"}
 
-\item{labels}{for classifiers: character vector of class labels, in the
-same order as \code{sort(unique(y))} by default}
+\item{labels}{names of the classes in the order of \code{sort(unique(y))} (classifiers)}
 
-\item{cats}{one-hot groups shown as one categorical feature: a named list
-such as \code{list(Sex = c("Sex_female", "Sex_male"))}, or plain prefixes such
-as \code{c("Sex", "Deck")}}
+\item{cats}{one-hot groups shown as one feature: a named list such as
+\code{list(Sex=c("Sex_female","Sex_male"))}, or prefixes such as \code{c("Sex","Deck")}}
 
-\item{...}{passed on to \link{ClassifierExplainer}/\link{RegressionExplainer}$new()
-(e.g. \code{shap}, \code{X_background}, \code{descriptions}, \code{pos_label}, \code{target},
-\code{units}, \code{index_name}, \code{na_fill}, \code{predict_fn})}
+\item{...}{passed on to \code{ClassifierExplainer$new()} or \code{RegressionExplainer$new()}: \code{shap},
+\code{X_background}, \code{descriptions}, \code{pos_label}, \code{target}, \code{units}, \code{index_name}, \code{na_fill} or
+\code{predict_fn}}
 }
 \value{
-a \code{ClassifierExplainer} or \code{RegressionExplainer} R6 object
+a \code{ClassifierExplainer} or \code{RegressionExplainer}
 }
 \description{
-The R equivalent of Python's \code{ClassifierExplainer()}/\code{RegressionExplainer()}
-auto-detecting the tree backend at runtime: this factory inspects the
-fitted model's class and constructs the right R6 subclass directly.
+Builds a \code{ClassifierExplainer} or \code{RegressionExplainer} for a fitted model.
+}
+\details{
+The R counterpart of the Python \code{ClassifierExplainer()} and \code{RegressionExplainer()}:
+the class comes from \code{type}, and the SHAP method from the class of the model.
+}
+\examples{
+d<-get_titanic_survival()
+cols<-c("Age","Fare","PassengerClass","Sex_female","Sex_male")
+model<-stats::glm(y~Age+Fare+PassengerClass+Sex_female,data=cbind(d$X_train[,cols],y=d$y_train),
+                  family=stats::binomial())
+explainer<-build_explainer(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
+                           type="classifier",labels=c("Not survived","Survived"),cats=c("Sex"),
+                           target="Survival")
+explainer$get_contrib_df(index=explainer$get_index(idx=1))
 }

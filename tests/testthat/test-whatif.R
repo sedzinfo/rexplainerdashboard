@@ -21,13 +21,13 @@ test_that("what-if rows: ranger, linear and kernel SHAP",{
   ex<-glm_classifier()
   idx<-ex$get_index_list()[2]
   whatif<-ex$get_contrib_df(X_row=ex$get_X_row(index=idx))
-  expect_equal(attr(whatif,"prediction"),unname(ex$pred_probas()[2]),tolerance=1e-6)
+  expect_equal(attr(whatif,"prediction"),unname(ex$get_pred_probas()[2]),tolerance=1e-6)
 })
 
 test_that("the what-if editor rebuilds the encoded row exactly",{
   skip_if_not_installed("xgboost")
   ex<-xgb_classifier()
-  for(idx in ex$get_index_list()[2:6]) {
+  for (idx in ex$get_index_list()[2:6]) {
     row<-ex$get_X_row(index=idx)
     rebuilt<-expand_cats_row(ex$get_X_cats_row(index=idx),ex)
     expect_equal(unlist(rebuilt),unlist(row),ignore_attr=TRUE)

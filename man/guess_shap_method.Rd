@@ -2,7 +2,7 @@
 % Please edit documentation in R/explainer-shap.R
 \name{guess_shap_method}
 \alias{guess_shap_method}
-\title{Guess the appropriate SHAP backend for a fitted model}
+\title{Guess the SHAP method}
 \usage{
 guess_shap_method(model)
 }
@@ -10,12 +10,18 @@ guess_shap_method(model)
 \item{model}{a fitted model}
 }
 \value{
-one of "xgboost", "lightgbm", "ranger", "randomForest", "linear", "kernel"
+"xgboost", "lightgbm", "ranger", "randomForest", "linear" or "kernel"
 }
 \description{
-Mirrors the Python library's \code{guess_shap()} decision table: tree models get
-an exact tree-SHAP algorithm, linear models with an identity link get exact
-linear SHAP, and anything else falls back to the model-agnostic (slower)
-kernel SHAP.
+Guesses the SHAP method that fits the class of a model.
+}
+\details{
+It follows the \code{guess_shap()} table of the Python library: tree models get exact tree
+SHAP, linear models with an identity link exact linear SHAP, and any other model kernel SHAP,
+which is slower.
+}
+\examples{
+model<-stats::lm(mpg~wt,data=mtcars)
+rexplainerdashboard:::guess_shap_method(model=model)
 }
 \keyword{internal}

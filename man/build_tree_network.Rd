@@ -2,8 +2,7 @@
 % Please edit documentation in R/explainer-trees.R
 \name{build_tree_network}
 \alias{build_tree_network}
-\title{Full tree structure plus the path one observation takes, as visNetwork
-\code{nodes}/\code{edges} data.frames}
+\title{Build a tree diagram}
 \usage{
 build_tree_network(
   explainer,
@@ -14,17 +13,32 @@ build_tree_network(
 )
 }
 \arguments{
-\item{explainer}{a ClassifierExplainer/RegressionExplainer built on a tree model}
+\item{explainer}{an explainer of a tree model}
 
-\item{tree_idx}{1-based tree (forests) or boosting round (boosters)}
+\item{tree_idx}{tree (forests) or boosting round (boosters), from 1}
 
-\item{index}{stored row index, or supply \code{X_row} directly}
+\item{index}{row name; or give \code{X_row}}
 
-\item{X_row}{a 1-row data.frame of encoded columns}
+\item{X_row}{data frame with one row of encoded features}
 
 \item{pos_label}{class (classifiers)}
 }
+\value{
+list with the data frames \code{nodes} and \code{edges}
+}
 \description{
-The closest R equivalent of Python's dtreeviz single-tree SVG (an
-approximation, not a faithful visual match; see the package README).
+Builds the nodes and edges of one tree for visNetwork, with the path of one row in
+orange.
+}
+\details{
+The closest R counterpart of the dtreeviz picture of a tree in the Python library: an
+approximation, not the same picture.
+}
+\examples{
+\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
+explainer<-build_demo_explainer(type="classifier",model="xgboost")
+net<-build_tree_network(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
+graph<-visNetwork::visNetwork(nodes=net$nodes,edges=net$edges)
+if(interactive()) graph
+\dontshow{\}) # examplesIf}
 }

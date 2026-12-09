@@ -1,5 +1,5 @@
 test_that("compute_shap backends reconstruct model predictions additively",{
-  d<-titanic_fare()
+  d<-get_titanic_fare()
   X<-d$X_train[,c("Age","PassengerClass","Sex_male")]
   y<-d$y_train
   model<-lm(y~.,data=cbind(X,y=y))
@@ -12,7 +12,7 @@ test_that("compute_shap backends reconstruct model predictions additively",{
 
 test_that("compute_shap ranger/randomForest backend reconstructs predicted probabilities",{
   skip_if_not_installed("randomForest")
-  d<-titanic_survive()
+  d<-get_titanic_survival()
   set.seed(1)
   model<-randomForest::randomForest(x=d$X_train,y=factor(d$y_train),ntree=30)
   Xte<-d$X_test[1:15,]
@@ -26,7 +26,7 @@ test_that("compute_shap ranger/randomForest backend reconstructs predicted proba
 test_that("compute_shap guesses the right backend per model class",{
   skip_if_not_installed("xgboost")
   skip_if_not_installed("randomForest")
-  d<-titanic_survive()
+  d<-get_titanic_survival()
   xgb_model<-xgboost::xgb.train(params=list(objective="binary:logistic"),
                                 data=xgboost::xgb.DMatrix(as.matrix(d$X_train),label=d$y_train),
                                 nrounds=5)

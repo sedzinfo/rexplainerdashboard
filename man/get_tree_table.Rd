@@ -2,21 +2,33 @@
 % Please edit documentation in R/explainer-trees.R
 \name{get_tree_table}
 \alias{get_tree_table}
-\title{One tree of the ensemble as a table of nodes}
+\title{Get one tree as a table}
 \usage{
 get_tree_table(explainer, tree_idx, pos_label = NULL)
 }
 \arguments{
 \item{explainer}{an explainer of an xgboost, lightgbm, ranger or randomForest model}
 
-\item{tree_idx}{1-based tree (forests) or boosting round (boosters)}
+\item{tree_idx}{tree (forests) or boosting round (boosters), from 1}
 
 \item{pos_label}{class (classifiers); multiclass boosters have one tree per class and round}
 }
+\value{
+data frame with one row per node
+}
 \description{
-The common representation behind decision paths and tree diagrams of all
-four backends: one row per node with \code{id}, \code{feature}, \code{split}, \code{op} ("<",
-"<=" or "=="), \code{yes} (child when \verb{value op split} holds), \code{no}, \code{missing}
-(child for a missing value), \code{leaf}, \code{value} (leaf prediction; classifiers:
-for \code{pos_label}) and \code{label} (leaf text). The first row is the root.
+Gets one tree of the ensemble as a table of nodes.
+}
+\details{
+The common form behind the decision paths and tree diagrams of all four backends: one
+row per node with \code{id}, \code{feature}, \code{split}, \code{op} ("<", "<=" or "=="), \code{yes} (the child when
+\verb{value op split} holds), \code{no}, \code{missing} (the child for a missing value), \code{leaf}, \code{value} (the
+prediction of a leaf; classifiers: for \code{pos_label}) and \code{label} (the text of a leaf). The first
+row is the root.
+}
+\examples{
+\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
+explainer<-build_demo_explainer(type="classifier",model="xgboost")
+get_tree_table(explainer=explainer,tree_idx=1)
+\dontshow{\}) # examplesIf}
 }

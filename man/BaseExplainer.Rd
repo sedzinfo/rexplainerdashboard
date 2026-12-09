@@ -2,36 +2,360 @@
 % Please edit documentation in R/explainer-base.R
 \name{BaseExplainer}
 \alias{BaseExplainer}
-\title{BaseExplainer: shared fields and methods of the classifier and regression explainers}
+\title{Explain a fitted model}
 \description{
-You will not normally construct this directly - use \code{\link[=build_explainer]{build_explainer()}}.
+Holds a fitted model, its data and its SHAP values, and the methods that explain
+them.
+}
+\details{
+Build one with \code{\link[=build_explainer]{build_explainer()}} or \code{\link[=build_demo_explainer]{build_demo_explainer()}}: they give a
+\code{ClassifierExplainer} or a \code{RegressionExplainer}, which both inherit these fields and methods.
 
-Every method that depends on the class being explained takes a \code{pos_label}
-argument (a label such as \code{"Survived"} or a class number); \code{NULL} means the
-explainer's own \code{pos_label}. Regression explainers ignore it. Passing the
-class as an argument, instead of setting \code{explainer$pos_label}, is what lets
-one explainer serve several dashboard sessions at once.
+Every method that depends on the class takes a \code{pos_label} argument: a label such as
+"Survived", a class number, or \code{NULL} for the explainer's own \code{pos_label}. Regression
+explainers ignore it. The class is passed as an argument, not set in \code{explainer$pos_label},
+so that one explainer can serve several dashboard sessions at once.
+}
+\examples{
+explainer<-build_demo_explainer(type="classifier")
+explainer
+inherits(explainer,"BaseExplainer")
+
+## ------------------------------------------------
+## Method `BaseExplainer$new()`
+## ------------------------------------------------
+
+d<-get_titanic_fare()
+cols<-c("Age","PassengerClass")
+model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
+explainer<-RegressionExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
+                                   target="Fare",units="$")
+
+## ------------------------------------------------
+## Method `BaseExplainer$calculate_properties()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$calculate_properties()
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_idx()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_idx(index="Palsson, Master. Gosta Leonard")
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_index()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_index(idx=3)
+
+## ------------------------------------------------
+## Method `BaseExplainer$check_index()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$check_index(index="Palsson, Master. Gosta Leonard")
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_index_list()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_index_list())
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_X_row()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_X_row(index=explainer$get_index(idx=3))
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_X_cats_row()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_X_cats_row(index=explainer$get_index(idx=3))
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_y()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_y(index=explainer$get_index(idx=3))
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_col()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+table(explainer$get_col(col="Sex"))
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_description()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_description(col="Age")
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_description_list()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_description_list(cols=c("Age","Sex"))
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_descriptions_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_descriptions_df(sort="shap")
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_ordered_cats()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_ordered_cats(col="Sex",sort="freq")
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_random_index()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_random_index()
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_idx_sample()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_idx_sample(sample_size=5)
+
+## ------------------------------------------------
+## Method `BaseExplainer$compute_permutation_importances()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$compute_permutation_importances(n_repeats=3,seed=1)
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_permutation_importances_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_permutation_importances_df(topx=3)
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_importances_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_importances_df(kind="shap",topx=3)
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_shap_values_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_shap_values_df())
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_shap_base_value()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_shap_base_value(pos_label="Survived")
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_shap_values_df_cats()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_shap_values_df_cats())
+
+## ------------------------------------------------
+## Method `BaseExplainer$compute_mean_abs_shap_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$compute_mean_abs_shap_df()
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_mean_abs_shap_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_mean_abs_shap_df(topx=3)
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_columns_ranked_by_shap()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_columns_ranked_by_shap()
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_shap_row()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+row<-explainer$get_shap_row(index=explainer$get_index(idx=3))
+row$S
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_top_shap_interactions()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_top_shap_interactions(col="Age",topx=2)
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_contrib_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_contrib_df(index=explainer$get_index(idx=3),topx=3)
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_contrib_summary_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_contrib_summary_df(index=explainer$get_index(idx=3))
+
+## ------------------------------------------------
+## Method `BaseExplainer$compute_pdp_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=5)
+pdp$pdp
+
+## ------------------------------------------------
+## Method `BaseExplainer$check_interactions_available()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$check_interactions_available()
+
+## ------------------------------------------------
+## Method `BaseExplainer$compute_shap_interactions_cats()`
+## ------------------------------------------------
+
+if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  A<-explainer$compute_shap_interactions_cats()
+  dim(A)
+}
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_interactions_df()`
+## ------------------------------------------------
+
+if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  explainer$get_interactions_df(col="Sex")
+}
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_importances()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_importances(kind="permutation",topx=5)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_shap_summary()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_shap_summary(topx=5,detailed=TRUE)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_dependence()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_dependence(col="Age",color_col="Sex")
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_contributions()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_contributions(index=explainer$get_index(idx=3),topx=4)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_pdp()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_pdp(col="Age",index=explainer$get_index(idx=3))
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_interactions()`
+## ------------------------------------------------
+
+if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  fig<-explainer$plot_interactions(col="Sex")
+}
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_interaction_dependence()`
+## ------------------------------------------------
+
+if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
+}
+
+## ------------------------------------------------
+## Method `BaseExplainer$dump()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+file<-tempfile(fileext=".rds")
+explainer$dump(path=file)
+copy<-readRDS(file)
+
+## ------------------------------------------------
+## Method `BaseExplainer$print()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$print()
 }
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{
     \item{\code{model}}{the fitted model}
 
-    \item{\code{X}}{data.frame of the encoded, model-ready feature columns}
+    \item{\code{X}}{data frame of the encoded features the model takes}
 
-    \item{\code{y}}{observed outcome (may be \code{NULL})}
+    \item{\code{y}}{observed outcome, or \code{NULL}}
 
-    \item{\code{cats}}{named list: categorical group -> its one-hot columns of \code{X}}
+    \item{\code{cats}}{named list: categorical feature -> its one-hot columns of \code{X}}
 
-    \item{\code{X_background}}{reference data for SHAP (\code{NULL}: \code{X}, see \code{\link[=compute_shap]{compute_shap()}})}
+    \item{\code{X_background}}{reference data for SHAP; \code{NULL} for \code{X} (see \code{\link[=compute_shap]{compute_shap()}})}
 
-    \item{\code{shap_method}}{SHAP backend, see \code{\link[=compute_shap]{compute_shap()}}}
+    \item{\code{shap_method}}{SHAP method, see \code{\link[=compute_shap]{compute_shap()}}}
 
     \item{\code{model_output}}{scale of the SHAP values: "raw", "logodds" or "probability"}
 
     \item{\code{descriptions}}{named list: feature -> description}
 
-    \item{\code{index_name}}{what one row is called, e.g. "Passenger"}
+    \item{\code{index_name}}{what one row is called, such as "Passenger"}
 
     \item{\code{target}}{name of the outcome}
 
@@ -39,16 +363,16 @@ one explainer serve several dashboard sessions at once.
 
     \item{\code{na_fill}}{value that stands for a missing value in \code{X}}
 
-    \item{\code{predict_fn}}{\verb{function(model, X)} giving predictions, see \code{\link[=predict_model]{predict_model()}}}
+    \item{\code{predict_fn}}{\verb{function(model,X)} that gives the predictions, see \code{\link[=predict_model]{predict_model()}}}
 
     \item{\code{is_tree_explainer}}{\code{TRUE} for xgboost, lightgbm, ranger and randomForest models}
 
     \item{\code{tree_backend}}{"xgboost", "lightgbm", "ranger", "randomForest" or \code{NA}}
 
-    \item{\code{cache}}{environment holding derived results (merged SHAP values, tree tables)}
+    \item{\code{cache}}{environment of the results computed once (merged SHAP values, tree tables)}
 
-    \item{\code{interaction_rows}}{SHAP interaction values are computed for at most this
-many (evenly spaced) rows}
+    \item{\code{interaction_rows}}{SHAP interaction values are computed for at most this many evenly
+spaced rows}
   }
   \if{html}{\out{</div>}}
 }
@@ -75,34 +399,34 @@ many (evenly spaced) rows}
     \item \href{#method-BaseExplainer-calculate_properties}{\code{BaseExplainer$calculate_properties()}}
     \item \href{#method-BaseExplainer-get_idx}{\code{BaseExplainer$get_idx()}}
     \item \href{#method-BaseExplainer-get_index}{\code{BaseExplainer$get_index()}}
-    \item \href{#method-BaseExplainer-index_exists}{\code{BaseExplainer$index_exists()}}
+    \item \href{#method-BaseExplainer-check_index}{\code{BaseExplainer$check_index()}}
     \item \href{#method-BaseExplainer-get_index_list}{\code{BaseExplainer$get_index_list()}}
     \item \href{#method-BaseExplainer-get_X_row}{\code{BaseExplainer$get_X_row()}}
     \item \href{#method-BaseExplainer-get_X_cats_row}{\code{BaseExplainer$get_X_cats_row()}}
     \item \href{#method-BaseExplainer-get_y}{\code{BaseExplainer$get_y()}}
     \item \href{#method-BaseExplainer-get_col}{\code{BaseExplainer$get_col()}}
-    \item \href{#method-BaseExplainer-description}{\code{BaseExplainer$description()}}
-    \item \href{#method-BaseExplainer-description_list}{\code{BaseExplainer$description_list()}}
+    \item \href{#method-BaseExplainer-get_description}{\code{BaseExplainer$get_description()}}
+    \item \href{#method-BaseExplainer-get_description_list}{\code{BaseExplainer$get_description_list()}}
     \item \href{#method-BaseExplainer-get_descriptions_df}{\code{BaseExplainer$get_descriptions_df()}}
-    \item \href{#method-BaseExplainer-ordered_cats}{\code{BaseExplainer$ordered_cats()}}
-    \item \href{#method-BaseExplainer-random_index}{\code{BaseExplainer$random_index()}}
+    \item \href{#method-BaseExplainer-get_ordered_cats}{\code{BaseExplainer$get_ordered_cats()}}
+    \item \href{#method-BaseExplainer-get_random_index}{\code{BaseExplainer$get_random_index()}}
     \item \href{#method-BaseExplainer-get_idx_sample}{\code{BaseExplainer$get_idx_sample()}}
-    \item \href{#method-BaseExplainer-permutation_importances}{\code{BaseExplainer$permutation_importances()}}
+    \item \href{#method-BaseExplainer-compute_permutation_importances}{\code{BaseExplainer$compute_permutation_importances()}}
     \item \href{#method-BaseExplainer-get_permutation_importances_df}{\code{BaseExplainer$get_permutation_importances_df()}}
     \item \href{#method-BaseExplainer-get_importances_df}{\code{BaseExplainer$get_importances_df()}}
     \item \href{#method-BaseExplainer-get_shap_values_df}{\code{BaseExplainer$get_shap_values_df()}}
     \item \href{#method-BaseExplainer-get_shap_base_value}{\code{BaseExplainer$get_shap_base_value()}}
-    \item \href{#method-BaseExplainer-shap_values_df_cats}{\code{BaseExplainer$shap_values_df_cats()}}
-    \item \href{#method-BaseExplainer-mean_abs_shap_df}{\code{BaseExplainer$mean_abs_shap_df()}}
+    \item \href{#method-BaseExplainer-get_shap_values_df_cats}{\code{BaseExplainer$get_shap_values_df_cats()}}
+    \item \href{#method-BaseExplainer-compute_mean_abs_shap_df}{\code{BaseExplainer$compute_mean_abs_shap_df()}}
     \item \href{#method-BaseExplainer-get_mean_abs_shap_df}{\code{BaseExplainer$get_mean_abs_shap_df()}}
-    \item \href{#method-BaseExplainer-columns_ranked_by_shap}{\code{BaseExplainer$columns_ranked_by_shap()}}
+    \item \href{#method-BaseExplainer-get_columns_ranked_by_shap}{\code{BaseExplainer$get_columns_ranked_by_shap()}}
     \item \href{#method-BaseExplainer-get_shap_row}{\code{BaseExplainer$get_shap_row()}}
-    \item \href{#method-BaseExplainer-top_shap_interactions}{\code{BaseExplainer$top_shap_interactions()}}
+    \item \href{#method-BaseExplainer-get_top_shap_interactions}{\code{BaseExplainer$get_top_shap_interactions()}}
     \item \href{#method-BaseExplainer-get_contrib_df}{\code{BaseExplainer$get_contrib_df()}}
     \item \href{#method-BaseExplainer-get_contrib_summary_df}{\code{BaseExplainer$get_contrib_summary_df()}}
-    \item \href{#method-BaseExplainer-pdp_df}{\code{BaseExplainer$pdp_df()}}
-    \item \href{#method-BaseExplainer-interactions_available}{\code{BaseExplainer$interactions_available()}}
-    \item \href{#method-BaseExplainer-shap_interactions_cats}{\code{BaseExplainer$shap_interactions_cats()}}
+    \item \href{#method-BaseExplainer-compute_pdp_df}{\code{BaseExplainer$compute_pdp_df()}}
+    \item \href{#method-BaseExplainer-check_interactions_available}{\code{BaseExplainer$check_interactions_available()}}
+    \item \href{#method-BaseExplainer-compute_shap_interactions_cats}{\code{BaseExplainer$compute_shap_interactions_cats()}}
     \item \href{#method-BaseExplainer-get_interactions_df}{\code{BaseExplainer$get_interactions_df()}}
     \item \href{#method-BaseExplainer-plot_importances}{\code{BaseExplainer$plot_importances()}}
     \item \href{#method-BaseExplainer-plot_shap_summary}{\code{BaseExplainer$plot_shap_summary()}}
@@ -120,7 +444,7 @@ many (evenly spaced) rows}
 \if{html}{\out{<a id="method-BaseExplainer-initialize"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-initialize}{}}}
 \subsection{\code{BaseExplainer$new()}}{
-  Construct an explainer. Prefer \code{\link[=build_explainer]{build_explainer()}}.
+  Creates an explainer; \code{\link[=build_explainer]{build_explainer()}} is the usual way.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$new(
@@ -142,12 +466,34 @@ many (evenly spaced) rows}
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{model, X, y, X_background, descriptions, index_name, target, units, na_fill, predict_fn}}{see the fields of the same name}
-      \item{\code{cats}}{one-hot groups: a named list such as
-\code{list(Sex = c("Sex_female", "Sex_male"))}, or plain prefixes such as
-\code{c("Sex", "Deck")} (every column starting with \code{Sex_} forms group Sex)}
-      \item{\code{shap}}{SHAP backend; "guess" picks one from the model class}
+      \item{\code{model}}{a fitted model}
+      \item{\code{X}}{data frame of the encoded features the model takes}
+      \item{\code{y}}{observed outcome, optional}
+      \item{\code{cats}}{one-hot groups: a named list such as \code{list(Sex=c("Sex_female","Sex_male"))}, or
+prefixes such as \code{c("Sex","Deck")} (every column that starts with \code{Sex_} joins \code{Sex})}
+      \item{\code{X_background}}{reference data for SHAP; \code{NULL} for \code{X}}
+      \item{\code{shap}}{SHAP method; "guess" picks one from the class of the model}
+      \item{\code{descriptions}}{named list: feature -> description}
+      \item{\code{index_name}}{what one row is called, such as "Passenger"}
+      \item{\code{target}}{name of the outcome}
+      \item{\code{units}}{units of the outcome (regression)}
+      \item{\code{na_fill}}{value that stands for a missing value in \code{X}}
+      \item{\code{predict_fn}}{\verb{function(model,X)} that gives the predictions; \code{NULL} for
+\code{\link[=predict_model]{predict_model()}}}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    a new explainer
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{d<-get_titanic_fare()
+cols<-c("Age","PassengerClass")
+model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
+explainer<-RegressionExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
+                                   target="Fare",units="$")
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -156,11 +502,24 @@ many (evenly spaced) rows}
 \if{html}{\out{<a id="method-BaseExplainer-calculate_properties"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-calculate_properties}{}}}
 \subsection{\code{BaseExplainer$calculate_properties()}}{
-  Run the slow computations now (predictions, SHAP values,
-permutation importances), e.g. before starting a dashboard.
+  Runs the slow computations now: predictions, SHAP values and permutation
+importances.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$calculate_properties()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    Run it before a dashboard starts, so that the first views are quick.
+  }
+  \subsection{Returns}{
+    the explainer, invisibly
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$calculate_properties()
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -169,7 +528,7 @@ permutation importances), e.g. before starting a dashboard.
 \if{html}{\out{<a id="method-BaseExplainer-get_idx"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_idx}{}}}
 \subsection{\code{BaseExplainer$get_idx()}}{
-  Row number of an index (row name).
+  Gets the row number of a row name.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_idx(index)}
@@ -182,13 +541,23 @@ permutation importances), e.g. before starting a dashboard.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    row number
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_idx(index="Palsson, Master. Gosta Leonard")
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-get_index"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_index}{}}}
 \subsection{\code{BaseExplainer$get_index()}}{
-  Row name of a row number.
+  Gets the row name of a row number.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_index(idx)}
@@ -201,16 +570,26 @@ permutation importances), e.g. before starting a dashboard.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    row name
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_index(idx=3)
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-index_exists"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-index_exists}{}}}
-\subsection{\code{BaseExplainer$index_exists()}}{
-  Is \code{index} a row name of \code{X}?
+\if{html}{\out{<a id="method-BaseExplainer-check_index"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-check_index}{}}}
+\subsection{\code{BaseExplainer$check_index()}}{
+  Checks whether \code{index} is a row name of \code{X}.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$index_exists(index)}
+    \preformatted{BaseExplainer$check_index(index)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -220,16 +599,36 @@ permutation importances), e.g. before starting a dashboard.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    \code{TRUE} or \code{FALSE}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$check_index(index="Palsson, Master. Gosta Leonard")
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-get_index_list"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_index_list}{}}}
 \subsection{\code{BaseExplainer$get_index_list()}}{
-  All row names of \code{X}.
+  Gets all row names of \code{X}.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_index_list()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    character vector of row names
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_index_list())
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -238,7 +637,7 @@ permutation importances), e.g. before starting a dashboard.
 \if{html}{\out{<a id="method-BaseExplainer-get_X_row"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_X_row}{}}}
 \subsection{\code{BaseExplainer$get_X_row()}}{
-  One row of \code{X} (encoded columns).
+  Gets one row of \code{X}, the encoded features.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_X_row(index = NULL, X_row = NULL)}
@@ -247,9 +646,19 @@ permutation importances), e.g. before starting a dashboard.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{index}}{a row name; ignored when \code{X_row} is given}
-      \item{\code{X_row}}{a 1-row data.frame, returned as it is}
+      \item{\code{index}}{a row name; not used when \code{X_row} is given}
+      \item{\code{X_row}}{data frame with one row, returned as it is}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with one row
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_X_row(index=explainer$get_index(idx=3))
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -258,7 +667,7 @@ permutation importances), e.g. before starting a dashboard.
 \if{html}{\out{<a id="method-BaseExplainer-get_X_cats_row"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_X_cats_row}{}}}
 \subsection{\code{BaseExplainer$get_X_cats_row()}}{
-  One row of \code{X_cats} (one-hot groups merged).
+  Gets one row of \code{X_cats}, with the one-hot groups merged.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_X_cats_row(index = NULL, X_row = NULL)}
@@ -267,9 +676,19 @@ permutation importances), e.g. before starting a dashboard.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{index}}{a row name; ignored when \code{X_row} is given}
-      \item{\code{X_row}}{a 1-row data.frame of encoded columns}
+      \item{\code{index}}{a row name; not used when \code{X_row} is given}
+      \item{\code{X_row}}{data frame with one row of encoded features}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with one row
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_X_cats_row(index=explainer$get_index(idx=3))
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -278,7 +697,7 @@ permutation importances), e.g. before starting a dashboard.
 \if{html}{\out{<a id="method-BaseExplainer-get_y"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_y}{}}}
 \subsection{\code{BaseExplainer$get_y()}}{
-  Observed outcome of one row (\code{NA} without \code{y}).
+  Gets the observed outcome of one row.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_y(index)}
@@ -291,13 +710,23 @@ permutation importances), e.g. before starting a dashboard.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    the observed value, or \code{NA} without \code{y}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_y(index=explainer$get_index(idx=3))
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-get_col"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_col}{}}}
 \subsection{\code{BaseExplainer$get_col()}}{
-  One column of \code{X_cats}.
+  Gets one column of \code{X_cats}.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_col(col)}
@@ -310,16 +739,26 @@ permutation importances), e.g. before starting a dashboard.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    vector of feature values
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+table(explainer$get_col(col="Sex"))
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-description"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-description}{}}}
-\subsection{\code{BaseExplainer$description()}}{
-  Description of a feature ("" when there is none).
+\if{html}{\out{<a id="method-BaseExplainer-get_description"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-get_description}{}}}
+\subsection{\code{BaseExplainer$get_description()}}{
+  Gets the description of a feature.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$description(col)}
+    \preformatted{BaseExplainer$get_description(col)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -329,16 +768,26 @@ permutation importances), e.g. before starting a dashboard.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    character string; "" when there is none
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_description(col="Age")
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-description_list"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-description_list}{}}}
-\subsection{\code{BaseExplainer$description_list()}}{
-  Descriptions of several features.
+\if{html}{\out{<a id="method-BaseExplainer-get_description_list"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-get_description_list}{}}}
+\subsection{\code{BaseExplainer$get_description_list()}}{
+  Gets the descriptions of several features.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$description_list(cols)}
+    \preformatted{BaseExplainer$get_description_list(cols)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -348,13 +797,23 @@ permutation importances), e.g. before starting a dashboard.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    named character vector
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_description_list(cols=c("Age","Sex"))
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-get_descriptions_df"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_descriptions_df}{}}}
 \subsection{\code{BaseExplainer$get_descriptions_df()}}{
-  Table of features and their descriptions.
+  Gets a table of the features and their descriptions.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_descriptions_df(
@@ -366,21 +825,31 @@ permutation importances), e.g. before starting a dashboard.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{sort}}{"alphabet" or "shap" (most important first)}
+      \item{\code{sort}}{"alphabet", or "shap" for the most important first}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with \code{Feature} and \code{Description}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_descriptions_df(sort="shap")
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-ordered_cats"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-ordered_cats}{}}}
-\subsection{\code{BaseExplainer$ordered_cats()}}{
-  Levels of a categorical feature in a chosen order.
+\if{html}{\out{<a id="method-BaseExplainer-get_ordered_cats"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-get_ordered_cats}{}}}
+\subsection{\code{BaseExplainer$get_ordered_cats()}}{
+  Gets the levels of a categorical feature in a chosen order.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$ordered_cats(
+    \preformatted{BaseExplainer$get_ordered_cats(
   col,
   topx = NULL,
   sort = c("alphabet", "freq", "shap"),
@@ -392,22 +861,33 @@ permutation importances), e.g. before starting a dashboard.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{col}}{feature name}
-      \item{\code{topx}}{keep the first \code{topx} levels}
-      \item{\code{sort}}{"alphabet", "freq" (most frequent first) or "shap" (largest mean |SHAP| first)}
+      \item{\code{topx}}{keep the first \code{topx} levels; \code{NULL} for all}
+      \item{\code{sort}}{"alphabet", "freq" (the most frequent first) or "shap" (the largest mean absolute
+SHAP value first)}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    character vector of levels
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_ordered_cats(col="Sex",sort="freq")
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-random_index"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-random_index}{}}}
-\subsection{\code{BaseExplainer$random_index()}}{
-  A random row name.
+\if{html}{\out{<a id="method-BaseExplainer-get_random_index"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-get_random_index}{}}}
+\subsection{\code{BaseExplainer$get_random_index()}}{
+  Picks a random row name.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$random_index(...)}
+    \preformatted{BaseExplainer$get_random_index(...)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -417,14 +897,24 @@ permutation importances), e.g. before starting a dashboard.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    row name
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_random_index()
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-get_idx_sample"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_idx_sample}{}}}
 \subsection{\code{BaseExplainer$get_idx_sample()}}{
-  Row numbers of up to \code{sample_size} evenly spaced rows
-(the same rows on every call).
+  Gets the numbers of up to \code{sample_size} evenly spaced rows, the same rows on
+every call.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_idx_sample(sample_size = NULL)}
@@ -437,19 +927,26 @@ permutation importances), e.g. before starting a dashboard.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    row numbers
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_idx_sample(sample_size=5)
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-permutation_importances"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-permutation_importances}{}}}
-\subsection{\code{BaseExplainer$permutation_importances()}}{
-  Permutation importance: the drop in score (ROC AUC for
-classifiers, R-squared for regression) when a feature is shuffled,
-averaged over \code{n_repeats} shuffles. A one-hot group is shuffled as one
-feature. Cached per class, \code{n_repeats} and \code{seed}.
+\if{html}{\out{<a id="method-BaseExplainer-compute_permutation_importances"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-compute_permutation_importances}{}}}
+\subsection{\code{BaseExplainer$compute_permutation_importances()}}{
+  Computes permutation importances: the drop in score when a feature is shuffled.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$permutation_importances(
+    \preformatted{BaseExplainer$compute_permutation_importances(
   n_repeats = 5,
   seed = 1,
   pos_label = NULL
@@ -460,9 +957,24 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{n_repeats}}{number of shuffles per feature}
-      \item{\code{seed}}{seed for the shuffles; the caller's random stream is restored afterwards}
+      \item{\code{seed}}{seed of the shuffles; the random stream of the caller is put back afterwards}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    The score is the ROC AUC for classifiers and R-squared for regression, averaged over
+\code{n_repeats} shuffles. A one-hot group is shuffled as one feature. The results are cached
+per class, \code{n_repeats} and \code{seed}.
+  }
+  \subsection{Returns}{
+    data frame with \code{Feature} and \code{Importance}, the most important first
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$compute_permutation_importances(n_repeats=3,seed=1)
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -471,7 +983,7 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
 \if{html}{\out{<a id="method-BaseExplainer-get_permutation_importances_df"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_permutation_importances_df}{}}}
 \subsection{\code{BaseExplainer$get_permutation_importances_df()}}{
-  Permutation importances, optionally only the top ones.
+  Gets the permutation importances, optionally only the top ones.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_permutation_importances_df(
@@ -484,10 +996,20 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{topx}}{keep the \code{topx} most important features}
-      \item{\code{cutoff}}{keep features with an importance of at least \code{cutoff}}
+      \item{\code{topx}}{keep the \code{topx} most important features; \code{NULL} for all}
+      \item{\code{cutoff}}{keep the features with an importance of at least \code{cutoff}; \code{NULL} for all}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with \code{Feature} and \code{Importance}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_permutation_importances_df(topx=3)
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -496,7 +1018,7 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
 \if{html}{\out{<a id="method-BaseExplainer-get_importances_df"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_importances_df}{}}}
 \subsection{\code{BaseExplainer$get_importances_df()}}{
-  SHAP or permutation importances.
+  Gets the SHAP or the permutation importances.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_importances_df(
@@ -510,11 +1032,21 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{kind}}{"shap" (mean |SHAP|) or "permutation"}
-      \item{\code{topx}}{keep the \code{topx} most important features}
-      \item{\code{cutoff}}{keep features with an importance of at least \code{cutoff}}
+      \item{\code{kind}}{"shap" (mean absolute SHAP value) or "permutation"}
+      \item{\code{topx}}{keep the \code{topx} most important features; \code{NULL} for all}
+      \item{\code{cutoff}}{keep the features with an importance of at least \code{cutoff}; \code{NULL} for all}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with \code{Feature} and \code{MeanAbsShap} or \code{Importance}, the most important first
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_importances_df(kind="shap",topx=3)
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -523,7 +1055,7 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
 \if{html}{\out{<a id="method-BaseExplainer-get_shap_values_df"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_shap_values_df}{}}}
 \subsection{\code{BaseExplainer$get_shap_values_df()}}{
-  SHAP values of the encoded columns as a data.frame.
+  Gets the SHAP values of the encoded columns.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_shap_values_df(pos_label = NULL)}
@@ -536,13 +1068,23 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    data frame with a row per row and a column per column of \code{X}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_shap_values_df())
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-get_shap_base_value"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_shap_base_value}{}}}
 \subsection{\code{BaseExplainer$get_shap_base_value()}}{
-  SHAP base value: the average prediction on the SHAP scale.
+  Gets the SHAP base value: the average prediction on the SHAP scale.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_shap_base_value(pos_label = NULL)}
@@ -555,16 +1097,26 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    number
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_shap_base_value(pos_label="Survived")
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-shap_values_df_cats"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-shap_values_df_cats}{}}}
-\subsection{\code{BaseExplainer$shap_values_df_cats()}}{
-  SHAP values with each one-hot group added up into one column.
+\if{html}{\out{<a id="method-BaseExplainer-get_shap_values_df_cats"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-get_shap_values_df_cats}{}}}
+\subsection{\code{BaseExplainer$get_shap_values_df_cats()}}{
+  Gets the SHAP values with each one-hot group added up into one column.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$shap_values_df_cats(pos_label = NULL)}
+    \preformatted{BaseExplainer$get_shap_values_df_cats(pos_label = NULL)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -574,16 +1126,26 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    data frame with a column per feature of \code{X_cats}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_shap_values_df_cats())
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-mean_abs_shap_df"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-mean_abs_shap_df}{}}}
-\subsection{\code{BaseExplainer$mean_abs_shap_df()}}{
-  Mean absolute SHAP value of every (merged) feature.
+\if{html}{\out{<a id="method-BaseExplainer-compute_mean_abs_shap_df"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-compute_mean_abs_shap_df}{}}}
+\subsection{\code{BaseExplainer$compute_mean_abs_shap_df()}}{
+  Computes the mean absolute SHAP value of each feature.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$mean_abs_shap_df(pos_label = NULL)}
+    \preformatted{BaseExplainer$compute_mean_abs_shap_df(pos_label = NULL)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -591,6 +1153,16 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
     \describe{
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with \code{Feature} and \code{MeanAbsShap}, in the order of \code{X_cats}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$compute_mean_abs_shap_df()
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -599,7 +1171,7 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
 \if{html}{\out{<a id="method-BaseExplainer-get_mean_abs_shap_df"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_mean_abs_shap_df}{}}}
 \subsection{\code{BaseExplainer$get_mean_abs_shap_df()}}{
-  Mean absolute SHAP values, largest first.
+  Gets the mean absolute SHAP values, the largest first.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_mean_abs_shap_df(
@@ -612,22 +1184,33 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{topx}}{keep the \code{topx} most important features}
-      \item{\code{cutoff}}{keep features with a mean |SHAP| of at least \code{cutoff}}
+      \item{\code{topx}}{keep the \code{topx} most important features; \code{NULL} for all}
+      \item{\code{cutoff}}{keep the features with a mean absolute SHAP value of at least \code{cutoff}; \code{NULL}
+for all}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    data frame with \code{Feature} and \code{MeanAbsShap}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_mean_abs_shap_df(topx=3)
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-columns_ranked_by_shap"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-columns_ranked_by_shap}{}}}
-\subsection{\code{BaseExplainer$columns_ranked_by_shap()}}{
-  Feature names, most important (mean |SHAP|) first.
+\if{html}{\out{<a id="method-BaseExplainer-get_columns_ranked_by_shap"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-get_columns_ranked_by_shap}{}}}
+\subsection{\code{BaseExplainer$get_columns_ranked_by_shap()}}{
+  Gets the feature names, the most important first.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$columns_ranked_by_shap(pos_label = NULL)}
+    \preformatted{BaseExplainer$get_columns_ranked_by_shap(pos_label = NULL)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -637,15 +1220,23 @@ feature. Cached per class, \code{n_repeats} and \code{seed}.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    character vector of feature names
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_columns_ranked_by_shap()
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-get_shap_row"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_shap_row}{}}}
 \subsection{\code{BaseExplainer$get_shap_row()}}{
-  SHAP values of one stored row (\code{index}) or of a what-if
-row (\code{X_row}): \verb{list(S = 1-row matrix, baseline =, X = merged row)}.
-A what-if row is explained against the explainer's background data.
+  Gets the SHAP values of one stored row, or of a what-if row.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_shap_row(index = NULL, X_row = NULL, pos_label = NULL)}
@@ -655,33 +1246,60 @@ A what-if row is explained against the explainer's background data.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{index}}{a row name}
-      \item{\code{X_row}}{a 1-row data.frame of encoded columns}
+      \item{\code{X_row}}{data frame with one row of encoded features (what-if)}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    A what-if row is explained against the background data of the explainer.
+  }
+  \subsection{Returns}{
+    list with \code{S} (a matrix with one row of SHAP values), \code{baseline} and \code{X} (the row
+with the one-hot groups merged)
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+row<-explainer$get_shap_row(index=explainer$get_index(idx=3))
+row$S
+}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-top_shap_interactions"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-top_shap_interactions}{}}}
-\subsection{\code{BaseExplainer$top_shap_interactions()}}{
-  Features ranked by how much of the spread in \code{col}'s SHAP
-values goes with their values (|correlation|, or eta squared for
-categories): a cheap stand-in for SHAP interaction values, used to pick
-the colour of the dependence plot.
+\if{html}{\out{<a id="method-BaseExplainer-get_top_shap_interactions"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-get_top_shap_interactions}{}}}
+\subsection{\code{BaseExplainer$get_top_shap_interactions()}}{
+  Ranks the other features by how much of the spread in the SHAP values of \code{col}
+goes with their values.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$top_shap_interactions(col, topx = NULL, pos_label = NULL)}
+    \preformatted{BaseExplainer$get_top_shap_interactions(col, topx = NULL, pos_label = NULL)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{col}}{feature name}
-      \item{\code{topx}}{keep the first \code{topx} features}
+      \item{\code{topx}}{keep the first \code{topx} features; \code{NULL} for all}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    The score is the absolute correlation, or eta squared for a categorical feature: a
+cheap stand-in for SHAP interaction values, used to pick the color of the dependence plot.
+  }
+  \subsection{Returns}{
+    character vector of feature names
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_top_shap_interactions(col="Age",topx=2)
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -690,10 +1308,7 @@ the colour of the dependence plot.
 \if{html}{\out{<a id="method-BaseExplainer-get_contrib_df"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_contrib_df}{}}}
 \subsection{\code{BaseExplainer$get_contrib_df()}}{
-  Contributions (SHAP values) of every feature to one
-prediction. Attributes: \code{base_value}, \code{rest} (sum of the contributions
-left out by \code{topx}/\code{cutoff}), \code{n_rest}, \code{prediction} (on the SHAP scale)
-and \code{model_output}.
+  Gets the contribution (SHAP value) of each feature to one prediction.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_contrib_df(
@@ -710,12 +1325,27 @@ and \code{model_output}.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{index}}{a row name}
-      \item{\code{X_row}}{a 1-row data.frame of encoded columns (what-if)}
-      \item{\code{topx}}{keep the \code{topx} largest contributions (after sorting)}
-      \item{\code{cutoff}}{keep contributions of at least \code{cutoff} in absolute value}
-      \item{\code{sort}}{"abs", "high-to-low", "low-to-high" or "importance" (overall mean |SHAP|)}
+      \item{\code{X_row}}{data frame with one row of encoded features (what-if)}
+      \item{\code{topx}}{keep the \code{topx} largest contributions, after sorting; \code{NULL} for all}
+      \item{\code{cutoff}}{keep the contributions of at least \code{cutoff} in absolute value; \code{NULL} for all}
+      \item{\code{sort}}{"abs", "high-to-low", "low-to-high" or "importance" (the overall mean absolute
+SHAP value)}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    The attributes hold \code{base_value}, \code{rest} (the sum of the contributions left out by
+\code{topx} and \code{cutoff}), \code{n_rest}, \code{prediction} (on the SHAP scale) and \code{model_output}.
+  }
+  \subsection{Returns}{
+    data frame with \code{Feature}, \code{Value} and \code{Contribution}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_contrib_df(index=explainer$get_index(idx=3),topx=3)
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -724,8 +1354,8 @@ and \code{model_output}.
 \if{html}{\out{<a id="method-BaseExplainer-get_contrib_summary_df"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_contrib_summary_df}{}}}
 \subsection{\code{BaseExplainer$get_contrib_summary_df()}}{
-  The contributions as a readable table: the average
-prediction, one row per feature, the features left out, the prediction.
+  Gets the contributions as a readable table: the average prediction, a row per
+feature, the features left out, and the prediction.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_contrib_summary_df(
@@ -741,24 +1371,34 @@ prediction, one row per feature, the features left out, the prediction.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{index}}{a row name}
-      \item{\code{X_row}}{a 1-row data.frame of encoded columns (what-if)}
-      \item{\code{topx}}{keep the \code{topx} largest contributions}
+      \item{\code{X_row}}{data frame with one row of encoded features (what-if)}
+      \item{\code{topx}}{keep the \code{topx} largest contributions; \code{NULL} for all}
       \item{\code{round}}{number of decimals}
       \item{\code{pos_label}}{class (classifiers)}
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    data frame with \code{Reason} and \code{Effect}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$get_contrib_summary_df(index=explainer$get_index(idx=3))
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-pdp_df"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-pdp_df}{}}}
-\subsection{\code{BaseExplainer$pdp_df()}}{
-  Partial dependence (average of the ICE lines) of \code{col},
-optionally with the line of one row.
+\if{html}{\out{<a id="method-BaseExplainer-compute_pdp_df"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-compute_pdp_df}{}}}
+\subsection{\code{BaseExplainer$compute_pdp_df()}}{
+  Computes the partial dependence of the prediction on \code{col}: the average of the
+ICE lines, optionally with the line of one row.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$pdp_df(
+    \preformatted{BaseExplainer$compute_pdp_df(
   col,
   index = NULL,
   X_row = NULL,
@@ -774,39 +1414,62 @@ optionally with the line of one row.
     \describe{
       \item{\code{col}}{feature name}
       \item{\code{index}}{a row name to draw on top}
-      \item{\code{X_row}}{a 1-row data.frame to draw on top (what-if)}
-      \item{\code{sample}}{number of evenly spaced rows used for the ICE lines}
-      \item{\code{n_grid_points}}{number of grid values (levels for a categorical feature)}
+      \item{\code{X_row}}{data frame with one row of encoded features to draw on top (what-if)}
+      \item{\code{sample}}{number of evenly spaced rows for the ICE lines}
+      \item{\code{n_grid_points}}{number of grid values (levels of a categorical feature)}
       \item{\code{sort}}{order of the levels of a categorical feature: "freq" or "alphabet"}
       \item{\code{pos_label}}{class (classifiers)}
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    list with \code{grid}, \code{ice} (a matrix of rows by grid values), \code{pdp}, \code{highlight} and
+\code{is_cat}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=5)
+pdp$pdp
 }
-
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-interactions_available"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-interactions_available}{}}}
-\subsection{\code{BaseExplainer$interactions_available()}}{
-  Can SHAP interaction values be computed for this model?
-(xgboost, and ranger/randomForest binary or regression models)
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$interactions_available()}
     \if{html}{\out{</div>}}
   }
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-BaseExplainer-shap_interactions_cats"></a>}}
-\if{latex}{\out{\hypertarget{method-BaseExplainer-shap_interactions_cats}{}}}
-\subsection{\code{BaseExplainer$shap_interactions_cats()}}{
-  SHAP interaction values with the one-hot groups merged: an
-array rows x features x features, for at most \code{interaction_rows} evenly
-spaced rows of \code{X}. Computed on first use (can be slow).
+\if{html}{\out{<a id="method-BaseExplainer-check_interactions_available"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-check_interactions_available}{}}}
+\subsection{\code{BaseExplainer$check_interactions_available()}}{
+  Checks whether SHAP interaction values can be computed for the model.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{BaseExplainer$shap_interactions_cats(pos_label = NULL)}
+    \preformatted{BaseExplainer$check_interactions_available()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    They can for xgboost models, and for binary or regression ranger and randomForest
+models.
+  }
+  \subsection{Returns}{
+    \code{TRUE} or \code{FALSE}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$check_interactions_available()
+}
+    \if{html}{\out{</div>}}
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-BaseExplainer-compute_shap_interactions_cats"></a>}}
+\if{latex}{\out{\hypertarget{method-BaseExplainer-compute_shap_interactions_cats}{}}}
+\subsection{\code{BaseExplainer$compute_shap_interactions_cats()}}{
+  Computes the SHAP interaction values with the one-hot groups merged.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{BaseExplainer$compute_shap_interactions_cats(pos_label = NULL)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -816,14 +1479,31 @@ spaced rows of \code{X}. Computed on first use (can be slow).
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Details}{
+    They are computed on first use, which can be slow, for at most \code{interaction_rows}
+evenly spaced rows of \code{X}.
+  }
+  \subsection{Returns}{
+    array of rows by features by features
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  A<-explainer$compute_shap_interactions_cats()
+  dim(A)
+}
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-get_interactions_df"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-get_interactions_df}{}}}
 \subsection{\code{BaseExplainer$get_interactions_df()}}{
-  Mean absolute SHAP interaction value of \code{col} with every
-feature (itself included: its main effect), largest first.
+  Gets the mean absolute SHAP interaction value of \code{col} with each feature, the
+largest first.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$get_interactions_df(col, topx = NULL, pos_label = NULL)}
@@ -833,9 +1513,24 @@ feature (itself included: its main effect), largest first.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{col}}{feature name}
-      \item{\code{topx}}{keep the first \code{topx} features}
+      \item{\code{topx}}{keep the first \code{topx} features; \code{NULL} for all}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    The value of \code{col} with itself is its main effect.
+  }
+  \subsection{Returns}{
+    data frame with \code{Feature} and \code{MeanAbsInteraction}
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  explainer$get_interactions_df(col="Sex")
+}
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -844,7 +1539,7 @@ feature (itself included: its main effect), largest first.
 \if{html}{\out{<a id="method-BaseExplainer-plot_importances"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-plot_importances}{}}}
 \subsection{\code{BaseExplainer$plot_importances()}}{
-  Bar chart of feature importances.
+  Plots the feature importances as bars.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$plot_importances(
@@ -861,8 +1556,19 @@ feature (itself included: its main effect), largest first.
       \item{\code{kind}}{"shap" or "permutation"}
       \item{\code{topx}}{number of features}
       \item{\code{pos_label}}{class (classifiers)}
-      \item{\code{source}}{plotly source id (for click events in Shiny)}
+      \item{\code{source}}{plotly source id, for click events in Shiny}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_importances(kind="permutation",topx=5)
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -871,7 +1577,8 @@ feature (itself included: its main effect), largest first.
 \if{html}{\out{<a id="method-BaseExplainer-plot_shap_summary"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-plot_shap_summary}{}}}
 \subsection{\code{BaseExplainer$plot_shap_summary()}}{
-  SHAP summary: mean |SHAP| bars, or every row as a dot (\code{detailed = TRUE}).
+  Plots the SHAP summary: the mean absolute SHAP values as bars, or every row as a
+dot.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$plot_shap_summary(
@@ -888,12 +1595,23 @@ feature (itself included: its main effect), largest first.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{topx}}{number of features}
-      \item{\code{detailed}}{dots per row instead of bars}
+      \item{\code{detailed}}{a dot per row instead of bars}
       \item{\code{pos_label}}{class (classifiers)}
-      \item{\code{max_points}}{at most this many rows (evenly spaced) as dots}
-      \item{\code{highlight_index}}{row name to mark (always among the dots)}
-      \item{\code{source}}{plotly source id (for click events in Shiny)}
+      \item{\code{max_points}}{at most this many evenly spaced rows as dots}
+      \item{\code{highlight_index}}{row name to mark; it is always among the dots}
+      \item{\code{source}}{plotly source id, for click events in Shiny}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_shap_summary(topx=5,detailed=TRUE)
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -902,7 +1620,7 @@ feature (itself included: its main effect), largest first.
 \if{html}{\out{<a id="method-BaseExplainer-plot_dependence"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-plot_dependence}{}}}
 \subsection{\code{BaseExplainer$plot_dependence()}}{
-  SHAP dependence plot of one feature.
+  Plots the SHAP values of one feature against its values.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$plot_dependence(
@@ -918,11 +1636,22 @@ feature (itself included: its main effect), largest first.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{col}}{feature name}
-      \item{\code{color_col}}{feature that colours the dots (\code{NULL}: none)}
-      \item{\code{highlight_index}}{row name to mark (always among the dots)}
+      \item{\code{color_col}}{feature that colors the dots; \code{NULL} for none}
+      \item{\code{highlight_index}}{row name to mark; it is always among the dots}
       \item{\code{pos_label}}{class (classifiers)}
-      \item{\code{max_points}}{at most this many rows (evenly spaced) as dots}
+      \item{\code{max_points}}{at most this many evenly spaced rows as dots}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_dependence(col="Age",color_col="Sex")
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -931,7 +1660,7 @@ feature (itself included: its main effect), largest first.
 \if{html}{\out{<a id="method-BaseExplainer-plot_contributions"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-plot_contributions}{}}}
 \subsection{\code{BaseExplainer$plot_contributions()}}{
-  Waterfall chart of the contributions to one prediction.
+  Plots the contributions to one prediction as a waterfall.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$plot_contributions(
@@ -947,11 +1676,22 @@ feature (itself included: its main effect), largest first.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{index}}{a row name}
-      \item{\code{X_row}}{a 1-row data.frame of encoded columns (what-if)}
-      \item{\code{topx}}{number of features shown; the rest is one "other features" bar}
-      \item{\code{sort}}{see \code{get_contrib_df()}}
+      \item{\code{X_row}}{data frame with one row of encoded features (what-if)}
+      \item{\code{topx}}{number of features shown; the rest form one bar}
+      \item{\code{sort}}{order of the features, see \code{get_contrib_df()}}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_contributions(index=explainer$get_index(idx=3),topx=4)
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -960,7 +1700,7 @@ feature (itself included: its main effect), largest first.
 \if{html}{\out{<a id="method-BaseExplainer-plot_pdp"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-plot_pdp}{}}}
 \subsection{\code{BaseExplainer$plot_pdp()}}{
-  Partial dependence plot.
+  Plots the partial dependence of the prediction on one feature.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$plot_pdp(
@@ -978,11 +1718,22 @@ feature (itself included: its main effect), largest first.
     \describe{
       \item{\code{col}}{feature name}
       \item{\code{index}}{a row name to draw on top}
-      \item{\code{X_row}}{a 1-row data.frame to draw on top (what-if)}
+      \item{\code{X_row}}{data frame with one row of encoded features to draw on top (what-if)}
       \item{\code{sample}}{number of rows for the ICE lines}
       \item{\code{n_grid_points}}{number of grid values}
       \item{\code{pos_label}}{class (classifiers)}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_pdp(col="Age",index=explainer$get_index(idx=3))
+if(interactive()) fig
+}
     \if{html}{\out{</div>}}
   }
 }
@@ -991,7 +1742,7 @@ feature (itself included: its main effect), largest first.
 \if{html}{\out{<a id="method-BaseExplainer-plot_interactions"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-plot_interactions}{}}}
 \subsection{\code{BaseExplainer$plot_interactions()}}{
-  Bar chart of the mean |SHAP interaction| of \code{col} with every feature.
+  Plots the mean absolute SHAP interaction of \code{col} with each feature as bars.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$plot_interactions(col, topx = 10, pos_label = NULL)}
@@ -1006,14 +1757,26 @@ feature (itself included: its main effect), largest first.
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  fig<-explainer$plot_interactions(col="Sex")
+}
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-plot_interaction_dependence"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-plot_interaction_dependence}{}}}
 \subsection{\code{BaseExplainer$plot_interaction_dependence()}}{
-  SHAP interaction dependence: the interaction value of \code{col}
-and \code{interact_col} against the value of \code{col}, coloured by \code{interact_col}.
+  Plots the SHAP interaction value of \code{col} and \code{interact_col} against the value
+of \code{col}, colored by \code{interact_col}.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$plot_interaction_dependence(
@@ -1034,13 +1797,25 @@ and \code{interact_col} against the value of \code{col}, coloured by \code{inter
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    plotly figure
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
+}
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-dump"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-dump}{}}}
 \subsection{\code{BaseExplainer$dump()}}{
-  Save the explainer with \code{\link[=saveRDS]{saveRDS()}}; read it back with \code{\link[=readRDS]{readRDS()}}.
+  Saves the explainer to a file with \code{saveRDS()}; \code{readRDS()} reads it back.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$dump(path)}
@@ -1053,13 +1828,25 @@ and \code{interact_col} against the value of \code{col}, coloured by \code{inter
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Returns}{
+    \code{NULL}, invisibly
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+file<-tempfile(fileext=".rds")
+explainer$dump(path=file)
+copy<-readRDS(file)
+}
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-BaseExplainer-print"></a>}}
 \if{latex}{\out{\hypertarget{method-BaseExplainer-print}{}}}
 \subsection{\code{BaseExplainer$print()}}{
-  Print a one-line summary.
+  Prints a one-line summary of the explainer.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{BaseExplainer$print(...)}
@@ -1068,8 +1855,18 @@ and \code{interact_col} against the value of \code{col}, coloured by \code{inter
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{...}}{ignored}
+      \item{\code{...}}{not used}
     }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    the explainer, invisibly
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{explainer<-build_demo_explainer(type="classifier")
+explainer$print()
+}
     \if{html}{\out{</div>}}
   }
 }

@@ -40,7 +40,7 @@ system("R CMD build . --resave-data")
 library(rexplainerdashboard)
 library(xgboost)
 
-d<-titanic_survive()
+d<-get_titanic_survival()
 model<-xgb.train(params=list(objective="binary:logistic",max_depth=3,eta=0.3),
                  data=xgb.DMatrix(as.matrix(d$X_train),label=d$y_train),nrounds=50)
 
@@ -57,5 +57,5 @@ explainer<-build_explainer(
 )
 explainer$calculate_properties() # compute predictions, SHAP values and importances once, up front
 
-ExplainerDashboard(explainer,title="Titanic Survival Classifier")
-ExplainerDashboard(explainer,simple=TRUE) # the main views on one page
+run_app(explainer,title="Titanic Survival Classifier")
+run_app(explainer,simple=TRUE) # the main views on one page

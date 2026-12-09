@@ -2,24 +2,33 @@
 % Please edit documentation in R/explainer-trees.R
 \name{get_tree_predictions}
 \alias{get_tree_predictions}
-\title{Per-tree (forests) or cumulative-after-N-rounds (boosters) predictions for
-one observation: the data of the "individual trees" bar chart}
+\title{Get the predictions of the trees}
 \usage{
 get_tree_predictions(explainer, index = NULL, X_row = NULL, pos_label = NULL)
 }
 \arguments{
-\item{explainer}{a ClassifierExplainer or RegressionExplainer of a tree model}
+\item{explainer}{an explainer of a tree model}
 
-\item{index}{stored row index, or supply \code{X_row} directly}
+\item{index}{row name; or give \code{X_row}}
 
-\item{X_row}{a 1-row data.frame of encoded columns}
+\item{X_row}{data frame with one row of encoded features}
 
-\item{pos_label}{class (classifiers); predictions are probabilities of this class}
+\item{pos_label}{class (classifiers): the predictions are probabilities of this class}
 }
 \value{
-data.frame with \code{tree} and \code{prediction}
+data frame with the columns \code{tree} and \code{prediction}
 }
 \description{
-Per-tree (forests) or cumulative-after-N-rounds (boosters) predictions for
-one observation: the data of the "individual trees" bar chart
+Gets the prediction of each tree for one row: per tree of a forest, or after each
+round of a booster.
+}
+\details{
+These are the data of the bar chart of the individual trees.
+}
+\examples{
+\dontshow{if (requireNamespace("ranger",quietly=TRUE)) withAutoprint(\{ # examplesIf}
+explainer<-build_demo_explainer(type="classifier",model="ranger")
+tree_df<-get_tree_predictions(explainer=explainer,index=explainer$get_index(idx=1))
+head(tree_df)
+\dontshow{\}) # examplesIf}
 }

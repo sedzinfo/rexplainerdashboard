@@ -2,18 +2,25 @@
 % Please edit documentation in R/datasets.R
 \name{titanic_cats}
 \alias{titanic_cats}
-\title{Onehot-encoded categorical groups in the titanic demo data}
+\title{Group the one-hot titanic columns}
+\format{
+named list: feature name -> its one-hot columns
+}
 \source{
 The Python 'explainerdashboard' library by Oege Dijk (MIT license),
 \url{https://github.com/oegedijk/explainerdashboard}; see \code{inst/COPYRIGHTS}.
-
-Passed as the \code{cats} argument to \code{\link[=build_explainer]{build_explainer()}} so that e.g.
-\code{Sex_female}/\code{Sex_male}/\code{Sex_nan} are treated (and displayed) as one
-categorical feature \code{Sex}.
 }
 \usage{
 titanic_cats
 }
 \description{
-Onehot-encoded categorical groups in the titanic demo data
+Lists the one-hot columns of each categorical feature of the titanic demo data.
+}
+\details{
+Passed as \code{cats} to \code{\link[=build_explainer]{build_explainer()}}, it shows \code{Sex_female}, \code{Sex_male} and
+\code{Sex_nan} as one feature \code{Sex}.
+}
+\examples{
+names(titanic_cats)
+titanic_cats$Sex
 }

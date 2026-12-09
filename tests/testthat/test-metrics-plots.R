@@ -2,15 +2,15 @@ test_that("threshold counts match a brute-force count, AUC matches the curve",{
   set.seed(3)
   p<-round(stats::runif(300),2)
   y<-stats::rbinom(300,1,p)
-  cc<-threshold_counts(p,y)
-  for(k in seq_along(cc$thresholds)) {
+  cc<-compute_threshold_counts(p,y)
+  for (k in seq_along(cc$thresholds)) {
     expect_equal(cc$tp[k],sum(p>=cc$thresholds[k]&y==1))
     expect_equal(cc$fp[k],sum(p>=cc$thresholds[k]&y==0))
   }
   fpr<-c(0,cc$fp/sum(y==0))
   tpr<-c(0,cc$tp/sum(y==1))
   trapezoid<-sum(diff(fpr)*(utils::head(tpr,-1)+utils::tail(tpr,-1))/2)
-  expect_equal(trapezoid,.auc(y,p))
+  expect_equal(trapezoid,compute_auc(y,p))
 })
 
 test_that("waterfall bars run from the base value to the prediction",{
@@ -19,7 +19,7 @@ test_that("waterfall bars run from the base value to the prediction",{
   idx<-mid_index(ex)
   cdf<-ex$get_contrib_df(index=idx,topx=3)
   expect_equal(attr(cdf,"n_rest"),ex$n_features-3)
-  tr<-plotly::plotly_build(plotly_contribution_plot(cdf))$x$data[[1]]
+  tr<-plotly::plotly_build(plot_contributions(cdf))$x$data[[1]]
   n<-length(tr$x)
   expect_equal(as.character(tr$y[n-1]),paste0("other features (",ex$n_features-3,")"))
   expect_equal(tr$x[n],attr(cdf,"prediction"))
@@ -31,7 +31,7 @@ test_that("waterfall bars run from the base value to the prediction",{
 test_that("lift curve stays within 0-100%",{
   skip_if_not_installed("xgboost")
   fig<-plotly::plotly_build(xgb_classifier()$plot_lift_curve())
-  for(tr in fig$x$data)
+  for (tr in fig$x$data)
     expect_true(max(tr$y)<=100&&min(tr$y)>=0)
 })
 
@@ -61,7 +61,7 @@ test_that("every plot method builds",{
           list(er$plot_predicted_vs_actual(),er$plot_residuals(),
                er$plot_residuals(residuals="log-ratio"),er$plot_y_vs_feature("Age"),
                er$plot_y_vs_feature("Deck","difference"),er$plot_contributions(index=idx)))
-  for(fig in figs) {
+  for (fig in figs) {
     expect_s3_class(fig,"plotly")
     expect_no_warning(plotly::plotly_build(fig))
   }
@@ -71,7 +71,7 @@ test_that("large data is drawn as a sample that keeps the highlighted row",{
   skip_if_not_installed("xgboost")
   ex<-xgb_classifier()
   idx<-ex$get_index_list()[57]
-  rows<-plot_rows(ex$get_index_list(),20,keep=idx)
+  rows<-sample_plot_rows(ex$get_index_list(),20,keep=idx)
   expect_true(idx%in%rows)
   expect_equal(length(rows),21)
   fig<-plotly::plotly_build(ex$plot_dependence("Fare",highlight_index=idx,max_points=20))

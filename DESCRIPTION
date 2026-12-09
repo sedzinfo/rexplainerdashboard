@@ -3,14 +3,14 @@ Title: Interactive Model Explanation Dashboards
 Version: 0.1.0
 Authors@R: c(
     person("Dimitrios", "Zacharatos", email = "dimitrios.zacharatos@evalion.gr", role = c("aut", "cre")),
-    person("Oege", "Dijk", role = "cph",
+    person("Oege", "Dijk", role = c("ctb", "cph"),
            comment = "author of the Python 'explainerdashboard' library this package ports; the bundled titanic data and feature descriptions come from it")
   )
 Description: An R/Shiny port of the Python 'explainerdashboard' library.
     Wraps a fitted classifier or regression model plus its training data and
     auto-builds an interactive Shiny dashboard of feature importances, SHAP
     contributions and dependence, performance metrics, individual predictions,
-    what-if analysis, and decision-tree visualisations.
+    what-if analysis, and decision-tree visualizations.
 License: MIT + file LICENSE
 Copyright: See file inst/COPYRIGHTS
 Encoding: UTF-8

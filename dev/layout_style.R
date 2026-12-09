@@ -54,7 +54,8 @@ terms_of<-function(id) {
 
 gap<-function(a,b) {
   if(a %in% c("ELSE","IN")||b %in% c("ELSE","IN")) return(" ")
-  if(a %in% c("IF","FOR","WHILE")&&b=="'('") return("")
+  if(a=="FOR"&&b=="'('") return(" ")
+  if(a %in% c("IF","WHILE")&&b=="'('") return("")
   if(b=="'{'") return(if(a=="','") "" else " ")
   if(a=="SPECIAL"||b=="SPECIAL") return("")
   if(a %in% gap_compact||b %in% gap_compact) return(if(a=="LT"&&b=="'-'") " " else "")
@@ -376,7 +377,7 @@ layout_loop<-function(id,tail) {
   body<-ch[length(ch)]
   head<-paste(vapply(ch[-length(ch)],function(k) if(tok(k) %in% c("expr","forcond")) flat(k) else token_text(node(k)),""),collapse="")
   head<-sub("^for\\(","for(",sub("^while\\(","while(",head))
-  if(tok(ch[1])=="FOR") head<-paste0("for",flat(ch[2]))
+  if(tok(ch[1])=="FOR") head<-paste0("for ",flat(ch[2]))
   if(tok(ch[1])=="REPEAT") head<-"repeat"
   put(head)
   if(tok(kids(body)[1])=="'{'") {
