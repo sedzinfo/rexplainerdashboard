@@ -1,6 +1,6 @@
-# Compute SHAP values for a fitted model, dispatching to the right backend
+# Compute SHAP values
 
-Compute SHAP values for a fitted model, dispatching to the right backend
+Computes the SHAP values of a fitted model with the method that fits it.
 
 ## Usage
 
@@ -20,44 +20,62 @@ compute_shap(
 
 - model:
 
-  a fitted model object (xgb.Booster, lgb.Booster, ranger, randomForest,
-  lm/glm, or anything else via the model-agnostic fallback)
+  a fitted model: xgb.Booster, lgb.Booster, ranger, randomForest, lm or
+  glm, or any other model through kernel SHAP
 
 - X:
 
-  data.frame of feature values (the *encoded*, model-ready columns)
+  data frame of encoded features
 
 - X_background:
 
-  reference data: the tree covers for ranger and randomForest, the mean
-  for linear models and the background for kernel SHAP. Defaults to `X`
-  (kernel SHAP: 50 evenly spaced rows of `X`). Pass it when `X` is a
-  single what-if row.
+  reference data: the tree covers of ranger and randomForest, the means
+  of a linear model and the background of kernel SHAP; `NULL` for `X`
+  (kernel SHAP: 50 evenly spaced rows of `X`); pass it when `X` is one
+  what-if row
 
 - method:
 
-  one of "guess", "xgboost", "lightgbm", "ranger", "randomForest",
-  "linear", "kernel"
+  "guess", "xgboost", "lightgbm", "ranger", "randomForest", "linear" or
+  "kernel"
 
 - pred_wrapper:
 
-  `function(model, newdata)` returning the predictions SHAP should
-  explain (a vector, or a matrix with one column per class); defaults to
+  `function(model,newdata)` that gives the predictions to explain, a
+  vector or a matrix with one column per class; `NULL` for
   [`predict_model()`](predict_model.md)
 
 - interactions:
 
-  also compute SHAP interaction values (xgboost, ranger and randomForest
-  only)
+  also compute SHAP interaction values (xgboost, ranger and
+  randomForest)
 
 - unified:
 
-  ranger/randomForest: the model as unified by
-  [`treeshap::ranger.unify()`](https://modeloriented.github.io/treeshap/reference/ranger.unify.html)/`randomForest.unify()`
-  on `X_background`, to skip unifying again (explainers keep it for
-  what-if rows)
+  ranger or randomForest: the model unified by
+  [`treeshap::ranger.unify()`](https://modeloriented.github.io/treeshap/reference/ranger.unify.html)
+  or
+  [`treeshap::randomForest.unify()`](https://modeloriented.github.io/treeshap/reference/randomForest.unify.html)
+  on `X_background`, so it is not unified again
 
 ## Value
 
-a `shapviz` object, or an `mshapviz` object (one per class) for
-multiclass models (see the `shapviz` package)
+a `shapviz` object, or an `mshapviz` object with one `shapviz` per class
+for multiclass models
+
+## Examples
+
+``` r
+d<-get_titanic_fare()
+cols<-c("Age","PassengerClass")
+model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
+sv<-compute_shap(model=model,X=d$X_test[1:20,cols],method="linear")
+head(shapviz::get_shap_values(sv))
+#>                                                            Age PassengerClass
+#> Cumings, Mrs. John Bradley (Florence Briggs Thayer) 0.02061317       47.72836
+#> Futrelle, Mrs. Jacques Heath (Lily May Peel)        0.02008799       47.72836
+#> Palsson, Master. Gosta Leonard                      0.01431105      -20.45501
+#> Johnson, Mrs. Oscar W (Elisabeth Vilhelmina Berg)   0.01868752      -20.45501
+#> Nasser, Mrs. Nicholas (Adele Achem)                 0.01641176       13.63668
+#> Saundercock, Mr. William Henry                      0.01746211      -20.45501
+```

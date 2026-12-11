@@ -74,10 +74,10 @@ back into one feature for the explanation.</p>
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">rexplainerdashboard</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/dmlc/xgboost" class="external-link">xgboost</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">d</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/titanic_survive.html">titanic_survive</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/get_titanic_survival.html">get_titanic_survival</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">model</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/pkg/xgboost/man/xgb.train.html" class="external-link">xgb.train</a></span><span class="op">(</span>params<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>objective<span class="op">=</span><span class="st">"binary:logistic"</span>,max_depth<span class="op">=</span><span class="fl">3</span>,eta<span class="op">=</span><span class="fl">0.3</span>,nthread<span class="op">=</span><span class="fl">1</span><span class="op">)</span>,</span>
-<span>                 data<span class="op">=</span><span class="fu"><a href="https://rdrr.io/pkg/xgboost/man/xgb.DMatrix.html" class="external-link">xgb.DMatrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">X_train</span><span class="op">)</span>,label<span class="op">=</span><span class="va">d</span><span class="op">$</span><span class="va">y_train</span><span class="op">)</span>,nrounds<span class="op">=</span><span class="fl">50</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_explainer.html">build_explainer</a></span><span class="op">(</span><span class="va">model</span>,<span class="va">d</span><span class="op">$</span><span class="va">X_test</span>,<span class="va">d</span><span class="op">$</span><span class="va">y_test</span>,type<span class="op">=</span><span class="st">"classifier"</span>,</span>
+<span>                 data<span class="op">=</span><span class="fu"><a href="https://rdrr.io/pkg/xgboost/man/xgb.DMatrix.html" class="external-link">xgb.DMatrix</a></span><span class="op">(</span>data<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">X_train</span><span class="op">)</span>,label<span class="op">=</span><span class="va">d</span><span class="op">$</span><span class="va">y_train</span><span class="op">)</span>,nrounds<span class="op">=</span><span class="fl">50</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_explainer.html">build_explainer</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model</span>,X<span class="op">=</span><span class="va">d</span><span class="op">$</span><span class="va">X_test</span>,y<span class="op">=</span><span class="va">d</span><span class="op">$</span><span class="va">y_test</span>,type<span class="op">=</span><span class="st">"classifier"</span>,</span>
 <span>                           labels<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Not survived"</span>,<span class="st">"Survived"</span><span class="op">)</span>,cats<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>,<span class="st">"Deck"</span>,<span class="st">"Embarked"</span><span class="op">)</span>,</span>
 <span>                           descriptions<span class="op">=</span><span class="va">feature_descriptions</span>,target<span class="op">=</span><span class="st">"Survival"</span>,</span>
 <span>                           index_name<span class="op">=</span><span class="st">"Passenger"</span><span class="op">)</span></span>
@@ -91,7 +91,7 @@ probability-scale values build the explainer with
 <h2 id="how-good-is-the-model">How good is the model?<a class="anchor" aria-label="anchor" href="#how-good-is-the-model"></a>
 </h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">metrics_descriptions</span><span class="op">(</span>cutoff<span class="op">=</span><span class="fl">0.5</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">report_metrics</span><span class="op">(</span>cutoff<span class="op">=</span><span class="fl">0.5</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      Metric Value                                                Description</span></span>
 <span><span class="co">#&gt; 1  accuracy 0.820                  Fraction of predictions that were correct</span></span>
 <span><span class="co">#&gt; 2 precision 0.776 Of the predicted positives, the fraction actually positive</span></span>
@@ -100,7 +100,7 @@ probability-scale values build the explainer with
 <span><span class="co">#&gt; 5   roc_auc 0.830                                   Area under the ROC curve</span></span>
 <span><span class="co">#&gt; 6    pr_auc 0.808                      Area under the Precision-Recall curve</span></span>
 <span><span class="co">#&gt; 7  log_loss 0.470     Negative log-likelihood of the predicted probabilities</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">confusion_matrix</span><span class="op">(</span>cutoff<span class="op">=</span><span class="fl">0.5</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_confusion_matrix</span><span class="op">(</span>cutoff<span class="op">=</span><span class="fl">0.5</span><span class="op">)</span></span>
 <span><span class="co">#&gt;               Actual</span></span>
 <span><span class="co">#&gt; Predicted      Not survived Survived</span></span>
 <span><span class="co">#&gt;   Not survived          112       21</span></span>
@@ -115,14 +115,14 @@ probability-scale values build the explainer with
 <p>Mean absolute SHAP value and permutation importance (the drop in ROC
 AUC when a feature is shuffled):</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_importances_df</span><span class="op">(</span><span class="st">"shap"</span>,topx<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_importances_df</span><span class="op">(</span>kind<span class="op">=</span><span class="st">"shap"</span>,topx<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          Feature MeanAbsShap</span></span>
 <span><span class="co">#&gt; 1            Sex   1.1592245</span></span>
 <span><span class="co">#&gt; 2           Fare   0.5242076</span></span>
 <span><span class="co">#&gt; 3 PassengerClass   0.4492810</span></span>
 <span><span class="co">#&gt; 4            Age   0.4340129</span></span>
 <span><span class="co">#&gt; 5           Deck   0.3171343</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_importances_df</span><span class="op">(</span><span class="st">"permutation"</span>,topx<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_importances_df</span><span class="op">(</span>kind<span class="op">=</span><span class="st">"permutation"</span>,topx<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                                Feature  Importance</span></span>
 <span><span class="co">#&gt; 1                                  Sex 0.224517312</span></span>
 <span><span class="co">#&gt; 2                       PassengerClass 0.091705318</span></span>
@@ -131,8 +131,8 @@ AUC when a feature is shuffled):</p>
 <span><span class="co">#&gt; 5 No_of_parents_plus_children_on_board 0.006773811</span></span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_shap_summary</span><span class="op">(</span>topx<span class="op">=</span><span class="fl">8</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span><span class="st">"Age"</span>,color_col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span><span class="st">"Sex"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,color_col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="one-passenger">One passenger<a class="anchor" aria-label="anchor" href="#one-passenger"></a>
@@ -141,7 +141,7 @@ AUC when a feature is shuffled):</p>
 passenger’s prediction (log-odds):</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">passenger</span><span class="op">&lt;-</span><span class="st">"Palsson, Master. Gosta Leonard"</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">prediction_result_df</span><span class="op">(</span>index<span class="op">=</span><span class="va">passenger</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_prediction_result_df</span><span class="op">(</span>index<span class="op">=</span><span class="va">passenger</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          Label Probability Observed</span></span>
 <span><span class="co">#&gt; 1 Not survived       0.941        *</span></span>
 <span><span class="co">#&gt; 2     Survived       0.059</span></span>
@@ -176,7 +176,7 @@ above.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">row</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_X_row</span><span class="op">(</span>index<span class="op">=</span><span class="va">passenger</span><span class="op">)</span></span>
 <span><span class="va">row</span><span class="op">$</span><span class="va">PassengerClass</span><span class="op">&lt;-</span><span class="fl">1</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">prediction_result_df</span><span class="op">(</span>X_row<span class="op">=</span><span class="va">row</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_prediction_result_df</span><span class="op">(</span>X_row<span class="op">=</span><span class="va">row</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          Label Probability Observed</span></span>
 <span><span class="co">#&gt; 1 Not survived       0.937         </span></span>
 <span><span class="co">#&gt; 2     Survived       0.063</span></span>
@@ -191,8 +191,8 @@ above.</p>
 <p>Partial dependence: the average prediction when every passenger gets
 the same age.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">pdp</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">pdp_df</span><span class="op">(</span><span class="st">"Age"</span>,n_grid_points<span class="op">=</span><span class="fl">6</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Age<span class="op">=</span><span class="va">pdp</span><span class="op">$</span><span class="va">grid</span>,average<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">pdp</span><span class="op">$</span><span class="va">pdp</span><span class="op">)</span>,<span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">pdp</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_pdp_df</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,n_grid_points<span class="op">=</span><span class="fl">6</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Age<span class="op">=</span><span class="va">pdp</span><span class="op">$</span><span class="va">grid</span>,average<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span>x<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">pdp</span><span class="op">$</span><span class="va">pdp</span><span class="op">)</span>,digits<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     Age average</span></span>
 <span><span class="co">#&gt; 1  0.42   0.418</span></span>
 <span><span class="co">#&gt; 2 18.00   0.352</span></span>
@@ -205,7 +205,7 @@ the same age.</p>
 <h2 id="inside-the-trees">Inside the trees<a class="anchor" aria-label="anchor" href="#inside-the-trees"></a>
 </h2>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/get_decisionpath_summary_df.html">get_decisionpath_summary_df</a></span><span class="op">(</span><span class="va">explainer</span>,tree_idx<span class="op">=</span><span class="fl">1</span>,index<span class="op">=</span><span class="va">passenger</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/get_decisionpath_summary_df.html">get_decisionpath_summary_df</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,tree_idx<span class="op">=</span><span class="fl">1</span>,index<span class="op">=</span><span class="va">passenger</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   Step                 Description</span></span>
 <span><span class="co">#&gt; 1    1          Sex_female = 0 &lt; 1</span></span>
 <span><span class="co">#&gt; 2    2        Deck_Unkown = 1 &gt;= 1</span></span>
@@ -216,11 +216,12 @@ the same age.</p>
 <h2 id="the-dashboard-and-a-report">The dashboard and a report<a class="anchor" aria-label="anchor" href="#the-dashboard-and-a-report"></a>
 </h2>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/ExplainerDashboard.html">ExplainerDashboard</a></span><span class="op">(</span><span class="va">explainer</span>,title<span class="op">=</span><span class="st">"Titanic survival"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/ExplainerDashboard.html">ExplainerDashboard</a></span><span class="op">(</span><span class="va">explainer</span>,simple<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/save_dashboard_html.html">save_dashboard_html</a></span><span class="op">(</span><span class="va">explainer</span>,<span class="st">"titanic-report.html"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/run_app.html">run_app</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,title<span class="op">=</span><span class="st">"Titanic survival"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/run_app.html">run_app</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,simple<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/save_dashboard_html.html">save_dashboard_html</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,file<span class="op">=</span><span class="st">"titanic-report.html"</span><span class="op">)</span></span></code></pre></div>
 <p>A regression model works the same way, with
-<code>type = "regression"</code>; see <code><a href="../reference/titanic_fare.html">titanic_fare()</a></code> and
+<code>type = "regression"</code>; see <code><a href="../reference/get_titanic_fare.html">get_titanic_fare()</a></code>
+and
 <code>shiny::runApp(system.file("examples", "regression", package = "rexplainerdashboard"))</code>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

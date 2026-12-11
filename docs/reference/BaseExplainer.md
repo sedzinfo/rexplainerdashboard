@@ -1,14 +1,20 @@
-# BaseExplainer: shared fields and methods of the classifier and regression explainers
+# Explain a fitted model
 
-You will not normally construct this directly - use
-[`build_explainer()`](build_explainer.md).
+Holds a fitted model, its data and its SHAP values, and the methods that
+explain them.
 
-Every method that depends on the class being explained takes a
-`pos_label` argument (a label such as `"Survived"` or a class number);
-`NULL` means the explainer's own `pos_label`. Regression explainers
-ignore it. Passing the class as an argument, instead of setting
-`explainer$pos_label`, is what lets one explainer serve several
-dashboard sessions at once.
+## Details
+
+Build one with [`build_explainer()`](build_explainer.md) or
+[`build_demo_explainer()`](build_demo_explainer.md): they give a
+`ClassifierExplainer` or a `RegressionExplainer`, which both inherit
+these fields and methods.
+
+Every method that depends on the class takes a `pos_label` argument: a
+label such as "Survived", a class number, or `NULL` for the explainer's
+own `pos_label`. Regression explainers ignore it. The class is passed as
+an argument, not set in `explainer$pos_label`, so that one explainer can
+serve several dashboard sessions at once.
 
 ## Public fields
 
@@ -18,24 +24,24 @@ dashboard sessions at once.
 
 - `X`:
 
-  data.frame of the encoded, model-ready feature columns
+  data frame of the encoded features the model takes
 
 - `y`:
 
-  observed outcome (may be `NULL`)
+  observed outcome, or `NULL`
 
 - `cats`:
 
-  named list: categorical group -\> its one-hot columns of `X`
+  named list: categorical feature -\> its one-hot columns of `X`
 
 - `X_background`:
 
-  reference data for SHAP (`NULL`: `X`, see
+  reference data for SHAP; `NULL` for `X` (see
   [`compute_shap()`](compute_shap.md))
 
 - `shap_method`:
 
-  SHAP backend, see [`compute_shap()`](compute_shap.md)
+  SHAP method, see [`compute_shap()`](compute_shap.md)
 
 - `model_output`:
 
@@ -47,7 +53,7 @@ dashboard sessions at once.
 
 - `index_name`:
 
-  what one row is called, e.g. "Passenger"
+  what one row is called, such as "Passenger"
 
 - `target`:
 
@@ -63,7 +69,7 @@ dashboard sessions at once.
 
 - `predict_fn`:
 
-  `function(model, X)` giving predictions, see
+  `function(model,X)` that gives the predictions, see
   [`predict_model()`](predict_model.md)
 
 - `is_tree_explainer`:
@@ -76,12 +82,13 @@ dashboard sessions at once.
 
 - `cache`:
 
-  environment holding derived results (merged SHAP values, tree tables)
+  environment of the results computed once (merged SHAP values, tree
+  tables)
 
 - `interaction_rows`:
 
-  SHAP interaction values are computed for at most this many (evenly
-  spaced) rows
+  SHAP interaction values are computed for at most this many evenly
+  spaced rows
 
 ## Active bindings
 
@@ -118,7 +125,7 @@ dashboard sessions at once.
 
 - [`BaseExplainer$get_index()`](#method-BaseExplainer-get_index)
 
-- [`BaseExplainer$index_exists()`](#method-BaseExplainer-index_exists)
+- [`BaseExplainer$check_index()`](#method-BaseExplainer-check_index)
 
 - [`BaseExplainer$get_index_list()`](#method-BaseExplainer-get_index_list)
 
@@ -130,19 +137,19 @@ dashboard sessions at once.
 
 - [`BaseExplainer$get_col()`](#method-BaseExplainer-get_col)
 
-- [`BaseExplainer$description()`](#method-BaseExplainer-description)
+- [`BaseExplainer$get_description()`](#method-BaseExplainer-get_description)
 
-- [`BaseExplainer$description_list()`](#method-BaseExplainer-description_list)
+- [`BaseExplainer$get_description_list()`](#method-BaseExplainer-get_description_list)
 
 - [`BaseExplainer$get_descriptions_df()`](#method-BaseExplainer-get_descriptions_df)
 
-- [`BaseExplainer$ordered_cats()`](#method-BaseExplainer-ordered_cats)
+- [`BaseExplainer$get_ordered_cats()`](#method-BaseExplainer-get_ordered_cats)
 
-- [`BaseExplainer$random_index()`](#method-BaseExplainer-random_index)
+- [`BaseExplainer$get_random_index()`](#method-BaseExplainer-get_random_index)
 
 - [`BaseExplainer$get_idx_sample()`](#method-BaseExplainer-get_idx_sample)
 
-- [`BaseExplainer$permutation_importances()`](#method-BaseExplainer-permutation_importances)
+- [`BaseExplainer$compute_permutation_importances()`](#method-BaseExplainer-compute_permutation_importances)
 
 - [`BaseExplainer$get_permutation_importances_df()`](#method-BaseExplainer-get_permutation_importances_df)
 
@@ -152,27 +159,27 @@ dashboard sessions at once.
 
 - [`BaseExplainer$get_shap_base_value()`](#method-BaseExplainer-get_shap_base_value)
 
-- [`BaseExplainer$shap_values_df_cats()`](#method-BaseExplainer-shap_values_df_cats)
+- [`BaseExplainer$get_shap_values_df_cats()`](#method-BaseExplainer-get_shap_values_df_cats)
 
-- [`BaseExplainer$mean_abs_shap_df()`](#method-BaseExplainer-mean_abs_shap_df)
+- [`BaseExplainer$compute_mean_abs_shap_df()`](#method-BaseExplainer-compute_mean_abs_shap_df)
 
 - [`BaseExplainer$get_mean_abs_shap_df()`](#method-BaseExplainer-get_mean_abs_shap_df)
 
-- [`BaseExplainer$columns_ranked_by_shap()`](#method-BaseExplainer-columns_ranked_by_shap)
+- [`BaseExplainer$get_columns_ranked_by_shap()`](#method-BaseExplainer-get_columns_ranked_by_shap)
 
 - [`BaseExplainer$get_shap_row()`](#method-BaseExplainer-get_shap_row)
 
-- [`BaseExplainer$top_shap_interactions()`](#method-BaseExplainer-top_shap_interactions)
+- [`BaseExplainer$get_top_shap_interactions()`](#method-BaseExplainer-get_top_shap_interactions)
 
 - [`BaseExplainer$get_contrib_df()`](#method-BaseExplainer-get_contrib_df)
 
 - [`BaseExplainer$get_contrib_summary_df()`](#method-BaseExplainer-get_contrib_summary_df)
 
-- [`BaseExplainer$pdp_df()`](#method-BaseExplainer-pdp_df)
+- [`BaseExplainer$compute_pdp_df()`](#method-BaseExplainer-compute_pdp_df)
 
-- [`BaseExplainer$interactions_available()`](#method-BaseExplainer-interactions_available)
+- [`BaseExplainer$check_interactions_available()`](#method-BaseExplainer-check_interactions_available)
 
-- [`BaseExplainer$shap_interactions_cats()`](#method-BaseExplainer-shap_interactions_cats)
+- [`BaseExplainer$compute_shap_interactions_cats()`](#method-BaseExplainer-compute_shap_interactions_cats)
 
 - [`BaseExplainer$get_interactions_df()`](#method-BaseExplainer-get_interactions_df)
 
@@ -200,8 +207,8 @@ dashboard sessions at once.
 
 ### `BaseExplainer$new()`
 
-Construct an explainer. Prefer
-[`build_explainer()`](build_explainer.md).
+Creates an explainer; [`build_explainer()`](build_explainer.md) is the
+usual way.
 
 #### Usage
 
@@ -222,36 +229,98 @@ Construct an explainer. Prefer
 
 #### Arguments
 
-- `model, X, y, X_background, descriptions, index_name, target, units, na_fill, predict_fn`:
+- `model`:
 
-  see the fields of the same name
+  a fitted model
+
+- `X`:
+
+  data frame of the encoded features the model takes
+
+- `y`:
+
+  observed outcome, optional
 
 - `cats`:
 
   one-hot groups: a named list such as
-  `list(Sex = c("Sex_female", "Sex_male"))`, or plain prefixes such as
-  `c("Sex", "Deck")` (every column starting with `Sex_` forms group Sex)
+  `list(Sex=c("Sex_female","Sex_male"))`, or prefixes such as
+  `c("Sex","Deck")` (every column that starts with `Sex_` joins `Sex`)
+
+- `X_background`:
+
+  reference data for SHAP; `NULL` for `X`
 
 - `shap`:
 
-  SHAP backend; "guess" picks one from the model class
+  SHAP method; "guess" picks one from the class of the model
+
+- `descriptions`:
+
+  named list: feature -\> description
+
+- `index_name`:
+
+  what one row is called, such as "Passenger"
+
+- `target`:
+
+  name of the outcome
+
+- `units`:
+
+  units of the outcome (regression)
+
+- `na_fill`:
+
+  value that stands for a missing value in `X`
+
+- `predict_fn`:
+
+  `function(model,X)` that gives the predictions; `NULL` for
+  [`predict_model()`](predict_model.md)
+
+#### Returns
+
+a new explainer
+
+#### Examples
+
+    d<-get_titanic_fare()
+    cols<-c("Age","PassengerClass")
+    model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
+    explainer<-RegressionExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
+                                       target="Fare",units="$")
 
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$calculate_properties()`
 
-Run the slow computations now (predictions, SHAP values, permutation
-importances), e.g. before starting a dashboard.
+Runs the slow computations now: predictions, SHAP values and permutation
+importances.
 
 #### Usage
 
     BaseExplainer$calculate_properties()
 
+#### Details
+
+Run it before a dashboard starts, so that the first views are quick.
+
+#### Returns
+
+the explainer, invisibly
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$calculate_properties()
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_idx()`
 
-Row number of an index (row name).
+Gets the row number of a row name.
 
 #### Usage
 
@@ -263,11 +332,20 @@ Row number of an index (row name).
 
   a row name of `X`
 
+#### Returns
+
+row number
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_idx(index="Palsson, Master. Gosta Leonard")
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_index()`
 
-Row name of a row number.
+Gets the row name of a row number.
 
 #### Usage
 
@@ -279,15 +357,24 @@ Row name of a row number.
 
   row number
 
+#### Returns
+
+row name
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_index(idx=3)
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$index_exists()`
+### `BaseExplainer$check_index()`
 
-Is `index` a row name of `X`?
+Checks whether `index` is a row name of `X`.
 
 #### Usage
 
-    BaseExplainer$index_exists(index)
+    BaseExplainer$check_index(index)
 
 #### Arguments
 
@@ -295,21 +382,39 @@ Is `index` a row name of `X`?
 
   a row name
 
+#### Returns
+
+`TRUE` or `FALSE`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$check_index(index="Palsson, Master. Gosta Leonard")
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_index_list()`
 
-All row names of `X`.
+Gets all row names of `X`.
 
 #### Usage
 
     BaseExplainer$get_index_list()
 
+#### Returns
+
+character vector of row names
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    head(explainer$get_index_list())
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_X_row()`
 
-One row of `X` (encoded columns).
+Gets one row of `X`, the encoded features.
 
 #### Usage
 
@@ -319,17 +424,26 @@ One row of `X` (encoded columns).
 
 - `index`:
 
-  a row name; ignored when `X_row` is given
+  a row name; not used when `X_row` is given
 
 - `X_row`:
 
-  a 1-row data.frame, returned as it is
+  data frame with one row, returned as it is
+
+#### Returns
+
+data frame with one row
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_X_row(index=explainer$get_index(idx=3))
 
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_X_cats_row()`
 
-One row of `X_cats` (one-hot groups merged).
+Gets one row of `X_cats`, with the one-hot groups merged.
 
 #### Usage
 
@@ -339,17 +453,26 @@ One row of `X_cats` (one-hot groups merged).
 
 - `index`:
 
-  a row name; ignored when `X_row` is given
+  a row name; not used when `X_row` is given
 
 - `X_row`:
 
-  a 1-row data.frame of encoded columns
+  data frame with one row of encoded features
+
+#### Returns
+
+data frame with one row
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_X_cats_row(index=explainer$get_index(idx=3))
 
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_y()`
 
-Observed outcome of one row (`NA` without `y`).
+Gets the observed outcome of one row.
 
 #### Usage
 
@@ -361,11 +484,20 @@ Observed outcome of one row (`NA` without `y`).
 
   a row name
 
+#### Returns
+
+the observed value, or `NA` without `y`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_y(index=explainer$get_index(idx=3))
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_col()`
 
-One column of `X_cats`.
+Gets one column of `X_cats`.
 
 #### Usage
 
@@ -377,15 +509,24 @@ One column of `X_cats`.
 
   feature name
 
+#### Returns
+
+vector of feature values
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    table(explainer$get_col(col="Sex"))
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$description()`
+### `BaseExplainer$get_description()`
 
-Description of a feature ("" when there is none).
+Gets the description of a feature.
 
 #### Usage
 
-    BaseExplainer$description(col)
+    BaseExplainer$get_description(col)
 
 #### Arguments
 
@@ -393,15 +534,24 @@ Description of a feature ("" when there is none).
 
   feature name
 
+#### Returns
+
+character string; "" when there is none
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_description(col="Age")
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$description_list()`
+### `BaseExplainer$get_description_list()`
 
-Descriptions of several features.
+Gets the descriptions of several features.
 
 #### Usage
 
-    BaseExplainer$description_list(cols)
+    BaseExplainer$get_description_list(cols)
 
 #### Arguments
 
@@ -409,11 +559,20 @@ Descriptions of several features.
 
   feature names
 
+#### Returns
+
+named character vector
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_description_list(cols=c("Age","Sex"))
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_descriptions_df()`
 
-Table of features and their descriptions.
+Gets a table of the features and their descriptions.
 
 #### Usage
 
@@ -426,21 +585,30 @@ Table of features and their descriptions.
 
 - `sort`:
 
-  "alphabet" or "shap" (most important first)
+  "alphabet", or "shap" for the most important first
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Returns
+
+data frame with `Feature` and `Description`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_descriptions_df(sort="shap")
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$ordered_cats()`
+### `BaseExplainer$get_ordered_cats()`
 
-Levels of a categorical feature in a chosen order.
+Gets the levels of a categorical feature in a chosen order.
 
 #### Usage
 
-    BaseExplainer$ordered_cats(
+    BaseExplainer$get_ordered_cats(
       col,
       topx = NULL,
       sort = c("alphabet", "freq", "shap"),
@@ -455,26 +623,35 @@ Levels of a categorical feature in a chosen order.
 
 - `topx`:
 
-  keep the first `topx` levels
+  keep the first `topx` levels; `NULL` for all
 
 - `sort`:
 
-  "alphabet", "freq" (most frequent first) or "shap" (largest mean
-  \|SHAP\| first)
+  "alphabet", "freq" (the most frequent first) or "shap" (the largest
+  mean absolute SHAP value first)
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Returns
+
+character vector of levels
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_ordered_cats(col="Sex",sort="freq")
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$random_index()`
+### `BaseExplainer$get_random_index()`
 
-A random row name.
+Picks a random row name.
 
 #### Usage
 
-    BaseExplainer$random_index(...)
+    BaseExplainer$get_random_index(...)
 
 #### Arguments
 
@@ -482,12 +659,21 @@ A random row name.
 
   filters of the subclasses
 
+#### Returns
+
+row name
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_random_index()
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_idx_sample()`
 
-Row numbers of up to `sample_size` evenly spaced rows (the same rows on
-every call).
+Gets the numbers of up to `sample_size` evenly spaced rows, the same
+rows on every call.
 
 #### Usage
 
@@ -499,18 +685,25 @@ every call).
 
   number of rows; `NULL` for all rows
 
+#### Returns
+
+row numbers
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_idx_sample(sample_size=5)
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$permutation_importances()`
+### `BaseExplainer$compute_permutation_importances()`
 
-Permutation importance: the drop in score (ROC AUC for classifiers,
-R-squared for regression) when a feature is shuffled, averaged over
-`n_repeats` shuffles. A one-hot group is shuffled as one feature. Cached
-per class, `n_repeats` and `seed`.
+Computes permutation importances: the drop in score when a feature is
+shuffled.
 
 #### Usage
 
-    BaseExplainer$permutation_importances(
+    BaseExplainer$compute_permutation_importances(
       n_repeats = 5,
       seed = 1,
       pos_label = NULL
@@ -524,18 +717,33 @@ per class, `n_repeats` and `seed`.
 
 - `seed`:
 
-  seed for the shuffles; the caller's random stream is restored
+  seed of the shuffles; the random stream of the caller is put back
   afterwards
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Details
+
+The score is the ROC AUC for classifiers and R-squared for regression,
+averaged over `n_repeats` shuffles. A one-hot group is shuffled as one
+feature. The results are cached per class, `n_repeats` and `seed`.
+
+#### Returns
+
+data frame with `Feature` and `Importance`, the most important first
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$compute_permutation_importances(n_repeats=3,seed=1)
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_permutation_importances_df()`
 
-Permutation importances, optionally only the top ones.
+Gets the permutation importances, optionally only the top ones.
 
 #### Usage
 
@@ -549,21 +757,31 @@ Permutation importances, optionally only the top ones.
 
 - `topx`:
 
-  keep the `topx` most important features
+  keep the `topx` most important features; `NULL` for all
 
 - `cutoff`:
 
-  keep features with an importance of at least `cutoff`
+  keep the features with an importance of at least `cutoff`; `NULL` for
+  all
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Returns
+
+data frame with `Feature` and `Importance`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_permutation_importances_df(topx=3)
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_importances_df()`
 
-SHAP or permutation importances.
+Gets the SHAP or the permutation importances.
 
 #### Usage
 
@@ -578,25 +796,36 @@ SHAP or permutation importances.
 
 - `kind`:
 
-  "shap" (mean \|SHAP\|) or "permutation"
+  "shap" (mean absolute SHAP value) or "permutation"
 
 - `topx`:
 
-  keep the `topx` most important features
+  keep the `topx` most important features; `NULL` for all
 
 - `cutoff`:
 
-  keep features with an importance of at least `cutoff`
+  keep the features with an importance of at least `cutoff`; `NULL` for
+  all
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Returns
+
+data frame with `Feature` and `MeanAbsShap` or `Importance`, the most
+important first
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_importances_df(kind="shap",topx=3)
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_shap_values_df()`
 
-SHAP values of the encoded columns as a data.frame.
+Gets the SHAP values of the encoded columns.
 
 #### Usage
 
@@ -608,11 +837,20 @@ SHAP values of the encoded columns as a data.frame.
 
   class (classifiers)
 
+#### Returns
+
+data frame with a row per row and a column per column of `X`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    head(explainer$get_shap_values_df())
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_shap_base_value()`
 
-SHAP base value: the average prediction on the SHAP scale.
+Gets the SHAP base value: the average prediction on the SHAP scale.
 
 #### Usage
 
@@ -624,15 +862,24 @@ SHAP base value: the average prediction on the SHAP scale.
 
   class (classifiers)
 
+#### Returns
+
+number
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_shap_base_value(pos_label="Survived")
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$shap_values_df_cats()`
+### `BaseExplainer$get_shap_values_df_cats()`
 
-SHAP values with each one-hot group added up into one column.
+Gets the SHAP values with each one-hot group added up into one column.
 
 #### Usage
 
-    BaseExplainer$shap_values_df_cats(pos_label = NULL)
+    BaseExplainer$get_shap_values_df_cats(pos_label = NULL)
 
 #### Arguments
 
@@ -640,27 +887,45 @@ SHAP values with each one-hot group added up into one column.
 
   class (classifiers)
 
+#### Returns
+
+data frame with a column per feature of `X_cats`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    head(explainer$get_shap_values_df_cats())
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$mean_abs_shap_df()`
+### `BaseExplainer$compute_mean_abs_shap_df()`
 
-Mean absolute SHAP value of every (merged) feature.
+Computes the mean absolute SHAP value of each feature.
 
 #### Usage
 
-    BaseExplainer$mean_abs_shap_df(pos_label = NULL)
+    BaseExplainer$compute_mean_abs_shap_df(pos_label = NULL)
 
 #### Arguments
 
 - `pos_label`:
 
   class (classifiers)
+
+#### Returns
+
+data frame with `Feature` and `MeanAbsShap`, in the order of `X_cats`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$compute_mean_abs_shap_df()
 
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_mean_abs_shap_df()`
 
-Mean absolute SHAP values, largest first.
+Gets the mean absolute SHAP values, the largest first.
 
 #### Usage
 
@@ -674,25 +939,35 @@ Mean absolute SHAP values, largest first.
 
 - `topx`:
 
-  keep the `topx` most important features
+  keep the `topx` most important features; `NULL` for all
 
 - `cutoff`:
 
-  keep features with a mean \|SHAP\| of at least `cutoff`
+  keep the features with a mean absolute SHAP value of at least
+  `cutoff`; `NULL` for all
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Returns
+
+data frame with `Feature` and `MeanAbsShap`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_mean_abs_shap_df(topx=3)
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$columns_ranked_by_shap()`
+### `BaseExplainer$get_columns_ranked_by_shap()`
 
-Feature names, most important (mean \|SHAP\|) first.
+Gets the feature names, the most important first.
 
 #### Usage
 
-    BaseExplainer$columns_ranked_by_shap(pos_label = NULL)
+    BaseExplainer$get_columns_ranked_by_shap(pos_label = NULL)
 
 #### Arguments
 
@@ -700,13 +975,20 @@ Feature names, most important (mean \|SHAP\|) first.
 
   class (classifiers)
 
+#### Returns
+
+character vector of feature names
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_columns_ranked_by_shap()
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_shap_row()`
 
-SHAP values of one stored row (`index`) or of a what-if row (`X_row`):
-`list(S = 1-row matrix, baseline =, X = merged row)`. A what-if row is
-explained against the explainer's background data.
+Gets the SHAP values of one stored row, or of a what-if row.
 
 #### Usage
 
@@ -720,24 +1002,37 @@ explained against the explainer's background data.
 
 - `X_row`:
 
-  a 1-row data.frame of encoded columns
+  data frame with one row of encoded features (what-if)
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Details
+
+A what-if row is explained against the background data of the explainer.
+
+#### Returns
+
+list with `S` (a matrix with one row of SHAP values), `baseline` and `X`
+(the row with the one-hot groups merged)
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    row<-explainer$get_shap_row(index=explainer$get_index(idx=3))
+    row$S
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$top_shap_interactions()`
+### `BaseExplainer$get_top_shap_interactions()`
 
-Features ranked by how much of the spread in `col`'s SHAP values goes
-with their values (\|correlation\|, or eta squared for categories): a
-cheap stand-in for SHAP interaction values, used to pick the colour of
-the dependence plot.
+Ranks the other features by how much of the spread in the SHAP values of
+`col` goes with their values.
 
 #### Usage
 
-    BaseExplainer$top_shap_interactions(col, topx = NULL, pos_label = NULL)
+    BaseExplainer$get_top_shap_interactions(col, topx = NULL, pos_label = NULL)
 
 #### Arguments
 
@@ -747,20 +1042,32 @@ the dependence plot.
 
 - `topx`:
 
-  keep the first `topx` features
+  keep the first `topx` features; `NULL` for all
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Details
+
+The score is the absolute correlation, or eta squared for a categorical
+feature: a cheap stand-in for SHAP interaction values, used to pick the
+color of the dependence plot.
+
+#### Returns
+
+character vector of feature names
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_top_shap_interactions(col="Age",topx=2)
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_contrib_df()`
 
-Contributions (SHAP values) of every feature to one prediction.
-Attributes: `base_value`, `rest` (sum of the contributions left out by
-`topx`/`cutoff`), `n_rest`, `prediction` (on the SHAP scale) and
-`model_output`.
+Gets the contribution (SHAP value) of each feature to one prediction.
 
 #### Usage
 
@@ -781,31 +1088,47 @@ Attributes: `base_value`, `rest` (sum of the contributions left out by
 
 - `X_row`:
 
-  a 1-row data.frame of encoded columns (what-if)
+  data frame with one row of encoded features (what-if)
 
 - `topx`:
 
-  keep the `topx` largest contributions (after sorting)
+  keep the `topx` largest contributions, after sorting; `NULL` for all
 
 - `cutoff`:
 
-  keep contributions of at least `cutoff` in absolute value
+  keep the contributions of at least `cutoff` in absolute value; `NULL`
+  for all
 
 - `sort`:
 
-  "abs", "high-to-low", "low-to-high" or "importance" (overall mean
-  \|SHAP\|)
+  "abs", "high-to-low", "low-to-high" or "importance" (the overall mean
+  absolute SHAP value)
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Details
+
+The attributes hold `base_value`, `rest` (the sum of the contributions
+left out by `topx` and `cutoff`), `n_rest`, `prediction` (on the SHAP
+scale) and `model_output`.
+
+#### Returns
+
+data frame with `Feature`, `Value` and `Contribution`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_contrib_df(index=explainer$get_index(idx=3),topx=3)
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_contrib_summary_df()`
 
-The contributions as a readable table: the average prediction, one row
-per feature, the features left out, the prediction.
+Gets the contributions as a readable table: the average prediction, a
+row per feature, the features left out, and the prediction.
 
 #### Usage
 
@@ -825,11 +1148,11 @@ per feature, the features left out, the prediction.
 
 - `X_row`:
 
-  a 1-row data.frame of encoded columns (what-if)
+  data frame with one row of encoded features (what-if)
 
 - `topx`:
 
-  keep the `topx` largest contributions
+  keep the `topx` largest contributions; `NULL` for all
 
 - `round`:
 
@@ -839,16 +1162,25 @@ per feature, the features left out, the prediction.
 
   class (classifiers)
 
+#### Returns
+
+data frame with `Reason` and `Effect`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_contrib_summary_df(index=explainer$get_index(idx=3))
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$pdp_df()`
+### `BaseExplainer$compute_pdp_df()`
 
-Partial dependence (average of the ICE lines) of `col`, optionally with
-the line of one row.
+Computes the partial dependence of the prediction on `col`: the average
+of the ICE lines, optionally with the line of one row.
 
 #### Usage
 
-    BaseExplainer$pdp_df(
+    BaseExplainer$compute_pdp_df(
       col,
       index = NULL,
       X_row = NULL,
@@ -870,15 +1202,15 @@ the line of one row.
 
 - `X_row`:
 
-  a 1-row data.frame to draw on top (what-if)
+  data frame with one row of encoded features to draw on top (what-if)
 
 - `sample`:
 
-  number of evenly spaced rows used for the ICE lines
+  number of evenly spaced rows for the ICE lines
 
 - `n_grid_points`:
 
-  number of grid values (levels for a categorical feature)
+  number of grid values (levels of a categorical feature)
 
 - `sort`:
 
@@ -888,28 +1220,50 @@ the line of one row.
 
   class (classifiers)
 
+#### Returns
+
+list with `grid`, `ice` (a matrix of rows by grid values), `pdp`,
+`highlight` and `is_cat`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=5)
+    pdp$pdp
+
 ------------------------------------------------------------------------
 
-### `BaseExplainer$interactions_available()`
+### `BaseExplainer$check_interactions_available()`
 
-Can SHAP interaction values be computed for this model? (xgboost, and
-ranger/randomForest binary or regression models)
+Checks whether SHAP interaction values can be computed for the model.
 
 #### Usage
 
-    BaseExplainer$interactions_available()
+    BaseExplainer$check_interactions_available()
+
+#### Details
+
+They can for xgboost models, and for binary or regression ranger and
+randomForest models.
+
+#### Returns
+
+`TRUE` or `FALSE`
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$check_interactions_available()
 
 ------------------------------------------------------------------------
 
-### `BaseExplainer$shap_interactions_cats()`
+### `BaseExplainer$compute_shap_interactions_cats()`
 
-SHAP interaction values with the one-hot groups merged: an array rows x
-features x features, for at most `interaction_rows` evenly spaced rows
-of `X`. Computed on first use (can be slow).
+Computes the SHAP interaction values with the one-hot groups merged.
 
 #### Usage
 
-    BaseExplainer$shap_interactions_cats(pos_label = NULL)
+    BaseExplainer$compute_shap_interactions_cats(pos_label = NULL)
 
 #### Arguments
 
@@ -917,12 +1271,29 @@ of `X`. Computed on first use (can be slow).
 
   class (classifiers)
 
+#### Details
+
+They are computed on first use, which can be slow, for at most
+`interaction_rows` evenly spaced rows of `X`.
+
+#### Returns
+
+array of rows by features by features
+
+#### Examples
+
+    if(requireNamespace("xgboost",quietly=TRUE)) {
+      explainer<-build_demo_explainer(type="classifier",model="xgboost")
+      A<-explainer$compute_shap_interactions_cats()
+      dim(A)
+    }
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$get_interactions_df()`
 
-Mean absolute SHAP interaction value of `col` with every feature (itself
-included: its main effect), largest first.
+Gets the mean absolute SHAP interaction value of `col` with each
+feature, the largest first.
 
 #### Usage
 
@@ -936,17 +1307,32 @@ included: its main effect), largest first.
 
 - `topx`:
 
-  keep the first `topx` features
+  keep the first `topx` features; `NULL` for all
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Details
+
+The value of `col` with itself is its main effect.
+
+#### Returns
+
+data frame with `Feature` and `MeanAbsInteraction`
+
+#### Examples
+
+    if(requireNamespace("xgboost",quietly=TRUE)) {
+      explainer<-build_demo_explainer(type="classifier",model="xgboost")
+      explainer$get_interactions_df(col="Sex")
+    }
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$plot_importances()`
 
-Bar chart of feature importances.
+Plots the feature importances as bars.
 
 #### Usage
 
@@ -973,14 +1359,24 @@ Bar chart of feature importances.
 
 - `source`:
 
-  plotly source id (for click events in Shiny)
+  plotly source id, for click events in Shiny
+
+#### Returns
+
+plotly figure
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    fig<-explainer$plot_importances(kind="permutation",topx=5)
+    if(interactive()) fig
 
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$plot_shap_summary()`
 
-SHAP summary: mean \|SHAP\| bars, or every row as a dot
-(`detailed = TRUE`).
+Plots the SHAP summary: the mean absolute SHAP values as bars, or every
+row as a dot.
 
 #### Usage
 
@@ -1001,7 +1397,7 @@ SHAP summary: mean \|SHAP\| bars, or every row as a dot
 
 - `detailed`:
 
-  dots per row instead of bars
+  a dot per row instead of bars
 
 - `pos_label`:
 
@@ -1009,21 +1405,31 @@ SHAP summary: mean \|SHAP\| bars, or every row as a dot
 
 - `max_points`:
 
-  at most this many rows (evenly spaced) as dots
+  at most this many evenly spaced rows as dots
 
 - `highlight_index`:
 
-  row name to mark (always among the dots)
+  row name to mark; it is always among the dots
 
 - `source`:
 
-  plotly source id (for click events in Shiny)
+  plotly source id, for click events in Shiny
+
+#### Returns
+
+plotly figure
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    fig<-explainer$plot_shap_summary(topx=5,detailed=TRUE)
+    if(interactive()) fig
 
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$plot_dependence()`
 
-SHAP dependence plot of one feature.
+Plots the SHAP values of one feature against its values.
 
 #### Usage
 
@@ -1043,11 +1449,11 @@ SHAP dependence plot of one feature.
 
 - `color_col`:
 
-  feature that colours the dots (`NULL`: none)
+  feature that colors the dots; `NULL` for none
 
 - `highlight_index`:
 
-  row name to mark (always among the dots)
+  row name to mark; it is always among the dots
 
 - `pos_label`:
 
@@ -1055,13 +1461,23 @@ SHAP dependence plot of one feature.
 
 - `max_points`:
 
-  at most this many rows (evenly spaced) as dots
+  at most this many evenly spaced rows as dots
+
+#### Returns
+
+plotly figure
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    fig<-explainer$plot_dependence(col="Age",color_col="Sex")
+    if(interactive()) fig
 
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$plot_contributions()`
 
-Waterfall chart of the contributions to one prediction.
+Plots the contributions to one prediction as a waterfall.
 
 #### Usage
 
@@ -1081,25 +1497,35 @@ Waterfall chart of the contributions to one prediction.
 
 - `X_row`:
 
-  a 1-row data.frame of encoded columns (what-if)
+  data frame with one row of encoded features (what-if)
 
 - `topx`:
 
-  number of features shown; the rest is one "other features" bar
+  number of features shown; the rest form one bar
 
 - `sort`:
 
-  see `get_contrib_df()`
+  order of the features, see `get_contrib_df()`
 
 - `pos_label`:
 
   class (classifiers)
 
+#### Returns
+
+plotly figure
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    fig<-explainer$plot_contributions(index=explainer$get_index(idx=3),topx=4)
+    if(interactive()) fig
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$plot_pdp()`
 
-Partial dependence plot.
+Plots the partial dependence of the prediction on one feature.
 
 #### Usage
 
@@ -1124,7 +1550,7 @@ Partial dependence plot.
 
 - `X_row`:
 
-  a 1-row data.frame to draw on top (what-if)
+  data frame with one row of encoded features to draw on top (what-if)
 
 - `sample`:
 
@@ -1138,11 +1564,22 @@ Partial dependence plot.
 
   class (classifiers)
 
+#### Returns
+
+plotly figure
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    fig<-explainer$plot_pdp(col="Age",index=explainer$get_index(idx=3))
+    if(interactive()) fig
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$plot_interactions()`
 
-Bar chart of the mean \|SHAP interaction\| of `col` with every feature.
+Plots the mean absolute SHAP interaction of `col` with each feature as
+bars.
 
 #### Usage
 
@@ -1162,12 +1599,23 @@ Bar chart of the mean \|SHAP interaction\| of `col` with every feature.
 
   class (classifiers)
 
+#### Returns
+
+plotly figure
+
+#### Examples
+
+    if(requireNamespace("xgboost",quietly=TRUE)) {
+      explainer<-build_demo_explainer(type="classifier",model="xgboost")
+      fig<-explainer$plot_interactions(col="Sex")
+    }
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$plot_interaction_dependence()`
 
-SHAP interaction dependence: the interaction value of `col` and
-`interact_col` against the value of `col`, coloured by `interact_col`.
+Plots the SHAP interaction value of `col` and `interact_col` against the
+value of `col`, colored by `interact_col`.
 
 #### Usage
 
@@ -1196,13 +1644,24 @@ SHAP interaction dependence: the interaction value of `col` and
 
   class (classifiers)
 
+#### Returns
+
+plotly figure
+
+#### Examples
+
+    if(requireNamespace("xgboost",quietly=TRUE)) {
+      explainer<-build_demo_explainer(type="classifier",model="xgboost")
+      fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
+    }
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$dump()`
 
-Save the explainer with
-[`saveRDS()`](https://rdrr.io/r/base/readRDS.html); read it back with
-[`readRDS()`](https://rdrr.io/r/base/readRDS.html).
+Saves the explainer to a file with
+[`saveRDS()`](https://rdrr.io/r/base/readRDS.html);
+[`readRDS()`](https://rdrr.io/r/base/readRDS.html) reads it back.
 
 #### Usage
 
@@ -1214,11 +1673,22 @@ Save the explainer with
 
   file name
 
+#### Returns
+
+`NULL`, invisibly
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    file<-tempfile(fileext=".rds")
+    explainer$dump(path=file)
+    copy<-readRDS(file)
+
 ------------------------------------------------------------------------
 
 ### `BaseExplainer$print()`
 
-Print a one-line summary.
+Prints a one-line summary of the explainer.
 
 #### Usage
 
@@ -1228,7 +1698,16 @@ Print a one-line summary.
 
 - `...`:
 
-  ignored
+  not used
+
+#### Returns
+
+the explainer, invisibly
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$print()
 
 ------------------------------------------------------------------------
 
@@ -1245,3 +1724,456 @@ The objects of this class are cloneable with this method.
 - `deep`:
 
   Whether to make a deep clone.
+
+## Examples
+
+``` r
+explainer<-build_demo_explainer(type="classifier")
+explainer
+#> <ClassifierExplainer> n = 80, features = 5, SHAP: kernel (probability)
+inherits(explainer,"BaseExplainer")
+#> [1] TRUE
+
+## ------------------------------------------------
+## Method `BaseExplainer$new()`
+## ------------------------------------------------
+
+d<-get_titanic_fare()
+cols<-c("Age","PassengerClass")
+model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
+explainer<-RegressionExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
+                                   target="Fare",units="$")
+
+## ------------------------------------------------
+## Method `BaseExplainer$calculate_properties()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$calculate_properties()
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_idx()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_idx(index="Palsson, Master. Gosta Leonard")
+#> [1] 3
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_index()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_index(idx=3)
+#> [1] "Palsson, Master. Gosta Leonard"
+
+## ------------------------------------------------
+## Method `BaseExplainer$check_index()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$check_index(index="Palsson, Master. Gosta Leonard")
+#> [1] TRUE
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_index_list()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_index_list())
+#> [1] "Cumings, Mrs. John Bradley (Florence Briggs Thayer)"
+#> [2] "Futrelle, Mrs. Jacques Heath (Lily May Peel)"       
+#> [3] "Palsson, Master. Gosta Leonard"                     
+#> [4] "Johnson, Mrs. Oscar W (Elisabeth Vilhelmina Berg)"  
+#> [5] "Nasser, Mrs. Nicholas (Adele Achem)"                
+#> [6] "Saundercock, Mr. William Henry"                     
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_X_row()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_X_row(index=explainer$get_index(idx=3))
+#>                                Age PassengerClass
+#> Palsson, Master. Gosta Leonard   2              3
+#>                                No_of_siblings_plus_spouses_on_board Sex_female
+#> Palsson, Master. Gosta Leonard                                    3          0
+#>                                Sex_male   Fare
+#> Palsson, Master. Gosta Leonard        1 21.075
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_X_cats_row()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_X_cats_row(index=explainer$get_index(idx=3))
+#>                                Age PassengerClass
+#> Palsson, Master. Gosta Leonard   2              3
+#>                                No_of_siblings_plus_spouses_on_board   Fare  Sex
+#> Palsson, Master. Gosta Leonard                                    3 21.075 male
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_y()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_y(index=explainer$get_index(idx=3))
+#> [1] 0
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_col()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+table(explainer$get_col(col="Sex"))
+#> 
+#> female   male 
+#>     28     51 
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_description()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_description(col="Age")
+#> [1] "Age of the passenger"
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_description_list()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_description_list(cols=c("Age","Sex"))
+#>                    Age                    Sex 
+#> "Age of the passenger"  "Gender of passenger" 
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_descriptions_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_descriptions_df(sort="shap")
+#>                                Feature
+#> 1                                  Sex
+#> 2                       PassengerClass
+#> 3 No_of_siblings_plus_spouses_on_board
+#> 4                                 Fare
+#> 5                                  Age
+#>                                                             Description
+#> 1                                                   Gender of passenger
+#> 2                        The class of the ticket: 1st, 2nd or 3rd class
+#> 3 The sum of the number of siblings plus the number of spouses on board
+#> 4                      The amount of money people paid for their ticket
+#> 5                                                  Age of the passenger
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_ordered_cats()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_ordered_cats(col="Sex",sort="freq")
+#> [1] "male"   "female"
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_random_index()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_random_index()
+#> [1] "Brown, Mrs. James Joseph (Margaret Tobin)"
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_idx_sample()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_idx_sample(sample_size=5)
+#> [1]  1 21 40 60 80
+
+## ------------------------------------------------
+## Method `BaseExplainer$compute_permutation_importances()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$compute_permutation_importances(n_repeats=3,seed=1)
+#>                                Feature    Importance
+#> 1                                  Sex  0.4457502374
+#> 2                       PassengerClass  0.0303893637
+#> 3                                 Fare  0.0011870845
+#> 4                                  Age  0.0002374169
+#> 5 No_of_siblings_plus_spouses_on_board -0.0102089269
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_permutation_importances_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_permutation_importances_df(topx=3)
+#>          Feature   Importance
+#> 1            Sex 0.3712250712
+#> 2 PassengerClass 0.0430199430
+#> 3            Age 0.0002849003
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_importances_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_importances_df(kind="shap",topx=3)
+#>                                Feature MeanAbsShap
+#> 1                                  Sex  0.22733947
+#> 2                       PassengerClass  0.09420754
+#> 3 No_of_siblings_plus_spouses_on_board  0.03339090
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_shap_values_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_shap_values_df())
+#>            Age PassengerClass No_of_siblings_plus_spouses_on_board Sex_female
+#> 1 0.0016929619     0.16292032                          -0.04421036 -0.1655501
+#> 2 0.0013873553     0.16397426                          -0.03044848  0.3498615
+#> 3 0.0009531391    -0.06443257                          -0.10679229 -0.1465467
+#> 4 0.0016727566    -0.07636564                           0.02388964  0.3519793
+#> 5 0.0015034538     0.05030411                          -0.03579932  0.3619387
+#> 6 0.0012392351    -0.07844196                           0.01327627 -0.1681143
+#>        Sex_male         Fare
+#> 1 -2.463172e-18  0.030343789
+#> 2 -6.635317e-17  0.016548010
+#> 3  1.275022e-16 -0.003369507
+#> 4 -6.700369e-17 -0.009414951
+#> 5  4.119968e-17  0.003448349
+#> 6  1.279359e-17 -0.010386064
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_shap_base_value()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_shap_base_value(pos_label="Survived")
+#> [1] 0.3704378
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_shap_values_df_cats()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_shap_values_df_cats())
+#>            Age PassengerClass No_of_siblings_plus_spouses_on_board         Fare
+#> 1 0.0016929619     0.16292032                          -0.04421036  0.030343789
+#> 2 0.0013873553     0.16397426                          -0.03044848  0.016548010
+#> 3 0.0009531391    -0.06443257                          -0.10679229 -0.003369507
+#> 4 0.0016727566    -0.07636564                           0.02388964 -0.009414951
+#> 5 0.0015034538     0.05030411                          -0.03579932  0.003448349
+#> 6 0.0012392351    -0.07844196                           0.01327627 -0.010386064
+#>          Sex
+#> 1 -0.1655501
+#> 2  0.3498615
+#> 3 -0.1465467
+#> 4  0.3519793
+#> 5  0.3619387
+#> 6 -0.1681143
+
+## ------------------------------------------------
+## Method `BaseExplainer$compute_mean_abs_shap_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$compute_mean_abs_shap_df()
+#>                                Feature MeanAbsShap
+#> 1                                  Age 0.001828339
+#> 2                       PassengerClass 0.094207539
+#> 3 No_of_siblings_plus_spouses_on_board 0.033390899
+#> 4                                 Fare 0.014069986
+#> 5                                  Sex 0.227339468
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_mean_abs_shap_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_mean_abs_shap_df(topx=3)
+#>                                Feature MeanAbsShap
+#> 1                                  Sex  0.22733947
+#> 2                       PassengerClass  0.09420754
+#> 3 No_of_siblings_plus_spouses_on_board  0.03339090
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_columns_ranked_by_shap()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_columns_ranked_by_shap()
+#> [1] "Sex"                                 
+#> [2] "PassengerClass"                      
+#> [3] "No_of_siblings_plus_spouses_on_board"
+#> [4] "Fare"                                
+#> [5] "Age"                                 
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_shap_row()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+row<-explainer$get_shap_row(index=explainer$get_index(idx=3))
+row$S
+#>               Age PassengerClass No_of_siblings_plus_spouses_on_board
+#> [1,] 0.0009531391    -0.06443257                           -0.1067923
+#>      Sex_female     Sex_male         Fare
+#> [1,] -0.1465467 1.275022e-16 -0.003369507
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_top_shap_interactions()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_top_shap_interactions(col="Age",topx=2)
+#> [1] "No_of_siblings_plus_spouses_on_board"
+#> [2] "Fare"                                
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_contrib_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_contrib_df(index=explainer$get_index(idx=3),topx=3)
+#>                                Feature Value Contribution
+#> 1                                  Sex  male  -0.14654665
+#> 2 No_of_siblings_plus_spouses_on_board     3  -0.10679229
+#> 3                       PassengerClass     3  -0.06443257
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_contrib_summary_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_contrib_summary_df(index=explainer$get_index(idx=3))
+#>                                     Reason Effect
+#> 1                    Average of population  0.370
+#> 2                               Sex = male -0.147
+#> 3 No_of_siblings_plus_spouses_on_board = 3 -0.107
+#> 4                       PassengerClass = 3 -0.064
+#> 5                            Fare = 21.075 -0.003
+#> 6                                  Age = 2 +0.001
+#> 7                         Final prediction  0.050
+
+## ------------------------------------------------
+## Method `BaseExplainer$compute_pdp_df()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=5)
+pdp$pdp
+#>         2        19        27        38        63 
+#> 0.3799701 0.3800446 0.3800796 0.3801278 0.3802374 
+
+## ------------------------------------------------
+## Method `BaseExplainer$check_interactions_available()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$check_interactions_available()
+#> [1] FALSE
+
+## ------------------------------------------------
+## Method `BaseExplainer$compute_shap_interactions_cats()`
+## ------------------------------------------------
+
+if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  A<-explainer$compute_shap_interactions_cats()
+  dim(A)
+}
+#> [1] 80  5  5
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_interactions_df()`
+## ------------------------------------------------
+
+if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  explainer$get_interactions_df(col="Sex")
+}
+#>                                Feature MeanAbsInteraction
+#> 1                                  Sex         1.13805764
+#> 2                       PassengerClass         0.27176928
+#> 3                                 Fare         0.18953713
+#> 4                                  Age         0.07323053
+#> 5 No_of_siblings_plus_spouses_on_board         0.02040519
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_importances()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_importances(kind="permutation",topx=5)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_shap_summary()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_shap_summary(topx=5,detailed=TRUE)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_dependence()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_dependence(col="Age",color_col="Sex")
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_contributions()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_contributions(index=explainer$get_index(idx=3),topx=4)
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_pdp()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+fig<-explainer$plot_pdp(col="Age",index=explainer$get_index(idx=3))
+if(interactive()) fig
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_interactions()`
+## ------------------------------------------------
+
+if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  fig<-explainer$plot_interactions(col="Sex")
+}
+
+## ------------------------------------------------
+## Method `BaseExplainer$plot_interaction_dependence()`
+## ------------------------------------------------
+
+if(requireNamespace("xgboost",quietly=TRUE)) {
+  explainer<-build_demo_explainer(type="classifier",model="xgboost")
+  fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
+}
+
+## ------------------------------------------------
+## Method `BaseExplainer$dump()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+file<-tempfile(fileext=".rds")
+explainer$dump(path=file)
+copy<-readRDS(file)
+
+## ------------------------------------------------
+## Method `BaseExplainer$print()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$print()
+#> <ClassifierExplainer> n = 80, features = 5, SHAP: kernel (probability)
+```

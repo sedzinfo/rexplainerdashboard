@@ -11,8 +11,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Interactive Model Explanation Dashboards">
-<meta name="description" content="An R/Shiny port of the Python explainerdashboard library. Wraps a fitted classifier or regression model plus its training data and auto-builds an interactive Shiny dashboard of feature importances, SHAP contributions and dependence, performance metrics, individual predictions, what-if analysis, and decision-tree visualisations.">
-<meta property="og:description" content="An R/Shiny port of the Python explainerdashboard library. Wraps a fitted classifier or regression model plus its training data and auto-builds an interactive Shiny dashboard of feature importances, SHAP contributions and dependence, performance metrics, individual predictions, what-if analysis, and decision-tree visualisations.">
+<meta name="description" content="An R/Shiny port of the Python explainerdashboard library. Wraps a fitted classifier or regression model plus its training data and auto-builds an interactive Shiny dashboard of feature importances, SHAP contributions and dependence, performance metrics, individual predictions, what-if analysis, and decision-tree visualizations.">
+<meta property="og:description" content="An R/Shiny port of the Python explainerdashboard library. Wraps a fitted classifier or regression model plus its training data and auto-builds an interactive Shiny dashboard of feature importances, SHAP contributions and dependence, performance metrics, individual predictions, what-if analysis, and decision-tree visualizations.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -47,91 +47,125 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="rexplainerdashboard-rshiny-port">rexplainerdashboard (R/Shiny port)<a class="anchor" aria-label="anchor" href="#rexplainerdashboard-rshiny-port"></a>
+<div class="page-header"><h1 id="rexplainerdashboard">rexplainerdashboard<a class="anchor" aria-label="anchor" href="#rexplainerdashboard"></a>
 </h1></div>
-<p>An R/Shiny port of the Python <a href="https://github.com/oegedijk/explainerdashboard" class="external-link"><code>explainerdashboard</code></a> library: wrap a fitted classifier or regression model plus its data, and get an interactive Shiny dashboard of feature importances, SHAP contributions, dependence and interactions, performance metrics, individual predictions, what-if analysis, and decision-tree views - built on <code>shiny</code>, <code>plotly</code>, <code>shapviz</code>, <code>treeshap</code>, <code>kernelshap</code> and <code>visNetwork</code>.</p>
-<p>The Python library is by Oege Dijk (MIT license); this port follows its design and bundles its titanic demo data and feature descriptions (see <code>inst/COPYRIGHTS</code>).</p>
-<p>This is a redesign, not a line-by-line translation. Python idioms with no R equivalent (runtime model-class morphing, <code>dtreeviz</code> SVG rendering, Dash’s per-element broadcast “Connectors”) were rebuilt using native R/Shiny patterns - see “Design differences from the Python original” below.</p>
 <div class="section level2">
-<h2 id="install">Install<a class="anchor" aria-label="anchor" href="#install"></a>
+<h2 id="what-it-does">What it does<a class="anchor" aria-label="anchor" href="#what-it-does"></a>
 </h2>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># from this directory:</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install.html" class="external-link">install</a></span><span class="op">(</span><span class="st">"."</span><span class="op">)</span></span>
-<span><span class="co"># or, to hack on it:</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/load_all.html" class="external-link">load_all</a></span><span class="op">(</span><span class="st">"."</span><span class="op">)</span></span></code></pre></div>
-<p>Dependencies: <code>install.packages(c("shiny", "R6", "plotly", "shapviz", "treeshap", "kernelshap", "visNetwork"))</code>, plus whichever model package you use: <code>xgboost</code> (version 3 or later), <code>lightgbm</code>, <code>ranger</code> or <code>randomForest</code>.</p>
+<p>Turns a fitted model into an interactive Shiny dashboard that explains it: which features matter, how each feature moves the predictions, how good the model is, why one prediction came out as it did, and what happens when you change a value. It is an R port of the Python <a href="https://github.com/oegedijk/explainerdashboard" class="external-link">explainerdashboard</a> library, built on shiny, plotly, shapviz, treeshap and kernelshap.</p>
 </div>
 <div class="section level2">
-<h2 id="quickstart">Quickstart<a class="anchor" aria-label="anchor" href="#quickstart"></a>
+<h2 id="features">Features<a class="anchor" aria-label="anchor" href="#features"></a>
 </h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<p>Each tab of the dashboard is a Shiny module:</p>
+<ul>
+<li>📊 <strong>Importances</strong>: the mean absolute SHAP value and the permutation importance of each feature</li>
+<li>🎯 <strong>Performance</strong>: metrics at a cutoff, confusion matrix, ROC, precision-recall, calibration and lift curves for classifiers; predicted against observed values and residuals for regression</li>
+<li>🔎 <strong>Predictions</strong>: one observation: its prediction, the contribution of each feature and the partial dependence</li>
+<li>🎛️ <strong>What if</strong>: change the feature values and see the prediction and the contributions follow</li>
+<li>📈 <strong>Dependence</strong>: the SHAP values of every feature; click one to see its dependence plot</li>
+<li>🔗 <strong>Interactions</strong>: SHAP interaction values (xgboost, ranger and randomForest models)</li>
+<li>🌳 <strong>Trees</strong>: the prediction of each tree, the decision path and the tree diagram (tree models)</li>
+</ul>
+<p><code>run_app(simple=TRUE)</code> puts the main views on one page, <code><a href="reference/save_dashboard_html.html">save_dashboard_html()</a></code> writes them to one HTML file, and every view is also an <code>explainer$plot_*()</code> method for the console, RStudio or Quarto.</p>
+</div>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<div class="section level3">
+<h3 id="id_1-install-r">1. Install R<a class="anchor" aria-label="anchor" href="#id_1-install-r"></a>
+</h3>
+<p>Download R from <a href="https://cran.r-project.org/" class="external-link">CRAN</a>, for Windows, macOS or Linux, and run the installer.</p>
+</div>
+<div class="section level3">
+<h3 id="id_2-install-rstudio-or-positron">2. Install RStudio or Positron<a class="anchor" aria-label="anchor" href="#id_2-install-rstudio-or-positron"></a>
+</h3>
+<p>An editor makes R easier to use. It is optional, and both are free, from Posit:</p>
+<ul>
+<li><a href="https://posit.co/download/rstudio-desktop/" class="external-link">RStudio Desktop</a></li>
+<li>
+<a href="https://positron.posit.co/download.html" class="external-link">Positron</a>, which also runs Python</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="id_3-install-rexplainerdashboard">3. Install rexplainerdashboard<a class="anchor" aria-label="anchor" href="#id_3-install-rexplainerdashboard"></a>
+</h3>
+<p>Run one of these in RStudio, Positron or the R console. Each one also installs the packages rexplainerdashboard needs. The package of your model is installed separately: xgboost (version 3 or later), lightgbm, ranger or randomForest.</p>
+<div class="section level4">
+<h4 id="from-github">From GitHub<a class="anchor" aria-label="anchor" href="#from-github"></a>
+</h4>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span>   <span class="co"># once</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"sedzinfo/rexplainerdashboard"</span><span class="op">)</span></span></code></pre></div>
+<p>While the repository is private, this needs a GitHub token with access to it: run <code><a href="https://usethis.r-lib.org/reference/github-token.html" class="external-link">usethis::create_github_token()</a></code> and then <code><a href="https://gitcreds.r-lib.org/reference/gitcreds_get.html" class="external-link">gitcreds::gitcreds_set()</a></code> once.</p>
+</div>
+<div class="section level4">
+<h4 id="from-a-clone-of-the-repository">From a clone of the repository<a class="anchor" aria-label="anchor" href="#from-a-clone-of-the-repository"></a>
+</h4>
+<p><strong>1. Install <a href="https://git-scm.com/downloads" class="external-link">Git</a></strong>, once per computer.</p>
+<p><strong>2. Clone the repository:</strong></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/sedzinfo/rexplainerdashboard.git</span></code></pre></div>
+<p><strong>3. Install the package from the clone:</strong></p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span>   <span class="co"># once</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/local_install.html" class="external-link">local_install</a></span><span class="op">(</span>root<span class="op">=</span><span class="st">"path/to/rexplainerdashboard"</span><span class="op">)</span></span></code></pre></div>
+<p>To update it later, run <code>git pull</code> in the clone, and install again.</p>
+</div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
+</h2>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">rexplainerdashboard</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/dmlc/xgboost" class="external-link">xgboost</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">d</span><span class="op">&lt;-</span><span class="fu"><a href="reference/titanic_survive.html">titanic_survive</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">d</span><span class="op">&lt;-</span><span class="fu"><a href="reference/get_titanic_survival.html">get_titanic_survival</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">model</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/pkg/xgboost/man/xgb.train.html" class="external-link">xgb.train</a></span><span class="op">(</span>params<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>objective<span class="op">=</span><span class="st">"binary:logistic"</span>,max_depth<span class="op">=</span><span class="fl">3</span>,eta<span class="op">=</span><span class="fl">0.3</span><span class="op">)</span>,</span>
-<span>                 data<span class="op">=</span><span class="fu"><a href="https://rdrr.io/pkg/xgboost/man/xgb.DMatrix.html" class="external-link">xgb.DMatrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">X_train</span><span class="op">)</span>,label<span class="op">=</span><span class="va">d</span><span class="op">$</span><span class="va">y_train</span><span class="op">)</span>,nrounds<span class="op">=</span><span class="fl">50</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="reference/build_explainer.html">build_explainer</a></span><span class="op">(</span></span>
-<span>  <span class="va">model</span>,</span>
-<span>  <span class="va">d</span><span class="op">$</span><span class="va">X_test</span>,</span>
-<span>  <span class="va">d</span><span class="op">$</span><span class="va">y_test</span>,</span>
-<span>  type<span class="op">=</span><span class="st">"classifier"</span>,</span>
-<span>  labels<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Not survived"</span>,<span class="st">"Survived"</span><span class="op">)</span>,</span>
-<span>  cats<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>,<span class="st">"Deck"</span>,<span class="st">"Embarked"</span><span class="op">)</span>, <span class="co"># one-hot Sex_*/Deck_*/Embarked_* shown as one feature each</span></span>
-<span>  descriptions<span class="op">=</span><span class="va">feature_descriptions</span>,</span>
-<span>  target<span class="op">=</span><span class="st">"Survival"</span>,</span>
-<span>  index_name<span class="op">=</span><span class="st">"Passenger"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">calculate_properties</span><span class="op">(</span><span class="op">)</span> <span class="co"># compute predictions, SHAP values and importances once, up front</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/ExplainerDashboard.html">ExplainerDashboard</a></span><span class="op">(</span><span class="va">explainer</span>,title<span class="op">=</span><span class="st">"Titanic Survival Classifier"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/ExplainerDashboard.html">ExplainerDashboard</a></span><span class="op">(</span><span class="va">explainer</span>,simple<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span> <span class="co"># the main views on one page</span></span></code></pre></div>
-<p><code>cats</code> takes plain prefixes (as above) or named groups, <code>list(Gender = c("Sex_female", "Sex_male"))</code>. <code>y</code> is optional: without it the dashboard leaves out the performance tab.</p>
-<p>Demo apps:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"examples"</span>,<span class="st">"classifier"</span>,package<span class="op">=</span><span class="st">"rexplainerdashboard"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"examples"</span>,<span class="st">"regression"</span>,package<span class="op">=</span><span class="st">"rexplainerdashboard"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="in-the-console-rstudio-or-quarto">In the console, RStudio or Quarto<a class="anchor" aria-label="anchor" href="#in-the-console-rstudio-or-quarto"></a>
-</h2>
-<p>A step-by-step walk through one model: <code><a href="articles/rexplainerdashboard.html">vignette("rexplainerdashboard")</a></code>.</p>
-<p>Every view of the dashboard is also a method that returns a plotly figure:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_importances</span><span class="op">(</span><span class="op">)</span> <span class="co"># or kind = "permutation"</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_shap_summary</span><span class="op">(</span>topx<span class="op">=</span><span class="fl">8</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span><span class="st">"Age"</span>,color_col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_contributions</span><span class="op">(</span>index<span class="op">=</span><span class="st">"Palsson, Master. Gosta Leonard"</span>,topx<span class="op">=</span><span class="fl">6</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_pdp</span><span class="op">(</span><span class="st">"Fare"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span><span class="st">"Sex"</span><span class="op">)</span> <span class="co"># xgboost, ranger, randomForest</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_roc_auc</span><span class="op">(</span>cutoff<span class="op">=</span><span class="fl">0.4</span><span class="op">)</span> <span class="co"># classifiers: also plot_pr_auc(),</span></span>
-<span><span class="co"># plot_confusion_matrix(), plot_lift_curve(), ...</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_contributions</span><span class="op">(</span>index<span class="op">=</span><span class="st">"Palsson, Master. Gosta Leonard"</span>,pos_label<span class="op">=</span><span class="st">"Not survived"</span><span class="op">)</span></span></code></pre></div>
-<p>The last line explains another class without changing the explainer. <code>save_dashboard_html(explainer, "report.html")</code> writes the main views to one static HTML file that opens without R. The numbers behind the plots come from methods such as <code>get_contrib_df()</code>, <code>get_importances_df()</code>, <code>pdp_df()</code>, <code>metrics()</code> and <code><a href="reference/get_decisionpath_df.html">get_decisionpath_df()</a></code>.</p>
-</div>
-<div class="section level2">
-<h2 id="your-own-layout">Your own layout<a class="anchor" aria-label="anchor" href="#your-own-layout"></a>
-</h2>
-<p>Python hides parts of a dashboard with <code>hide_*</code> flags. Here every widget is an exported Shiny module (<code>mod_*_ui()</code>/<code>mod_*_server()</code>), so a dashboard with only the parts you want is a few lines; pass the same <code>pos_label</code> reactive to every module that should follow the class dropdown:</p>
+<span>                 data<span class="op">=</span><span class="fu"><a href="https://rdrr.io/pkg/xgboost/man/xgb.DMatrix.html" class="external-link">xgb.DMatrix</a></span><span class="op">(</span>data<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">X_train</span><span class="op">)</span>,label<span class="op">=</span><span class="va">d</span><span class="op">$</span><span class="va">y_train</span><span class="op">)</span>,nrounds<span class="op">=</span><span class="fl">50</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="reference/build_explainer.html">build_explainer</a></span><span class="op">(</span>model<span class="op">=</span><span class="va">model</span>,X<span class="op">=</span><span class="va">d</span><span class="op">$</span><span class="va">X_test</span>,y<span class="op">=</span><span class="va">d</span><span class="op">$</span><span class="va">y_test</span>,type<span class="op">=</span><span class="st">"classifier"</span>,</span>
+<span>                           labels<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Not survived"</span>,<span class="st">"Survived"</span><span class="op">)</span>,cats<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>,<span class="st">"Deck"</span>,<span class="st">"Embarked"</span><span class="op">)</span>,</span>
+<span>                           descriptions<span class="op">=</span><span class="va">feature_descriptions</span>,target<span class="op">=</span><span class="st">"Survival"</span>,</span>
+<span>                           index_name<span class="op">=</span><span class="st">"Passenger"</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">calculate_properties</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/run_app.html">run_app</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,title<span class="op">=</span><span class="st">"Titanic Survival Classifier"</span><span class="op">)</span></span></code></pre></div>
+<p><code>cats</code> turns one-hot columns (<code>Sex_female</code>, <code>Sex_male</code>, …) back into one feature each. <code>y</code> is optional: without it the dashboard leaves out the Performance tab.</p>
+<p>To try the dashboard without a model of your own:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/run_app.html">run_app</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="fu"><a href="reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span>,model<span class="op">=</span><span class="st">"xgboost"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Every function has a help page with examples, such as <code><a href="reference/run_app.html">?run_app</a></code> and <code><a href="reference/plot_dependence.html">?plot_dependence</a></code>; <code><a href="https://rdrr.io/pkg/rexplainerdashboard/man" class="external-link">help(package="rexplainerdashboard")</a></code> lists them all.</p>
+<p>Other ways to use the same explainer:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># the main views on one page</span></span>
+<span><span class="fu"><a href="reference/run_app.html">run_app</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,simple<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co"># the main views in one HTML file, which opens without R</span></span>
+<span><span class="fu"><a href="reference/save_dashboard_html.html">save_dashboard_html</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,file<span class="op">=</span><span class="st">"titanic-report.html"</span><span class="op">)</span></span>
+<span><span class="co"># any view in the console, RStudio or Quarto</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,color_col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_contributions</span><span class="op">(</span>index<span class="op">=</span><span class="st">"Palsson, Master. Gosta Leonard"</span>,pos_label<span class="op">=</span><span class="st">"Not survived"</span><span class="op">)</span></span>
+<span><span class="co"># the demo apps</span></span>
+<span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span>appDir<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"examples"</span>,<span class="st">"classifier"</span>,package<span class="op">=</span><span class="st">"rexplainerdashboard"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span>appDir<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"examples"</span>,<span class="st">"regression"</span>,package<span class="op">=</span><span class="st">"rexplainerdashboard"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>A step-by-step walk through one model: <code><a href="articles/rexplainerdashboard.html">vignette(topic="rexplainerdashboard")</a></code>.</p>
+<p>The views are Shiny modules, so a dashboard with only the parts you need is a few lines. Pass the same <code>pos_label</code> to every module that should follow the class selector:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
-<span><span class="va">ui</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/titlePanel.html" class="external-link">titlePanel</a></span><span class="op">(</span><span class="st">"Titanic: what drives survival?"</span><span class="op">)</span>,<span class="fu"><a href="reference/mod_shared.html">mod_pos_label_ui</a></span><span class="op">(</span><span class="st">"pos"</span>,<span class="va">explainer</span><span class="op">)</span>,</span>
-<span>              <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidRow</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/column.html" class="external-link">column</a></span><span class="op">(</span><span class="fl">6</span>,<span class="fu"><a href="reference/mod_overview.html">mod_importances_ui</a></span><span class="op">(</span><span class="st">"imp"</span>,<span class="va">explainer</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>                       <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/column.html" class="external-link">column</a></span><span class="op">(</span><span class="fl">6</span>,<span class="fu"><a href="reference/mod_shap.html">mod_shap_dependence_ui</a></span><span class="op">(</span><span class="st">"dep"</span>,<span class="va">explainer</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>              <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidRow</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/column.html" class="external-link">column</a></span><span class="op">(</span><span class="fl">4</span>,<span class="fu"><a href="reference/mod_shared.html">mod_random_index_ui</a></span><span class="op">(</span><span class="st">"idx"</span>,<span class="va">explainer</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>                       <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/column.html" class="external-link">column</a></span><span class="op">(</span><span class="fl">8</span>,<span class="fu"><a href="reference/mod_shap.html">mod_contributions_graph_ui</a></span><span class="op">(</span><span class="st">"contrib"</span>,<span class="va">explainer</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">ui</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/titlePanel.html" class="external-link">titlePanel</a></span><span class="op">(</span>title<span class="op">=</span><span class="st">"Titanic: what drives survival?"</span><span class="op">)</span>,</span>
+<span>              <span class="fu"><a href="reference/mod_pos_label_ui.html">mod_pos_label_ui</a></span><span class="op">(</span>id<span class="op">=</span><span class="st">"pos"</span>,explainer<span class="op">=</span><span class="va">explainer</span><span class="op">)</span>,</span>
+<span>              <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidRow</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/column.html" class="external-link">column</a></span><span class="op">(</span>width<span class="op">=</span><span class="fl">6</span>,<span class="fu"><a href="reference/mod_importances_ui.html">mod_importances_ui</a></span><span class="op">(</span>id<span class="op">=</span><span class="st">"imp"</span>,explainer<span class="op">=</span><span class="va">explainer</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                       <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/column.html" class="external-link">column</a></span><span class="op">(</span>width<span class="op">=</span><span class="fl">6</span>,<span class="fu"><a href="reference/mod_shap_dependence_ui.html">mod_shap_dependence_ui</a></span><span class="op">(</span>id<span class="op">=</span><span class="st">"dep"</span>,explainer<span class="op">=</span><span class="va">explainer</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">server</span><span class="op">&lt;-</span><span class="kw">function</span><span class="op">(</span><span class="va">input</span>,<span class="va">output</span>,<span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">pos_label</span><span class="op">&lt;-</span><span class="fu"><a href="reference/mod_shared.html">mod_pos_label_server</a></span><span class="op">(</span><span class="st">"pos"</span>,<span class="va">explainer</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="reference/mod_overview.html">mod_importances_server</a></span><span class="op">(</span><span class="st">"imp"</span>,<span class="va">explainer</span>,pos_label<span class="op">=</span><span class="va">pos_label</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="reference/mod_shap.html">mod_shap_dependence_server</a></span><span class="op">(</span><span class="st">"dep"</span>,<span class="va">explainer</span>,pos_label<span class="op">=</span><span class="va">pos_label</span><span class="op">)</span></span>
-<span>  <span class="va">index</span><span class="op">&lt;-</span><span class="fu"><a href="reference/mod_shared.html">mod_random_index_server</a></span><span class="op">(</span><span class="st">"idx"</span>,<span class="va">explainer</span><span class="op">)</span></span>
-<span>  <span class="va">result</span><span class="op">&lt;-</span><span class="fu"><a href="reference/mod_shap.html">mod_contributions_graph_server</a></span><span class="op">(</span><span class="st">"contrib"</span>,<span class="va">explainer</span>,index<span class="op">=</span><span class="va">index</span>,pos_label<span class="op">=</span><span class="va">pos_label</span><span class="op">)</span></span>
+<span>  <span class="va">pos_label</span><span class="op">&lt;-</span><span class="fu"><a href="reference/mod_pos_label_server.html">mod_pos_label_server</a></span><span class="op">(</span>id<span class="op">=</span><span class="st">"pos"</span>,explainer<span class="op">=</span><span class="va">explainer</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="reference/mod_importances_server.html">mod_importances_server</a></span><span class="op">(</span>id<span class="op">=</span><span class="st">"imp"</span>,explainer<span class="op">=</span><span class="va">explainer</span>,pos_label<span class="op">=</span><span class="va">pos_label</span><span class="op">)</span></span>
+<span>  <span class="va">result</span><span class="op">&lt;-</span><span class="fu"><a href="reference/mod_shap_dependence_server.html">mod_shap_dependence_server</a></span><span class="op">(</span>id<span class="op">=</span><span class="st">"dep"</span>,explainer<span class="op">=</span><span class="va">explainer</span>,pos_label<span class="op">=</span><span class="va">pos_label</span><span class="op">)</span></span>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>,<span class="va">server</span><span class="op">)</span></span></code></pre></div>
-<p>Whole tabs come as <code>composite_*_ui()</code>/<code>composite_*_server()</code> pairs, and <code>ExplainerDashboard(tabs = c("importances", "contributions"))</code> picks tabs.</p>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span>ui<span class="op">=</span><span class="va">ui</span>,server<span class="op">=</span><span class="va">server</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="screenshots">Screenshots<a class="anchor" aria-label="anchor" href="#screenshots"></a>
+</h2>
+<p><img src="reference/figures/rexplainerdashboard1.png" alt="Importances tab"><img src="reference/figures/rexplainerdashboard2.png" alt="Performance tab"><img src="reference/figures/rexplainerdashboard3.png" alt="Predictions tab"><img src="reference/figures/rexplainerdashboard4.png" alt="What if tab"><img src="reference/figures/rexplainerdashboard5.png" alt="Dependence tab"><img src="reference/figures/rexplainerdashboard6.png" alt="Interactions tab"><img src="reference/figures/rexplainerdashboard7.png" alt="Trees tab"><img src="reference/figures/rexplainerdashboard8.png" alt="One-page overview"></p>
 </div>
 <div class="section level2">
 <h2 id="supported-models">Supported models<a class="anchor" aria-label="anchor" href="#supported-models"></a>
@@ -144,45 +178,45 @@
 <col width="20%">
 <col width="20%">
 </colgroup>
-<thead><tr class="header">
+<thead><tr>
 <th>Model</th>
-<th>SHAP backend</th>
+<th>SHAP values</th>
 <th>SHAP scale (classifiers)</th>
-<th>Decision trees tab</th>
+<th>Trees tab</th>
 <th>Interactions tab</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>
 <code>xgboost</code> (binary, multiclass, regression)</td>
-<td>native (<code>predcontrib</code>)</td>
+<td>native</td>
 <td>log-odds</td>
 <td>yes</td>
 <td>yes</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>lightgbm</code></td>
 <td>native</td>
 <td>log-odds</td>
 <td>yes</td>
 <td>no</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>
-<code>ranger</code> (<code>probability = TRUE</code> for classifiers)</td>
+<code>ranger</code> (<code>probability=TRUE</code> for classifiers)</td>
 <td><code>treeshap</code></td>
 <td>probability</td>
 <td>yes</td>
-<td>yes (binary/regression)</td>
+<td>yes (binary, regression)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>randomForest</code></td>
 <td><code>treeshap</code></td>
 <td>probability</td>
 <td>yes</td>
-<td>yes (binary/regression)</td>
+<td>yes (binary, regression)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>
 <code>lm</code>, gaussian <code>glm</code>
 </td>
@@ -191,8 +225,8 @@
 <td>no</td>
 <td>no</td>
 </tr>
-<tr class="even">
-<td>anything else (<code>glm</code> binomial, …)</td>
+<tr>
+<td>any other model (<code>glm</code> binomial, …)</td>
 <td>
 <code>kernelshap</code> (slower)</td>
 <td>probability</td>
@@ -201,169 +235,27 @@
 </tr>
 </tbody>
 </table>
-<p>Multiclass forests use kernel SHAP (treeshap explains one output only). Pass <code>shap = "kernel"</code> to get probability-scale SHAP values for a booster, and <code>predict_fn = function(model, X)</code> for a model class <code><a href="reference/predict_model.html">predict_model()</a></code> does not know. Plot axes say which scale the SHAP values are on (<code>explainer$model_output</code>).</p>
+<p>Multiclass forests use kernel SHAP. <code>shap="kernel"</code> gives probability-scale SHAP values for a booster too, and <code>predict_fn=function(model,X)</code> adds a model class that <code><a href="reference/predict_model.html">predict_model()</a></code> does not know. The plot axes say which scale the SHAP values are on.</p>
 </div>
 <div class="section level2">
-<h2 id="package-layout">Package layout<a class="anchor" aria-label="anchor" href="#package-layout"></a>
-</h2>
-<table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr class="header">
-<th>File</th>
-<th>What it contains</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>
-<code>explainer-base.R</code> / <code>-classifier.R</code> / <code>-regression.R</code>
-</td>
-<td>R6 explainer classes: lazily cached predictions, SHAP values, importances, contributions, PDP, metrics, <code>plot_*()</code> methods</td>
-</tr>
-<tr class="even">
-<td><code>explainer-shap.R</code></td>
-<td>
-<code><a href="reference/predict_model.html">predict_model()</a></code> and the SHAP backend dispatch (<code><a href="reference/compute_shap.html">compute_shap()</a></code>)</td>
-</tr>
-<tr class="odd">
-<td><code>explainer-trees.R</code></td>
-<td>per-tree predictions and one node table per tree for all four tree backends (decision paths, tree diagrams)</td>
-</tr>
-<tr class="even">
-<td><code>build_explainer.R</code></td>
-<td>factory function that picks the right R6 subclass</td>
-</tr>
-<tr class="odd">
-<td><code>plots.R</code></td>
-<td>pure <code>data.frame -&gt; plotly figure</code> functions, no explainer/Shiny coupling</td>
-</tr>
-<tr class="even">
-<td><code>utils.R</code></td>
-<td>one-hot groups (<code>cats</code>), class handling, small helpers</td>
-</tr>
-<tr class="odd">
-<td><code>datasets.R</code></td>
-<td>bundled titanic demo data</td>
-</tr>
-<tr class="even">
-<td><code>mod_*.R</code></td>
-<td>Shiny modules (one UI/server pair per dashboard widget)</td>
-</tr>
-<tr class="odd">
-<td><code>composites.R</code></td>
-<td>tab-level assemblies combining several modules</td>
-</tr>
-<tr class="even">
-<td><code>explainer_dashboard.R</code></td>
-<td>
-<code><a href="reference/ExplainerDashboard.html">ExplainerDashboard()</a></code>: assembles the full app</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="section level2">
-<h2 id="design-differences-from-the-python-original">Design differences from the Python original<a class="anchor" aria-label="anchor" href="#design-differences-from-the-python-original"></a>
+<h2 id="differences-from-the-python-original">Differences from the Python original<a class="anchor" aria-label="anchor" href="#differences-from-the-python-original"></a>
 </h2>
 <ul>
 <li>
-<strong>Model dispatch</strong>: Python mutates <code>self.__class__</code> at runtime after inspecting the fitted model. <code>build_explainer(model, X, y, type=)</code> picks the right R6 subclass at construction time instead.</li>
-<li>
-<strong>SHAP backend</strong>: mirrors Python’s <code>guess_shap()</code> table, built on R’s SHAP packages (<code>shapviz</code>, <code>treeshap</code>, <code>kernelshap</code>) rather than <code>shap</code>. Boosters’ SHAP values are on the log-odds scale (Python defaults to probabilities via an interventional explainer).</li>
-<li>
-<strong>Cross-component “Connectors”</strong>: Python’s <code>PosLabelConnector</code>/<code>CutoffConnector</code>/ <code>IndexConnector</code>/<code>HighlightConnector</code> broadcast one Dash element’s value to N others. In this port that collapses to a plain Shiny <code><a href="https://rdrr.io/pkg/shiny/man/reactive.html" class="external-link">reactive()</a></code> passed as an explicit argument into each module’s server function.</li>
-<li>
-<strong>Positive class</strong>: one dropdown for the whole dashboard. Its value is passed to the explainer’s methods (<code>pos_label =</code>), never stored in the explainer, so one app can serve several users at once.</li>
-<li>
-<strong>Click-to-select</strong> (SHAP summary -&gt; dependence plot; interaction summary -&gt; interaction dependence; tree bar -&gt; highlighted tree) uses <code>plotly::event_data("plotly_click", source=)</code> reading a <code>customdata</code> payload, rather than parsing rendered hover text.</li>
-<li>
-<strong>One index selector per tab</strong>, not one per component.</li>
-<li>
-<strong>Decision-tree diagrams</strong>: there’s no R port of <code>dtreeviz</code>. Per-tree prediction bar charts and decision paths work for xgboost, lightgbm, ranger and randomForest; the single-tree diagram is an interactive <code>visNetwork</code> node-link tree instead of a dtreeviz-style annotated split plot.</li>
+<code><a href="reference/build_explainer.html">build_explainer()</a></code> picks the explainer class from the model; Python changes the class of the object at run time.</li>
+<li>The SHAP values come from R’s shapviz, treeshap and kernelshap. For xgboost and lightgbm they are on the log-odds scale; Python gives probabilities by default.</li>
+<li>The positive class is passed to every view, never stored in the explainer, so one app can serve several users at once.</li>
+<li>The tree diagram is an interactive network (visNetwork); there is no R version of dtreeviz.</li>
+<li>Not ported: ExplainerHub and the command-line tool with its YAML configuration.</li>
 </ul>
 </div>
 <div class="section level2">
-<h2 id="whats-ported-vs-not">What’s ported vs. not<a class="anchor" aria-label="anchor" href="#whats-ported-vs-not"></a>
+<h2 id="acknowledgments">Acknowledgments<a class="anchor" aria-label="anchor" href="#acknowledgments"></a>
 </h2>
-<table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr class="header">
-<th>Python feature</th>
-<th>Status</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>Classifier (binary and multiclass) + regression explainers</td>
-<td>Ported</td>
-</tr>
-<tr class="even">
-<td>Feature importances (SHAP + permutation)</td>
-<td>Ported</td>
-</tr>
-<tr class="odd">
-<td>Classification/regression performance tabs</td>
-<td>Ported (multiclass: class vs rest, plus a k x k confusion matrix)</td>
-</tr>
-<tr class="even">
-<td>SHAP summary/dependence (with click-linked selection)</td>
-<td>Ported</td>
-</tr>
-<tr class="odd">
-<td>SHAP interactions tab</td>
-<td>Ported (xgboost, ranger, randomForest)</td>
-</tr>
-<tr class="even">
-<td>Individual predictions tab (SHAP waterfall + table + PDP)</td>
-<td>Ported</td>
-</tr>
-<tr class="odd">
-<td>What-if tab (manual feature editor -&gt; live re-prediction)</td>
-<td>Ported</td>
-</tr>
-<tr class="even">
-<td>Decision trees tab (tree-ensemble models)</td>
-<td>Ported, tree diagram approximated (see above)</td>
-</tr>
-<tr class="odd">
-<td>
-<code>simple=True</code> single-page dashboard</td>
-<td>Ported (<code>simple = TRUE</code>)</td>
-</tr>
-<tr class="even">
-<td>Notebook use (<code>InlineExplainer</code>, <code>explainer.plot_*()</code>)</td>
-<td>Ported as <code>explainer$plot_*()</code> methods</td>
-</tr>
-<tr class="odd">
-<td>Static <code>to_html()</code> export</td>
-<td>Ported as <code><a href="reference/save_dashboard_html.html">save_dashboard_html()</a></code> (one file, no server)</td>
-</tr>
-<tr class="even">
-<td>Per-component <code>hide_*</code> options</td>
-<td>Replaced by building your own layout from the modules (see above)</td>
-</tr>
-<tr class="odd">
-<td>
-<code>ExplainerHub</code> (multi-dashboard portal + login)</td>
-<td>Not ported</td>
-</tr>
-<tr class="even">
-<td>
-<code>explainerdashboard</code>/<code>explainerhub</code> CLI + YAML config</td>
-<td>Not ported</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="section level2">
-<h2 id="tests">Tests<a class="anchor" aria-label="anchor" href="#tests"></a>
-</h2>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/test.html" class="external-link">test</a></span><span class="op">(</span><span class="st">"."</span><span class="op">)</span></span></code></pre></div>
-<p>The tests cover every model backend above (each skipped when its package is not installed), the plots, and every tab’s server function via <code><a href="https://rdrr.io/pkg/shiny/man/testServer.html" class="external-link">shiny::testServer()</a></code>.</p>
+<p>The design, the titanic demo data and the feature descriptions come from the Python <a href="https://github.com/oegedijk/explainerdashboard" class="external-link">explainerdashboard</a> by Oege Dijk, released under the MIT license (see <code>inst/COPYRIGHTS</code>).</p>
+<hr>
+<!-- add the R-universe badge first, and the Workflow Status and R-CMD-check badges last, when the
+package is on R-universe and the repository has those workflows --><p><img src="https://img.shields.io/github/stars/sedzinfo/rexplainerdashboard" alt="Stars"><img src="https://img.shields.io/github/watchers/sedzinfo/rexplainerdashboard" alt="Watchers"><img src="https://img.shields.io/github/repo-size/sedzinfo/rexplainerdashboard" alt="Repo Size"><img src="https://img.shields.io/github/issues/sedzinfo/rexplainerdashboard" alt="Open Issues"><img src="https://img.shields.io/github/forks/sedzinfo/rexplainerdashboard" alt="Forks"><img src="https://img.shields.io/github/last-commit/sedzinfo/rexplainerdashboard" alt="Last Commit"><img src="https://img.shields.io/github/contributors/sedzinfo/rexplainerdashboard" alt="Contributors"><img src="https://img.shields.io/github/license/sedzinfo/rexplainerdashboard" alt="License"></p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="license">

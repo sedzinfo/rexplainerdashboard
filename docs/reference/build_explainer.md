@@ -1,9 +1,7 @@
-# Build a ClassifierExplainer or RegressionExplainer for a fitted model
+# Build an explainer
 
-The R equivalent of Python's
-[`ClassifierExplainer()`](ClassifierExplainer.md)/[`RegressionExplainer()`](RegressionExplainer.md)
-auto-detecting the tree backend at runtime: this factory inspects the
-fitted model's class and constructs the right R6 subclass directly.
+Builds a `ClassifierExplainer` or `RegressionExplainer` for a fitted
+model.
 
 ## Usage
 
@@ -23,19 +21,19 @@ build_explainer(
 
 - model:
 
-  a fitted model (xgb.Booster, lgb.Booster, ranger, randomForest,
-  lm/glm, or anything else exposing a
+  a fitted model: xgb.Booster, lgb.Booster, ranger, randomForest, lm or
+  glm, or any other model with a
   [`predict()`](https://rdrr.io/r/stats/predict.html) method; for other
-  model classes pass `predict_fn`)
+  model classes pass `predict_fn`
 
 - X:
 
-  data.frame of encoded feature columns the model was trained on
+  data frame of the encoded features the model was trained on
 
 - y:
 
-  optional response vector (needed for performance metrics and
-  permutation importances)
+  observed outcome, optional; the performance views and the permutation
+  importances need it
 
 - type:
 
@@ -43,22 +41,46 @@ build_explainer(
 
 - labels:
 
-  for classifiers: character vector of class labels, in the same order
-  as `sort(unique(y))` by default
+  names of the classes in the order of `sort(unique(y))` (classifiers)
 
 - cats:
 
-  one-hot groups shown as one categorical feature: a named list such as
-  `list(Sex = c("Sex_female", "Sex_male"))`, or plain prefixes such as
-  `c("Sex", "Deck")`
+  one-hot groups shown as one feature: a named list such as
+  `list(Sex=c("Sex_female","Sex_male"))`, or prefixes such as
+  `c("Sex","Deck")`
 
 - ...:
 
-  passed on to
-  [ClassifierExplainer](ClassifierExplainer.md)/[RegressionExplainer](RegressionExplainer.md)\$new()
-  (e.g. `shap`, `X_background`, `descriptions`, `pos_label`, `target`,
-  `units`, `index_name`, `na_fill`, `predict_fn`)
+  passed on to `ClassifierExplainer$new()` or
+  `RegressionExplainer$new()`: `shap`, `X_background`, `descriptions`,
+  `pos_label`, `target`, `units`, `index_name`, `na_fill` or
+  `predict_fn`
 
 ## Value
 
-a `ClassifierExplainer` or `RegressionExplainer` R6 object
+a `ClassifierExplainer` or `RegressionExplainer`
+
+## Details
+
+The R counterpart of the Python
+[`ClassifierExplainer()`](ClassifierExplainer.md) and
+[`RegressionExplainer()`](RegressionExplainer.md): the class comes from
+`type`, and the SHAP method from the class of the model.
+
+## Examples
+
+``` r
+d<-get_titanic_survival()
+cols<-c("Age","Fare","PassengerClass","Sex_female","Sex_male")
+model<-stats::glm(y~Age+Fare+PassengerClass+Sex_female,data=cbind(d$X_train[,cols],y=d$y_train),
+                  family=stats::binomial())
+explainer<-build_explainer(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
+                           type="classifier",labels=c("Not survived","Survived"),cats=c("Sex"),
+                           target="Survival")
+explainer$get_contrib_df(index=explainer$get_index(idx=1))
+#>          Feature   Value Contribution
+#> 1 PassengerClass       1  0.205471358
+#> 2            Sex    <NA> -0.155489356
+#> 3           Fare 71.2833  0.016064462
+#> 4            Age      38  0.001062958
+```

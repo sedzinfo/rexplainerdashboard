@@ -1,6 +1,7 @@
-# Human-readable decision path (one row of text per split)
+# Describe the decision path of a row
 
-Human-readable decision path (one row of text per split)
+Describes each split of the decision path of one row in one line of
+text.
 
 ## Usage
 
@@ -19,19 +20,19 @@ get_decisionpath_summary_df(
 
 - explainer:
 
-  a ClassifierExplainer/RegressionExplainer built on a tree model
+  an explainer of a tree model
 
 - tree_idx:
 
-  1-based tree (forests) or boosting round (boosters)
+  tree (forests) or boosting round (boosters), from 1
 
 - index:
 
-  stored row index, or supply `X_row` directly
+  row name; or give `X_row`
 
 - X_row:
 
-  a 1-row data.frame of encoded columns
+  data frame with one row of encoded features
 
 - round:
 
@@ -40,3 +41,19 @@ get_decisionpath_summary_df(
 - pos_label:
 
   class (classifiers)
+
+## Value
+
+data frame with `Step` and `Description`
+
+## Examples
+
+``` r
+explainer<-build_demo_explainer(type="classifier",model="xgboost")
+get_decisionpath_summary_df(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
+#>   Step                                  Description
+#> 1    1                           Sex_female = 0 < 1
+#> 2    2                      Fare = 71.28 >= 15.2458
+#> 3    3 No_of_siblings_plus_spouses_on_board = 1 < 3
+#> 4    4                 Leaf: value added = -0.06879
+```

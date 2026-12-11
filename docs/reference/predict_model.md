@@ -1,10 +1,7 @@
-# Default prediction function of an explainer
+# Predict with a fitted model
 
-Returns numeric predictions (regression), the probability of the second
-class (binary xgboost/lightgbm/glm) or a matrix with one probability
-column per class (randomForest, ranger probability forests, multiclass
-boosters). Pass your own `predict_fn = function(model, X)` to
-[`build_explainer()`](build_explainer.md) for any other model class.
+Predicts with any of the supported models in the form the explainers
+use.
 
 ## Usage
 
@@ -20,4 +17,26 @@ predict_model(m, X)
 
 - X:
 
-  data.frame of the encoded feature columns
+  data frame of encoded features
+
+## Value
+
+numeric vector, or matrix with one column per class
+
+## Details
+
+It gives numbers for regression, the probability of the second class for
+binary xgboost, lightgbm and glm models, and a matrix with one
+probability column per class for randomForest, ranger probability
+forests and multiclass boosters. For any other model class, pass your
+own `predict_fn=function(model,X)` to
+[`build_explainer()`](build_explainer.md).
+
+## Examples
+
+``` r
+explainer<-build_demo_explainer(type="classifier")
+p<-predict_model(m=explainer$model,X=explainer$X)
+head(p)
+#> [1] 0.35563436 0.87176045 0.05024988 0.66219890 0.75183303 0.12801090
+```

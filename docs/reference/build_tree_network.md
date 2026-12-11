@@ -1,7 +1,7 @@
-# Full tree structure plus the path one observation takes, as visNetwork `nodes`/`edges` data.frames
+# Build a tree diagram
 
-The closest R equivalent of Python's dtreeviz single-tree SVG (an
-approximation, not a faithful visual match; see the package README).
+Builds the nodes and edges of one tree for visNetwork, with the path of
+one row in orange.
 
 ## Usage
 
@@ -19,20 +19,38 @@ build_tree_network(
 
 - explainer:
 
-  a ClassifierExplainer/RegressionExplainer built on a tree model
+  an explainer of a tree model
 
 - tree_idx:
 
-  1-based tree (forests) or boosting round (boosters)
+  tree (forests) or boosting round (boosters), from 1
 
 - index:
 
-  stored row index, or supply `X_row` directly
+  row name; or give `X_row`
 
 - X_row:
 
-  a 1-row data.frame of encoded columns
+  data frame with one row of encoded features
 
 - pos_label:
 
   class (classifiers)
+
+## Value
+
+list with the data frames `nodes` and `edges`
+
+## Details
+
+The closest R counterpart of the dtreeviz picture of a tree in the
+Python library: an approximation, not the same picture.
+
+## Examples
+
+``` r
+explainer<-build_demo_explainer(type="classifier",model="xgboost")
+net<-build_tree_network(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
+graph<-visNetwork::visNetwork(nodes=net$nodes,edges=net$edges)
+if(interactive()) graph
+```

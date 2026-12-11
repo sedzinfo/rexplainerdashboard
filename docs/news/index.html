@@ -36,12 +36,12 @@
 <h2 class="pkg-version" data-toc-text="0.1.0" id="rexplainerdashboard-010">rexplainerdashboard 0.1.0<a class="anchor" aria-label="anchor" href="#rexplainerdashboard-010"></a></h2>
 <div class="section level3">
 <h3 id="new-0-1-0">New<a class="anchor" aria-label="anchor" href="#new-0-1-0"></a></h3>
-<ul><li>A new look: Bootstrap 5 (flatly, as the pkgdown sites) with every view in a card, the positive class at the right of the navbar, the colours of a validated colour-blind-safe palette (blue/red for the sign of a SHAP value, one-hue blue for magnitudes), a horizontal waterfall, the predicted probability as one large number instead of a pie chart, striped tables. <code><a href="../reference/dashboard_theme.html">dashboard_theme()</a></code> is the default theme; pass your own <code><a href="https://rstudio.github.io/bslib/reference/bs_theme.html" class="external-link">bslib::bs_theme()</a></code> as <code>bootstrap</code>.</li>
+<ul><li>A new look: Bootstrap 5 (flatly, as the pkgdown sites) with every view in a card, the positive class at the right of the navbar, the colors of a validated color-blind-safe palette (blue/red for the sign of a SHAP value, one-hue blue for magnitudes), a horizontal waterfall, the predicted probability as one large number instead of a pie chart, striped tables. <code><a href="../reference/get_dashboard_theme.html">get_dashboard_theme()</a></code> is the default theme; pass your own <code><a href="https://rstudio.github.io/bslib/reference/bs_theme.html" class="external-link">bslib::bs_theme()</a></code> as <code>bootstrap</code>.</li>
 <li>
 <code>explainer$plot_*()</code> methods: every view of the dashboard as a plotly figure for the console, RStudio or Quarto.</li>
 <li>Feature Interactions tab (SHAP interaction values; xgboost, ranger, randomForest), with click-linked summary and dependence plots.</li>
 <li>
-<code>ExplainerDashboard(simple = TRUE)</code>: the main views on one page.</li>
+<code>run_app(simple = TRUE)</code>: the main views on one page.</li>
 <li>
 <code><a href="../reference/save_dashboard_html.html">save_dashboard_html()</a></code>: a static, self-contained HTML report (Python’s <code>to_html()</code>).</li>
 <li>Decision paths and tree diagrams for ranger and lightgbm (were xgboost and randomForest only); multiclass boosters show the tree of the chosen class.</li>
@@ -51,7 +51,7 @@
 <li>Explainers work without <code>y</code> (the dashboard leaves out the performance tab).</li>
 <li>
 <code>units</code> and <code>model_output</code> fields; plot axes state the SHAP scale.</li>
-<li>Multiclass models: a k x k confusion matrix (<code>confusion_matrix(binary = FALSE)</code>, an “All classes” checkbox in the dashboard).</li>
+<li>Multiclass models: a k x k confusion matrix (<code>compute_confusion_matrix(binary = FALSE)</code>, an “All classes” checkbox in the dashboard).</li>
 <li>Large data: scatter plots draw at most 2 000/5 000 evenly spaced rows (keeping a highlighted row), SHAP interactions use at most <code>interaction_rows</code> rows.</li>
 <li>Vignette: <code><a href="../articles/rexplainerdashboard.html">vignette("rexplainerdashboard")</a></code>.</li>
 </ul></div>
@@ -63,7 +63,7 @@
 <li>Waterfall plot: the prediction bar had height 0, and features left out by “Number of features” were dropped instead of shown as “other features”.</li>
 <li>Lift curve baseline ran from n down to 1; it is now a cumulative-gains chart.</li>
 <li>randomForest per-tree predictions were always 0 with <code>labels =</code>; ranger per-tree predictions crashed for probability forests; ranger classification forests without <code>probability = TRUE</code> are refused.</li>
-<li>xgboost multiclass explainers failed; <code><a href="../reference/n_trees.html">n_trees()</a></code> counted trees, not rounds; xgboost decision paths ignored the <code>Missing</code> branch.</li>
+<li>xgboost multiclass explainers failed; <code><a href="../reference/get_n_trees.html">get_n_trees()</a></code> counted trees, not rounds; xgboost decision paths ignored the <code>Missing</code> branch.</li>
 <li>Permutation importance shuffles a one-hot group as one feature and is reproducible (seeded, the caller’s random stream is kept).</li>
 <li>The <code>na_fill</code> value (-999) is no longer plotted as data.</li>
 <li>“Random” with an empty filter no longer raises an error.</li>
@@ -71,7 +71,11 @@
 </ul></div>
 <div class="section level3">
 <h3 id="package-0-1-0">Package<a class="anchor" aria-label="anchor" href="#package-0-1-0"></a></h3>
-<ul><li>NAMESPACE and help pages generated with roxygen2; internal helpers are no longer exported. <code>LICENSE</code> file added. Unused <code>DALEX</code> and <code>shinyjs</code> imports removed. Demo apps moved to <code>inst/examples/</code>. <code>R CMD check</code> passes cleanly.</li>
+<ul><li>Every function name starts with a verb: <code><a href="../reference/run_app.html">run_app()</a></code>, <code>plot_*()</code>, <code><a href="../reference/get_titanic_survival.html">get_titanic_survival()</a></code>, <code>explainer$compute_metrics()</code>, <code>explainer$report_metrics()</code>, …; the tab modules are <code>mod_tab_*()</code>.</li>
+<li>Every function has a help page with examples, and <code>R CMD check</code> runs them all.</li>
+<li>
+<code><a href="../reference/build_demo_explainer.html">build_demo_explainer()</a></code>: a small explainer of the titanic data in one line, for examples and tests.</li>
+<li>NAMESPACE and help pages generated with roxygen2; internal helpers are no longer exported. <code>LICENSE</code> file added. Unused <code>DALEX</code> and <code>shinyjs</code> imports removed. Demo apps moved to <code>inst/examples/</code>. <code>R CMD check</code> passes cleanly.</li>
 </ul></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
