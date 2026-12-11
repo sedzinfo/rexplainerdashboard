@@ -1,6 +1,7 @@
-# Onehot-encoded categorical groups in the titanic demo data
+# Group the one-hot titanic columns
 
-Onehot-encoded categorical groups in the titanic demo data
+Lists the one-hot columns of each categorical feature of the titanic
+demo data.
 
 ## Usage
 
@@ -8,12 +9,25 @@ Onehot-encoded categorical groups in the titanic demo data
 titanic_cats
 ```
 
+## Format
+
+named list: feature name -\> its one-hot columns
+
 ## Source
 
 The Python 'explainerdashboard' library by Oege Dijk (MIT license),
 <https://github.com/oegedijk/explainerdashboard>; see `inst/COPYRIGHTS`.
 
-Passed as the `cats` argument to
-[`build_explainer()`](build_explainer.md) so that e.g.
-`Sex_female`/`Sex_male`/`Sex_nan` are treated (and displayed) as one
-categorical feature `Sex`.
+## Details
+
+Passed as `cats` to [`build_explainer()`](build_explainer.md), it shows
+`Sex_female`, `Sex_male` and `Sex_nan` as one feature `Sex`.
+
+## Examples
+
+``` r
+names(titanic_cats)
+#> [1] "Sex"      "Deck"     "Embarked"
+titanic_cats$Sex
+#> [1] "Sex_female" "Sex_male"   "Sex_nan"   
+```

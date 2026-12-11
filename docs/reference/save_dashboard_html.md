@@ -1,9 +1,6 @@
-# Save a static HTML report of an explainer
+# Save a dashboard as HTML
 
-The R counterpart of Python's
-`ExplainerDashboard.to_html()`/`save_html()`: one HTML page with the
-main views of the dashboard as plotly figures. Zoom and hover work;
-there is no server, so there are no dropdowns or click links.
+Saves the main views of an explainer as plotly figures in one HTML page.
 
 ## Usage
 
@@ -25,7 +22,7 @@ save_dashboard_html(
 
 - explainer:
 
-  a ClassifierExplainer or RegressionExplainer
+  a `ClassifierExplainer` or `RegressionExplainer`
 
 - file:
 
@@ -33,11 +30,11 @@ save_dashboard_html(
 
 - title:
 
-  page title
+  title of the page
 
 - index:
 
-  row names whose contributions are shown; default: the rows with the
+  row names whose contributions are shown; `NULL` for the rows with the
   lowest, the middle and the highest prediction
 
 - topx:
@@ -46,7 +43,7 @@ save_dashboard_html(
 
 - n_dependence:
 
-  number of dependence plots (most important features first)
+  number of dependence plots, most important features first
 
 - cutoff:
 
@@ -54,14 +51,29 @@ save_dashboard_html(
 
 - pos_label:
 
-  class to explain (classifiers); default: the explainer's own
+  class to explain (classifiers); `NULL` for the explainer's own
 
 - selfcontained:
 
   `TRUE`: one file with every script inside (about 4 MB, mostly
-  plotly.js). `FALSE`: the scripts go to a folder `<file>_files` next to
-  the file.
+  plotly.js); `FALSE`: the scripts go to a folder `<file>_files` next to
+  the file
 
 ## Value
 
 the path of the file, invisibly
+
+## Details
+
+The R counterpart of `to_html()` and `save_html()` in Python. Zoom and
+hover work; without a server there are no dropdowns or click links.
+
+## Examples
+
+``` r
+explainer<-build_demo_explainer(type="classifier")
+file<-tempfile(fileext=".html")
+save_dashboard_html(explainer=explainer,file=file,title="Titanic survival",selfcontained=FALSE)
+file.exists(file)
+#> [1] TRUE
+```
