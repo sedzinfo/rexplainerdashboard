@@ -85,15 +85,17 @@ get_cat_level_cols<-function(cats,group) {
 ##########################################################################################
 #' @title Merge one-hot columns into factors
 #' @description Merges the one-hot columns of each group into one factor column.
-#' @details A row with none of the columns of a group set gets `NA`.
+#' @details A row with none of the columns of a group set gets the level of the group in
+#'   `notencoded`, or `NA`.
 #' @param X data frame of encoded features
 #' @param cats named list of one-hot groups
+#' @param notencoded named list: group -> level of the rows with none of its columns set
 #' @return `X` with one factor column per group instead of its one-hot columns
 #' @keywords internal
 #' @examples
 #' X<-get_titanic_survival()$X_test[1:3,]
 #' rexplainerdashboard:::merge_categoricals(X=X,cats=titanic_cats)
-merge_categoricals<-function(X,cats) {
+merge_categoricals<-function(X,cats,notencoded=NULL) {
   if(length(cats)==0)
     return(X)
   X_cats<-X
@@ -106,10 +108,44 @@ merge_categoricals<-function(X,cats) {
     hot[is.na(hot)]<-FALSE
     first<-max.col(hot,ties.method="first")
     first[rowSums(hot)==0]<-NA_integer_
-    X_cats[[group]]<-factor(names(lc)[first],levels=names(lc))
+    values<-names(lc)[first]
+    lvls<-names(lc)
+    label<-notencoded[[group]]
+    if(!is.null(label)&&anyNA(first)) {
+      values[is.na(first)]<-label
+      lvls<-union(lvls,label)
+    }
+    X_cats[[group]]<-factor(values,levels=lvls)
     X_cats[lc]<-NULL
   }
   return(X_cats)
+}
+
+##########################################################################################
+# NORMALIZE CATS NOTENCODED
+##########################################################################################
+#' @title Normalize the levels of rows without a level
+#' @description Turns the `cats_notencoded` argument into a named list of one label per group.
+#' @details The rows that have none of the one-hot columns of a group set show this label instead
+#'   of `NA`, and the what-if inputs offer it.
+#' @param cats_notencoded `NULL`, or a named list or vector: group -> label
+#' @param cats named list of one-hot groups
+#' @return named list: group -> label
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::normalize_cats_notencoded(cats_notencoded=list(Deck="Unknown"),
+#'                                                 cats=titanic_cats)
+normalize_cats_notencoded<-function(cats_notencoded,cats) {
+  if(length(cats_notencoded)==0)
+    return(list())
+  x<-as.list(cats_notencoded)
+  if(is.null(names(x))||any(!nzchar(names(x))))
+    stop("cats_notencoded must be named: one-hot group -> label",call.=FALSE)
+  unknown<-setdiff(names(x),names(cats))
+  if(length(unknown)>0)
+    stop("cats_notencoded: these groups are not in cats: ",paste(unknown,collapse=", "),call.=FALSE)
+  result<-lapply(x,function(v) as.character(v)[1])
+  return(result)
 }
 
 ##########################################################################################

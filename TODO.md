@@ -289,3 +289,88 @@ Checked on 2026-12-08 against `~/GitHub/sedzinfo/AGENTS.md`.
   charts, so the bars are squeezed and the axis title is cut off; the feature
   descriptions table and the classification plot are wider than the screen; the notes
   "show it on the right" are wrong when the cards stack.
+
+## 8. Missing compared with Python 0.5.8 (found 2026-12-12)
+
+The public API of the Python library (0.5.8, read from its source on GitHub) compared
+with this package, function by function and control by control. Left out on purpose,
+as before: ExplainerHub, the CLI, the YAML config, and InlineExplainer (the
+`explainer$plot_*()` methods do its job). Kept as decided: the large number instead of
+the pie chart, three colors plus "other" instead of `max_cat_colors`, and evenly spaced
+rows instead of `plot_sample`. F29-F39 came from comparing the controls of every
+component.
+
+Dashboard:
+
+- [ ] F10. A Download menu in the navbar ("All tabs" or one tab) that saves the HTML
+  report of the current selections (row, cutoff, features), as the download of the
+  Python header. `run_app(download=FALSE)` hides it.
+- [ ] F11. The HTML report covers every tab: also What if, Interactions and Trees, the
+  feature descriptions, the prediction table and the contributions table (Python's
+  `save_html()`).
+- [ ] F12. `run_app(logins=)`: a username and a password before the dashboard opens
+  (Python's `logins`, basic authentication).
+- [ ] F13. Tabs of your own: `run_app(tabs=)` takes tabs made with `build_tab()` next
+  to the built-in names (Python takes ExplainerComponent tabs).
+- [ ] F14. Options for the tabs: `run_app(...)` passes named options on to the tabs, as
+  Python passes `**kwargs` on to its components (used by F18-F19, F23, F36-F37).
+
+Picking an observation:
+
+- [ ] F15. "Random" filters: classifiers by predicted probability or percentile,
+  regression by predicted or observed value and by residual or absolute residual.
+- [ ] F16. `feature_filters` in `get_random_index()` and `mod_random_index_server()`:
+  ranges of numbers and sets of categories (Python 0.5.7).
+- [ ] F17. A percentile slider next to the cutoff: label the top x% as positive
+  (Python's CutoffPercentileComponent).
+
+What if:
+
+- [ ] F18. Which inputs, in which order: `input_features`, `hide_features`,
+  `sort_features` ("shap" or "alphabet"), `fill_row_first` and `n_cols` (Python 0.5.7).
+- [ ] F19. Number inputs get a minimum, a maximum and a step from the data or from
+  `feature_input_ranges`, rounded to `round`, with the range under the input (Python
+  0.5.7).
+- [ ] F20. A one-hot group with rows that have none of its columns set offers that
+  value too (Python offers the `cats_notencoded` value).
+
+Explainer:
+
+- [ ] F21. `set_X_row_func()`, `set_y_func()`, `set_index_list_func()` and
+  `set_index_exists_func()`: rows that are not in `X`, loaded when they are asked for
+  (data too large to keep in memory).
+- [ ] F22. `set_shap_values()` and `set_shap_interaction_values()`: SHAP values computed
+  elsewhere.
+- [ ] F23. `show_metrics` in `compute_metrics()`, `report_metrics()`, the metrics table
+  and `run_app()`: the metrics to show, in order, and metric functions of your own.
+- [ ] F24. `permutation_metric`: the score of the permutation importances (ROC AUC for
+  classifiers and R-squared for regression unless given).
+- [ ] F25. `cv`: cross-validated metrics and permutation importances, for an explainer
+  of the training data. R cannot refit a model by itself, so it takes
+  `fit_fn=function(X,y)`.
+- [ ] F26. `cats_notencoded`: the value to show when none of the columns of a one-hot
+  group is set (now `NA`).
+- [ ] F27. `shap_kwargs`: arguments passed on to kernelshap, treeshap or shapviz.
+- [ ] F28. `memory_usage()`: the memory each part of the explainer takes.
+
+Plots:
+
+- [ ] F29. Calibration plot: bins with the same number of rows (`quantiles`), and the
+  multiclass version with the share of every class per bin.
+- [ ] F30. Confusion matrix: percentages of all rows, of each observed class or of each
+  predicted class (`normalize`).
+- [ ] F31. Lift curve: counts or percentages, and the perfect model on or off.
+- [ ] F32. Predicted against observed: log axes.
+- [ ] F33. Partial dependence: keep or drop the missing-value fill (`drop_na`), the
+  number of ICE lines, and the order of the categories.
+- [ ] F34. Values against a feature: points on or off, a winsorized axis, and the
+  number and order of the categories.
+- [ ] F35. SHAP and interaction dependence: leave out outliers (beyond 1.5 times the
+  IQR), the number and order of the categories, and a row to mark; the interaction in
+  both directions.
+- [ ] F36. Contributions: vertical or horizontal bars (`orientation`).
+- [ ] F37. Importances: `no_permutations` (only SHAP importances; the permutation
+  importances are not computed).
+- [ ] F38. Prediction: the percentile of the prediction among all rows.
+- [ ] F39. SHAP summary and interaction summary: a row to mark (Python's index
+  selector), and `plot_interactions(detailed=TRUE)` in the console.

@@ -105,12 +105,17 @@ get_shap_output_scale<-function(method,is_classifier) {
 #' @param interactions also compute SHAP interaction values (xgboost, ranger and randomForest)
 #' @param unified ranger or randomForest: the model unified by `treeshap::ranger.unify()` or
 #'   `treeshap::randomForest.unify()` on `X_background`, so it is not unified again
+#' @param shap_kwargs named list of extra arguments: of `kernelshap::kernelshap()` for kernel SHAP,
+#'   such as `list(exact=FALSE)`, or of the `predict()` of xgboost and lightgbm, such as
+#'   `list(approxcontrib=TRUE)` for quicker approximate xgboost values; not used by the other
+#'   methods
 #' @return a `shapviz` object, or an `mshapviz` object with one `shapviz` per class for multiclass
 #'   models
 #' @importFrom kernelshap kernelshap
 #' @importFrom shapviz shapviz
 #' @importFrom stats coef setNames
 #' @importFrom treeshap treeshap
+#' @importFrom utils modifyList
 #' @export
 #' @examples
 #' d<-get_titanic_fare()
@@ -119,7 +124,7 @@ get_shap_output_scale<-function(method,is_classifier) {
 #' sv<-compute_shap(model=model,X=d$X_test[1:20,cols],method="linear")
 #' head(shapviz::get_shap_values(sv))
 compute_shap<-function(model,X,X_background=NULL,method="guess",pred_wrapper=NULL,
-                       interactions=FALSE,unified=NULL) {
+                       interactions=FALSE,unified=NULL,shap_kwargs=NULL) {
   if(identical(method,"guess"))
     method<-guess_shap_method(model)
   pw<-pred_wrapper%||%predict_model
@@ -129,10 +134,12 @@ compute_shap<-function(model,X,X_background=NULL,method="guess",pred_wrapper=NUL
   if(method%in%c("xgboost","lightgbm")) {
     Xm<-as.matrix(X)
     storage.mode(Xm)<-"double"
+    # no `interactions` argument without interactions: shapviz passes it on to lightgbm's predict()
+    # the data go in as names, so that an error message does not print them
+    args<-list(object=quote(model),X_pred=quote(Xm),X=quote(X))
     if(interactions)
-      return(shapviz::shapviz(model,X_pred=Xm,X=X,interactions=TRUE))
-    # no `interactions` argument here: shapviz passes it on to lightgbm's predict()
-    return(shapviz::shapviz(model,X_pred=Xm,X=X))
+      args$interactions<-TRUE
+    return(do.call(shapviz::shapviz,utils::modifyList(args,as.list(shap_kwargs))))
   }
   if(method%in%c("ranger","randomForest")) {
     ref<-X_background%||%X
@@ -176,7 +183,8 @@ compute_shap<-function(model,X,X_background=NULL,method="guess",pred_wrapper=NUL
     return(shapviz::shapviz(S,X=X,baseline=baseline))
   }
   bg<-X_background%||%spread_rows(X,50)
-  ks<-kernelshap::kernelshap(model,X=X,bg_X=bg,pred_fun=pw,verbose=FALSE)
+  args<-list(object=quote(model),X=quote(X),bg_X=quote(bg),pred_fun=quote(pw),verbose=FALSE)
+  ks<-do.call(kernelshap::kernelshap,utils::modifyList(args,as.list(shap_kwargs)))
   result<-shapviz::shapviz(ks)
   return(result)
 }

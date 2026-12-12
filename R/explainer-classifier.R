@@ -85,6 +85,15 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
     #'   [predict_model()]
     #' @param pos_label the class explained by default, a label or a number; `NULL` for the last
     #'   class
+    #' @param cats_notencoded named list: one-hot group -> the level shown for the rows that have
+    #'   none of its columns set; other groups show `NA`
+    #' @param shap_kwargs named list of extra arguments of the SHAP backend, see [compute_shap()]
+    #' @param permutation_metric `function(y,p)` that scores the predictions for the permutation
+    #'   importances, higher is better: `y` is 0/1 for the class and `p` its probability; `NULL`
+    #'   for the ROC AUC
+    #' @param cv number of cross-validation folds: the metrics and permutation importances are then
+    #'   averaged over models fitted again by `fit_fn`; pass the training data as `X` and `y`
+    #' @param fit_fn `function(X,y)` that returns the model fitted on `X` and `y`, needed with `cv`
     #' @return a new classifier explainer
     #' @examples
     #' d<-get_titanic_survival()
@@ -94,14 +103,17 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
     #'                                    labels=c("Not survived","Survived"),pos_label="Survived")
     initialize=function(model,X,y=NULL,labels=NULL,cats=NULL,X_background=NULL,shap="guess",
                         descriptions=NULL,index_name="index",target="target",units="",na_fill=-999,
-                        predict_fn=NULL,pos_label=NULL) {
+                        predict_fn=NULL,pos_label=NULL,cats_notencoded=NULL,shap_kwargs=NULL,
+                        permutation_metric=NULL,cv=NULL,fit_fn=NULL) {
       if(inherits(model,"ranger")&&!identical(model$treetype,"Probability estimation")) {
         stop("Fit the ranger classifier with probability = TRUE: ",
              "the explainer needs class probabilities",call.=FALSE)
       }
       super$initialize(model,X,y,cats=cats,X_background=X_background,shap=shap,
                        descriptions=descriptions,index_name=index_name,target=target,units=units,
-                       na_fill=na_fill,predict_fn=predict_fn)
+                       na_fill=na_fill,predict_fn=predict_fn,cats_notencoded=cats_notencoded,
+                       shap_kwargs=shap_kwargs,permutation_metric=permutation_metric,cv=cv,
+                       fit_fn=fit_fn)
       # `y_values` holds the raw values found in `y` (e.g. 0/1, or class
       # strings) in the order of `labels` (the display names): `y == y_values[k]`
       # is how membership of `labels[k]` is tested
@@ -147,31 +159,35 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
       result<-as.numeric(self$y==self$y_values[resolve_pos_label(self,pos_label)])
       return(result)
     },
-    #' @description Picks a random row name, optionally among the rows of some observed classes or
-    #'   within a range of predicted probabilities.
+    #' @description Picks a random row name, optionally among the rows of some observed classes,
+    #'   within a range of predicted probabilities or percentiles, or with some feature values.
     #' @param y_values observed values to choose from, see the field `y_values`
     #' @param pred_proba_min lowest predicted probability of `pos_label`
     #' @param pred_proba_max highest predicted probability of `pos_label`
+    #' @param pred_percentile_min lowest percentile of the predicted probability, from 0 to 1
+    #' @param pred_percentile_max highest percentile of the predicted probability, from 0 to 1
+    #' @param feature_filters named list: feature -> `list(min=,max=)` for a range, or the values
+    #'   to keep; `NA` among them keeps the missing values
     #' @param pos_label class, a label or a number
     #' @param ... not used
     #' @return row name
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_random_index(y_values=1,pred_proba_min=0.5)
-    get_random_index=function(y_values=NULL,pred_proba_min=NULL,pred_proba_max=NULL,pos_label=NULL,
-                              ...) {
-      cand<-seq_len(nrow(self$X))
+    #' explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="male"))
+    get_random_index=function(y_values=NULL,pred_proba_min=NULL,pred_proba_max=NULL,
+                              pred_percentile_min=NULL,pred_percentile_max=NULL,
+                              feature_filters=NULL,pos_label=NULL,...) {
+      keep<-check_feature_filters(self$X_cats,feature_filters,self$na_fill)
       if(!is.null(y_values)&&!is.null(self$y))
-        cand<-cand[as.character(self$y[cand])%in%as.character(y_values)]
-      if(!is.null(pred_proba_min)||!is.null(pred_proba_max)) {
-        p<-self$get_pred_probas(pos_label)[cand]
-        keep<-rep(TRUE,length(cand))
-        if(!is.null(pred_proba_min))
-          keep<-keep&p>=pred_proba_min
-        if(!is.null(pred_proba_max))
-          keep<-keep&p<=pred_proba_max
-        cand<-cand[keep]
+        keep<-keep&as.character(self$y)%in%as.character(y_values)
+      if(!is.null(pred_proba_min)||!is.null(pred_proba_max))
+        keep<-keep&check_in_range(self$get_pred_probas(pos_label),pred_proba_min,pred_proba_max)
+      if(!is.null(pred_percentile_min)||!is.null(pred_percentile_max)) {
+        keep<-keep&check_in_range(self$get_pred_percentiles(pos_label),pred_percentile_min,
+                                  pred_percentile_max)
       }
+      cand<-which(keep)
       if(length(cand)==0)
         stop("No observations match those filters",call.=FALSE)
       result<-rownames(self$X)[cand[sample.int(length(cand),1)]]
@@ -187,6 +203,11 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
     #' explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
     get_prediction_result_df=function(index=NULL,X_row=NULL,round=3) {
       true_y<-NULL
+      if(is.null(X_row)&&!private$check_stored_index(index)) {
+        # a row of set_X_row_func()
+        X_row<-self$get_X_row(index=index)
+        true_y<-self$get_y(index)
+      }
       if(!is.null(X_row)) {
         p<-private$predict_proba_matrix(X_row)[1,]
       } else {
