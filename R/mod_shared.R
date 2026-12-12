@@ -73,8 +73,7 @@ mod_pos_label_server<-function(id,explainer) {
 #' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
 #' @param label label of the dropdown; `NULL` for the `index_name` of the explainer
 #' @return a shiny tag list
-#' @importFrom shiny actionButton conditionalPanel icon NS selectInput selectizeInput sliderInput
-#'   tagList
+#' @importFrom shiny actionButton icon NS selectizeInput tagList
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="classifier")
@@ -141,7 +140,7 @@ build_classifier_filters<-function(ns,explainer) {
 #' @param ns namespace function of the module
 #' @param explainer a `RegressionExplainer`
 #' @return a shiny tag list
-#' @importFrom shiny conditionalPanel selectInput sliderInput tagList
+#' @importFrom shiny conditionalPanel selectInput tagList
 #' @keywords internal
 #' @examples
 #' explainer<-build_demo_explainer(type="regression")

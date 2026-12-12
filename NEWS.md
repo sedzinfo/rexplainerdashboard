@@ -34,8 +34,9 @@
   one HTML file (`run_app(download=FALSE)` hides it).
 * `run_app(logins=)`: a username and a password before the dashboard opens (basic
   authentication).
-* Tabs of your own: `build_tab(title,ui,server,report)`, in `run_app(tabs=list(...))` next to
-  the built-in tabs.
+* Tabs of your own: `build_tab()` makes one from a `title`, a `ui` and a `server` function, and a
+  `report` function for the Download menu. Put it in `run_app(tabs=list(...))` next to the
+  built-in tabs.
 * `save_dashboard_html()` covers every tab, also what if, interactions and trees, with the
   feature descriptions, the prediction and the contributions tables; it takes `tabs` and the
   options of `run_app()`, and the page works on phones.
@@ -45,13 +46,18 @@
 * What-if inputs: `input_features`, `hide_features`, `sort_features`, `n_cols`,
   `fill_row_first`, ranges and steps from the data or `feature_input_ranges`; a one-hot group
   with rows that have no level set offers that value too.
-* More plot options: calibration bins of equal size, and every class; the confusion matrix as
-  a share of each observed or predicted class; the lift curve as counts, without the perfect
-  model; log axes; partial dependence without missing values, with a number of single-row
-  lines and an order of the categories; values against a feature with a winsorized axis and
-  chosen categories; dependence plots without outliers, with a marked row, chosen categories
-  and the interaction both ways; vertical contributions; the percentile of a prediction;
-  `plot_interactions(detailed=TRUE)`; `plot_decision_tree()`.
+* More plot options:
+  - calibration: bins of equal size, and every class
+  - confusion matrix: the share of each observed or predicted class
+  - lift curve: counts, and no perfect model
+  - log axes
+  - partial dependence: without missing values, a chosen number of single-row lines and an
+    order of the categories
+  - values against a feature: a winsorized axis and chosen categories
+  - dependence: without outliers, a marked row, chosen categories and the interaction both
+    ways
+  - contributions as vertical bars, and the percentile of a prediction
+  - `plot_interactions(detailed=TRUE)` and `plot_decision_tree()`
 * Explainer: rows loaded when asked for (`set_X_row_func()`, `set_y_func()`,
   `set_index_list_func()`, `set_index_exists_func()`), SHAP values computed elsewhere
   (`set_shap_values()`, `set_shap_interaction_values()`), `show_metrics`,
@@ -84,7 +90,7 @@
   each line at the byte 0x1A in one of its strings. The scripts are now read and written as
   bytes.
 * The classification plot was 700 pixels wide in the HTML report, wider than a phone:
-  `width = 0.3` went to the figure instead of the bars.
+  `width=0.3` went to the figure instead of the bars.
 
 ## Package
 

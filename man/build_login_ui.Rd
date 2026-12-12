@@ -30,7 +30,7 @@ send the login with the WebSocket of the app.
 auth<-rexplainerdashboard:::check_logins(logins=c("ann","first-secret"))
 ui<-rexplainerdashboard:::build_login_ui(page=shiny::p("The dashboard"),auth=auth,secret="abc",
                                          realm="Titanic")
-ui(list())$status
-ui(list(HTTP_AUTHORIZATION=auth))
+ui(req=list())$status
+ui(req=list(HTTP_AUTHORIZATION=auth))
 }
 \keyword{internal}

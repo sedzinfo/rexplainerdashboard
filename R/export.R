@@ -94,7 +94,7 @@ get_report_states<-function(explainer,index,topx=10,n_dependence=4,pos_label=NUL
 #' sections<-rexplainerdashboard:::build_report_sections(tabs=tabs,states=list(),
 #'                                                       explainer=explainer)
 build_report_sections<-function(tabs,states,explainer,pos_label=NULL,options=list(),
-                                 progress=FALSE) {
+                                progress=FALSE) {
   result<-list()
   for (tab in Filter(function(tab) !is.null(tab$report),tabs)) {
     args<-list(explainer=explainer,state=states[[tab$id]]%||%list(),pos_label=pos_label)

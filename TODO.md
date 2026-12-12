@@ -276,6 +276,9 @@ Checked on 2026-12-08 against `~/GitHub/sedzinfo/AGENTS.md`.
 - [ ] `plot_y_vs_feature()` on a category with missing values: plotly warns "Ignoring 1
   observations" when the plot is drawn (the passenger of the titanic data without a sex).
   Leave the rows out, or show them as "missing"?
+  2026-12-12: no warning any more; the row is left out of the plot (79 of 80 rows), and
+  `cats_notencoded=list(Sex="missing")` shows it as a category of its own (Python labels
+  such rows "NOT_ENCODED" by default).
 - [ ] Golem layout for the dashboard (`app_ui.R`, `app_server.R`, `run_app.R`, one
   `mod_*.R` per tab, `fct_*.R`, `utils_helpers.R`)? The package builds dashboards
   for any model rather than being one app; decide whether the rule applies.
@@ -283,6 +286,8 @@ Checked on 2026-12-08 against `~/GitHub/sedzinfo/AGENTS.md`.
   the unused helpers `preds_to_margin()`, `noncat_cols()`, `is_cat_col()`,
   `hideable()`, `winsorize()`, `round_df_numeric()` and `.safe_names()`. They are in
   the backup tarball; restore them if you want them back.
+  2026-12-12: the tarball is on the Linux disk only, not on the Windows PC; the `winsor`
+  option of `plot_y_vs_feature()` now does what `winsorize()` did.
 - [ ] README line of links (live app, Help pages) and the R-universe, Workflow
   Status and R-CMD-check badges: none of these exists yet (the repository is
   private, so it has no GitHub Pages site and no R-universe build).
@@ -299,12 +304,18 @@ Checked on 2026-12-08 against `~/GitHub/sedzinfo/AGENTS.md`.
   plots also show a factor as dots instead of the box plots of one-hot groups. Fix:
   treat factor and character columns as categories wherever `cats` is checked, and keep
   the levels when `set_feature_value()` sets a value.
+  2026-12-12: still so (glm on factors `Sex` and `Embarked`): the PDP of a factor stops
+  with that error, the dependence plot draws dots, and `set_feature_value()` turns a factor
+  into character without its levels.
 - [ ] Phones (AGENTS.md: "Sites and apps work on phones too"), checked at 390 x 844 in
   headless Chrome. The cards stack and the navbar folds into a menu, but long feature
   names (`No_of_siblings_plus_spouses_on_board`) take most of the width of the bar
   charts, so the bars are squeezed and the axis title is cut off; the feature
   descriptions table and the classification plot are wider than the screen; the notes
   "show it on the right" are wrong when the cards stack.
+  2026-12-12: fixed since: the page no longer scrolls sideways, the classification plot
+  fits, and the notes no longer say "on the right". Still: long names take about two
+  thirds of the bar charts, and the feature descriptions table is wider than its card.
 
 ## 8. Missing compared with Python 0.5.8 (found 2026-12-12)
 

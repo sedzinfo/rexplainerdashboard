@@ -592,8 +592,8 @@ check_login<-function(req,auth,secret=NULL) {
 #' auth<-rexplainerdashboard:::check_logins(logins=c("ann","first-secret"))
 #' ui<-rexplainerdashboard:::build_login_ui(page=shiny::p("The dashboard"),auth=auth,secret="abc",
 #'                                          realm="Titanic")
-#' ui(list())$status
-#' ui(list(HTTP_AUTHORIZATION=auth))
+#' ui(req=list())$status
+#' ui(req=list(HTTP_AUTHORIZATION=auth))
 build_login_ui<-function(page,auth,secret,realm) {
   script<-sprintf("document.cookie='%s=%s; path=/; SameSite=Strict';",.login_cookie,secret)
   cookie<-htmltools::tags$head(htmltools::tags$script(htmltools::HTML(script)))

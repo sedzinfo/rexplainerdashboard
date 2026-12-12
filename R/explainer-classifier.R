@@ -112,7 +112,7 @@ compute_classifier_metrics<-function(y,p,cutoff=0.5) {
 #' @field labels names of the classes
 #' @field y_values the values of `y` that stand for each class, in the order of `labels`
 #' @importFrom R6 R6Class
-#' @importFrom shapviz get_baseline get_shap_interactions get_shap_values
+#' @importFrom shapviz get_baseline get_shap_interactions get_shap_values mshapviz
 #' @importFrom stats aggregate quantile
 #' @importFrom utils head tail
 #' @export
