@@ -19,55 +19,60 @@ explainer$report_metrics()
 ## Method `RegressionExplainer$get_random_index()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-explainer$get_random_index(y_min=50)
-explainer$get_random_index(abs_residuals_min=20,feature_filters=list(PassengerClass=1))
+explainer <- build_demo_explainer(type = "regression")
+explainer$get_random_index(y_min = 50)
+explainer$get_random_index(
+  abs_residuals_min = 20,
+  feature_filters = list(PassengerClass = 1)
+)
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$get_prediction_result_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "regression")
+explainer$get_prediction_result_df(index = explainer$get_index(idx = 3))
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$compute_metrics()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
+explainer <- build_demo_explainer(type = "regression")
 explainer$compute_metrics()
-explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(abs(y-p))))
+explainer$compute_metrics(
+  show_metrics = list("rmse", max_error = function(y, p) max(abs(y - p)))
+)
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$report_metrics()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-explainer$report_metrics(round=2)
+explainer <- build_demo_explainer(type = "regression")
+explainer$report_metrics(round = 2)
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$plot_predicted_vs_actual()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_predicted_vs_actual(log_x=TRUE,log_y=TRUE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "regression")
+fig <- explainer$plot_predicted_vs_actual(log_x = TRUE, log_y = TRUE)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$plot_residuals()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_residuals(vs_actual=TRUE,residuals="ratio")
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "regression")
+fig <- explainer$plot_residuals(vs_actual = TRUE, residuals = "ratio")
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$plot_y_vs_feature()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed",winsor=2)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "regression")
+fig <- explainer$plot_y_vs_feature(col = "PassengerClass", display = "observed", winsor = 2)
+if (interactive()) fig
 }
 \section{Super class}{
 \code{\link[rexplainerdashboard:BaseExplainer]{BaseExplainer}} -> \code{RegressionExplainer}
@@ -194,9 +199,12 @@ to keep; \code{NA} among them keeps the missing values}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="regression")
-explainer$get_random_index(y_min=50)
-explainer$get_random_index(abs_residuals_min=20,feature_filters=list(PassengerClass=1))
+    \preformatted{explainer <- build_demo_explainer(type = "regression")
+explainer$get_random_index(y_min = 50)
+explainer$get_random_index(
+  abs_residuals_min = 20,
+  feature_filters = list(PassengerClass = 1)
+)
 }
     \if{html}{\out{</div>}}
   }
@@ -230,8 +238,8 @@ explainer$get_random_index(abs_residuals_min=20,feature_filters=list(PassengerCl
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="regression")
-explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+    \preformatted{explainer <- build_demo_explainer(type = "regression")
+explainer$get_prediction_result_df(index = explainer$get_index(idx = 3))
 }
     \if{html}{\out{</div>}}
   }
@@ -265,9 +273,11 @@ predicted values. With \code{cv} every metric is the mean over the held-out rows
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="regression")
+    \preformatted{explainer <- build_demo_explainer(type = "regression")
 explainer$compute_metrics()
-explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(abs(y-p))))
+explainer$compute_metrics(
+  show_metrics = list("rmse", max_error = function(y, p) max(abs(y - p)))
+)
 }
     \if{html}{\out{</div>}}
   }
@@ -296,8 +306,8 @@ explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(a
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="regression")
-explainer$report_metrics(round=2)
+    \preformatted{explainer <- build_demo_explainer(type = "regression")
+explainer$report_metrics(round = 2)
 }
     \if{html}{\out{</div>}}
   }
@@ -326,9 +336,9 @@ explainer$report_metrics(round=2)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_predicted_vs_actual(log_x=TRUE,log_y=TRUE)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "regression")
+fig <- explainer$plot_predicted_vs_actual(log_x = TRUE, log_y = TRUE)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -360,9 +370,9 @@ if(interactive()) fig
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_residuals(vs_actual=TRUE,residuals="ratio")
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "regression")
+fig <- explainer$plot_residuals(vs_actual = TRUE, residuals = "ratio")
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -403,9 +413,9 @@ to 49}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed",winsor=2)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "regression")
+fig <- explainer$plot_y_vs_feature(col = "PassengerClass", display = "observed", winsor = 2)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }

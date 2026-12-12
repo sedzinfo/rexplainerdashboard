@@ -29,294 +29,296 @@ inherits(explainer, "BaseExplainer")
 ## Method `BaseExplainer$new()`
 ## ------------------------------------------------
 
-d<-get_titanic_fare()
-cols<-c("Age","PassengerClass")
-model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
-explainer<-RegressionExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
-                                   target="Fare",units="$")
+d <- get_titanic_fare()
+cols <- c("Age", "PassengerClass")
+model <- stats::lm(y ~ ., data = cbind(d$X_train[, cols], y = d$y_train))
+explainer <- RegressionExplainer$new(
+  model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
+  target = "Fare", units = "$"
+)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$calculate_properties()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 explainer$calculate_properties()
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_idx()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_idx(index="Palsson, Master. Gosta Leonard")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_idx(index = "Palsson, Master. Gosta Leonard")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_index()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_index(idx=3)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_index(idx = 3)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$check_index()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$check_index(index="Palsson, Master. Gosta Leonard")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$check_index(index = "Palsson, Master. Gosta Leonard")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_index_list()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_index_list())
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$reset_index_list()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
 explainer$reset_index_list()
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$set_index_list_func()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
-tail(explainer$get_index_list(),2)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
+tail(explainer$get_index_list(), 2)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$set_index_exists_func()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$set_index_exists_func(func=function(index) startsWith(index,"new"))
-explainer$check_index(index="new passenger")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$set_index_exists_func(func = function(index) startsWith(index, "new"))
+explainer$check_index(index = "new passenger")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$set_X_row_func()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
-explainer$set_X_row_func(func=function(index) explainer$X[1,,drop=FALSE])
-explainer$get_X_row(index="new passenger")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
+explainer$set_X_row_func(func = function(index) explainer$X[1, , drop = FALSE])
+explainer$get_X_row(index = "new passenger")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$set_y_func()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
-explainer$set_y_func(func=function(index) 1)
-explainer$get_y(index="new passenger")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
+explainer$set_y_func(func = function(index) 1)
+explainer$get_y(index = "new passenger")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_X_row()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_X_row(index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_X_row(index = explainer$get_index(idx = 3))
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_X_cats_row()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_X_cats_row(index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_X_cats_row(index = explainer$get_index(idx = 3))
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_y()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_y(index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_y(index = explainer$get_index(idx = 3))
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_prediction()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_prediction(index=explainer$get_index(idx=3),pos_label="Survived")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_prediction(index = explainer$get_index(idx = 3), pos_label = "Survived")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_pred_percentiles()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_pred_percentiles())
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_prediction_percentile()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_prediction_percentile(index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_prediction_percentile(index = explainer$get_index(idx = 3))
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_col()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-table(explainer$get_col(col="Sex"))
+explainer <- build_demo_explainer(type = "classifier")
+table(explainer$get_col(col = "Sex"))
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_description()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_description(col="Age")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_description(col = "Age")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_description_list()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_description_list(cols=c("Age","Sex"))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_description_list(cols = c("Age", "Sex"))
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_descriptions_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_descriptions_df(sort="shap")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_descriptions_df(sort = "shap")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_ordered_cats()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_ordered_cats(col="Sex",sort="freq")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_ordered_cats(col = "Sex", sort = "freq")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_random_index()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_random_index(feature_filters=list(Sex="female",Age=list(min=30)))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_random_index(feature_filters = list(Sex = "female", Age = list(min = 30)))
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_idx_sample()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_idx_sample(sample_size=5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_idx_sample(sample_size = 5)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$compute_permutation_importances()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$compute_permutation_importances(n_repeats=3,seed=1)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_permutation_importances(n_repeats = 3, seed = 1)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_permutation_importances_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_permutation_importances_df(topx=3)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_permutation_importances_df(topx = 3)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_importances_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_importances_df(kind="shap",topx=3)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_importances_df(kind = "shap", topx = 3)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_shap_values_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_shap_values_df())
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_shap_base_value()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_shap_base_value(pos_label="Survived")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_shap_base_value(pos_label = "Survived")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_shap_values_df_cats()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_shap_values_df_cats())
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$compute_mean_abs_shap_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 explainer$compute_mean_abs_shap_df()
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_mean_abs_shap_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_mean_abs_shap_df(topx=3)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_mean_abs_shap_df(topx = 3)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_columns_ranked_by_shap()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 explainer$get_columns_ranked_by_shap()
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_shap_row()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-row<-explainer$get_shap_row(index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+row <- explainer$get_shap_row(index = explainer$get_index(idx = 3))
 row$S
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_top_shap_interactions()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_top_shap_interactions(col="Age",topx=2)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_top_shap_interactions(col = "Age", topx = 2)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_contrib_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_contrib_df(index=explainer$get_index(idx=3),topx=3)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_contrib_df(index = explainer$get_index(idx = 3), topx = 3)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_contrib_summary_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_contrib_summary_df(index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_contrib_summary_df(index = explainer$get_index(idx = 3))
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$compute_pdp_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=5)
+explainer <- build_demo_explainer(type = "classifier")
+pdp <- explainer$compute_pdp_df(col = "Age", n_grid_points = 5)
 pdp$pdp
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$check_interactions_available()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 explainer$check_interactions_available()
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$compute_shap_interactions_cats()`
 ## ------------------------------------------------
 
-if(requireNamespace("xgboost",quietly=TRUE)) {
-  explainer<-build_demo_explainer(type="classifier",model="xgboost")
-  A<-explainer$compute_shap_interactions_cats()
+if (requireNamespace("xgboost", quietly = TRUE)) {
+  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  A <- explainer$compute_shap_interactions_cats()
   dim(A)
 }
 
@@ -324,110 +326,110 @@ if(requireNamespace("xgboost",quietly=TRUE)) {
 ## Method `BaseExplainer$get_interactions_df()`
 ## ------------------------------------------------
 
-if(requireNamespace("xgboost",quietly=TRUE)) {
-  explainer<-build_demo_explainer(type="classifier",model="xgboost")
-  explainer$get_interactions_df(col="Sex")
+if (requireNamespace("xgboost", quietly = TRUE)) {
+  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  explainer$get_interactions_df(col = "Sex")
 }
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$plot_importances()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_importances(kind="permutation",topx=5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_importances(kind = "permutation", topx = 5)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$plot_shap_summary()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_shap_summary(topx=5,detailed=TRUE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_shap_summary(topx = 5, detailed = TRUE)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$plot_dependence()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_dependence(col="Fare",color_col="Sex",remove_outliers=TRUE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_dependence(col = "Fare", color_col = "Sex", remove_outliers = TRUE)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$plot_contributions()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_contributions(index=explainer$get_index(idx=3),topx=4)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_contributions(index = explainer$get_index(idx = 3), topx = 4)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$plot_pdp()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_pdp(col="Age",index=explainer$get_index(idx=3))
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_pdp(col = "Age", index = explainer$get_index(idx = 3))
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$plot_interactions()`
 ## ------------------------------------------------
 
-if(requireNamespace("xgboost",quietly=TRUE)) {
-  explainer<-build_demo_explainer(type="classifier",model="xgboost")
-  fig<-explainer$plot_interactions(col="Sex",detailed=TRUE)
+if (requireNamespace("xgboost", quietly = TRUE)) {
+  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  fig <- explainer$plot_interactions(col = "Sex", detailed = TRUE)
 }
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$plot_interaction_dependence()`
 ## ------------------------------------------------
 
-if(requireNamespace("xgboost",quietly=TRUE)) {
-  explainer<-build_demo_explainer(type="classifier",model="xgboost")
-  fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
+if (requireNamespace("xgboost", quietly = TRUE)) {
+  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  fig <- explainer$plot_interaction_dependence(col = "Age", interact_col = "Sex")
 }
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$set_shap_values()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-S<-shapviz::get_shap_values(explainer$shap)
-explainer$set_shap_values(base_value=explainer$get_shap_base_value(),shap_values=S)
+explainer <- build_demo_explainer(type = "regression")
+S <- shapviz::get_shap_values(explainer$shap)
+explainer$set_shap_values(base_value = explainer$get_shap_base_value(), shap_values = S)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$set_shap_interaction_values()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-n<-nrow(explainer$X)
-p<-ncol(explainer$X)
-A<-array(0,dim=c(n,p,p))
-explainer$set_shap_interaction_values(shap_interaction_values=A)
+explainer <- build_demo_explainer(type = "regression")
+n <- nrow(explainer$X)
+p <- ncol(explainer$X)
+A <- array(0, dim = c(n, p, p))
+explainer$set_shap_interaction_values(shap_interaction_values = A)
 explainer$check_interactions_available()
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$compute_memory_usage()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 invisible(explainer$preds)
-explainer$compute_memory_usage(cutoff=1000)
+explainer$compute_memory_usage(cutoff = 1000)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$dump()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-file<-tempfile(fileext=".rds")
-explainer$dump(path=file)
-copy<-readRDS(file)
+explainer <- build_demo_explainer(type = "classifier")
+file <- tempfile(fileext = ".rds")
+explainer$dump(path = file)
+copy <- readRDS(file)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$print()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 explainer$print()
 }
 \section{Public fields}{
@@ -623,11 +625,13 @@ averaged over models fitted again by \code{fit_fn}; pass the training data as \c
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{d<-get_titanic_fare()
-cols<-c("Age","PassengerClass")
-model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
-explainer<-RegressionExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
-                                   target="Fare",units="$")
+    \preformatted{d <- get_titanic_fare()
+cols <- c("Age", "PassengerClass")
+model <- stats::lm(y ~ ., data = cbind(d$X_train[, cols], y = d$y_train))
+explainer <- RegressionExplainer$new(
+  model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
+  target = "Fare", units = "$"
+)
 }
     \if{html}{\out{</div>}}
   }
@@ -652,7 +656,7 @@ importances.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 explainer$calculate_properties()
 }
     \if{html}{\out{</div>}}
@@ -681,8 +685,8 @@ explainer$calculate_properties()
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_idx(index="Palsson, Master. Gosta Leonard")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_idx(index = "Palsson, Master. Gosta Leonard")
 }
     \if{html}{\out{</div>}}
   }
@@ -710,8 +714,8 @@ explainer$get_idx(index="Palsson, Master. Gosta Leonard")
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_index(idx=3)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_index(idx = 3)
 }
     \if{html}{\out{</div>}}
   }
@@ -740,8 +744,8 @@ explainer$get_index(idx=3)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$check_index(index="Palsson, Master. Gosta Leonard")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$check_index(index = "Palsson, Master. Gosta Leonard")
 }
     \if{html}{\out{</div>}}
   }
@@ -766,7 +770,7 @@ of the function set by \code{set_index_list_func()}.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_index_list())
 }
     \if{html}{\out{</div>}}
@@ -788,8 +792,8 @@ head(explainer$get_index_list())
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
 explainer$reset_index_list()
 }
     \if{html}{\out{</div>}}
@@ -823,9 +827,9 @@ first use; \code{reset_index_list()} reads it again.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
-tail(explainer$get_index_list(),2)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
+tail(explainer$get_index_list(), 2)
 }
     \if{html}{\out{</div>}}
   }
@@ -858,9 +862,9 @@ another source.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$set_index_exists_func(func=function(index) startsWith(index,"new"))
-explainer$check_index(index="new passenger")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$set_index_exists_func(func = function(index) startsWith(index, "new"))
+explainer$check_index(index = "new passenger")
 }
     \if{html}{\out{</div>}}
   }
@@ -894,10 +898,10 @@ a what-if row.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
-explainer$set_X_row_func(func=function(index) explainer$X[1,,drop=FALSE])
-explainer$get_X_row(index="new passenger")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
+explainer$set_X_row_func(func = function(index) explainer$X[1, , drop = FALSE])
+explainer$get_X_row(index = "new passenger")
 }
     \if{html}{\out{</div>}}
   }
@@ -925,10 +929,10 @@ explainer$get_X_row(index="new passenger")
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
-explainer$set_y_func(func=function(index) 1)
-explainer$get_y(index="new passenger")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
+explainer$set_y_func(func = function(index) 1)
+explainer$get_y(index = "new passenger")
 }
     \if{html}{\out{</div>}}
   }
@@ -960,8 +964,8 @@ explainer$get_y(index="new passenger")
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_X_row(index=explainer$get_index(idx=3))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_X_row(index = explainer$get_index(idx = 3))
 }
     \if{html}{\out{</div>}}
   }
@@ -990,8 +994,8 @@ explainer$get_X_row(index=explainer$get_index(idx=3))
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_X_cats_row(index=explainer$get_index(idx=3))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_X_cats_row(index = explainer$get_index(idx = 3))
 }
     \if{html}{\out{</div>}}
   }
@@ -1023,8 +1027,8 @@ explainer$get_X_cats_row(index=explainer$get_index(idx=3))
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_y(index=explainer$get_index(idx=3))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_y(index = explainer$get_index(idx = 3))
 }
     \if{html}{\out{</div>}}
   }
@@ -1055,8 +1059,8 @@ classifier, the predicted value for regression.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_prediction(index=explainer$get_index(idx=3),pos_label="Survived")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_prediction(index = explainer$get_index(idx = 3), pos_label = "Survived")
 }
     \if{html}{\out{</div>}}
   }
@@ -1088,7 +1092,7 @@ the lowest first, divided by the number of rows.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_pred_percentiles())
 }
     \if{html}{\out{</div>}}
@@ -1129,8 +1133,8 @@ all rows of \code{X}.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_prediction_percentile(index=explainer$get_index(idx=3))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_prediction_percentile(index = explainer$get_index(idx = 3))
 }
     \if{html}{\out{</div>}}
   }
@@ -1158,8 +1162,8 @@ explainer$get_prediction_percentile(index=explainer$get_index(idx=3))
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-table(explainer$get_col(col="Sex"))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+table(explainer$get_col(col = "Sex"))
 }
     \if{html}{\out{</div>}}
   }
@@ -1187,8 +1191,8 @@ table(explainer$get_col(col="Sex"))
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_description(col="Age")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_description(col = "Age")
 }
     \if{html}{\out{</div>}}
   }
@@ -1216,8 +1220,8 @@ explainer$get_description(col="Age")
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_description_list(cols=c("Age","Sex"))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_description_list(cols = c("Age", "Sex"))
 }
     \if{html}{\out{</div>}}
   }
@@ -1249,8 +1253,8 @@ explainer$get_description_list(cols=c("Age","Sex"))
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_descriptions_df(sort="shap")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_descriptions_df(sort = "shap")
 }
     \if{html}{\out{</div>}}
   }
@@ -1287,8 +1291,8 @@ SHAP value first)}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_ordered_cats(col="Sex",sort="freq")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_ordered_cats(col = "Sex", sort = "freq")
 }
     \if{html}{\out{</div>}}
   }
@@ -1318,8 +1322,8 @@ be left out), or the values to keep; \code{NA} among them keeps the missing valu
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_random_index(feature_filters=list(Sex="female",Age=list(min=30)))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_random_index(feature_filters = list(Sex = "female", Age = list(min = 30)))
 }
     \if{html}{\out{</div>}}
   }
@@ -1348,8 +1352,8 @@ every call.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_idx_sample(sample_size=5)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_idx_sample(sample_size = 5)
 }
     \if{html}{\out{</div>}}
   }
@@ -1390,8 +1394,8 @@ fitted on the other rows, and averaged over the folds. The results are cached pe
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$compute_permutation_importances(n_repeats=3,seed=1)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_permutation_importances(n_repeats = 3, seed = 1)
 }
     \if{html}{\out{</div>}}
   }
@@ -1425,8 +1429,8 @@ explainer$compute_permutation_importances(n_repeats=3,seed=1)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_permutation_importances_df(topx=3)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_permutation_importances_df(topx = 3)
 }
     \if{html}{\out{</div>}}
   }
@@ -1462,8 +1466,8 @@ explainer$get_permutation_importances_df(topx=3)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_importances_df(kind="shap",topx=3)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_importances_df(kind = "shap", topx = 3)
 }
     \if{html}{\out{</div>}}
   }
@@ -1491,7 +1495,7 @@ explainer$get_importances_df(kind="shap",topx=3)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_shap_values_df())
 }
     \if{html}{\out{</div>}}
@@ -1520,8 +1524,8 @@ head(explainer$get_shap_values_df())
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_shap_base_value(pos_label="Survived")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_shap_base_value(pos_label = "Survived")
 }
     \if{html}{\out{</div>}}
   }
@@ -1549,7 +1553,7 @@ explainer$get_shap_base_value(pos_label="Survived")
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_shap_values_df_cats())
 }
     \if{html}{\out{</div>}}
@@ -1578,7 +1582,7 @@ head(explainer$get_shap_values_df_cats())
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 explainer$compute_mean_abs_shap_df()
 }
     \if{html}{\out{</div>}}
@@ -1614,8 +1618,8 @@ for all}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_mean_abs_shap_df(topx=3)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_mean_abs_shap_df(topx = 3)
 }
     \if{html}{\out{</div>}}
   }
@@ -1643,7 +1647,7 @@ explainer$get_mean_abs_shap_df(topx=3)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 explainer$get_columns_ranked_by_shap()
 }
     \if{html}{\out{</div>}}
@@ -1679,8 +1683,8 @@ with the one-hot groups merged)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-row<-explainer$get_shap_row(index=explainer$get_index(idx=3))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+row <- explainer$get_shap_row(index = explainer$get_index(idx = 3))
 row$S
 }
     \if{html}{\out{</div>}}
@@ -1716,8 +1720,8 @@ cheap stand-in for SHAP interaction values, used to pick the color of the depend
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_top_shap_interactions(col="Age",topx=2)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_top_shap_interactions(col = "Age", topx = 2)
 }
     \if{html}{\out{</div>}}
   }
@@ -1762,8 +1766,8 @@ SHAP value)}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_contrib_df(index=explainer$get_index(idx=3),topx=3)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_contrib_df(index = explainer$get_index(idx = 3), topx = 3)
 }
     \if{html}{\out{</div>}}
   }
@@ -1802,8 +1806,8 @@ feature, the features left out, and the prediction.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_contrib_summary_df(index=explainer$get_index(idx=3))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_contrib_summary_df(index = explainer$get_index(idx = 3))
 }
     \if{html}{\out{</div>}}
   }
@@ -1850,8 +1854,8 @@ ICE lines, optionally with the line of one row.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=5)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+pdp <- explainer$compute_pdp_df(col = "Age", n_grid_points = 5)
 pdp$pdp
 }
     \if{html}{\out{</div>}}
@@ -1877,7 +1881,7 @@ models; and they are there for any model after \code{set_shap_interaction_values
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 explainer$check_interactions_available()
 }
     \if{html}{\out{</div>}}
@@ -1910,9 +1914,9 @@ evenly spaced rows of \code{X}.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{if(requireNamespace("xgboost",quietly=TRUE)) {
-  explainer<-build_demo_explainer(type="classifier",model="xgboost")
-  A<-explainer$compute_shap_interactions_cats()
+    \preformatted{if (requireNamespace("xgboost", quietly = TRUE)) {
+  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  A <- explainer$compute_shap_interactions_cats()
   dim(A)
 }
 }
@@ -1948,9 +1952,9 @@ largest first.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{if(requireNamespace("xgboost",quietly=TRUE)) {
-  explainer<-build_demo_explainer(type="classifier",model="xgboost")
-  explainer$get_interactions_df(col="Sex")
+    \preformatted{if (requireNamespace("xgboost", quietly = TRUE)) {
+  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  explainer$get_interactions_df(col = "Sex")
 }
 }
     \if{html}{\out{</div>}}
@@ -1987,9 +1991,9 @@ largest first.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_importances(kind="permutation",topx=5)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_importances(kind = "permutation", topx = 5)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -2030,9 +2034,9 @@ dot.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_shap_summary(topx=5,detailed=TRUE)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_shap_summary(topx = 5, detailed = TRUE)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -2077,9 +2081,9 @@ if(interactive()) fig
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_dependence(col="Fare",color_col="Sex",remove_outliers=TRUE)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_dependence(col = "Fare", color_col = "Sex", remove_outliers = TRUE)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -2119,9 +2123,9 @@ if(interactive()) fig
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_contributions(index=explainer$get_index(idx=3),topx=4)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_contributions(index = explainer$get_index(idx = 3), topx = 4)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -2167,9 +2171,9 @@ if(interactive()) fig
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_pdp(col="Age",index=explainer$get_index(idx=3))
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_pdp(col = "Age", index = explainer$get_index(idx = 3))
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -2212,9 +2216,9 @@ values as bars, or every row as a dot.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{if(requireNamespace("xgboost",quietly=TRUE)) {
-  explainer<-build_demo_explainer(type="classifier",model="xgboost")
-  fig<-explainer$plot_interactions(col="Sex",detailed=TRUE)
+    \preformatted{if (requireNamespace("xgboost", quietly = TRUE)) {
+  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  fig <- explainer$plot_interactions(col = "Sex", detailed = TRUE)
 }
 }
     \if{html}{\out{</div>}}
@@ -2261,9 +2265,9 @@ than 1.5 times the interquartile range beyond the quartiles}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{if(requireNamespace("xgboost",quietly=TRUE)) {
-  explainer<-build_demo_explainer(type="classifier",model="xgboost")
-  fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
+    \preformatted{if (requireNamespace("xgboost", quietly = TRUE)) {
+  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  fig <- explainer$plot_interaction_dependence(col = "Age", interact_col = "Sex")
 }
 }
     \if{html}{\out{</div>}}
@@ -2300,9 +2304,9 @@ matrix and one base value, of the second class.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="regression")
-S<-shapviz::get_shap_values(explainer$shap)
-explainer$set_shap_values(base_value=explainer$get_shap_base_value(),shap_values=S)
+    \preformatted{explainer <- build_demo_explainer(type = "regression")
+S <- shapviz::get_shap_values(explainer$shap)
+explainer$set_shap_values(base_value = explainer$get_shap_base_value(), shap_values = S)
 }
     \if{html}{\out{</div>}}
   }
@@ -2335,11 +2339,11 @@ array per class; a binary classifier also takes one array, of the second class.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="regression")
-n<-nrow(explainer$X)
-p<-ncol(explainer$X)
-A<-array(0,dim=c(n,p,p))
-explainer$set_shap_interaction_values(shap_interaction_values=A)
+    \preformatted{explainer <- build_demo_explainer(type = "regression")
+n <- nrow(explainer$X)
+p <- ncol(explainer$X)
+A <- array(0, dim = c(n, p, p))
+explainer$set_shap_interaction_values(shap_interaction_values = A)
 explainer$check_interactions_available()
 }
     \if{html}{\out{</div>}}
@@ -2371,9 +2375,9 @@ explainer$check_interactions_available()
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 invisible(explainer$preds)
-explainer$compute_memory_usage(cutoff=1000)
+explainer$compute_memory_usage(cutoff = 1000)
 }
     \if{html}{\out{</div>}}
   }
@@ -2401,10 +2405,10 @@ explainer$compute_memory_usage(cutoff=1000)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-file<-tempfile(fileext=".rds")
-explainer$dump(path=file)
-copy<-readRDS(file)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+file <- tempfile(fileext = ".rds")
+explainer$dump(path = file)
+copy <- readRDS(file)
 }
     \if{html}{\out{</div>}}
   }
@@ -2432,7 +2436,7 @@ copy<-readRDS(file)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 explainer$print()
 }
     \if{html}{\out{</div>}}

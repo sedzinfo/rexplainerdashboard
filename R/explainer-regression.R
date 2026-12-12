@@ -29,9 +29,12 @@ RegressionExplainer <- R6::R6Class("RegressionExplainer",
     #' @param ... not used
     #' @return row name
     #' @examples
-    #' explainer<-build_demo_explainer(type="regression")
-    #' explainer$get_random_index(y_min=50)
-    #' explainer$get_random_index(abs_residuals_min=20,feature_filters=list(PassengerClass=1))
+    #' explainer <- build_demo_explainer(type = "regression")
+    #' explainer$get_random_index(y_min = 50)
+    #' explainer$get_random_index(
+    #'   abs_residuals_min = 20,
+    #'   feature_filters = list(PassengerClass = 1)
+    #' )
     get_random_index = function(y_min = NULL, y_max = NULL, pred_min = NULL, pred_max = NULL,
                                 residuals_min = NULL, residuals_max = NULL, abs_residuals_min = NULL,
                                 abs_residuals_max = NULL, feature_filters = NULL, ...) {
@@ -63,8 +66,8 @@ RegressionExplainer <- R6::R6Class("RegressionExplainer",
     #' @param round number of decimals
     #' @return data frame with `target`, `Predicted` and `Observed`
     #' @examples
-    #' explainer<-build_demo_explainer(type="regression")
-    #' explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+    #' explainer <- build_demo_explainer(type = "regression")
+    #' explainer$get_prediction_result_df(index = explainer$get_index(idx = 3))
     get_prediction_result_df = function(index = NULL, X_row = NULL, round = 3) {
       true_y <- NA
       if (is.null(X_row) && !private$check_stored_index(index)) {
@@ -95,9 +98,11 @@ RegressionExplainer <- R6::R6Class("RegressionExplainer",
     #'   `list("rmse",R2="r2",max_error=function(y,p) max(abs(y-p)))`; `NULL` for all
     #' @return named list: mse, rmse, mae, mape and r2, or the metrics of `show_metrics`
     #' @examples
-    #' explainer<-build_demo_explainer(type="regression")
+    #' explainer <- build_demo_explainer(type = "regression")
     #' explainer$compute_metrics()
-    #' explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(abs(y-p))))
+    #' explainer$compute_metrics(
+    #'   show_metrics = list("rmse", max_error = function(y, p) max(abs(y - p)))
+    #' )
     compute_metrics = function(show_metrics = NULL) {
       private$check_y()
       sm <- normalize_show_metrics(show_metrics, c("mse", "rmse", "mae", "mape", "r2"))
@@ -121,8 +126,8 @@ RegressionExplainer <- R6::R6Class("RegressionExplainer",
     #' @param show_metrics the metrics to show, see `compute_metrics()`; `NULL` for all
     #' @return data frame with `Metric`, `Value` and `Description`
     #' @examples
-    #' explainer<-build_demo_explainer(type="regression")
-    #' explainer$report_metrics(round=2)
+    #' explainer <- build_demo_explainer(type = "regression")
+    #' explainer$report_metrics(round = 2)
     report_metrics = function(round = 3, show_metrics = NULL) {
       m <- self$compute_metrics(show_metrics)
       desc <- list(
@@ -138,9 +143,9 @@ RegressionExplainer <- R6::R6Class("RegressionExplainer",
     #' @param log_y log scale for the predicted values
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="regression")
-    #' fig<-explainer$plot_predicted_vs_actual(log_x=TRUE,log_y=TRUE)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "regression")
+    #' fig <- explainer$plot_predicted_vs_actual(log_x = TRUE, log_y = TRUE)
+    #' if (interactive()) fig
     plot_predicted_vs_actual = function(log_x = FALSE, log_y = FALSE) {
       private$check_y()
       result <- plot_predicted_vs_actual(self$y, self$preds,
@@ -154,9 +159,9 @@ RegressionExplainer <- R6::R6Class("RegressionExplainer",
     #' @param residuals "difference", "ratio" or "log-ratio"
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="regression")
-    #' fig<-explainer$plot_residuals(vs_actual=TRUE,residuals="ratio")
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "regression")
+    #' fig <- explainer$plot_residuals(vs_actual = TRUE, residuals = "ratio")
+    #' if (interactive()) fig
     plot_residuals = function(vs_actual = FALSE, residuals = c("difference", "ratio", "log-ratio")) {
       private$check_y()
       result <- plot_residuals(self$y, self$preds, vs_actual = vs_actual, residuals = match.arg(residuals))
@@ -172,9 +177,9 @@ RegressionExplainer <- R6::R6Class("RegressionExplainer",
     #' @param sort categorical `col`: order of the levels, "alphabet", "freq" or "shap"
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="regression")
-    #' fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed",winsor=2)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "regression")
+    #' fig <- explainer$plot_y_vs_feature(col = "PassengerClass", display = "observed", winsor = 2)
+    #' if (interactive()) fig
     plot_y_vs_feature = function(col,
                                  display = c("observed", "predicted", "difference", "ratio", "log-ratio"),
                                  points = TRUE, winsor = 0, topx = NULL, sort = c("alphabet", "freq", "shap")) {

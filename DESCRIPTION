@@ -1,6 +1,6 @@
 Package: rexplainerdashboard
 Title: Interactive Model Explanation Dashboards
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(
     person("Dimitrios", "Zacharatos", email = "dimitrios.zacharatos@evalion.gr", role = c("aut", "cre")),
     person("Oege", "Dijk", role = c("ctb", "cph"),

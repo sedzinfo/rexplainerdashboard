@@ -20,169 +20,178 @@ explainer$report_metrics(cutoff = 0.5)
 ## Method `ClassifierExplainer$new()`
 ## ------------------------------------------------
 
-d<-get_titanic_survival()
-cols<-c("Age","Fare","Sex_female")
-model<-stats::glm(y~.,data=cbind(d$X_train[,cols],y=d$y_train),family=stats::binomial())
-explainer<-ClassifierExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
-                                   labels=c("Not survived","Survived"),pos_label="Survived")
+d <- get_titanic_survival()
+cols <- c("Age", "Fare", "Sex_female")
+model <- stats::glm(
+  y ~ .,
+  data = cbind(d$X_train[, cols], y = d$y_train),
+  family = stats::binomial()
+)
+explainer <- ClassifierExplainer$new(
+  model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
+  labels = c("Not survived", "Survived"), pos_label = "Survived"
+)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_pred_probas()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-head(explainer$get_pred_probas(pos_label="Survived"))
+explainer <- build_demo_explainer(type = "classifier")
+head(explainer$get_pred_probas(pos_label = "Survived"))
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_y_binary()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-head(explainer$get_y_binary(pos_label="Survived"))
+explainer <- build_demo_explainer(type = "classifier")
+head(explainer$get_y_binary(pos_label = "Survived"))
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_random_index()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_random_index(y_values=1,pred_proba_min=0.5)
-explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="female"))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_random_index(y_values = 1, pred_proba_min = 0.5)
+explainer$get_random_index(pred_percentile_min = 0.9, feature_filters = list(Sex = "female"))
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_prediction_result_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_prediction_result_df(index = explainer$get_index(idx = 3))
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$compute_cutoff_from_percentile()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$compute_cutoff_from_percentile(percentile=0.25)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_cutoff_from_percentile(percentile = 0.25)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$compute_percentile_from_cutoff()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$compute_percentile_from_cutoff(cutoff=0.5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_percentile_from_cutoff(cutoff = 0.5)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$compute_metrics()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$compute_metrics(cutoff=0.5)
-explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) mean(y!=p)))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_metrics(cutoff = 0.5)
+explainer$compute_metrics(
+  cutoff = 0.5,
+  show_metrics = list("f1", error = function(y, p) mean(y != p))
+)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$report_metrics()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$report_metrics(cutoff=0.5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$report_metrics(cutoff = 0.5)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$compute_roc_auc_curve()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-roc<-explainer$compute_roc_auc_curve()
+explainer <- build_demo_explainer(type = "classifier")
+roc <- explainer$compute_roc_auc_curve()
 roc$score
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$compute_pr_auc_curve()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-pr<-explainer$compute_pr_auc_curve()
+explainer <- build_demo_explainer(type = "classifier")
+pr <- explainer$compute_pr_auc_curve()
 pr$score
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_precision_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_precision_df(bin_size = 0.2, multiclass = TRUE)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_liftcurve_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_liftcurve_df())
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_classification_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_classification_df(cutoff=0.5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_classification_df(cutoff = 0.5)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$compute_confusion_matrix()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$compute_confusion_matrix(cutoff=0.5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_confusion_matrix(cutoff = 0.5)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_roc_auc()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_roc_auc(cutoff=0.5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_roc_auc(cutoff = 0.5)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_pr_auc()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_pr_auc(cutoff=0.5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_pr_auc(cutoff = 0.5)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_confusion_matrix()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_confusion_matrix(cutoff=0.5,normalize="observed")
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_confusion_matrix(cutoff = 0.5, normalize = "observed")
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_precision()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_precision(cutoff=0.5,quantiles=8,multiclass=TRUE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_precision(cutoff = 0.5, quantiles = 8, multiclass = TRUE)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_lift_curve()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_lift_curve(cutoff=0.5,percentage=FALSE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_lift_curve(cutoff = 0.5, percentage = FALSE)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_cumulative_precision()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_cumulative_precision(cutoff=0.5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_cumulative_precision(cutoff = 0.5)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_classification()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_classification(cutoff=0.5,percentage=TRUE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_classification(cutoff = 0.5, percentage = TRUE)
+if (interactive()) fig
 }
 \section{Super class}{
 \code{\link[rexplainerdashboard:BaseExplainer]{BaseExplainer}} -> \code{ClassifierExplainer}
@@ -358,11 +367,17 @@ averaged over models fitted again by \code{fit_fn}; pass the training data as \c
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{d<-get_titanic_survival()
-cols<-c("Age","Fare","Sex_female")
-model<-stats::glm(y~.,data=cbind(d$X_train[,cols],y=d$y_train),family=stats::binomial())
-explainer<-ClassifierExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
-                                   labels=c("Not survived","Survived"),pos_label="Survived")
+    \preformatted{d <- get_titanic_survival()
+cols <- c("Age", "Fare", "Sex_female")
+model <- stats::glm(
+  y ~ .,
+  data = cbind(d$X_train[, cols], y = d$y_train),
+  family = stats::binomial()
+)
+explainer <- ClassifierExplainer$new(
+  model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
+  labels = c("Not survived", "Survived"), pos_label = "Survived"
+)
 }
     \if{html}{\out{</div>}}
   }
@@ -390,8 +405,8 @@ explainer<-ClassifierExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-head(explainer$get_pred_probas(pos_label="Survived"))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+head(explainer$get_pred_probas(pos_label = "Survived"))
 }
     \if{html}{\out{</div>}}
   }
@@ -419,8 +434,8 @@ head(explainer$get_pred_probas(pos_label="Survived"))
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-head(explainer$get_y_binary(pos_label="Survived"))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+head(explainer$get_y_binary(pos_label = "Survived"))
 }
     \if{html}{\out{</div>}}
   }
@@ -466,9 +481,9 @@ to keep; \code{NA} among them keeps the missing values}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_random_index(y_values=1,pred_proba_min=0.5)
-explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="female"))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_random_index(y_values = 1, pred_proba_min = 0.5)
+explainer$get_random_index(pred_percentile_min = 0.9, feature_filters = list(Sex = "female"))
 }
     \if{html}{\out{</div>}}
   }
@@ -502,8 +517,8 @@ explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="fem
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_prediction_result_df(index = explainer$get_index(idx = 3))
 }
     \if{html}{\out{</div>}}
   }
@@ -535,8 +550,8 @@ explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$compute_cutoff_from_percentile(percentile=0.25)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_cutoff_from_percentile(percentile = 0.25)
 }
     \if{html}{\out{</div>}}
   }
@@ -565,8 +580,8 @@ explainer$compute_cutoff_from_percentile(percentile=0.25)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$compute_percentile_from_cutoff(cutoff=0.5)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_percentile_from_cutoff(cutoff = 0.5)
 }
     \if{html}{\out{</div>}}
   }
@@ -611,9 +626,12 @@ metrics of \code{show_metrics}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$compute_metrics(cutoff=0.5)
-explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) mean(y!=p)))
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_metrics(cutoff = 0.5)
+explainer$compute_metrics(
+  cutoff = 0.5,
+  show_metrics = list("f1", error = function(y, p) mean(y != p))
+)
 }
     \if{html}{\out{</div>}}
   }
@@ -649,8 +667,8 @@ explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) 
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$report_metrics(cutoff=0.5)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$report_metrics(cutoff = 0.5)
 }
     \if{html}{\out{</div>}}
   }
@@ -681,8 +699,8 @@ explainer$report_metrics(cutoff=0.5)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-roc<-explainer$compute_roc_auc_curve()
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+roc <- explainer$compute_roc_auc_curve()
 roc$score
 }
     \if{html}{\out{</div>}}
@@ -711,8 +729,8 @@ roc$score
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-pr<-explainer$compute_pr_auc_curve()
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+pr <- explainer$compute_pr_auc_curve()
 pr$score
 }
     \if{html}{\out{</div>}}
@@ -754,8 +772,8 @@ and the table gets the share of every class in each bin as well.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_precision_df(bin_size = 0.2, multiclass = TRUE)
 }
     \if{html}{\out{</div>}}
   }
@@ -785,7 +803,7 @@ of the lift and cumulative precision plots.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_liftcurve_df())
 }
     \if{html}{\out{</div>}}
@@ -815,8 +833,8 @@ head(explainer$get_liftcurve_df())
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_classification_df(cutoff=0.5)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$get_classification_df(cutoff = 0.5)
 }
     \if{html}{\out{</div>}}
   }
@@ -854,8 +872,8 @@ k x k of all classes.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$compute_confusion_matrix(cutoff=0.5)
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_confusion_matrix(cutoff = 0.5)
 }
     \if{html}{\out{</div>}}
   }
@@ -884,9 +902,9 @@ explainer$compute_confusion_matrix(cutoff=0.5)
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_roc_auc(cutoff=0.5)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_roc_auc(cutoff = 0.5)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -915,9 +933,9 @@ if(interactive()) fig
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_pr_auc(cutoff=0.5)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_pr_auc(cutoff = 0.5)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -956,9 +974,9 @@ class}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_confusion_matrix(cutoff=0.5,normalize="observed")
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_confusion_matrix(cutoff = 0.5, normalize = "observed")
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -997,9 +1015,9 @@ width}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_precision(cutoff=0.5,quantiles=8,multiclass=TRUE)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_precision(cutoff = 0.5, quantiles = 8, multiclass = TRUE)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -1036,9 +1054,9 @@ predictions are taken first.
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_lift_curve(cutoff=0.5,percentage=FALSE)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_lift_curve(cutoff = 0.5, percentage = FALSE)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -1067,9 +1085,9 @@ if(interactive()) fig
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_cumulative_precision(cutoff=0.5)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_cumulative_precision(cutoff = 0.5)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }
@@ -1103,9 +1121,9 @@ if(interactive()) fig
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
-    \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_classification(cutoff=0.5,percentage=TRUE)
-if(interactive()) fig
+    \preformatted{explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_classification(cutoff = 0.5, percentage = TRUE)
+if (interactive()) fig
 }
     \if{html}{\out{</div>}}
   }

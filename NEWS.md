@@ -1,4 +1,4 @@
-# rexplainerdashboard 0.1.0
+# rexplainerdashboard 0.2.0
 
 ## New
 
@@ -111,3 +111,8 @@
 * NAMESPACE and help pages generated with roxygen2; internal helpers are no
   longer exported. `LICENSE` file added. Unused `DALEX` and `shinyjs` imports
   removed. Demo apps moved to `inst/examples/`. `R CMD check` passes cleanly.
+
+# rexplainerdashboard 0.1.0
+
+* The first R port of the Python library explainerdashboard, under that name. Not
+  released.

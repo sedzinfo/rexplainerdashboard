@@ -156,11 +156,17 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param fit_fn `function(X,y)` that returns the model fitted on `X` and `y`, needed with `cv`
     #' @return a new classifier explainer
     #' @examples
-    #' d<-get_titanic_survival()
-    #' cols<-c("Age","Fare","Sex_female")
-    #' model<-stats::glm(y~.,data=cbind(d$X_train[,cols],y=d$y_train),family=stats::binomial())
-    #' explainer<-ClassifierExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
-    #'                                    labels=c("Not survived","Survived"),pos_label="Survived")
+    #' d <- get_titanic_survival()
+    #' cols <- c("Age", "Fare", "Sex_female")
+    #' model <- stats::glm(
+    #'   y ~ .,
+    #'   data = cbind(d$X_train[, cols], y = d$y_train),
+    #'   family = stats::binomial()
+    #' )
+    #' explainer <- ClassifierExplainer$new(
+    #'   model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
+    #'   labels = c("Not survived", "Survived"), pos_label = "Survived"
+    #' )
     initialize = function(model, X, y = NULL, labels = NULL, cats = NULL, X_background = NULL, shap = "guess",
                           descriptions = NULL, index_name = "index", target = "target", units = "", na_fill = -999,
                           predict_fn = NULL, pos_label = NULL, cats_notencoded = NULL, shap_kwargs = NULL,
@@ -210,8 +216,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return numeric vector of probabilities
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' head(explainer$get_pred_probas(pos_label="Survived"))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' head(explainer$get_pred_probas(pos_label = "Survived"))
     get_pred_probas = function(pos_label = NULL) {
       result <- self$pred_probas_raw[, resolve_pos_label(self, pos_label)]
       return(result)
@@ -220,8 +226,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return numeric vector of 0 and 1
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' head(explainer$get_y_binary(pos_label="Survived"))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' head(explainer$get_y_binary(pos_label = "Survived"))
     get_y_binary = function(pos_label = NULL) {
       private$check_y()
       result <- as.numeric(self$y == self$y_values[resolve_pos_label(self, pos_label)])
@@ -240,9 +246,9 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param ... not used
     #' @return row name
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_random_index(y_values=1,pred_proba_min=0.5)
-    #' explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="female"))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_random_index(y_values = 1, pred_proba_min = 0.5)
+    #' explainer$get_random_index(pred_percentile_min = 0.9, feature_filters = list(Sex = "female"))
     get_random_index = function(y_values = NULL, pred_proba_min = NULL, pred_proba_max = NULL,
                                 pred_percentile_min = NULL, pred_percentile_max = NULL,
                                 feature_filters = NULL, pos_label = NULL, ...) {
@@ -272,8 +278,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param round number of decimals
     #' @return data frame with `Label`, `Probability` and `Observed` (a star at the observed class)
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_prediction_result_df(index = explainer$get_index(idx = 3))
     get_prediction_result_df = function(index = NULL, X_row = NULL, round = 3) {
       true_y <- NULL
       if (is.null(X_row) && !private$check_stored_index(index)) {
@@ -309,8 +315,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return probability cutoff
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$compute_cutoff_from_percentile(percentile=0.25)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$compute_cutoff_from_percentile(percentile = 0.25)
     compute_cutoff_from_percentile = function(percentile, pos_label = NULL) {
       p <- sort(self$get_pred_probas(pos_label), decreasing = TRUE)
       result <- p[max(1, round(percentile * length(p)))]
@@ -321,8 +327,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return share of rows, from 0 to 1
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$compute_percentile_from_cutoff(cutoff=0.5)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$compute_percentile_from_cutoff(cutoff = 0.5)
     compute_percentile_from_cutoff = function(cutoff, pos_label = NULL) {
       result <- mean(self$get_pred_probas(pos_label) >= cutoff)
       return(result)
@@ -342,9 +348,12 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @return named list: accuracy, precision, recall, f1, roc_auc, pr_auc and log_loss, or the
     #'   metrics of `show_metrics`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$compute_metrics(cutoff=0.5)
-    #' explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) mean(y!=p)))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$compute_metrics(cutoff = 0.5)
+    #' explainer$compute_metrics(
+    #'   cutoff = 0.5,
+    #'   show_metrics = list("f1", error = function(y, p) mean(y != p))
+    #' )
     compute_metrics = function(cutoff = 0.5, pos_label = NULL, show_metrics = NULL) {
       private$check_y()
       pl <- resolve_pos_label(self, pos_label)
@@ -365,8 +374,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param show_metrics the metrics to show, see `compute_metrics()`; `NULL` for all
     #' @return data frame with `Metric`, `Value` and `Description`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$report_metrics(cutoff=0.5)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$report_metrics(cutoff = 0.5)
     report_metrics = function(cutoff = 0.5, round = 3, pos_label = NULL, show_metrics = NULL) {
       m <- self$compute_metrics(cutoff, pos_label, show_metrics)
       desc <- list(
@@ -385,8 +394,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return list with `fpr`, `tpr`, `thresholds` and `score` (the area under the curve)
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' roc<-explainer$compute_roc_auc_curve()
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' roc <- explainer$compute_roc_auc_curve()
     #' roc$score
     compute_roc_auc_curve = function(pos_label = NULL) {
       p <- self$get_pred_probas(pos_label)
@@ -405,8 +414,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return list with `precision`, `recall`, `thresholds` and `score` (the average precision)
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' pr<-explainer$compute_pr_auc_curve()
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' pr <- explainer$compute_pr_auc_curve()
     #' pr$score
     compute_pr_auc_curve = function(pos_label = NULL) {
       p <- self$get_pred_probas(pos_label)
@@ -431,8 +440,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param multiclass add a column `precision_<k>` per class `k` (the numbers of `labels`)
     #' @return data frame with `p_min`, `p_max`, `p_avg`, `precision` and `count` per bin
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_precision_df(bin_size = 0.2, multiclass = TRUE)
     get_precision_df = function(bin_size = 0.1, quantiles = NULL, pos_label = NULL, multiclass = FALSE) {
       p <- self$get_pred_probas(pos_label)
       y <- self$get_y_binary(pos_label)
@@ -466,7 +475,7 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @return data frame with `pred_proba`, `percentage`, `cumulative_percentage_pos`, `pos_rate`,
     #'   `lift` and `y`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' head(explainer$get_liftcurve_df())
     get_liftcurve_df = function(pos_label = NULL) {
       p <- self$get_pred_probas(pos_label)
@@ -488,8 +497,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return data frame with `group`, `label` and `count`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_classification_df(cutoff=0.5)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_classification_df(cutoff = 0.5)
     get_classification_df = function(cutoff = 0.5, pos_label = NULL) {
       p <- self$get_pred_probas(pos_label)
       y <- self$get_y_binary(pos_label)
@@ -511,8 +520,8 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param binary 2 x 2 (`TRUE`) or all classes (`FALSE`)
     #' @return matrix of counts with the predicted classes in rows and the observed ones in columns
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$compute_confusion_matrix(cutoff=0.5)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$compute_confusion_matrix(cutoff = 0.5)
     compute_confusion_matrix = function(cutoff = 0.5, pos_label = NULL, binary = TRUE) {
       if (!binary) {
         private$check_y()
@@ -542,9 +551,9 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_roc_auc(cutoff=0.5)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_roc_auc(cutoff = 0.5)
+    #' if (interactive()) fig
     plot_roc_auc = function(cutoff = 0.5, pos_label = NULL) {
       result <- plot_roc_auc(self$compute_roc_auc_curve(pos_label), cutoff = cutoff)
       return(result)
@@ -554,9 +563,9 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_pr_auc(cutoff=0.5)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_pr_auc(cutoff = 0.5)
+    #' if (interactive()) fig
     plot_pr_auc = function(cutoff = 0.5, pos_label = NULL) {
       result <- plot_pr_auc(self$compute_pr_auc_curve(pos_label), cutoff = cutoff)
       return(result)
@@ -570,9 +579,9 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #'   class
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_confusion_matrix(cutoff=0.5,normalize="observed")
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_confusion_matrix(cutoff = 0.5, normalize = "observed")
+    #' if (interactive()) fig
     plot_confusion_matrix = function(cutoff = 0.5, percentage = TRUE, pos_label = NULL, binary = TRUE,
                                      normalize = c("all", "observed", "pred")) {
       cm <- self$compute_confusion_matrix(cutoff = cutoff, pos_label = pos_label, binary = binary)
@@ -591,9 +600,9 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param multiclass a line per class: the share of each class in the bins of `pos_label`
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_precision(cutoff=0.5,quantiles=8,multiclass=TRUE)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_precision(cutoff = 0.5, quantiles = 8, multiclass = TRUE)
+    #' if (interactive()) fig
     plot_precision = function(bin_size = 0.1, cutoff = 0.5, pos_label = NULL, quantiles = NULL,
                               multiclass = FALSE) {
       df <- self$get_precision_df(
@@ -614,9 +623,9 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param add_wizard also draw the perfect model
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_lift_curve(cutoff=0.5,percentage=FALSE)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_lift_curve(cutoff = 0.5, percentage = FALSE)
+    #' if (interactive()) fig
     plot_lift_curve = function(cutoff = 0.5, pos_label = NULL, percentage = TRUE, add_wizard = TRUE) {
       result <- plot_lift_curve(self$get_liftcurve_df(pos_label),
         percentile = self$compute_percentile_from_cutoff(cutoff, pos_label),
@@ -629,9 +638,9 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_cumulative_precision(cutoff=0.5)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_cumulative_precision(cutoff = 0.5)
+    #' if (interactive()) fig
     plot_cumulative_precision = function(cutoff = 0.5, pos_label = NULL) {
       result <- plot_cumulative_precision(self$get_liftcurve_df(pos_label),
         percentile = self$compute_percentile_from_cutoff(
@@ -647,9 +656,9 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @param pos_label class, a label or a number
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_classification(cutoff=0.5,percentage=TRUE)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_classification(cutoff = 0.5, percentage = TRUE)
+    #' if (interactive()) fig
     plot_classification = function(cutoff = 0.5, percentage = FALSE, pos_label = NULL) {
       result <- plot_classification(self$get_classification_df(cutoff, pos_label),
         percentage = percentage

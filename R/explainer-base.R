@@ -101,11 +101,13 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param fit_fn `function(X,y)` that returns the model fitted on `X` and `y`, needed with `cv`
     #' @return a new explainer
     #' @examples
-    #' d<-get_titanic_fare()
-    #' cols<-c("Age","PassengerClass")
-    #' model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
-    #' explainer<-RegressionExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
-    #'                                    target="Fare",units="$")
+    #' d <- get_titanic_fare()
+    #' cols <- c("Age", "PassengerClass")
+    #' model <- stats::lm(y ~ ., data = cbind(d$X_train[, cols], y = d$y_train))
+    #' explainer <- RegressionExplainer$new(
+    #'   model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
+    #'   target = "Fare", units = "$"
+    #' )
     initialize = function(model, X, y = NULL, cats = NULL, X_background = NULL, shap = "guess", descriptions = NULL,
                           index_name = "index", target = "target", units = "", na_fill = -999, predict_fn = NULL,
                           cats_notencoded = NULL, shap_kwargs = NULL, permutation_metric = NULL, cv = NULL,
@@ -163,7 +165,7 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @details Run it before a dashboard starts, so that the first views are quick.
     #' @return the explainer, invisibly
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' explainer$calculate_properties()
     calculate_properties = function() {
       invisible(self$preds)
@@ -177,8 +179,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param index a row name of `X`
     #' @return row number
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_idx(index="Palsson, Master. Gosta Leonard")
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_idx(index = "Palsson, Master. Gosta Leonard")
     get_idx = function(index) {
       idx <- match(as.character(index), rownames(self$X))
       if (is.na(idx)) {
@@ -190,8 +192,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param idx row number
     #' @return row name
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_index(idx=3)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_index(idx = 3)
     get_index = function(idx) {
       result <- rownames(self$X)[idx]
       return(result)
@@ -201,8 +203,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param index row names
     #' @return `TRUE` or `FALSE` for each row name
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$check_index(index="Palsson, Master. Gosta Leonard")
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$check_index(index = "Palsson, Master. Gosta Leonard")
     check_index = function(index) {
       index <- as.character(index)
       result <- index %in% rownames(self$X)
@@ -221,7 +223,7 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @details The list of the function is read once and kept; `reset_index_list()` reads it again.
     #' @return character vector of row names
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' head(explainer$get_index_list())
     get_index_list = function() {
       if (is.null(private$.index_list_func)) {
@@ -236,8 +238,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @description Reads the list of row names of `set_index_list_func()` again.
     #' @return the explainer, invisibly
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
     #' explainer$reset_index_list()
     reset_index_list = function() {
       private$.index_list <- NULL
@@ -250,9 +252,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param func `function()` that returns the row names
     #' @return the explainer, invisibly
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
-    #' tail(explainer$get_index_list(),2)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
+    #' tail(explainer$get_index_list(), 2)
     set_index_list_func = function(func) {
       if (!is.function(func)) {
         stop("func must be a function() that returns row names", call. = FALSE)
@@ -268,9 +270,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param func `function(index)` that returns `TRUE` or `FALSE`
     #' @return the explainer, invisibly
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$set_index_exists_func(func=function(index) startsWith(index,"new"))
-    #' explainer$check_index(index="new passenger")
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$set_index_exists_func(func = function(index) startsWith(index, "new"))
+    #' explainer$check_index(index = "new passenger")
     set_index_exists_func = function(func) {
       if (!is.function(func)) {
         stop("func must be a function(index) that returns TRUE or FALSE", call. = FALSE)
@@ -286,10 +288,10 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param func `function(index)` that returns a data frame with one row and the columns of `X`
     #' @return the explainer, invisibly
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
-    #' explainer$set_X_row_func(func=function(index) explainer$X[1,,drop=FALSE])
-    #' explainer$get_X_row(index="new passenger")
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
+    #' explainer$set_X_row_func(func = function(index) explainer$X[1, , drop = FALSE])
+    #' explainer$get_X_row(index = "new passenger")
     set_X_row_func = function(func) {
       if (!is.function(func)) {
         stop("func must be a function(index) that returns a row of X", call. = FALSE)
@@ -301,10 +303,10 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param func `function(index)` that returns one observed value
     #' @return the explainer, invisibly
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
-    #' explainer$set_y_func(func=function(index) 1)
-    #' explainer$get_y(index="new passenger")
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
+    #' explainer$set_y_func(func = function(index) 1)
+    #' explainer$get_y(index = "new passenger")
     set_y_func = function(func) {
       if (!is.function(func)) {
         stop("func must be a function(index) that returns one observed value", call. = FALSE)
@@ -318,8 +320,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param X_row data frame with one row, returned as it is
     #' @return data frame with one row
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_X_row(index=explainer$get_index(idx=3))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_X_row(index = explainer$get_index(idx = 3))
     get_X_row = function(index = NULL, X_row = NULL) {
       if (!is.null(X_row)) {
         return(X_row)
@@ -335,8 +337,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param X_row data frame with one row of encoded features
     #' @return data frame with one row
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_X_cats_row(index=explainer$get_index(idx=3))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_X_cats_row(index = explainer$get_index(idx = 3))
     get_X_cats_row = function(index = NULL, X_row = NULL) {
       if (is.null(X_row) && private$check_stored_index(index)) {
         return(self$X_cats[self$get_idx(index), , drop = FALSE])
@@ -351,8 +353,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param index a row name
     #' @return the observed value, or `NA` without `y`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_y(index=explainer$get_index(idx=3))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_y(index = explainer$get_index(idx = 3))
     get_y = function(index) {
       if (private$check_stored_index(index)) {
         if (is.null(self$y)) {
@@ -379,8 +381,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return number
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_prediction(index=explainer$get_index(idx=3),pos_label="Survived")
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_prediction(index = explainer$get_index(idx = 3), pos_label = "Survived")
     get_prediction = function(index = NULL, X_row = NULL, pos_label = NULL) {
       if (is.null(X_row)) {
         if (private$check_stored_index(index)) {
@@ -397,7 +399,7 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return numeric vector from 0 to 1, one value per row
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' head(explainer$get_pred_percentiles())
     get_pred_percentiles = function(pos_label = NULL) {
       p <- private$get_stored_preds(pos_label)
@@ -414,8 +416,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return number from 0 to 1
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_prediction_percentile(index=explainer$get_index(idx=3))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_prediction_percentile(index = explainer$get_index(idx = 3))
     get_prediction_percentile = function(index = NULL, X_row = NULL, pos_label = NULL) {
       p <- self$get_prediction(index = index, X_row = X_row, pos_label = pos_label)
       all <- private$get_stored_preds(pos_label)
@@ -426,8 +428,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param col feature name
     #' @return vector of feature values
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' table(explainer$get_col(col="Sex"))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' table(explainer$get_col(col = "Sex"))
     get_col = function(col) {
       result <- self$X_cats[[col]]
       return(result)
@@ -436,8 +438,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param col feature name
     #' @return character string; "" when there is none
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_description(col="Age")
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_description(col = "Age")
     get_description = function(col) {
       d <- self$descriptions[[col]]
       result <- if (is.null(d)) "" else d
@@ -447,8 +449,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param cols feature names
     #' @return named character vector
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_description_list(cols=c("Age","Sex"))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_description_list(cols = c("Age", "Sex"))
     get_description_list = function(cols) {
       result <- vapply(cols, self$get_description, character(1))
       return(result)
@@ -458,8 +460,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with `Feature` and `Description`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_descriptions_df(sort="shap")
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_descriptions_df(sort = "shap")
     get_descriptions_df = function(sort = c("alphabet", "shap"), pos_label = NULL) {
       sort <- match.arg(sort)
       cols <- names(self$X_cats)
@@ -478,8 +480,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return character vector of levels
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_ordered_cats(col="Sex",sort="freq")
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_ordered_cats(col = "Sex", sort = "freq")
     get_ordered_cats = function(col, topx = NULL, sort = c("alphabet", "freq", "shap"), pos_label = NULL) {
       sort <- match.arg(sort)
       x <- self$X_cats[[col]]
@@ -504,8 +506,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param ... filters of the subclasses
     #' @return row name
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_random_index(feature_filters=list(Sex="female",Age=list(min=30)))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_random_index(feature_filters = list(Sex = "female", Age = list(min = 30)))
     get_random_index = function(feature_filters = NULL, ...) {
       cand <- which(check_feature_filters(self$X_cats, feature_filters, self$na_fill))
       if (length(cand) == 0) {
@@ -519,8 +521,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param sample_size number of rows; `NULL` for all rows
     #' @return row numbers
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_idx_sample(sample_size=5)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_idx_sample(sample_size = 5)
     get_idx_sample = function(sample_size = NULL) {
       n <- nrow(self$X)
       if (is.null(sample_size) || sample_size >= n) {
@@ -540,8 +542,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with `Feature` and `Importance`, the most important first
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$compute_permutation_importances(n_repeats=3,seed=1)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$compute_permutation_importances(n_repeats = 3, seed = 1)
     compute_permutation_importances = function(n_repeats = 5, seed = 1, pos_label = NULL) {
       key <- paste("perm", private$get_class_key(pos_label), n_repeats, seed %||% "none")
       if (is.null(self$cache[[key]])) {
@@ -557,8 +559,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with `Feature` and `Importance`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_permutation_importances_df(topx=3)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_permutation_importances_df(topx = 3)
     get_permutation_importances_df = function(topx = NULL, cutoff = NULL, pos_label = NULL) {
       df <- self$compute_permutation_importances(pos_label = pos_label)
       if (!is.null(cutoff)) {
@@ -576,8 +578,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with `Feature` and `MeanAbsShap` or `Importance`, the most important first
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_importances_df(kind="shap",topx=3)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_importances_df(kind = "shap", topx = 3)
     get_importances_df = function(kind = c("shap", "permutation"), topx = NULL, cutoff = NULL, pos_label = NULL) {
       kind <- match.arg(kind)
       if (identical(kind, "shap")) {
@@ -590,7 +592,7 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with a row per row and a column per column of `X`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' head(explainer$get_shap_values_df())
     get_shap_values_df = function(pos_label = NULL) {
       result <- as.data.frame(private$get_shap_parts(self$shap, pos_label)$S)
@@ -600,8 +602,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return number
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_shap_base_value(pos_label="Survived")
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_shap_base_value(pos_label = "Survived")
     get_shap_base_value = function(pos_label = NULL) {
       result <- private$get_shap_parts(self$shap, pos_label)$baseline
       return(result)
@@ -610,7 +612,7 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with a column per feature of `X_cats`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' head(explainer$get_shap_values_df_cats())
     get_shap_values_df_cats = function(pos_label = NULL) {
       key <- paste("shap_cats", private$get_class_key(pos_label))
@@ -626,7 +628,7 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with `Feature` and `MeanAbsShap`, in the order of `X_cats`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' explainer$compute_mean_abs_shap_df()
     compute_mean_abs_shap_df = function(pos_label = NULL) {
       sv <- self$get_shap_values_df_cats(pos_label)
@@ -643,8 +645,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with `Feature` and `MeanAbsShap`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_mean_abs_shap_df(topx=3)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_mean_abs_shap_df(topx = 3)
     get_mean_abs_shap_df = function(topx = NULL, cutoff = NULL, pos_label = NULL) {
       df <- self$compute_mean_abs_shap_df(pos_label)
       df <- df[order(-df$MeanAbsShap), , drop = FALSE]
@@ -661,7 +663,7 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return character vector of feature names
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' explainer$get_columns_ranked_by_shap()
     get_columns_ranked_by_shap = function(pos_label = NULL) {
       result <- self$get_mean_abs_shap_df(pos_label = pos_label)$Feature
@@ -676,8 +678,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return list with `S` (a matrix with one row of SHAP values), `baseline` and `X` (the row
     #'   with the one-hot groups merged)
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' row<-explainer$get_shap_row(index=explainer$get_index(idx=3))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' row <- explainer$get_shap_row(index = explainer$get_index(idx = 3))
     #' row$S
     get_shap_row = function(index = NULL, X_row = NULL, pos_label = NULL) {
       if (is.null(X_row) && !private$check_stored_index(index)) {
@@ -718,8 +720,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return character vector of feature names
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_top_shap_interactions(col="Age",topx=2)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_top_shap_interactions(col = "Age", topx = 2)
     get_top_shap_interactions = function(col, topx = NULL, pos_label = NULL) {
       sv <- self$get_shap_values_df_cats(pos_label)[[col]]
       others <- setdiff(names(self$X_cats), col)
@@ -745,8 +747,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with `Feature`, `Value` and `Contribution`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_contrib_df(index=explainer$get_index(idx=3),topx=3)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_contrib_df(index = explainer$get_index(idx = 3), topx = 3)
     get_contrib_df = function(index = NULL, X_row = NULL, topx = NULL, cutoff = NULL,
                               sort = c("abs", "high-to-low", "low-to-high", "importance"), pos_label = NULL) {
       sort <- match.arg(sort)
@@ -794,8 +796,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with `Reason` and `Effect`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_contrib_summary_df(index=explainer$get_index(idx=3))
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' explainer$get_contrib_summary_df(index = explainer$get_index(idx = 3))
     get_contrib_summary_df = function(index = NULL, X_row = NULL, topx = NULL, round = 3, pos_label = NULL) {
       df <- self$get_contrib_df(index = index, X_row = X_row, topx = topx, pos_label = pos_label)
       reason <- c("Average of population", paste0(df$Feature, " = ", df$Value))
@@ -827,8 +829,8 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return list with `grid`, `ice` (a matrix of rows by grid values), `pdp`, `highlight` and
     #'   `is_cat`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=5)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' pdp <- explainer$compute_pdp_df(col = "Age", n_grid_points = 5)
     #' pdp$pdp
     compute_pdp_df = function(col, index = NULL, X_row = NULL, sample = 500, n_grid_points = 10,
                               sort = c("freq", "alphabet"), pos_label = NULL, drop_na = TRUE) {
@@ -871,7 +873,7 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #'   models; and they are there for any model after `set_shap_interaction_values()`.
     #' @return `TRUE` or `FALSE`
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' explainer$check_interactions_available()
     check_interactions_available = function() {
       if (isTRUE(private$.interactions_set)) {
@@ -889,9 +891,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return array of rows by features by features
     #' @examples
-    #' if(requireNamespace("xgboost",quietly=TRUE)) {
-    #'   explainer<-build_demo_explainer(type="classifier",model="xgboost")
-    #'   A<-explainer$compute_shap_interactions_cats()
+    #' if (requireNamespace("xgboost", quietly = TRUE)) {
+    #'   explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+    #'   A <- explainer$compute_shap_interactions_cats()
     #'   dim(A)
     #' }
     compute_shap_interactions_cats = function(pos_label = NULL) {
@@ -923,9 +925,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param pos_label class (classifiers)
     #' @return data frame with `Feature` and `MeanAbsInteraction`
     #' @examples
-    #' if(requireNamespace("xgboost",quietly=TRUE)) {
-    #'   explainer<-build_demo_explainer(type="classifier",model="xgboost")
-    #'   explainer$get_interactions_df(col="Sex")
+    #' if (requireNamespace("xgboost", quietly = TRUE)) {
+    #'   explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+    #'   explainer$get_interactions_df(col = "Sex")
     #' }
     get_interactions_df = function(col, topx = NULL, pos_label = NULL) {
       A <- self$compute_shap_interactions_cats(pos_label)
@@ -947,9 +949,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param source plotly source id, for click events in Shiny
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_importances(kind="permutation",topx=5)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_importances(kind = "permutation", topx = 5)
+    #' if (interactive()) fig
     plot_importances = function(kind = c("shap", "permutation"), topx = 10, pos_label = NULL, source = "A") {
       kind <- match.arg(kind)
       df <- self$get_importances_df(kind = kind, topx = topx, pos_label = pos_label)
@@ -967,9 +969,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param source plotly source id, for click events in Shiny
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_shap_summary(topx=5,detailed=TRUE)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_shap_summary(topx = 5, detailed = TRUE)
+    #' if (interactive()) fig
     plot_shap_summary = function(topx = 10, detailed = TRUE, pos_label = NULL, max_points = 2000,
                                  highlight_index = NULL, source = "A") {
       if (!detailed) {
@@ -999,9 +1001,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #'   1.5 times the interquartile range beyond the quartiles
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_dependence(col="Fare",color_col="Sex",remove_outliers=TRUE)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_dependence(col = "Fare", color_col = "Sex", remove_outliers = TRUE)
+    #' if (interactive()) fig
     plot_dependence = function(col, color_col = NULL, highlight_index = NULL, pos_label = NULL,
                                max_points = 5000, topx = NULL, sort = c("alphabet", "freq", "shap"),
                                remove_outliers = FALSE) {
@@ -1031,9 +1033,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param orientation "horizontal" or "vertical" bars
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_contributions(index=explainer$get_index(idx=3),topx=4)
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_contributions(index = explainer$get_index(idx = 3), topx = 4)
+    #' if (interactive()) fig
     plot_contributions = function(index = NULL, X_row = NULL, topx = 10, sort = "abs", pos_label = NULL,
                                   orientation = c("horizontal", "vertical")) {
       cdf <- self$get_contrib_df(index = index, X_row = X_row, topx = topx, sort = sort, pos_label = pos_label)
@@ -1055,9 +1057,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param n_ice number of ICE lines drawn
     #' @return plotly figure
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_pdp(col="Age",index=explainer$get_index(idx=3))
-    #' if(interactive()) fig
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' fig <- explainer$plot_pdp(col = "Age", index = explainer$get_index(idx = 3))
+    #' if (interactive()) fig
     plot_pdp = function(col, index = NULL, X_row = NULL, sample = 300, n_grid_points = 10, pos_label = NULL,
                         sort = c("freq", "alphabet"), drop_na = TRUE, n_ice = 100) {
       pdp <- self$compute_pdp_df(col,
@@ -1082,9 +1084,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param source plotly source id, for click events in Shiny
     #' @return plotly figure
     #' @examples
-    #' if(requireNamespace("xgboost",quietly=TRUE)) {
-    #'   explainer<-build_demo_explainer(type="classifier",model="xgboost")
-    #'   fig<-explainer$plot_interactions(col="Sex",detailed=TRUE)
+    #' if (requireNamespace("xgboost", quietly = TRUE)) {
+    #'   explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+    #'   fig <- explainer$plot_interactions(col = "Sex", detailed = TRUE)
     #' }
     plot_interactions = function(col, topx = 10, pos_label = NULL, detailed = FALSE, max_points = 2000,
                                  highlight_index = NULL, source = "A") {
@@ -1123,9 +1125,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param max_points at most this many evenly spaced rows as dots; `NULL` for all
     #' @return plotly figure
     #' @examples
-    #' if(requireNamespace("xgboost",quietly=TRUE)) {
-    #'   explainer<-build_demo_explainer(type="classifier",model="xgboost")
-    #'   fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
+    #' if (requireNamespace("xgboost", quietly = TRUE)) {
+    #'   explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+    #'   fig <- explainer$plot_interaction_dependence(col = "Age", interact_col = "Sex")
     #' }
     plot_interaction_dependence = function(col, interact_col, highlight_index = NULL, pos_label = NULL,
                                            topx = NULL, sort = c("alphabet", "freq", "shap"),
@@ -1160,9 +1162,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #'   them, one per class
     #' @return the explainer, invisibly
     #' @examples
-    #' explainer<-build_demo_explainer(type="regression")
-    #' S<-shapviz::get_shap_values(explainer$shap)
-    #' explainer$set_shap_values(base_value=explainer$get_shap_base_value(),shap_values=S)
+    #' explainer <- build_demo_explainer(type = "regression")
+    #' S <- shapviz::get_shap_values(explainer$shap)
+    #' explainer$set_shap_values(base_value = explainer$get_shap_base_value(), shap_values = S)
     set_shap_values = function(base_value, shap_values) {
       private$.shap <- private$build_shap(base_value, shap_values)
       private$clear_cache("^shap_cats ")
@@ -1175,11 +1177,11 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #'   one per class
     #' @return the explainer, invisibly
     #' @examples
-    #' explainer<-build_demo_explainer(type="regression")
-    #' n<-nrow(explainer$X)
-    #' p<-ncol(explainer$X)
-    #' A<-array(0,dim=c(n,p,p))
-    #' explainer$set_shap_interaction_values(shap_interaction_values=A)
+    #' explainer <- build_demo_explainer(type = "regression")
+    #' n <- nrow(explainer$X)
+    #' p <- ncol(explainer$X)
+    #' A <- array(0, dim = c(n, p, p))
+    #' explainer$set_shap_interaction_values(shap_interaction_values = A)
     #' explainer$check_interactions_available()
     set_shap_interaction_values = function(shap_interaction_values) {
       assign("inter_raw", private$build_shap_interactions(shap_interaction_values), envir = self$cache)
@@ -1192,9 +1194,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param cutoff leave out the parts of at most `cutoff` bytes
     #' @return data frame with `property`, `type`, `bytes` and `size`, the largest first
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' invisible(explainer$preds)
-    #' explainer$compute_memory_usage(cutoff=1000)
+    #' explainer$compute_memory_usage(cutoff = 1000)
     compute_memory_usage = function(cutoff = 0) {
       items <- list()
       for (nm in ls(self, all.names = TRUE)) {
@@ -1229,10 +1231,10 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param path file name
     #' @return `NULL`, invisibly
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
-    #' file<-tempfile(fileext=".rds")
-    #' explainer$dump(path=file)
-    #' copy<-readRDS(file)
+    #' explainer <- build_demo_explainer(type = "classifier")
+    #' file <- tempfile(fileext = ".rds")
+    #' explainer$dump(path = file)
+    #' copy <- readRDS(file)
     dump = function(path) {
       saveRDS(self, path)
       return(invisible(NULL))
@@ -1241,7 +1243,7 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @param ... not used
     #' @return the explainer, invisibly
     #' @examples
-    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer <- build_demo_explainer(type = "classifier")
     #' explainer$print()
     print = function(...) {
       cat("<", class(self)[1], "> n = ", nrow(self$X), ", features = ", ncol(self$X_cats), ", SHAP: ",

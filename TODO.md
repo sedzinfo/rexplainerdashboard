@@ -219,7 +219,9 @@ Minor:
   same code as before, apart from styler's own changes (double quotes, `<-`
   for `=`, braces around bodies on several lines, `()` after `%>%` steps); the
   help pages differ only in the layout of their examples; 809 test
-  expectations pass. `dev/README.md` says how to style new code.
+  expectations pass. `dev/README.md` says how to style new code. The scripts that wrote
+  the old style, `dev/compact_style.R` and `dev/layout_style.R`, were deleted at the
+  user's word (2026-12-12); `dev/add_returns.R` stays.
 - [x] `generate_package.R` (asked for 2026-11-30), like the one in snp and your
   other packages: document, test, reinstall (with the vignette), load, pkgdown
   site in `docs/` (`_pkgdown.yml`: Bootstrap 5, flatly, no URL yet), PDF manual,
@@ -228,6 +230,8 @@ Minor:
   help topics, the vignette and both example apps. `.Rbuildignore` now keeps
   the script, site, PDF and tarball out of the package, as in snp. pkgdown also
   turned TODO.md into a page of the site (`docs/TODO.html`).
+  2026-12-12: `_pkgdown.yml` has the site `url`, the consent.js banner, KaTeX and
+  `code: width: 200` of the other sedzinfo sites.
 - [x] Aesthetics of the dashboard (asked for 2026-11-30), following the dataviz
   guide: Bootstrap 5 with flatly (`get_dashboard_theme()`), every view in a card with
   a title and a one-line note, the class selector in the navbar, shorter tab names
@@ -240,8 +244,9 @@ Minor:
   clicking still links the plots. Not done: a dark mode, rounded bar ends
   (plotly.js 2.25 here has no `barcornerradius`).
 - [x] Under git since 2026-12-08 (sedzinfo/rexplainerdashboard, private).
-- [ ] Version: NEWS.md lists all changes under 0.1.0, the version in DESCRIPTION
-  (never released); bump it when you release.
+- [x] Version: NEWS.md lists all changes under 0.1.0, the version in DESCRIPTION
+  (never released); bump it when you release. Done 2026-12-12 at the user's word:
+  0.2.0, with the changes under 0.2.0 in NEWS.md and 0.1.0 as the first port.
 - roxygen2 8 replaced `RoxygenNote: 7.3.2` in DESCRIPTION by
   `Config/roxygen2/version: 8.1.1`.
 

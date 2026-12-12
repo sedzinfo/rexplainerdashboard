@@ -3,5 +3,12 @@ url: https://sedzinfo.github.io/rexplainerdashboard/
 template:
   bootstrap: 5
   bootswatch: flatly
+  math-rendering: katex   # the math renderer of the other sedzinfo sites
+  includes:
+    # cookie banner and Google Analytics, shared by every site under sedzinfo.github.io (consent.js in that repository)
+    after_body: '<script src="/consent.js" defer></script>'
+
+code:
+  width: 200
 
 destination: docs
