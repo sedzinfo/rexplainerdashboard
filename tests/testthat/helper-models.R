@@ -113,6 +113,49 @@ glm_classifier<-function() {
 }
 
 ##########################################################################################
+# FACTOR DATA
+##########################################################################################
+# the titanic data with a factor, a character and a logical column instead of one-hot columns
+factor_data<-function() {
+  result<-cached("factor_data",{
+    d<-surv_data()
+    X<-d$X_train
+    X$Sex<-factor(ifelse(X$Sex_female==1,"female","male"))
+    X$Embarked<-ifelse(X$Embarked_Southampton==1,"Southampton",
+                       ifelse(X$Embarked_Cherbourg==1,"Cherbourg","Queenstown"))
+    X$Alone<-X$No_of_siblings_plus_spouses_on_board==0&X$No_of_parents_plus_children_on_board==0
+    X<-X[,c("Sex","Embarked","Alone","Age","Fare","PassengerClass")]
+    list(X=X,y=d$y_train)
+  })
+  return(result)
+}
+
+##########################################################################################
+# FACTOR CLASSIFIER
+##########################################################################################
+factor_classifier<-function() {
+  result<-cached("factor_clf",{
+    d<-factor_data()
+    model<-stats::glm(y~.,data=cbind(d$X,y=d$y),family=stats::binomial)
+    build_explainer(model,d$X[1:120,],d$y[1:120],type="classifier")
+  })
+  return(result)
+}
+
+##########################################################################################
+# FACTOR REGRESSION
+##########################################################################################
+factor_regression<-function() {
+  result<-cached("factor_reg",{
+    d<-factor_data()
+    X<-d$X[,setdiff(names(d$X),"Fare")]
+    model<-stats::lm(y~.,data=cbind(X,y=d$X$Fare))
+    build_explainer(model,X[1:120,],d$X$Fare[1:120],type="regression")
+  })
+  return(result)
+}
+
+##########################################################################################
 # XGB MULTICLASS
 ##########################################################################################
 xgb_multiclass<-function() {

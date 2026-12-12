@@ -41,7 +41,7 @@ nothing useful; the module fills `output$plot`
 explainer<-build_demo_explainer(type="classifier")
 args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
 shiny::testServer(app=mod_pdp_server,args=args,expr={
-  session$setInputs(col="Age",sample=50,gridpoints=5)
+  session$setInputs(col="Age",sample=50,gridpoints=5,n_ice=20,drop_na=TRUE)
   # the plot, as plotly JSON
   json<-output$plot
 })

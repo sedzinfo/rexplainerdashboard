@@ -110,6 +110,45 @@ style_plot<-function(fig) {
 }
 
 ##########################################################################################
+# WRAP LABELS
+##########################################################################################
+#' @title Wrap long labels
+#' @description Breaks the labels that are longer than `width` characters into lines, for the
+#'   ticks of a plot.
+#' @details A line ends after "_", a space, "." or "-" where it can, so a long feature name such as
+#'   "No_of_siblings_plus_spouses_on_board" does not squeeze the bars on a phone. The lines are
+#'   joined by "<br>", which plotly draws as a line break.
+#' @param x character vector of labels
+#' @param width most characters on a line
+#' @return character vector of labels
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::wrap_labels(x=c("Age","No_of_siblings_plus_spouses_on_board"),width=20)
+wrap_labels<-function(x,width=20) {
+  x<-as.character(x)
+  result<-x
+  for (i in which(!is.na(x)&nchar(x)>width)) {
+    pieces<-regmatches(x[i],gregexpr("[^_ .-]*[_ .-]*",x[i]))[[1]]
+    pieces<-pieces[nzchar(pieces)]
+    lines<-character(0)
+    line<-""
+    for (piece in pieces) {
+      if(nzchar(line)&&nchar(line)+nchar(piece)>width) {
+        lines<-c(lines,line)
+        line<-""
+      }
+      line<-paste0(line,piece)
+    }
+    lines<-c(lines,line)
+    # a piece without a break that is longer than width is cut every width characters
+    lines<-unlist(lapply(lines,function(l) substring(l,seq(1,nchar(l),by=width),
+                                                     seq(width,nchar(l)+width-1,by=width))))
+    result[i]<-paste(trimws(lines,which="right"),collapse="<br>")
+  }
+  return(result)
+}
+
+##########################################################################################
 # GET SHAP AXIS TITLE
 ##########################################################################################
 #' @title Get the SHAP axis title
@@ -211,7 +250,8 @@ plot_importances<-function(importance_df,descriptions=NULL,units="",source="A",
                           orientation="h",source=source,marker=list(color=.main_color),text=hover,
                           hoverinfo="text",textposition="none",customdata=df$Feature) %>%
     plotly::layout(title=title,xaxis=list(title=get_value_title(value_col)),
-                   yaxis=list(title="")) %>%
+                   yaxis=list(title="",tickmode="array",tickvals=df$Feature,
+                              ticktext=wrap_labels(df$Feature))) %>%
     plotly::event_register("plotly_click")
   return(style_plot(result))
 }
@@ -638,9 +678,10 @@ plot_residuals<-function(y,preds,vs_actual=FALSE,residuals=c("difference","ratio
 ##########################################################################################
 #' @title Plot values against a feature
 #' @description Plots observed, predicted or residual values against the values of one feature.
-#' @details A categorical feature gets a box plot per level, a numeric one a scatter plot; the
-#'   `na_fill` value is left out. With `winsor` the y axis shows the values between the
-#'   `winsor` and the `100 - winsor` percentile, so a few extreme values do not squeeze the rest.
+#' @details A categorical feature gets a box plot per level, a numeric one a scatter plot; missing
+#'   values and the `na_fill` value are left out. With `winsor` the y axis shows the values
+#'   between the `winsor` and the `100 - winsor` percentile, so a few extreme values do not
+#'   squeeze the rest.
 #' @param x feature values
 #' @param y values to plot
 #' @param col_name feature name
@@ -662,9 +703,10 @@ plot_residuals<-function(y,preds,vs_actual=FALSE,residuals=c("difference","ratio
 #' if(interactive()) fig
 plot_y_vs_feature<-function(x,y,col_name="",y_name="y",points=TRUE,is_cat=FALSE,na_fill=NULL,
                             winsor=0,cats_order=NULL) {
-  ok<-is.finite(y)
+  # plotly leaves out rows with a missing x anyway, with a warning
+  ok<-is.finite(y)&!is.na(x)
   if(!is_cat&&is.numeric(x)&&!is.null(na_fill))
-    ok<-ok&!is.na(x)&x!=na_fill
+    ok<-ok&x!=na_fill
   if(is_cat&&!is.null(cats_order))
     ok<-ok&as.character(x)%in%cats_order
   x<-x[ok]
@@ -760,7 +802,7 @@ plot_shap_summary<-function(X_cats,shap_df,topx=NULL,highlight_index=NULL,source
   }
   result<-p %>%
     plotly::layout(title="SHAP summary plot",showlegend=FALSE,
-                   yaxis=list(tickvals=seq_along(ord),ticktext=ord,title=""),
+                   yaxis=list(tickvals=seq_along(ord),ticktext=wrap_labels(ord),title=""),
                    xaxis=list(title=get_shap_axis_title(model_output))) %>%
     plotly::event_register("plotly_click")
   return(style_plot(result))
@@ -908,20 +950,21 @@ plot_contributions<-function(contrib_df,target="",higher_is_better=TRUE,round=3,
   label<-c(shown[1],rep("",length(contrib)),shown[length(shown)])
   colors<-c(.total_color,ifelse(contrib>=0,up,down),.total_color)
   value_axis<-list(title=get_shap_axis_title(attr(contrib_df,"model_output")))
+  label_axis<-list(title="",tickmode="array",tickvals=y,ticktext=wrap_labels(y))
   if(orientation=="horizontal") {
     p<-plotly::plot_ly() %>%
       plotly::add_trace(y=factor(y,levels=rev(y)),x=c(base,contrib,pred),base=c(0,start,0),
                         type="bar",orientation="h",marker=list(color=colors),text=label,
                         textposition="outside",cliponaxis=FALSE,
                         hovertext=paste0(y,": ",shown),hoverinfo="text") %>%
-      plotly::layout(yaxis=list(title=""),xaxis=value_axis)
+      plotly::layout(yaxis=label_axis,xaxis=value_axis)
   } else {
     p<-plotly::plot_ly() %>%
       plotly::add_trace(x=factor(y,levels=y),y=c(base,contrib,pred),base=c(0,start,0),
                         type="bar",orientation="v",marker=list(color=colors),text=label,
                         textposition="outside",cliponaxis=FALSE,
                         hovertext=paste0(y,": ",shown),hoverinfo="text") %>%
-      plotly::layout(xaxis=list(title=""),yaxis=value_axis)
+      plotly::layout(xaxis=label_axis,yaxis=value_axis)
   }
   result<-p %>%
     plotly::layout(title=paste("Contributions to prediction",target),showlegend=FALSE)

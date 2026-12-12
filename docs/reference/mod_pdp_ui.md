@@ -1,7 +1,8 @@
 # Build the partial dependence UI
 
 Builds the UI of the partial dependence plot: a feature, the sample
-size, the number of grid points and a plot.
+size, the number of grid points, the number of lines of single rows and
+a plot.
 
 ## Usage
 
@@ -22,6 +23,12 @@ mod_pdp_ui(id, explainer)
 ## Value
 
 a shiny tag list
+
+## Details
+
+"Leave out missing values" drops the `na_fill` value from the grid and
+its rows from the lines. A categorical feature also gets the order of
+its categories.
 
 ## Examples
 

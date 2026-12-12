@@ -270,18 +270,22 @@ Checked on 2026-12-08 against `~/GitHub/sedzinfo/AGENTS.md`.
   short; examples that need xgboost, lightgbm, ranger or randomForest use `@examplesIf`.
   The plain notes above the functions became their descriptions and details, nothing left
   out; the grouped pages (`composites`, `mod_shap`, `plots`, ...) became plain comments.
-- [ ] Private R6 methods have plain comments (what, arguments, return) instead of
+- [x] Private R6 methods have plain comments (what, arguments, return) instead of
   roxygen: roxygen stops with "can't find matching R6 method" on `#'` above a private
-  method.
-- [ ] `plot_y_vs_feature()` on a category with missing values: plotly warns "Ignoring 1
+  method. Closed 2026-12-12 at the user's word: the plain comments stay.
+- [x] `plot_y_vs_feature()` on a category with missing values: plotly warns "Ignoring 1
   observations" when the plot is drawn (the passenger of the titanic data without a sex).
   Leave the rows out, or show them as "missing"?
   2026-12-12: no warning any more; the row is left out of the plot (79 of 80 rows), and
   `cats_notencoded=list(Sex="missing")` shows it as a category of its own (Python labels
-  such rows "NOT_ENCODED" by default).
-- [ ] Golem layout for the dashboard (`app_ui.R`, `app_server.R`, `run_app.R`, one
+  such rows "NOT_ENCODED" by default). Closed 2026-12-12 at the user's word: such rows stay
+  out. The dashboard had no warning because `cats_order` drops the `NA`, but a direct call,
+  as in the help example, still warned; `plot_y_vs_feature()` now leaves out the rows with a
+  missing value itself (tested in `test-plot-options.R`).
+- [x] Golem layout for the dashboard (`app_ui.R`, `app_server.R`, `run_app.R`, one
   `mod_*.R` per tab, `fct_*.R`, `utils_helpers.R`)? The package builds dashboards
-  for any model rather than being one app; decide whether the rule applies.
+  for any model rather than being one app; decide whether the rule applies. Closed
+  2026-12-12 at the user's word: not applied; the layout follows the Python library.
 - [ ] Deleted on 2026-11-29 although AGENTS.md says to list such code instead:
   the unused helpers `preds_to_margin()`, `noncat_cols()`, `is_cat_col()`,
   `hideable()`, `winsorize()`, `round_df_numeric()` and `.safe_names()`. They are in
@@ -295,7 +299,7 @@ Checked on 2026-12-08 against `~/GitHub/sedzinfo/AGENTS.md`.
 
 ## 7. Found on 2026-12-09
 
-- [ ] Factor columns. A model fitted on a data frame with factors (`Sex`, `Embarked`)
+- [x] Factor columns. A model fitted on a data frame with factors (`Sex`, `Embarked`)
   instead of one-hot columns works for SHAP, importances, contributions, the dependence
   and summary plots and what-if (checked with glm, ranger and randomForest), but the
   partial dependence plot of a factor fails: "(unordered) factors are not allowed", from
@@ -307,7 +311,16 @@ Checked on 2026-12-08 against `~/GitHub/sedzinfo/AGENTS.md`.
   2026-12-12: still so (glm on factors `Sex` and `Embarked`): the PDP of a factor stops
   with that error, the dependence plot draws dots, and `set_feature_value()` turns a factor
   into character without its levels.
-- [ ] Phones (AGENTS.md: "Sites and apps work on phones too"), checked at 390 x 844 in
+  Done 2026-12-12: the new field `cat_cols` lists the one-hot groups and the factor,
+  character and logical columns, and the four checks that knew only `cats` use it (PDP,
+  dependence, interaction dependence, y vs feature), as does the panel of category options.
+  `set_feature_value()` keeps the type of a column (factor levels, ordered, logical,
+  character); the what-if row goes through it, and "NA" there is a missing value. A level no
+  row has is left out of the levels in frequency order and of the what-if dropdown (a glm
+  cannot predict a level it never saw). Tested in `test-factor-columns.R` with a glm and an
+  lm on a factor, a character and a logical column, including the predictions, what-if and
+  dependence tabs; the PDP of a factor equals `predict()` with the level set.
+- [x] Phones (AGENTS.md: "Sites and apps work on phones too"), checked at 390 x 844 in
   headless Chrome. The cards stack and the navbar folds into a menu, but long feature
   names (`No_of_siblings_plus_spouses_on_board`) take most of the width of the bar
   charts, so the bars are squeezed and the axis title is cut off; the feature
@@ -316,6 +329,11 @@ Checked on 2026-12-08 against `~/GitHub/sedzinfo/AGENTS.md`.
   2026-12-12: fixed since: the page no longer scrolls sideways, the classification plot
   fits, and the notes no longer say "on the right". Still: long names take about two
   thirds of the bar charts, and the feature descriptions table is wider than its card.
+  Done 2026-12-12: the tick labels of the importance, contribution and SHAP summary
+  charts break after "_" or a space into lines of at most 20 characters (`wrap_labels()`;
+  the data and the clicks keep the names), and the feature descriptions table and the
+  tables of the report may break a name after each "_" (`<wbr>`). Tested in
+  `test-phone-layout.R`; checked at 390 px in headless Chrome.
 
 ## 8. Missing compared with Python 0.5.8 (found 2026-12-12)
 

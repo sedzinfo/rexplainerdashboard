@@ -11,6 +11,10 @@
 #'   "Survived", a class number, or `NULL` for the explainer's own `pos_label`. Regression
 #'   explainers ignore it. The class is passed as an argument, not set in `explainer$pos_label`,
 #'   so that one explainer can serve several dashboard sessions at once.
+#'
+#'   The categorical features are the one-hot groups of `cats` and the factor, character and
+#'   logical columns of `X` (`cat_cols`): they get box plots, bars of partial dependence and
+#'   dropdowns in the what-if tab.
 #' @field model the fitted model
 #' @field X data frame of the encoded features the model takes
 #' @field y observed outcome, or `NULL`
@@ -454,7 +458,9 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
       if(identical(sort,"alphabet")) {
         lvls<-sort(unique(as.character(x[!is.na(x)])))
       } else if(identical(sort,"freq")) {
-        lvls<-names(sort(table(x),decreasing=TRUE))
+        # a level no row has is left out: a model may not know a level that was never seen
+        counts<-table(x)
+        lvls<-names(sort(counts[counts>0],decreasing=TRUE))
       } else {
         sv<-self$get_shap_values_df_cats(pos_label)[[col]]
         lvls<-names(sort(tapply(abs(sv),x,mean),decreasing=TRUE))
@@ -768,7 +774,7 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     compute_pdp_df=function(col,index=NULL,X_row=NULL,sample=500,n_grid_points=10,
                             sort=c("freq","alphabet"),pos_label=NULL,drop_na=TRUE) {
       sort<-match.arg(sort)
-      is_cat<-col%in%names(self$cats)
+      is_cat<-col%in%self$cat_cols
       rows<-seq_len(nrow(self$X))
       if(is_cat) {
         grid<-self$get_ordered_cats(col,topx=n_grid_points,sort=sort)
@@ -927,7 +933,7 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
                              max_points=5000,topx=NULL,sort=c("alphabet","freq","shap"),
                              remove_outliers=FALSE) {
       sort<-match.arg(sort)
-      is_cat<-col%in%names(self$cats)
+      is_cat<-col%in%self$cat_cols
       rows<-private$get_plot_rows(rownames(self$X_cats),c(col,color_col),max_points,
                                   highlight_index,remove_outliers)
       pos<-match(rows,rownames(self$X_cats))
@@ -1038,7 +1044,7 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
                                          topx=NULL,sort=c("alphabet","freq","shap"),
                                          remove_outliers=FALSE,max_points=NULL) {
       sort<-match.arg(sort)
-      is_cat<-col%in%names(self$cats)
+      is_cat<-col%in%self$cat_cols
       A<-self$compute_shap_interactions_cats(pos_label)
       rows<-private$get_plot_rows(dimnames(A)[[1]],c(col,interact_col),max_points,
                                   highlight_index,remove_outliers)
@@ -1153,6 +1159,12 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
       if(is.null(private$.X_cats))
         private$.X_cats<-merge_categoricals(self$X,self$cats,self$cats_notencoded)
       result<-private$.X_cats
+      return(result)
+    },
+    #' @field cat_cols names of the categorical features: the one-hot groups, and the factor,
+    #'   character and logical columns of `X`
+    cat_cols=function() {
+      result<-names(self$X_cats)[!vapply(self$X_cats,is.numeric,logical(1))]
       return(result)
     },
     #' @field n_features number of (merged) features
@@ -1489,7 +1501,8 @@ check_inliers<-function(x,na_fill=NULL) {
 #' @title Set the value of a feature
 #' @description Sets feature `col` of every row of `X` to `values`, one value per row.
 #' @details For a one-hot group the column of the level becomes 1 and the other columns of the
-#'   group 0.
+#'   group 0. Any other column keeps its type: a factor keeps its levels, so the model sees the
+#'   coding it was fitted on, and a logical or character column stays so.
 #' @param X data frame of encoded features
 #' @param col feature name, or the name of a one-hot group
 #' @param values new values, or levels of the group
@@ -1500,9 +1513,20 @@ check_inliers<-function(x,na_fill=NULL) {
 #' X<-get_titanic_survival()$X_test[1:2,c("Age","Sex_female","Sex_male")]
 #' rexplainerdashboard:::set_feature_value(X=X,col="Sex",values=c("male","female"),
 #'                                         cats=list(Sex=c("Sex_female","Sex_male")))
+#' X<-data.frame(Sex=factor(c("female","male")),Alone=c(TRUE,FALSE))
+#' str(rexplainerdashboard:::set_feature_value(X=X,col="Sex",values="male",cats=list()))
 set_feature_value<-function(X,col,values,cats) {
   if(!col%in%names(cats)) {
-    X[[col]]<-rep_len(values,nrow(X))
+    old<-X[[col]]
+    values<-rep_len(values,nrow(X))
+    if(is.factor(old)) {
+      values<-factor(as.character(values),levels=levels(old),ordered=is.ordered(old))
+    } else if(is.logical(old)) {
+      values<-as.logical(values)
+    } else if(is.character(old)) {
+      values<-as.character(values)
+    }
+    X[[col]]<-values
     return(X)
   }
   lc<-get_cat_level_cols(cats,col)

@@ -35,7 +35,8 @@ dropdown of the levels of a category.
 }
 \details{
 The median and the range leave out the \code{na_fill} value. The range goes under the
-number. A category with missing values, such as a one-hot group with rows that have none of
+number. The dropdown offers the levels that occur, since a model may not know a level that no
+row has. A category with missing values, such as a one-hot group with rows that have none of
 its columns set, also offers "NA".
 }
 \examples{

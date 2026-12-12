@@ -1,7 +1,7 @@
 # Run the interactions tab server
 
 Runs the interactions tab: a click in the summary shows that pair of
-features in the dependence plot.
+features in the dependence plots.
 
 ## Usage
 
@@ -17,7 +17,8 @@ mod_tab_interactions_server(id, explainer, pos_label = NULL, ...)
 
 - explainer:
 
-  an explainer of an xgboost, ranger or randomForest model
+  an explainer of an xgboost, ranger or randomForest model, or with
+  interaction values from `set_shap_interaction_values()`
 
 - pos_label:
 
@@ -25,11 +26,12 @@ mod_tab_interactions_server(id, explainer, pos_label = NULL, ...)
 
 - ...:
 
-  not used; every tab server takes the same arguments
+  options of the tabs, see [`run_app()`](run_app.md)
 
 ## Value
 
-nothing useful; the modules of the tab fill its outputs
+reactive of the selections of the tab, for the report of the Download
+menu
 
 ## Examples
 

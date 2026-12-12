@@ -1,12 +1,12 @@
 # Build the interactions tab UI
 
 Builds the UI of the interactions tab: the SHAP interaction summary and
-the interaction dependence plot.
+the interaction dependence plots.
 
 ## Usage
 
 ``` r
-mod_tab_interactions_ui(id, explainer)
+mod_tab_interactions_ui(id, explainer, ...)
 ```
 
 ## Arguments
@@ -17,7 +17,12 @@ mod_tab_interactions_ui(id, explainer)
 
 - explainer:
 
-  an explainer of an xgboost, ranger or randomForest model
+  an explainer of an xgboost, ranger or randomForest model, or with
+  interaction values from `set_shap_interaction_values()`
+
+- ...:
+
+  options of the tabs, see [`run_app()`](run_app.md)
 
 ## Value
 

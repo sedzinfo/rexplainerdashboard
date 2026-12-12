@@ -50,6 +50,7 @@ Inherited methods
 - [`BaseExplainer$check_index()`](BaseExplainer.html#method-check_index)
 - [`BaseExplainer$check_interactions_available()`](BaseExplainer.html#method-check_interactions_available)
 - [`BaseExplainer$compute_mean_abs_shap_df()`](BaseExplainer.html#method-compute_mean_abs_shap_df)
+- [`BaseExplainer$compute_memory_usage()`](BaseExplainer.html#method-compute_memory_usage)
 - [`BaseExplainer$compute_pdp_df()`](BaseExplainer.html#method-compute_pdp_df)
 - [`BaseExplainer$compute_permutation_importances()`](BaseExplainer.html#method-compute_permutation_importances)
 - [`BaseExplainer$compute_shap_interactions_cats()`](BaseExplainer.html#method-compute_shap_interactions_cats)
@@ -72,6 +73,9 @@ Inherited methods
 - [`BaseExplainer$get_mean_abs_shap_df()`](BaseExplainer.html#method-get_mean_abs_shap_df)
 - [`BaseExplainer$get_ordered_cats()`](BaseExplainer.html#method-get_ordered_cats)
 - [`BaseExplainer$get_permutation_importances_df()`](BaseExplainer.html#method-get_permutation_importances_df)
+- [`BaseExplainer$get_pred_percentiles()`](BaseExplainer.html#method-get_pred_percentiles)
+- [`BaseExplainer$get_prediction()`](BaseExplainer.html#method-get_prediction)
+- [`BaseExplainer$get_prediction_percentile()`](BaseExplainer.html#method-get_prediction_percentile)
 - [`BaseExplainer$get_shap_base_value()`](BaseExplainer.html#method-get_shap_base_value)
 - [`BaseExplainer$get_shap_row()`](BaseExplainer.html#method-get_shap_row)
 - [`BaseExplainer$get_shap_values_df()`](BaseExplainer.html#method-get_shap_values_df)
@@ -87,13 +91,20 @@ Inherited methods
 - [`BaseExplainer$plot_pdp()`](BaseExplainer.html#method-plot_pdp)
 - [`BaseExplainer$plot_shap_summary()`](BaseExplainer.html#method-plot_shap_summary)
 - [`BaseExplainer$print()`](BaseExplainer.html#method-print)
+- [`BaseExplainer$reset_index_list()`](BaseExplainer.html#method-reset_index_list)
+- [`BaseExplainer$set_X_row_func()`](BaseExplainer.html#method-set_X_row_func)
+- [`BaseExplainer$set_index_exists_func()`](BaseExplainer.html#method-set_index_exists_func)
+- [`BaseExplainer$set_index_list_func()`](BaseExplainer.html#method-set_index_list_func)
+- [`BaseExplainer$set_shap_interaction_values()`](BaseExplainer.html#method-set_shap_interaction_values)
+- [`BaseExplainer$set_shap_values()`](BaseExplainer.html#method-set_shap_values)
+- [`BaseExplainer$set_y_func()`](BaseExplainer.html#method-set_y_func)
 
 ------------------------------------------------------------------------
 
 ### `RegressionExplainer$get_random_index()`
 
 Picks a random row name, optionally within a range of observed or
-predicted values.
+predicted values or residuals, or with some feature values.
 
 #### Usage
 
@@ -102,6 +113,11 @@ predicted values.
       y_max = NULL,
       pred_min = NULL,
       pred_max = NULL,
+      residuals_min = NULL,
+      residuals_max = NULL,
+      abs_residuals_min = NULL,
+      abs_residuals_max = NULL,
+      feature_filters = NULL,
       ...
     )
 
@@ -123,6 +139,27 @@ predicted values.
 
   highest predicted value
 
+- `residuals_min`:
+
+  lowest residual (observed minus predicted)
+
+- `residuals_max`:
+
+  highest residual
+
+- `abs_residuals_min`:
+
+  lowest absolute residual
+
+- `abs_residuals_max`:
+
+  highest absolute residual
+
+- `feature_filters`:
+
+  named list: feature -\> `list(min=,max=)` for a range, or the values
+  to keep; `NA` among them keeps the missing values
+
 - `...`:
 
   not used
@@ -135,6 +172,7 @@ row name
 
     explainer<-build_demo_explainer(type="regression")
     explainer$get_random_index(y_min=50)
+    explainer$get_random_index(abs_residuals_min=20,feature_filters=list(PassengerClass=1))
 
 ------------------------------------------------------------------------
 
@@ -181,16 +219,33 @@ Computes the performance metrics of the predictions.
 
 #### Usage
 
-    RegressionExplainer$compute_metrics()
+    RegressionExplainer$compute_metrics(show_metrics = NULL)
+
+#### Arguments
+
+- `show_metrics`:
+
+  the metrics to compute, in order: names such as `c("rmse","r2")`, or a
+  list that may hold functions of your own and new names, such as
+  `list("rmse",R2="r2",max_error=function(y,p) max(abs(y-p)))`; `NULL`
+  for all
+
+#### Details
+
+A metric of your own in `show_metrics` is a `function(y,p)` of the
+observed and the predicted values. With `cv` every metric is the mean
+over the held-out rows of the folds.
 
 #### Returns
 
-named list: mse, rmse, mae, mape and r2
+named list: mse, rmse, mae, mape and r2, or the metrics of
+`show_metrics`
 
 #### Examples
 
     explainer<-build_demo_explainer(type="regression")
     explainer$compute_metrics()
+    explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(abs(y-p))))
 
 ------------------------------------------------------------------------
 
@@ -200,13 +255,17 @@ Reports the metrics as a table with a description of each.
 
 #### Usage
 
-    RegressionExplainer$report_metrics(round = 3)
+    RegressionExplainer$report_metrics(round = 3, show_metrics = NULL)
 
 #### Arguments
 
 - `round`:
 
   number of decimals
+
+- `show_metrics`:
+
+  the metrics to show, see `compute_metrics()`; `NULL` for all
 
 #### Returns
 
@@ -225,7 +284,17 @@ Plots the predicted against the observed values.
 
 #### Usage
 
-    RegressionExplainer$plot_predicted_vs_actual()
+    RegressionExplainer$plot_predicted_vs_actual(log_x = FALSE, log_y = FALSE)
+
+#### Arguments
+
+- `log_x`:
+
+  log scale for the observed values
+
+- `log_y`:
+
+  log scale for the predicted values
 
 #### Returns
 
@@ -234,7 +303,7 @@ plotly figure
 #### Examples
 
     explainer<-build_demo_explainer(type="regression")
-    fig<-explainer$plot_predicted_vs_actual()
+    fig<-explainer$plot_predicted_vs_actual(log_x=TRUE,log_y=TRUE)
     if(interactive()) fig
 
 ------------------------------------------------------------------------
@@ -280,7 +349,11 @@ Plots the observed, predicted or residual values against one feature.
 
     RegressionExplainer$plot_y_vs_feature(
       col,
-      display = c("observed", "predicted", "difference", "ratio", "log-ratio")
+      display = c("observed", "predicted", "difference", "ratio", "log-ratio"),
+      points = TRUE,
+      winsor = 0,
+      topx = NULL,
+      sort = c("alphabet", "freq", "shap")
     )
 
 #### Arguments
@@ -293,6 +366,23 @@ Plots the observed, predicted or residual values against one feature.
 
   "observed", "predicted", "difference", "ratio" or "log-ratio"
 
+- `points`:
+
+  show every point on the box plots of a categorical `col`
+
+- `winsor`:
+
+  percentage of the lowest and of the highest values left off the y
+  axis, from 0 to 49
+
+- `topx`:
+
+  categorical `col`: number of levels shown; `NULL` for all
+
+- `sort`:
+
+  categorical `col`: order of the levels, "alphabet", "freq" or "shap"
+
 #### Returns
 
 plotly figure
@@ -300,7 +390,7 @@ plotly figure
 #### Examples
 
     explainer<-build_demo_explainer(type="regression")
-    fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed")
+    fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed",winsor=2)
     if(interactive()) fig
 
 ------------------------------------------------------------------------
@@ -343,7 +433,9 @@ explainer$report_metrics()
 
 explainer<-build_demo_explainer(type="regression")
 explainer$get_random_index(y_min=50)
-#> [1] "Cumings, Mrs. John Bradley (Florence Briggs Thayer)"
+#> [1] "Bishop, Mrs. Dickinson H (Helen Walton)"
+explainer$get_random_index(abs_residuals_min=20,feature_filters=list(PassengerClass=1))
+#> [1] "Lewy, Mr. Ervin G"
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$get_prediction_result_df()`
@@ -375,6 +467,13 @@ explainer$compute_metrics()
 #> $r2
 #> [1] 0.5564848
 #> 
+explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(abs(y-p))))
+#> $rmse
+#> [1] 23.63356
+#> 
+#> $max_error
+#> [1] 121.5851
+#> 
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$report_metrics()`
@@ -400,7 +499,7 @@ explainer$report_metrics(round=2)
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_predicted_vs_actual()
+fig<-explainer$plot_predicted_vs_actual(log_x=TRUE,log_y=TRUE)
 if(interactive()) fig
 
 ## ------------------------------------------------
@@ -416,6 +515,6 @@ if(interactive()) fig
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed")
+fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed",winsor=2)
 if(interactive()) fig
 ```

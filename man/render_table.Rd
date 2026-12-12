@@ -4,7 +4,7 @@
 \alias{render_table}
 \title{Render a dashboard table}
 \usage{
-render_table(expr, env = parent.frame(), quoted = FALSE)
+render_table(expr, env = parent.frame(), quoted = FALSE, html = FALSE)
 }
 \arguments{
 \item{expr}{expression that gives a data frame}
@@ -12,6 +12,8 @@ render_table(expr, env = parent.frame(), quoted = FALSE)
 \item{env}{environment to evaluate \code{expr} in}
 
 \item{quoted}{\code{expr} is already quoted}
+
+\item{html}{\code{TRUE} when the cells hold HTML, escaped by the caller, so it is not escaped again}
 }
 \value{
 a render function for \code{shiny::tableOutput()}
@@ -24,7 +26,7 @@ wide as its card.
 explainer<-build_demo_explainer(type="classifier")
 ui<-bslib::page_fluid(shiny::tableOutput(outputId="table"))
 server<-function(input,output,session) {
-  output$table<-rexplainerdashboard:::render_table(explainer$report_metrics(cutoff=0.5))
+  output$table<-rexplainerdashboard:::render_table(expr=explainer$report_metrics(cutoff=0.5))
 }
 if(interactive()) shiny::shinyApp(ui=ui,server=server)
 }

@@ -23,6 +23,10 @@ mod_shap_summary_ui(id, explainer)
 
 a shiny tag list
 
+## Details
+
+The detailed summary also offers a row to mark in every feature.
+
 ## Examples
 
 ``` r

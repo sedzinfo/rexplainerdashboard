@@ -6,7 +6,13 @@ waterfall.
 ## Usage
 
 ``` r
-plot_contributions(contrib_df, target = "", higher_is_better = TRUE, round = 3)
+plot_contributions(
+  contrib_df,
+  target = "",
+  higher_is_better = TRUE,
+  round = 3,
+  orientation = c("horizontal", "vertical")
+)
 ```
 
 ## Arguments
@@ -27,6 +33,11 @@ plot_contributions(contrib_df, target = "", higher_is_better = TRUE, round = 3)
 
   number of decimals of the labels
 
+- orientation:
+
+  "horizontal" bars from top to bottom, or "vertical" bars from left to
+  right
+
 ## Value
 
 plotly figure
@@ -43,6 +54,6 @@ form one more bar, so the bars always end at the prediction.
 ``` r
 explainer<-build_demo_explainer(type="classifier")
 contrib<-explainer$get_contrib_df(index=explainer$get_index(idx=1),topx=4)
-fig<-plot_contributions(contrib_df=contrib,target="Survival")
+fig<-plot_contributions(contrib_df=contrib,target="Survival",orientation="vertical")
 if(interactive()) fig
 ```

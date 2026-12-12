@@ -1,6 +1,7 @@
 # Build the predicted against observed UI
 
-Builds the UI of the plot of the predicted against the observed values.
+Builds the UI of the plot of the predicted against the observed values:
+log axes and a plot.
 
 ## Usage
 
@@ -16,7 +17,7 @@ mod_predicted_vs_actual_ui(id)
 
 ## Value
 
-a shiny tag
+a shiny tag list
 
 ## Examples
 

@@ -1,7 +1,7 @@
 # Build the row selector UI
 
 Builds the UI of the row selector: a dropdown of row names, a "Random"
-button and filters.
+button and the filters of "Random".
 
 ## Usage
 
@@ -29,8 +29,11 @@ a shiny tag list
 
 ## Details
 
-The filters are a multiselect of the observed classes for a classifier,
-and a range of the observed values for regression.
+A classifier is filtered by observed class, and by a range of the
+predicted probability or of its percentile. Regression is filtered by a
+range of the predicted or the observed value, and of the residual or the
+absolute residual. The filters that need the observed outcome are left
+out when the explainer has no `y`.
 
 ## Examples
 

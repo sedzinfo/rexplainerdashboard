@@ -5,7 +5,12 @@ Picks a random row name within the filters of the row selector.
 ## Usage
 
 ``` r
-pick_random_index(explainer, filter_labels = NULL, filter_y = NULL)
+pick_random_index(
+  explainer,
+  filters = list(),
+  pos_label = NULL,
+  feature_filters = NULL
+)
 ```
 
 ## Arguments
@@ -14,13 +19,17 @@ pick_random_index(explainer, filter_labels = NULL, filter_y = NULL)
 
   a `ClassifierExplainer` or `RegressionExplainer`
 
-- filter_labels:
+- filters:
 
-  observed labels to choose from (classifiers)
+  named list of the values of the filter inputs
 
-- filter_y:
+- pos_label:
 
-  lowest and highest observed value (regression)
+  class of the probability and percentile filters (classifiers)
+
+- feature_filters:
+
+  named list of feature filters, see `get_random_index()`
 
 ## Value
 
@@ -28,14 +37,19 @@ row name
 
 ## Details
 
-The filters are the observed labels for a classifier and a range of
-observed values for regression. When no row matches, it stops with an
+`filters` holds the values of the filter inputs: `labels` (observed
+classes), `on` ("proba" or "percentile" for a classifier, "preds" or "y"
+for regression), the ranges `proba`, `percentile`, `preds` and `y`,
+`residuals_kind` ("residuals" or "abs_residuals") and the ranges
+`residuals` and `abs_residuals`. A missing value means no filter, except
+`labels`: no label means no row. When no row matches, it stops with an
 error.
 
 ## Examples
 
 ``` r
 explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::pick_random_index(explainer=explainer,filter_labels="Survived")
-#> [1] "Andrews, Miss. Kornelia Theodosia"
+filters<-list(labels="Survived",on="proba",proba=c(0.5,1))
+rexplainerdashboard:::pick_random_index(explainer=explainer,filters=filters)
+#> [1] "Devaney, Miss. Margaret Delia"
 ```

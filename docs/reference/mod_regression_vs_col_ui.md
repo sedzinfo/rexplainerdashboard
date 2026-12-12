@@ -23,6 +23,12 @@ mod_regression_vs_col_ui(id, explainer)
 
 a shiny tag list
 
+## Details
+
+"Winsor" leaves the lowest and the highest values off the y axis. A
+categorical feature also gets the number and the order of its
+categories, and whether to show every point.
+
 ## Examples
 
 ``` r

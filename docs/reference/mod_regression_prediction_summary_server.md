@@ -1,7 +1,8 @@
 # Run the predicted value server
 
-Runs the predicted value of one row: the value, large, and a table with
-the observed value.
+Runs the predicted value of one row: the value, large, a table with the
+observed value and, if asked, the percentile of the prediction among all
+rows.
 
 ## Usage
 
@@ -42,7 +43,9 @@ nothing useful; the module fills `output$hero` and `output$table`
 explainer<-build_demo_explainer(type="regression")
 args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
 shiny::testServer(app=mod_regression_prediction_summary_server,args=args,expr={
-  # the table, as HTML
+  session$setInputs(percentile=TRUE)
+  # the large number and the table, as HTML
+  hero<-output$hero
   html<-output$table
 })
 ```

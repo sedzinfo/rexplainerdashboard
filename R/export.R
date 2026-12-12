@@ -733,16 +733,22 @@ build_report_header<-function(explainer,title,pos_label=NULL) {
 ##########################################################################################
 #' @title Generate an HTML table
 #' @description Generates an HTML table from a data frame.
+#' @details A cell may break after each "_", so a long feature name does not make the table wider
+#'   than a phone.
 #' @param df data frame
 #' @return an htmltools tag
-#' @importFrom htmltools tags
+#' @importFrom htmltools HTML htmlEscape tags
 #' @keywords internal
 #' @examples
 #' rexplainerdashboard:::generate_html_table(df=head(mtcars[,1:3],n=3))
 generate_html_table<-function(df) {
-  rows<-lapply(seq_len(nrow(df)),
-               function(i) htmltools::tags$tr(lapply(df[i,],
-                                                     function(v) htmltools::tags$td(format(v)))))
+  rows<-lapply(seq_len(nrow(df)),function(i) {
+    cells<-lapply(df[i,],function(v) {
+      text<-gsub("_","_<wbr>",htmltools::htmlEscape(format(v)),fixed=TRUE)
+      htmltools::tags$td(htmltools::HTML(text))
+    })
+    htmltools::tags$tr(cells)
+  })
   header<-htmltools::tags$tr(lapply(names(df),htmltools::tags$th))
   result<-htmltools::tags$table(htmltools::tags$thead(header),htmltools::tags$tbody(rows))
   return(result)

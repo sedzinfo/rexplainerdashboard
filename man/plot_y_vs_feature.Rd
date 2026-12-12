@@ -43,9 +43,10 @@ plotly figure
 Plots observed, predicted or residual values against the values of one feature.
 }
 \details{
-A categorical feature gets a box plot per level, a numeric one a scatter plot; the
-\code{na_fill} value is left out. With \code{winsor} the y axis shows the values between the
-\code{winsor} and the \code{100 - winsor} percentile, so a few extreme values do not squeeze the rest.
+A categorical feature gets a box plot per level, a numeric one a scatter plot; missing
+values and the \code{na_fill} value are left out. With \code{winsor} the y axis shows the values
+between the \code{winsor} and the \code{100 - winsor} percentile, so a few extreme values do not
+squeeze the rest.
 }
 \examples{
 explainer<-build_demo_explainer(type="regression")

@@ -24,11 +24,13 @@ mod_tab_overview_server(id, explainer, pos_label = NULL, ...)
 
 - ...:
 
-  not used; every tab server takes the same arguments
+  options of the tabs, see [`run_app()`](run_app.md); this page uses
+  `feature_filters`
 
 ## Value
 
-nothing useful; the modules of the page fill its outputs
+reactive of the selections of the page, for the report of the Download
+menu
 
 ## Examples
 

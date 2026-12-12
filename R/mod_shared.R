@@ -472,7 +472,7 @@ build_feature_select<-function(input_id,explainer,label="Feature:",none=FALSE,se
 #' rexplainerdashboard:::build_cats_panel(ns=shiny::NS("dependence"),explainer=explainer,
 #'                                        inputs="col",shiny::p("Sex is chosen"))
 build_cats_panel<-function(ns,explainer,inputs,...) {
-  cats<-as.character(jsonlite::toJSON(as.character(names(explainer$cats))))
+  cats<-as.character(jsonlite::toJSON(as.character(explainer$cat_cols)))
   condition<-paste0(cats,".indexOf(input.",inputs,")>=0",collapse="||")
   result<-shiny::conditionalPanel(condition,...,ns=ns)
   return(result)

@@ -19,7 +19,8 @@ Turns one row with the one-hot groups merged back into the encoded columns of
 \code{explainer$X}, with their types.
 }
 \details{
-An emptied number input (\code{NA}) becomes the \code{na_fill} value.
+An emptied number input (\code{NA}) becomes the \code{na_fill} value, and "NA" in a dropdown a
+missing value. A factor keeps its levels and a logical column stays logical.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")

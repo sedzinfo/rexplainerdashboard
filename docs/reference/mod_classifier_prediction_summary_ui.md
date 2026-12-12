@@ -1,7 +1,7 @@
 # Build the predicted probability UI
 
-Builds the UI of the predicted probability of one row: one large number
-and a table.
+Builds the UI of the predicted probability of one row: one large number,
+a table and the percentile of the prediction.
 
 ## Usage
 

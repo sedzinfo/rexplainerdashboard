@@ -24,11 +24,13 @@ mod_tab_predictions_server(id, explainer, pos_label = NULL, ...)
 
 - ...:
 
-  not used; every tab server takes the same arguments
+  options of the tabs, see [`run_app()`](run_app.md); this tab uses
+  `feature_filters`
 
 ## Value
 
-nothing useful; the modules of the tab fill its outputs
+reactive of the selections of the tab, for the report of the Download
+menu
 
 ## Examples
 

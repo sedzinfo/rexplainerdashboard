@@ -175,7 +175,7 @@ RegressionExplainer<-R6::R6Class("RegressionExplainer",
                 compute_residuals(self$y,self$preds,display))
       y_name<-switch(display,"observed"=self$target,"predicted"=paste("Predicted",self$target),
                      paste0("Residual (",display,")"))
-      is_cat<-col%in%names(self$cats)
+      is_cat<-col%in%self$cat_cols
       cats_order<-if(is_cat) self$get_ordered_cats(col,topx=topx,sort=sort)
       result<-plot_y_vs_feature(self$X_cats[[col]],y,col_name=col,y_name=y_name,points=points,
                                 is_cat=is_cat,na_fill=self$na_fill,winsor=winsor,

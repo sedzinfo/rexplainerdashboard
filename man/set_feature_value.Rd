@@ -23,11 +23,14 @@ Sets feature \code{col} of every row of \code{X} to \code{values}, one value per
 }
 \details{
 For a one-hot group the column of the level becomes 1 and the other columns of the
-group 0.
+group 0. Any other column keeps its type: a factor keeps its levels, so the model sees the
+coding it was fitted on, and a logical or character column stays so.
 }
 \examples{
 X<-get_titanic_survival()$X_test[1:2,c("Age","Sex_female","Sex_male")]
 rexplainerdashboard:::set_feature_value(X=X,col="Sex",values=c("male","female"),
                                         cats=list(Sex=c("Sex_female","Sex_male")))
+X<-data.frame(Sex=factor(c("female","male")),Alone=c(TRUE,FALSE))
+str(rexplainerdashboard:::set_feature_value(X=X,col="Sex",values="male",cats=list()))
 }
 \keyword{internal}

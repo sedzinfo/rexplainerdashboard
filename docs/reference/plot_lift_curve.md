@@ -6,7 +6,12 @@ predictions are taken first.
 ## Usage
 
 ``` r
-plot_lift_curve(lift_df, percentile = NULL, add_wizard = TRUE)
+plot_lift_curve(
+  lift_df,
+  percentile = NULL,
+  add_wizard = TRUE,
+  percentage = TRUE
+)
 ```
 
 ## Arguments
@@ -23,6 +28,10 @@ plot_lift_curve(lift_df, percentile = NULL, add_wizard = TRUE)
 - add_wizard:
 
   also draw the perfect model
+
+- percentage:
+
+  percentages of the rows and of the positives instead of counts
 
 ## Value
 

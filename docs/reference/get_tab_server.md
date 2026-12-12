@@ -12,7 +12,8 @@ get_tab_server(tab_id, is_clf)
 
 - tab_id:
 
-  id of the tab, such as "importances"
+  id of the tab, such as "importances"; "simple" for the page of
+  `run_app(simple=TRUE)`
 
 - is_clf:
 

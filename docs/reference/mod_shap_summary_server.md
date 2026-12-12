@@ -40,7 +40,7 @@ feature and row to show.
 ``` r
 explainer<-build_demo_explainer(type="classifier")
 shiny::testServer(app=mod_shap_summary_server,args=list(explainer=explainer),expr={
-  session$setInputs(summary_type="detailed",depth=5)
+  session$setInputs(summary_type="detailed",depth=5,index=explainer$get_index(idx=3))
   # the plot, as plotly JSON
   json<-output$plot
 })

@@ -5,7 +5,7 @@ Merges the one-hot columns of each group into one factor column.
 ## Usage
 
 ``` r
-merge_categoricals(X, cats)
+merge_categoricals(X, cats, notencoded = NULL)
 ```
 
 ## Arguments
@@ -18,13 +18,18 @@ merge_categoricals(X, cats)
 
   named list of one-hot groups
 
+- notencoded:
+
+  named list: group -\> level of the rows with none of its columns set
+
 ## Value
 
 `X` with one factor column per group instead of its one-hot columns
 
 ## Details
 
-A row with none of the columns of a group set gets `NA`.
+A row with none of the columns of a group set gets the level of the
+group in `notencoded`, or `NA`.
 
 ## Examples
 

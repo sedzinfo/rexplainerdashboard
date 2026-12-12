@@ -1,7 +1,8 @@
 # Run the interaction dependence server
 
-Runs the SHAP interaction dependence plot of a pair of features; a
-selection in the interaction summary picks the pair.
+Runs the SHAP interaction dependence plots of a pair of features, in
+both directions; a selection in the interaction summary picks the pair
+and the row to mark.
 
 ## Usage
 
@@ -36,15 +37,16 @@ mod_interaction_dependence_server(
 
 ## Value
 
-nothing useful; the module fills `output$plot`
+nothing useful; the module fills `output$plot` and `output$plot_reverse`
 
 ## Examples
 
 ``` r
 explainer<-build_demo_explainer(type="classifier",model="xgboost")
 shiny::testServer(app=mod_interaction_dependence_server,args=list(explainer=explainer),expr={
-  session$setInputs(col="Age",interact_col="Sex")
-  # the plot, as plotly JSON
+  session$setInputs(col="Age",interact_col="Sex",remove_outliers=TRUE)
+  # the plots, as plotly JSON
   json<-output$plot
+  json_reverse<-output$plot_reverse
 })
 ```

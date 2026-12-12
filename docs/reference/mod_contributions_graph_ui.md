@@ -1,12 +1,16 @@
 # Build the contributions plot UI
 
 Builds the UI of the contributions to one prediction: the number of
-features, the order and a plot.
+features, the order, the direction of the bars and a plot.
 
 ## Usage
 
 ``` r
-mod_contributions_graph_ui(id, explainer)
+mod_contributions_graph_ui(
+  id,
+  explainer,
+  orientation = c("horizontal", "vertical")
+)
 ```
 
 ## Arguments
@@ -19,6 +23,10 @@ mod_contributions_graph_ui(id, explainer)
 
   a `ClassifierExplainer` or `RegressionExplainer`
 
+- orientation:
+
+  bars to start with: "horizontal" or "vertical"
+
 ## Value
 
 a shiny tag list
@@ -27,7 +35,8 @@ a shiny tag list
 
 ``` r
 explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_contributions_graph_ui(id="contrib",explainer=explainer))
+ui<-bslib::page_fluid(mod_contributions_graph_ui(id="contrib",explainer=explainer,
+                                                 orientation="vertical"))
 server<-function(input,output,session) {
   index<-shiny::reactive(explainer$get_index(idx=3))
   mod_contributions_graph_server(id="contrib",explainer=explainer,index=index)

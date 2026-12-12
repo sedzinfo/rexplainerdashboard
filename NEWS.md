@@ -91,6 +91,14 @@
   bytes.
 * The classification plot was 700 pixels wide in the HTML report, wider than a phone:
   `width=0.3` went to the figure instead of the bars.
+* A model fitted on factor, character or logical columns instead of one-hot columns: these
+  columns are categorical features now (`explainer$cat_cols`). Their partial dependence shows
+  a bar per level instead of stopping with an error, their dependence plots are box plots,
+  and the what-if inputs keep the levels of a factor and offer only the levels that occur.
+* On phones, long feature names no longer squeeze the bar charts: their labels break onto two
+  lines. The feature descriptions table fits the screen, as do the tables of the HTML report.
+* `plot_y_vs_feature()` leaves out the rows with a missing feature value without a warning
+  from plotly.
 
 ## Package
 

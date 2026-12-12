@@ -6,7 +6,7 @@ trees, the decision path and the tree diagram.
 ## Usage
 
 ``` r
-mod_tab_trees_ui(id, explainer)
+mod_tab_trees_ui(id, explainer, ...)
 ```
 
 ## Arguments
@@ -18,6 +18,10 @@ mod_tab_trees_ui(id, explainer)
 - explainer:
 
   an explainer of a tree model
+
+- ...:
+
+  options of the tabs, see [`run_app()`](run_app.md)
 
 ## Value
 

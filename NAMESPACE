@@ -136,6 +136,7 @@ importFrom(bslib,
 )
 importFrom(htmltools,
   HTML,
+  htmlEscape,
   renderTags,
   resolveDependencies,
   save_html,

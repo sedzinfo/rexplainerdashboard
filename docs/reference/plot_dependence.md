@@ -16,7 +16,8 @@ plot_dependence(
   index = NULL,
   na_fill = NULL,
   model_output = "raw",
-  y_title = NULL
+  y_title = NULL,
+  cats_order = NULL
 )
 ```
 
@@ -66,6 +67,10 @@ plot_dependence(
 
   title of the y axis; `NULL` for one from `model_output`
 
+- cats_order:
+
+  levels of a categorical `x` to show, in order; `NULL` for all
+
 ## Value
 
 plotly figure
@@ -73,7 +78,8 @@ plotly figure
 ## Details
 
 A second feature can color the dots. Rows where a numeric feature has
-the `na_fill` value are left out.
+the `na_fill` value are left out. For a categorical feature,
+`cats_order` picks the levels shown and their order.
 
 ## Examples
 

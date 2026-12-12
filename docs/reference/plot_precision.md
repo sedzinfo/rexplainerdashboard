@@ -6,7 +6,7 @@ per bin.
 ## Usage
 
 ``` r
-plot_precision(precision_df, cutoff = NULL)
+plot_precision(precision_df, cutoff = NULL, labels = NULL, pos_label = NULL)
 ```
 
 ## Arguments
@@ -19,9 +19,24 @@ plot_precision(precision_df, cutoff = NULL)
 
   probability cutoff, drawn as a vertical line; `NULL` for none
 
+- labels:
+
+  names of the classes, for the lines of the `multiclass` table
+
+- pos_label:
+
+  number of the positive class, for the lines of the `multiclass` table;
+  `NULL` for the last
+
 ## Value
 
 plotly figure
+
+## Details
+
+When `precision_df` has a column `precision_<k>` per class (the
+`multiclass` table), every class gets a line, the positive class a thick
+one: the share of each class among the rows of a bin.
 
 ## Examples
 

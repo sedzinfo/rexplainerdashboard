@@ -5,7 +5,7 @@ Runs the performance tab of a regression model.
 ## Usage
 
 ``` r
-mod_tab_regression_performance_server(id, explainer, ...)
+mod_tab_regression_performance_server(id, explainer, pos_label = NULL, ...)
 ```
 
 ## Arguments
@@ -18,13 +18,19 @@ mod_tab_regression_performance_server(id, explainer, ...)
 
   a `RegressionExplainer`
 
-- ...:
+- pos_label:
 
   not used; every tab server takes the same arguments
 
+- ...:
+
+  options of the tabs, see [`run_app()`](run_app.md); this tab uses
+  `show_metrics`
+
 ## Value
 
-nothing useful; the modules of the tab fill its outputs
+reactive of the selections of the tab, for the report of the Download
+menu
 
 ## Examples
 

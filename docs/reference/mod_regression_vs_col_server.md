@@ -28,7 +28,7 @@ nothing useful; the module fills `output$plot`
 ``` r
 explainer<-build_demo_explainer(type="regression")
 shiny::testServer(app=mod_regression_vs_col_server,args=list(explainer=explainer),expr={
-  session$setInputs(col="PassengerClass",display="observed")
+  session$setInputs(col="Sex",display="observed",winsor=2,cats_topx=2,cats_sort="freq")
   # the plot, as plotly JSON
   json<-output$plot
 })

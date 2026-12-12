@@ -6,7 +6,7 @@ number of features and a plot.
 ## Usage
 
 ``` r
-mod_importances_ui(id, explainer)
+mod_importances_ui(id, explainer, no_permutations = FALSE)
 ```
 
 ## Arguments
@@ -18,6 +18,11 @@ mod_importances_ui(id, explainer)
 - explainer:
 
   a `ClassifierExplainer` or `RegressionExplainer`
+
+- no_permutations:
+
+  offer only the SHAP importances, so the permutation importances, which
+  take long for large data, are never computed
 
 ## Value
 

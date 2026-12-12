@@ -6,7 +6,7 @@ dependence plot.
 ## Usage
 
 ``` r
-mod_tab_dependence_ui(id, explainer)
+mod_tab_dependence_ui(id, explainer, ...)
 ```
 
 ## Arguments
@@ -18,6 +18,10 @@ mod_tab_dependence_ui(id, explainer)
 - explainer:
 
   a `ClassifierExplainer` or `RegressionExplainer`
+
+- ...:
+
+  options of the tabs, see [`run_app()`](run_app.md)
 
 ## Value
 

@@ -6,6 +6,7 @@
 - [`build_demo_explainer()`](build_demo_explainer.md) : Build a demo
   explainer
 - [`build_explainer()`](build_explainer.md) : Build an explainer
+- [`build_tab()`](build_tab.md) : Build a tab of your own
 - [`build_tree_network()`](build_tree_network.md) : Build a tree diagram
 - [`ClassifierExplainer`](ClassifierExplainer.md) : Explain a classifier
 - [`compute_shap()`](compute_shap.md) : Compute SHAP values
@@ -186,6 +187,7 @@
   contributions to a prediction
 - [`plot_cumulative_precision()`](plot_cumulative_precision.md) : Plot
   the cumulative precision
+- [`plot_decision_tree()`](plot_decision_tree.md) : Plot a decision tree
 - [`plot_dependence()`](plot_dependence.md) : Plot SHAP dependence
 - [`plot_importances()`](plot_importances.md) : Plot feature importances
 - [`plot_lift_curve()`](plot_lift_curve.md) : Plot a lift curve

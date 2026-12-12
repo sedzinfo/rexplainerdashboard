@@ -177,7 +177,8 @@ check_feature_input_ranges<-function(explainer,feature_input_ranges) {
 #' @description Builds the what-if input of one feature: a number that starts at the median, or a
 #'   dropdown of the levels of a category.
 #' @details The median and the range leave out the `na_fill` value. The range goes under the
-#'   number. A category with missing values, such as a one-hot group with rows that have none of
+#'   number. The dropdown offers the levels that occur, since a model may not know a level that no
+#'   row has. A category with missing values, such as a one-hot group with rows that have none of
 #'   its columns set, also offers "NA".
 #' @param input_id id of the input
 #' @param col feature name, the label of the input
@@ -214,7 +215,7 @@ build_feature_input_widget<-function(input_id,col,v,na_fill=NULL,range=NULL,roun
                                                         paste("Range:",rng[1],"to",rng[2])))
     return(input)
   }
-  lv<-levels(as.factor(v))
+  lv<-levels(droplevels(as.factor(v)))
   if(anyNA(v))
     lv<-c(lv,"NA")
   result<-shiny::selectInput(input_id,col,choices=lv,selected=lv[1])
@@ -331,7 +332,8 @@ fill_feature_inputs<-function(session,explainer,index) {
 #' @title Expand a row into the encoded columns
 #' @description Turns one row with the one-hot groups merged back into the encoded columns of
 #'   `explainer$X`, with their types.
-#' @details An emptied number input (`NA`) becomes the `na_fill` value.
+#' @details An emptied number input (`NA`) becomes the `na_fill` value, and "NA" in a dropdown a
+#'   missing value. A factor keeps its levels and a logical column stays logical.
 #' @param row_cats data frame with one row, one-hot groups merged
 #' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
 #' @return data frame with one row and the columns of `explainer$X`
@@ -348,13 +350,13 @@ expand_cats_row<-function(row_cats,explainer) {
     if(col%in%names(explainer$cats)) {
       out<-set_feature_value(out,col,as.character(v),explainer$cats)
     } else if(col%in%names(out)) {
-      if(is.factor(explainer$X[[col]])) {
-        out[[col]]<-factor(as.character(v),levels=levels(explainer$X[[col]]))
-      } else if(is.numeric(explainer$X[[col]])) {
+      if(is.numeric(explainer$X[[col]])) {
         v<-suppressWarnings(as.numeric(v))
         out[[col]]<-if(is.na(v)) explainer$na_fill else v
       } else {
-        out[[col]]<-v
+        if(identical(as.character(v),"NA"))
+          v<-NA
+        out<-set_feature_value(out,col,v,explainer$cats)
       }
     }
   }

@@ -86,10 +86,12 @@ mod_feature_descriptions_ui<-function(id) {
 ##########################################################################################
 #' @title Run the feature descriptions server
 #' @description Runs the table of feature descriptions, by name or by importance.
+#' @details A long feature name may break after each "_", so the table fits on a phone.
 #' @param id module id
 #' @param explainer a `ClassifierExplainer` or `RegressionExplainer`
 #' @param pos_label reactive of the positive class (classifiers), or `NULL`
 #' @return nothing useful; the module fills `output$table`
+#' @importFrom htmltools htmlEscape
 #' @importFrom shiny moduleServer
 #' @export
 #' @examples
@@ -102,9 +104,14 @@ mod_feature_descriptions_ui<-function(id) {
 mod_feature_descriptions_server<-function(id,explainer,pos_label=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     output$table<-render_table({
-      explainer$get_descriptions_df(sort=input$sort%||%"alphabet",
-                                    pos_label=read_reactive(pos_label))
-    })
+      df<-explainer$get_descriptions_df(sort=input$sort%||%"alphabet",
+                                        pos_label=read_reactive(pos_label))
+      # <wbr> marks where a long name may break; the text is escaped here, since the table
+      # keeps HTML
+      df$Feature<-gsub("_","_<wbr>",htmltools::htmlEscape(df$Feature),fixed=TRUE)
+      df$Description<-htmltools::htmlEscape(df$Description)
+      df
+    },html=TRUE)
   })
   return(result)
 }

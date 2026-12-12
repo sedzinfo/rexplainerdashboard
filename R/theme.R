@@ -191,6 +191,7 @@ render_figure<-function(expr,env=parent.frame(),quoted=FALSE) {
 #' @param expr expression that gives a data frame
 #' @param env environment to evaluate `expr` in
 #' @param quoted `expr` is already quoted
+#' @param html `TRUE` when the cells hold HTML, escaped by the caller, so it is not escaped again
 #' @return a render function for `shiny::tableOutput()`
 #' @importFrom shiny renderTable
 #' @keywords internal
@@ -198,13 +199,15 @@ render_figure<-function(expr,env=parent.frame(),quoted=FALSE) {
 #' explainer<-build_demo_explainer(type="classifier")
 #' ui<-bslib::page_fluid(shiny::tableOutput(outputId="table"))
 #' server<-function(input,output,session) {
-#'   output$table<-rexplainerdashboard:::render_table(explainer$report_metrics(cutoff=0.5))
+#'   output$table<-rexplainerdashboard:::render_table(expr=explainer$report_metrics(cutoff=0.5))
 #' }
 #' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-render_table<-function(expr,env=parent.frame(),quoted=FALSE) {
+render_table<-function(expr,env=parent.frame(),quoted=FALSE,html=FALSE) {
   if(!quoted)
     expr<-substitute(expr)
+  # NULL is the default of xtable: escape the text
+  sanitize<-if(isTRUE(html)) function(x) x else NULL
   result<-shiny::renderTable(expr,env=env,quoted=TRUE,striped=TRUE,hover=TRUE,spacing="s",
-                             width="100%")
+                             width="100%",sanitize.text.function=sanitize)
   return(result)
 }

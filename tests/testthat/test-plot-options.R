@@ -89,6 +89,14 @@ test_that("values against a feature: a winsorized axis and the chosen categories
   expect_error(ex$plot_y_vs_feature(col="Deck",winsor=50),"winsor")
 })
 
+test_that("values against a feature leave out rows without a feature value, without a warning",{
+  y<-c(1,2,3,4)
+  expect_no_warning(x<-built(plot_y_vs_feature(x=factor(c("a",NA,"b","a")),y=y,is_cat=TRUE)))
+  expect_length(x$data[[1]]$y,3)
+  expect_no_warning(x<-built(plot_y_vs_feature(x=c(1,NA,3,-999),y=y,na_fill=-999)))
+  expect_equal(as.vector(x$data[[1]]$y),c(1,3))
+})
+
 test_that("dependence plots leave out outliers but keep the marked row, and order the categories",{
   skip_if_not_installed("xgboost")
   ex<-xgb_classifier()

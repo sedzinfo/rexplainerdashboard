@@ -15,6 +15,10 @@ Every method that depends on the class takes a \code{pos_label} argument: a labe
 "Survived", a class number, or \code{NULL} for the explainer's own \code{pos_label}. Regression
 explainers ignore it. The class is passed as an argument, not set in \code{explainer$pos_label},
 so that one explainer can serve several dashboard sessions at once.
+
+The categorical features are the one-hot groups of \code{cats} and the factor, character and
+logical columns of \code{X} (\code{cat_cols}): they get box plots, bars of partial dependence and
+dropdowns in the what-if tab.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
@@ -483,6 +487,9 @@ for none}
   \if{html}{\out{<div class="r6-active-bindings">}}
   \describe{
     \item{\code{X_cats}}{\code{X} with the one-hot groups merged into factor columns}
+
+    \item{\code{cat_cols}}{names of the categorical features: the one-hot groups, and the factor,
+character and logical columns of \code{X}}
 
     \item{\code{n_features}}{number of (merged) features}
 

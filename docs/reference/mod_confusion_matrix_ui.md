@@ -25,7 +25,8 @@ a shiny tag list
 ## Details
 
 Given the explainer of a multiclass model, an "All classes" checkbox
-switches to the matrix of all classes.
+switches to the matrix of all classes. The percentages are of all rows,
+of each observed class or of each predicted class.
 
 ## Examples
 
