@@ -7,8 +7,42 @@ template:
   includes:
     # cookie banner and Google Analytics, shared by every site under sedzinfo.github.io (consent.js in that repository)
     after_body: '<script src="/consent.js" defer></script>'
+  # end of the meta description of the pages pkgdown leaves without one (reference, article and
+  # news indexes, authors, license, 404): "<page title> – <package>: <tagline>", written by
+  # pkgdown/templates/in-header.html; the other pages keep their own description
+  params:
+    tagline: "Interactive Model Explanation Dashboards"
+  # the preview card that LinkedIn, Bluesky, Mastodon, Slack and others show when a page is shared:
+  # pkgdown/assets/card.png (1200x630), which pkgdown copies to the root of the site; dev/card.R draws it
+  opengraph:
+    image:
+      src: card.png
+      alt: "rexplainerdashboard: Interactive Model Explanation Dashboards, with the Dependence tab of a dashboard of a Titanic survival model: a SHAP summary and a SHAP dependence plot"
 
 code:
   width: 200
 
 destination: docs
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [sedzinfo, github]
+  components:
+    sedzinfo:
+      icon: fas fa-house
+      text: home
+      href: https://sedzinfo.github.io/
+      aria-label: sedzinfo home page
+    github:
+      icon: fab fa-github
+      href: https://github.com/sedzinfo/rexplainerdashboard
+      aria-label: GitHub
+
+footer:
+  structure:
+    left: sedzinfo
+    right: sedzinfo_home
+  components:
+    sedzinfo: '[github.com/sedzinfo](https://github.com/sedzinfo) · [Cookie settings](#cookie-settings)'
+    sedzinfo_home: '[home](https://sedzinfo.github.io/)'
