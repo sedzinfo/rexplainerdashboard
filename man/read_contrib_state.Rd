@@ -17,6 +17,6 @@ Reads the number of features, the order and the bars of the contributions plot o
 a tab.
 }
 \examples{
-rexplainerdashboard:::read_contrib_state(input=list("contrib_graph-depth"=5))
+rexplainerdashboard:::read_contrib_state(input = list("contrib_graph-depth" = 5))
 }
 \keyword{internal}

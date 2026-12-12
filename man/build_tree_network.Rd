@@ -35,10 +35,10 @@ The closest R counterpart of the dtreeviz picture of a tree in the Python librar
 approximation, not the same picture.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-net<-build_tree_network(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
-graph<-visNetwork::visNetwork(nodes=net$nodes,edges=net$edges)
-if(interactive()) graph
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+net <- build_tree_network(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
+graph <- visNetwork::visNetwork(nodes = net$nodes, edges = net$edges)
+if (interactive()) graph
 \dontshow{\}) # examplesIf}
 }

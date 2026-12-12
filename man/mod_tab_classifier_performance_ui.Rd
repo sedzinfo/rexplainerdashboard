@@ -21,11 +21,11 @@ Builds the UI of the performance tab of a classifier: the cutoff, the metrics, t
 confusion matrix and the curves.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-tab<-mod_tab_classifier_performance_ui(id="performance",explainer=explainer,cutoff=0.4)
-ui<-bslib::page_fluid(theme=get_dashboard_theme(),tab)
-server<-function(input,output,session) {
-  mod_tab_classifier_performance_server(id="performance",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+tab <- mod_tab_classifier_performance_ui(id = "performance", explainer = explainer, cutoff = 0.4)
+ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
+server <- function(input, output, session) {
+  mod_tab_classifier_performance_server(id = "performance", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

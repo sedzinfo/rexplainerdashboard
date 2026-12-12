@@ -22,13 +22,13 @@ Builds the UI of the interactions tab: the SHAP interaction summary and the
 interaction dependence plots.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-tab<-mod_tab_interactions_ui(id="interactions",explainer=explainer)
-ui<-bslib::page_fluid(theme=get_dashboard_theme(),tab)
-server<-function(input,output,session) {
-  mod_tab_interactions_server(id="interactions",explainer=explainer)
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+tab <- mod_tab_interactions_ui(id = "interactions", explainer = explainer)
+ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
+server <- function(input, output, session) {
+  mod_tab_interactions_server(id = "interactions", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 \dontshow{\}) # examplesIf}
 }

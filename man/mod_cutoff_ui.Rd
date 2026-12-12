@@ -26,10 +26,10 @@ share of the rows, those with the highest probabilities, positive (Python's
 CutoffPercentileComponent).
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_cutoff_ui(id="cutoff",value=0.5,explainer=explainer))
-server<-function(input,output,session) {
-  mod_cutoff_server(id="cutoff",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_cutoff_ui(id = "cutoff", value = 0.5, explainer = explainer))
+server <- function(input, output, session) {
+  mod_cutoff_server(id = "cutoff", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

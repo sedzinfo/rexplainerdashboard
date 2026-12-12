@@ -17,6 +17,6 @@ Reads the summary type, the number of features and the marked row of the SHAP or
 interaction summary of a tab.
 }
 \examples{
-rexplainerdashboard:::read_summary_state(input=list("summary-summary_type"="detailed"))
+rexplainerdashboard:::read_summary_state(input = list("summary-summary_type" = "detailed"))
 }
 \keyword{internal}

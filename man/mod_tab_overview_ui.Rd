@@ -24,11 +24,11 @@ dependence, and one prediction.
 This is the page of \code{run_app(simple=TRUE)}.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-page<-mod_tab_overview_ui(id="overview",explainer=explainer)
-ui<-bslib::page_fluid(theme=get_dashboard_theme(),page)
-server<-function(input,output,session) {
-  mod_tab_overview_server(id="overview",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+page <- mod_tab_overview_ui(id = "overview", explainer = explainer)
+ui <- bslib::page_fluid(theme = get_dashboard_theme(), page)
+server <- function(input, output, session) {
+  mod_tab_overview_server(id = "overview", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

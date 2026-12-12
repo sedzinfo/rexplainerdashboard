@@ -18,7 +18,7 @@ set_passenger_index(X, names)
 Sets the passenger names as the row names of a data frame, made unique.
 }
 \examples{
-X<-data.frame(Age=c(22,38,22))
-rexplainerdashboard:::set_passenger_index(X=X,names=c("Ann","Bob","Ann"))
+X <- data.frame(Age = c(22, 38, 22))
+rexplainerdashboard:::set_passenger_index(X = X, names = c("Ann", "Bob", "Ann"))
 }
 \keyword{internal}

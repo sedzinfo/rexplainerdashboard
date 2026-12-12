@@ -21,10 +21,10 @@ nothing useful; the module fills \code{output$table}
 Runs the metrics table of a regression model.
 }
 \examples{
-explainer<-build_demo_explainer(type="regression")
-args<-list(explainer=explainer,show_metrics=c("rmse","r2"))
-shiny::testServer(app=mod_regression_summary_server,args=args,expr={
+explainer <- build_demo_explainer(type = "regression")
+args <- list(explainer = explainer, show_metrics = c("rmse", "r2"))
+shiny::testServer(app = mod_regression_summary_server, args = args, expr = {
   # the table, as HTML
-  html<-output$table
+  html <- output$table
 })
 }

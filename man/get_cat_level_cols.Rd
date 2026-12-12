@@ -23,6 +23,6 @@ The level is the column name without the prefix \verb{<group>_} (\code{Sex_male}
 grid and the what-if editor all map levels to columns with this function.
 }
 \examples{
-rexplainerdashboard:::get_cat_level_cols(cats=titanic_cats,group="Sex")
+rexplainerdashboard:::get_cat_level_cols(cats = titanic_cats, group = "Sex")
 }
 \keyword{internal}

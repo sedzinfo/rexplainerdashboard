@@ -23,12 +23,12 @@ Runs the bar chart of the prediction of every tree for one row; a click on a bar
 picks that tree.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
-shiny::testServer(app=mod_tree_predictions_server,args=args,expr={
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+shiny::testServer(app = mod_tree_predictions_server, args = args, expr = {
   # the plot, as plotly JSON
-  json<-output$plot
+  json <- output$plot
   session$returned()
 })
 \dontshow{\}) # examplesIf}

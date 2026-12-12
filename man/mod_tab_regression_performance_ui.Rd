@@ -21,11 +21,11 @@ Builds the UI of the performance tab of a regression model: the metrics, the
 predicted against observed values, the residuals and the values against a feature.
 }
 \examples{
-explainer<-build_demo_explainer(type="regression")
-tab<-mod_tab_regression_performance_ui(id="performance",explainer=explainer)
-ui<-bslib::page_fluid(theme=get_dashboard_theme(),tab)
-server<-function(input,output,session) {
-  mod_tab_regression_performance_server(id="performance",explainer=explainer)
+explainer <- build_demo_explainer(type = "regression")
+tab <- mod_tab_regression_performance_ui(id = "performance", explainer = explainer)
+ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
+server <- function(input, output, session) {
+  mod_tab_regression_performance_server(id = "performance", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

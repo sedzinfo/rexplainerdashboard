@@ -18,6 +18,6 @@ Builds one card of the HTML report for each item of what a report function
 returns.
 }
 \examples{
-cards<-rexplainerdashboard:::build_report_cards(content=list(Cars=head(mtcars[,1:3],n=3)))
+cards <- rexplainerdashboard:::build_report_cards(content = list(Cars = head(mtcars[, 1:3], n = 3)))
 }
 \keyword{internal}

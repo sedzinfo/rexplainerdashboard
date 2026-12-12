@@ -22,7 +22,7 @@ afterwards.
 The results are reproducible, and the random numbers of the user do not change.
 }
 \examples{
-rexplainerdashboard:::run_with_seed(seed=1,code=sample(10,3))
-rexplainerdashboard:::run_with_seed(seed=1,code=sample(10,3))
+rexplainerdashboard:::run_with_seed(seed = 1, code = sample(10, 3))
+rexplainerdashboard:::run_with_seed(seed = 1, code = sample(10, 3))
 }
 \keyword{internal}

@@ -19,7 +19,7 @@ Builds the UI of the prediction of one row that fits the explainer: classifier o
 regression.
 }
 \examples{
-explainer<-build_demo_explainer(type="regression")
-ui<-rexplainerdashboard:::mod_prediction_summary_ui(id="prediction",explainer=explainer)
+explainer <- build_demo_explainer(type = "regression")
+ui <- rexplainerdashboard:::mod_prediction_summary_ui(id = "prediction", explainer = explainer)
 }
 \keyword{internal}

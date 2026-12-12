@@ -23,6 +23,6 @@ Computes residuals of one kind: \code{y - preds}, \code{preds / y} or \code{log(
 The log-ratio is \code{NA} where the ratio is not positive, without a warning.
 }
 \examples{
-rexplainerdashboard:::compute_residuals(y=c(10,20,0),preds=c(12,15,3),kind="log-ratio")
+rexplainerdashboard:::compute_residuals(y = c(10, 20, 0), preds = c(12, 15, 3), kind = "log-ratio")
 }
 \keyword{internal}

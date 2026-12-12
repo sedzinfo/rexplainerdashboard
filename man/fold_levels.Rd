@@ -23,6 +23,6 @@ Dots of every color sit side by side in a scatter plot, and only the first three
 colors of the palette stay distinguishable in every pair.
 }
 \examples{
-rexplainerdashboard:::fold_levels(x=c("a","a","b","c","d",NA),n=2)
+rexplainerdashboard:::fold_levels(x = c("a", "a", "b", "c", "d", NA), n = 2)
 }
 \keyword{internal}

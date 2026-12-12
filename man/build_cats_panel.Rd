@@ -25,8 +25,10 @@ Builds a panel that is shown only while a categorical feature is chosen.
 The browser shows or hides the panel at once, without asking the server.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::build_cats_panel(ns=shiny::NS("dependence"),explainer=explainer,
-                                       inputs="col",shiny::p("Sex is chosen"))
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::build_cats_panel(
+  ns = shiny::NS("dependence"), explainer = explainer,
+  inputs = "col", shiny::p("Sex is chosen")
+)
 }
 \keyword{internal}

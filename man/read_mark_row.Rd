@@ -16,6 +16,6 @@ row name, or \code{NULL}
 Reads the value of a dropdown of rows: \code{NULL} when it is empty.
 }
 \examples{
-rexplainerdashboard:::read_mark_row(value="")
+rexplainerdashboard:::read_mark_row(value = "")
 }
 \keyword{internal}

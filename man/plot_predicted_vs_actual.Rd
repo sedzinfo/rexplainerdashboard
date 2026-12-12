@@ -36,8 +36,10 @@ Plots the predicted against the observed values of a regression model.
 On a log axis the values of 0 or less are left out.
 }
 \examples{
-explainer<-build_demo_explainer(type="regression")
-fig<-plot_predicted_vs_actual(y=explainer$y,preds=explainer$preds,target="Fare",units="$",
-                              log_x=TRUE,log_y=TRUE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "regression")
+fig <- plot_predicted_vs_actual(
+  y = explainer$y, preds = explainer$preds, target = "Fare", units = "$",
+  log_x = TRUE, log_y = TRUE
+)
+if (interactive()) fig
 }

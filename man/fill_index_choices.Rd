@@ -23,9 +23,9 @@ Sends the row names to a dropdown of rows, from the server, so it stays quick wi
 many rows.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-server<-function(input,output,session) {
-  rexplainerdashboard:::fill_index_choices(session=session,input_id="index",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+server <- function(input, output, session) {
+  rexplainerdashboard:::fill_index_choices(session = session, input_id = "index", explainer = explainer)
 }
 }
 \keyword{internal}

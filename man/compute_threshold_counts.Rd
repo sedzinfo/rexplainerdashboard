@@ -22,6 +22,6 @@ distinct predicted probability.
 The thresholds go from the highest down, in one pass over the sorted data.
 }
 \examples{
-rexplainerdashboard:::compute_threshold_counts(p=c(0.1,0.6,0.4,0.9),y=c(0,0,1,1))
+rexplainerdashboard:::compute_threshold_counts(p = c(0.1, 0.6, 0.4, 0.9), y = c(0, 0, 1, 1))
 }
 \keyword{internal}

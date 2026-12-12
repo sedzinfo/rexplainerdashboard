@@ -19,6 +19,6 @@ Computes the mean of each metric over the cross-validation folds.
 A fold where a metric could not be computed (\code{NA}) is left out of its mean.
 }
 \examples{
-rexplainerdashboard:::compute_mean_metrics(metrics=list(list(r2=0.5,mae=2),list(r2=0.7,mae=NA)))
+rexplainerdashboard:::compute_mean_metrics(metrics = list(list(r2 = 0.5, mae = 2), list(r2 = 0.7, mae = NA)))
 }
 \keyword{internal}

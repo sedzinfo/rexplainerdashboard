@@ -15,19 +15,23 @@
 #' @importFrom shiny NS selectInput tagList
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' ui<-bslib::page_fluid(mod_importances_ui(id="importances",explainer=explainer))
-#' server<-function(input,output,session) {
-#'   mod_importances_server(id="importances",explainer=explainer)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' ui <- bslib::page_fluid(mod_importances_ui(id = "importances", explainer = explainer))
+#' server <- function(input, output, session) {
+#'   mod_importances_server(id = "importances", explainer = explainer)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_importances_ui<-function(id,explainer,no_permutations=FALSE) {
-  ns<-shiny::NS(id)
-  kinds<-if(is.null(explainer$y)||no_permutations) "shap" else c("shap","permutation")
-  kind_input<-shiny::selectInput(ns("kind"),"Importance type:",choices=kinds)
-  result<-shiny::tagList(build_two_columns(NULL,kind_input,NULL,
-                                           build_features_input(ns("depth"),explainer)),
-                         plotly::plotlyOutput(ns("plot")))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_importances_ui <- function(id, explainer, no_permutations = FALSE) {
+  ns <- shiny::NS(id)
+  kinds <- if (is.null(explainer$y) || no_permutations) "shap" else c("shap", "permutation")
+  kind_input <- shiny::selectInput(ns("kind"), "Importance type:", choices = kinds)
+  result <- shiny::tagList(
+    build_two_columns(
+      NULL, kind_input, NULL,
+      build_features_input(ns("depth"), explainer)
+    ),
+    plotly::plotlyOutput(ns("plot"))
+  )
   return(result)
 }
 ##########################################################################################
@@ -42,18 +46,20 @@ mod_importances_ui<-function(id,explainer,no_permutations=FALSE) {
 #' @importFrom shiny moduleServer req
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' shiny::testServer(app=mod_importances_server,args=list(explainer=explainer),expr={
-#'   session$setInputs(kind="permutation",depth=5)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' shiny::testServer(app = mod_importances_server, args = list(explainer = explainer), expr = {
+#'   session$setInputs(kind = "permutation", depth = 5)
 #'   # the plot, as plotly JSON
-#'   json<-output$plot
+#'   json <- output$plot
 #' })
-mod_importances_server<-function(id,explainer,pos_label=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    output$plot<-render_figure({
-      shiny::req(input$kind,input$depth)
-      explainer$plot_importances(kind=input$kind,topx=input$depth,
-                                 pos_label=read_reactive(pos_label))
+mod_importances_server <- function(id, explainer, pos_label = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    output$plot <- render_figure({
+      shiny::req(input$kind, input$depth)
+      explainer$plot_importances(
+        kind = input$kind, topx = input$depth,
+        pos_label = read_reactive(pos_label)
+      )
     })
   })
   return(result)
@@ -69,16 +75,18 @@ mod_importances_server<-function(id,explainer,pos_label=NULL) {
 #' @importFrom shiny NS selectInput tableOutput tagList
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' ui<-bslib::page_fluid(mod_feature_descriptions_ui(id="descriptions"))
-#' server<-function(input,output,session) {
-#'   mod_feature_descriptions_server(id="descriptions",explainer=explainer)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' ui <- bslib::page_fluid(mod_feature_descriptions_ui(id = "descriptions"))
+#' server <- function(input, output, session) {
+#'   mod_feature_descriptions_server(id = "descriptions", explainer = explainer)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_feature_descriptions_ui<-function(id) {
-  ns<-shiny::NS(id)
-  result<-shiny::tagList(shiny::selectInput(ns("sort"),"Sort by:",choices=c("alphabet","shap")),
-                         shiny::tableOutput(ns("table")))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_feature_descriptions_ui <- function(id) {
+  ns <- shiny::NS(id)
+  result <- shiny::tagList(
+    shiny::selectInput(ns("sort"), "Sort by:", choices = c("alphabet", "shap")),
+    shiny::tableOutput(ns("table"))
+  )
   return(result)
 }
 ##########################################################################################
@@ -95,23 +103,28 @@ mod_feature_descriptions_ui<-function(id) {
 #' @importFrom shiny moduleServer
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' shiny::testServer(app=mod_feature_descriptions_server,args=list(explainer=explainer),expr={
-#'   session$setInputs(sort="shap")
+#' explainer <- build_demo_explainer(type = "classifier")
+#' shiny::testServer(app = mod_feature_descriptions_server, args = list(explainer = explainer), expr = {
+#'   session$setInputs(sort = "shap")
 #'   # the table, as HTML
-#'   html<-output$table
+#'   html <- output$table
 #' })
-mod_feature_descriptions_server<-function(id,explainer,pos_label=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    output$table<-render_table({
-      df<-explainer$get_descriptions_df(sort=input$sort%||%"alphabet",
-                                        pos_label=read_reactive(pos_label))
-      # <wbr> marks where a long name may break; the text is escaped here, since the table
-      # keeps HTML
-      df$Feature<-gsub("_","_<wbr>",htmltools::htmlEscape(df$Feature),fixed=TRUE)
-      df$Description<-htmltools::htmlEscape(df$Description)
-      df
-    },html=TRUE)
+mod_feature_descriptions_server <- function(id, explainer, pos_label = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    output$table <- render_table(
+      {
+        df <- explainer$get_descriptions_df(
+          sort = input$sort %||% "alphabet",
+          pos_label = read_reactive(pos_label)
+        )
+        # <wbr> marks where a long name may break; the text is escaped here, since the table
+        # keeps HTML
+        df$Feature <- gsub("_", "_<wbr>", htmltools::htmlEscape(df$Feature), fixed = TRUE)
+        df$Description <- htmltools::htmlEscape(df$Description)
+        df
+      },
+      html = TRUE
+    )
   })
   return(result)
 }
@@ -131,26 +144,31 @@ mod_feature_descriptions_server<-function(id,explainer,pos_label=NULL) {
 #' @importFrom shiny checkboxInput column fluidRow NS numericInput tagList
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' ui<-bslib::page_fluid(mod_pdp_ui(id="pdp",explainer=explainer))
-#' server<-function(input,output,session) {
-#'   index<-shiny::reactive(explainer$get_index(idx=3))
-#'   mod_pdp_server(id="pdp",explainer=explainer,index=index)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' ui <- bslib::page_fluid(mod_pdp_ui(id = "pdp", explainer = explainer))
+#' server <- function(input, output, session) {
+#'   index <- shiny::reactive(explainer$get_index(idx = 3))
+#'   mod_pdp_server(id = "pdp", explainer = explainer, index = index)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_pdp_ui<-function(id,explainer) {
-  ns<-shiny::NS(id)
-  sample_input<-shiny::numericInput(ns("sample"),"Sample size:",value=min(300,nrow(explainer$X)),
-                                    min=10,max=nrow(explainer$X))
-  grid_input<-shiny::numericInput(ns("gridpoints"),"Grid points:",value=10,min=3,max=30)
-  ice_input<-shiny::numericInput(ns("n_ice"),"Lines of single rows:",
-                                 value=min(100,nrow(explainer$X)),min=0,max=nrow(explainer$X))
-  drop_na<-shiny::checkboxInput(ns("drop_na"),"Leave out missing values",value=TRUE)
-  controls<-shiny::fluidRow(shiny::column(6,build_feature_select(ns("col"),explainer)),
-                            shiny::column(3,sample_input),shiny::column(3,grid_input))
-  more<-shiny::fluidRow(shiny::column(6,ice_input),shiny::column(6,drop_na))
-  cats<-build_cats_panel(ns,explainer,"col",build_cats_sort_input(ns("cats_sort"),shap=FALSE))
-  result<-shiny::tagList(controls,more,cats,plotly::plotlyOutput(ns("plot")))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_pdp_ui <- function(id, explainer) {
+  ns <- shiny::NS(id)
+  sample_input <- shiny::numericInput(ns("sample"), "Sample size:",
+    value = min(300, nrow(explainer$X)),
+    min = 10, max = nrow(explainer$X)
+  )
+  grid_input <- shiny::numericInput(ns("gridpoints"), "Grid points:", value = 10, min = 3, max = 30)
+  ice_input <- shiny::numericInput(ns("n_ice"), "Lines of single rows:",
+    value = min(100, nrow(explainer$X)), min = 0, max = nrow(explainer$X)
+  )
+  drop_na <- shiny::checkboxInput(ns("drop_na"), "Leave out missing values", value = TRUE)
+  controls <- shiny::fluidRow(
+    shiny::column(6, build_feature_select(ns("col"), explainer)),
+    shiny::column(3, sample_input), shiny::column(3, grid_input)
+  )
+  more <- shiny::fluidRow(shiny::column(6, ice_input), shiny::column(6, drop_na))
+  cats <- build_cats_panel(ns, explainer, "col", build_cats_sort_input(ns("cats_sort"), shap = FALSE))
+  result <- shiny::tagList(controls, more, cats, plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
@@ -168,23 +186,25 @@ mod_pdp_ui<-function(id,explainer) {
 #' @importFrom shiny moduleServer req
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
-#' shiny::testServer(app=mod_pdp_server,args=args,expr={
-#'   session$setInputs(col="Age",sample=50,gridpoints=5,n_ice=20,drop_na=TRUE)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+#' shiny::testServer(app = mod_pdp_server, args = args, expr = {
+#'   session$setInputs(col = "Age", sample = 50, gridpoints = 5, n_ice = 20, drop_na = TRUE)
 #'   # the plot, as plotly JSON
-#'   json<-output$plot
+#'   json <- output$plot
 #' })
-mod_pdp_server<-function(id,explainer,index=NULL,X_row=NULL,pos_label=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    output$plot<-render_figure({
-      shiny::req(input$col,input$sample,input$gridpoints)
-      n_ice<-input$n_ice
-      n_ice<-if(is.numeric(n_ice)&&length(n_ice)==1&&!is.na(n_ice)) max(0,n_ice) else 100
-      explainer$plot_pdp(input$col,index=read_reactive(index),X_row=read_reactive(X_row),
-                         sample=input$sample,n_grid_points=input$gridpoints,
-                         pos_label=read_reactive(pos_label),sort=input$cats_sort%||%"freq",
-                         drop_na=!isFALSE(input$drop_na),n_ice=n_ice)
+mod_pdp_server <- function(id, explainer, index = NULL, X_row = NULL, pos_label = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    output$plot <- render_figure({
+      shiny::req(input$col, input$sample, input$gridpoints)
+      n_ice <- input$n_ice
+      n_ice <- if (is.numeric(n_ice) && length(n_ice) == 1 && !is.na(n_ice)) max(0, n_ice) else 100
+      explainer$plot_pdp(input$col,
+        index = read_reactive(index), X_row = read_reactive(X_row),
+        sample = input$sample, n_grid_points = input$gridpoints,
+        pos_label = read_reactive(pos_label), sort = input$cats_sort %||% "freq",
+        drop_na = !isFALSE(input$drop_na), n_ice = n_ice
+      )
     })
   })
   return(result)

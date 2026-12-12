@@ -23,12 +23,12 @@ Runs the trees tab: a click on the bar of a tree shows its decision path and its
 diagram.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-shiny::testServer(app=mod_tab_trees_server,args=list(explainer=explainer),expr={
-  session$setInputs("index-index"=explainer$get_index(idx=3))
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+shiny::testServer(app = mod_tab_trees_server, args = list(explainer = explainer), expr = {
+  session$setInputs("index-index" = explainer$get_index(idx = 3))
   # the decision path, as HTML
-  html<-output[["path_table-table"]]
+  html <- output[["path_table-table"]]
 })
 \dontshow{\}) # examplesIf}
 }

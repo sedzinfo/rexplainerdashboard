@@ -16,6 +16,6 @@ list of position and color pairs
 Generates a plotly color scale from a ramp of colors, evenly spaced from 0 to 1.
 }
 \examples{
-rexplainerdashboard:::generate_ramp_scale(colors=c("#f2f7fe","#338ced"))
+rexplainerdashboard:::generate_ramp_scale(colors = c("#f2f7fe", "#338ced"))
 }
 \keyword{internal}

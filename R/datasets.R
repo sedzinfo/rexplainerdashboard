@@ -6,21 +6,29 @@
 #' @export
 #' @examples
 #' feature_descriptions$Age
-#' explainer<-build_demo_explainer(type="classifier")
-#' explainer$get_description(col="PassengerClass")
-feature_descriptions<-list(Sex="Gender of passenger",Gender="Gender of passenger",
-                           Deck="The deck the passenger had their cabin on",
-                           PassengerClass="The class of the ticket: 1st, 2nd or 3rd class",
-                           Fare="The amount of money people paid for their ticket",
-                           Embarked=paste0("the port where the passenger boarded the Titanic. ",
-                                           "Either Southampton, Cherbourg or Queenstown"),
-                           Age="Age of the passenger",
-                           No_of_siblings_plus_spouses_on_board=paste0("The sum of the number of ",
-                                                                       "siblings plus the number ",
-                                                                       "of spouses on board"),
-                           No_of_parents_plus_children_on_board=paste0("The sum of the number of ",
-                                                                       "parents plus the number ",
-                                                                       "of children on board"))
+#' explainer <- build_demo_explainer(type = "classifier")
+#' explainer$get_description(col = "PassengerClass")
+feature_descriptions <- list(
+  Sex = "Gender of passenger", Gender = "Gender of passenger",
+  Deck = "The deck the passenger had their cabin on",
+  PassengerClass = "The class of the ticket: 1st, 2nd or 3rd class",
+  Fare = "The amount of money people paid for their ticket",
+  Embarked = paste0(
+    "the port where the passenger boarded the Titanic. ",
+    "Either Southampton, Cherbourg or Queenstown"
+  ),
+  Age = "Age of the passenger",
+  No_of_siblings_plus_spouses_on_board = paste0(
+    "The sum of the number of ",
+    "siblings plus the number ",
+    "of spouses on board"
+  ),
+  No_of_parents_plus_children_on_board = paste0(
+    "The sum of the number of ",
+    "parents plus the number ",
+    "of children on board"
+  )
+)
 
 #' @title Group the one-hot titanic columns
 #' @description Lists the one-hot columns of each categorical feature of the titanic demo data.
@@ -33,11 +41,17 @@ feature_descriptions<-list(Sex="Gender of passenger",Gender="Gender of passenger
 #' @examples
 #' names(titanic_cats)
 #' titanic_cats$Sex
-titanic_cats<-list(Sex=c("Sex_female","Sex_male","Sex_nan"),
-                   Deck=c("Deck_A","Deck_B","Deck_C","Deck_D","Deck_E","Deck_F","Deck_G","Deck_T",
-                          "Deck_Unkown"),
-                   Embarked=c("Embarked_Cherbourg","Embarked_Queenstown","Embarked_Southampton",
-                              "Embarked_Unknown"))
+titanic_cats <- list(
+  Sex = c("Sex_female", "Sex_male", "Sex_nan"),
+  Deck = c(
+    "Deck_A", "Deck_B", "Deck_C", "Deck_D", "Deck_E", "Deck_F", "Deck_G", "Deck_T",
+    "Deck_Unkown"
+  ),
+  Embarked = c(
+    "Embarked_Cherbourg", "Embarked_Queenstown", "Embarked_Southampton",
+    "Embarked_Unknown"
+  )
+)
 
 ##########################################################################################
 # READ TITANIC TRAIN
@@ -49,11 +63,12 @@ titanic_cats<-list(Sex=c("Sex_female","Sex_male","Sex_nan"),
 #' @importFrom utils read.csv
 #' @keywords internal
 #' @examples
-#' d<-rexplainerdashboard:::read_titanic_train()
+#' d <- rexplainerdashboard:::read_titanic_train()
 #' dim(d)
-read_titanic_train<-function() {
-  result<-utils::read.csv(system.file("extdata","titanic_train.csv",package="rexplainerdashboard"),
-                          stringsAsFactors=FALSE,check.names=FALSE)
+read_titanic_train <- function() {
+  result <- utils::read.csv(system.file("extdata", "titanic_train.csv", package = "rexplainerdashboard"),
+    stringsAsFactors = FALSE, check.names = FALSE
+  )
   return(result)
 }
 
@@ -66,11 +81,12 @@ read_titanic_train<-function() {
 #' @importFrom utils read.csv
 #' @keywords internal
 #' @examples
-#' d<-rexplainerdashboard:::read_titanic_test()
+#' d <- rexplainerdashboard:::read_titanic_test()
 #' dim(d)
-read_titanic_test<-function() {
-  result<-utils::read.csv(system.file("extdata","titanic_test.csv",package="rexplainerdashboard"),
-                          stringsAsFactors=FALSE,check.names=FALSE)
+read_titanic_test <- function() {
+  result <- utils::read.csv(system.file("extdata", "titanic_test.csv", package = "rexplainerdashboard"),
+    stringsAsFactors = FALSE, check.names = FALSE
+  )
   return(result)
 }
 
@@ -84,10 +100,10 @@ read_titanic_test<-function() {
 #' @return `X` with the names as row names
 #' @keywords internal
 #' @examples
-#' X<-data.frame(Age=c(22,38,22))
-#' rexplainerdashboard:::set_passenger_index(X=X,names=c("Ann","Bob","Ann"))
-set_passenger_index<-function(X,names) {
-  rownames(X)<-make.unique(names)
+#' X <- data.frame(Age = c(22, 38, 22))
+#' rexplainerdashboard:::set_passenger_index(X = X, names = c("Ann", "Bob", "Ann"))
+set_passenger_index <- function(X, names) {
+  rownames(X) <- make.unique(names)
   return(X)
 }
 
@@ -102,17 +118,17 @@ set_passenger_index<-function(X,names) {
 #'   <https://github.com/oegedijk/explainerdashboard>; see `inst/COPYRIGHTS`.
 #' @export
 #' @examples
-#' d<-get_titanic_survival()
+#' d <- get_titanic_survival()
 #' dim(d$X_train)
 #' table(d$y_train)
-get_titanic_survival<-function() {
-  d_train<-read_titanic_train()
-  d_test<-read_titanic_test()
-  X_train<-set_passenger_index(d_train[,!(names(d_train)%in%c("Survival","Name"))],d_train$Name)
-  y_train<-d_train$Survival
-  X_test<-set_passenger_index(d_test[,!(names(d_test)%in%c("Survival","Name"))],d_test$Name)
-  y_test<-d_test$Survival
-  result<-list(X_train=X_train,y_train=y_train,X_test=X_test,y_test=y_test)
+get_titanic_survival <- function() {
+  d_train <- read_titanic_train()
+  d_test <- read_titanic_test()
+  X_train <- set_passenger_index(d_train[, !(names(d_train) %in% c("Survival", "Name"))], d_train$Name)
+  y_train <- d_train$Survival
+  X_test <- set_passenger_index(d_test[, !(names(d_test) %in% c("Survival", "Name"))], d_test$Name)
+  y_test <- d_test$Survival
+  result <- list(X_train = X_train, y_train = y_train, X_test = X_test, y_test = y_test)
   return(result)
 }
 
@@ -126,16 +142,16 @@ get_titanic_survival<-function() {
 #'   <https://github.com/oegedijk/explainerdashboard>; see `inst/COPYRIGHTS`.
 #' @export
 #' @examples
-#' d<-get_titanic_fare()
+#' d <- get_titanic_fare()
 #' summary(d$y_train)
-get_titanic_fare<-function() {
-  d_train<-read_titanic_train()
-  d_test<-read_titanic_test()
-  X_train<-set_passenger_index(d_train[,!(names(d_train)%in%c("Fare","Name"))],d_train$Name)
-  y_train<-d_train$Fare
-  X_test<-set_passenger_index(d_test[,!(names(d_test)%in%c("Fare","Name"))],d_test$Name)
-  y_test<-d_test$Fare
-  result<-list(X_train=X_train,y_train=y_train,X_test=X_test,y_test=y_test)
+get_titanic_fare <- function() {
+  d_train <- read_titanic_train()
+  d_test <- read_titanic_test()
+  X_train <- set_passenger_index(d_train[, !(names(d_train) %in% c("Fare", "Name"))], d_train$Name)
+  y_train <- d_train$Fare
+  X_test <- set_passenger_index(d_test[, !(names(d_test) %in% c("Fare", "Name"))], d_test$Name)
+  y_test <- d_test$Fare
+  result <- list(X_train = X_train, y_train = y_train, X_test = X_test, y_test = y_test)
   return(result)
 }
 
@@ -150,23 +166,28 @@ get_titanic_fare<-function() {
 #'   <https://github.com/oegedijk/explainerdashboard>; see `inst/COPYRIGHTS`.
 #' @export
 #' @examples
-#' d<-get_titanic_embarked()
+#' d <- get_titanic_embarked()
 #' table(d$y_train)
-get_titanic_embarked<-function() {
-  d_train<-read_titanic_train()
-  d_train<-d_train[d_train$Embarked_Unknown==0,]
-  d_test<-read_titanic_test()
+get_titanic_embarked <- function() {
+  d_train <- read_titanic_train()
+  d_train <- d_train[d_train$Embarked_Unknown == 0, ]
+  d_test <- read_titanic_test()
 
-  drop_cols<-c("Embarked_Cherbourg","Embarked_Queenstown","Embarked_Southampton","Embarked_Unknown",
-               "Name")
-  X_train<-set_passenger_index(d_train[,!(names(d_train)%in%drop_cols)],d_train$Name)
-  y_train<-ifelse(d_train$Embarked_Queenstown==1,0,
-                  ifelse(d_train$Embarked_Southampton==1,1,
-                         ifelse(d_train$Embarked_Cherbourg==1,2,3)))
-  X_test<-set_passenger_index(d_test[,!(names(d_test)%in%drop_cols)],d_test$Name)
-  y_test<-ifelse(d_test$Embarked_Queenstown==1,0,
-                 ifelse(d_test$Embarked_Southampton==1,1,ifelse(d_test$Embarked_Cherbourg==1,2,3)))
-  result<-list(X_train=X_train,y_train=y_train,X_test=X_test,y_test=y_test)
+  drop_cols <- c(
+    "Embarked_Cherbourg", "Embarked_Queenstown", "Embarked_Southampton", "Embarked_Unknown",
+    "Name"
+  )
+  X_train <- set_passenger_index(d_train[, !(names(d_train) %in% drop_cols)], d_train$Name)
+  y_train <- ifelse(d_train$Embarked_Queenstown == 1, 0,
+    ifelse(d_train$Embarked_Southampton == 1, 1,
+      ifelse(d_train$Embarked_Cherbourg == 1, 2, 3)
+    )
+  )
+  X_test <- set_passenger_index(d_test[, !(names(d_test) %in% drop_cols)], d_test$Name)
+  y_test <- ifelse(d_test$Embarked_Queenstown == 1, 0,
+    ifelse(d_test$Embarked_Southampton == 1, 1, ifelse(d_test$Embarked_Cherbourg == 1, 2, 3))
+  )
+  result <- list(X_train = X_train, y_train = y_train, X_test = X_test, y_test = y_test)
   return(result)
 }
 
@@ -182,14 +203,16 @@ get_titanic_embarked<-function() {
 #'   <https://github.com/oegedijk/explainerdashboard>; see `inst/COPYRIGHTS`.
 #' @export
 #' @examples
-#' passengers<-get_titanic_names(test_only=TRUE)
+#' passengers <- get_titanic_names(test_only = TRUE)
 #' head(passengers)
-get_titanic_names<-function(train_only=FALSE,test_only=FALSE) {
-  if(train_only)
+get_titanic_names <- function(train_only = FALSE, test_only = FALSE) {
+  if (train_only) {
     return(read_titanic_train()$Name)
-  if(test_only)
+  }
+  if (test_only) {
     return(read_titanic_test()$Name)
-  result<-list(train=read_titanic_train()$Name,test=read_titanic_test()$Name)
+  }
+  result <- list(train = read_titanic_train()$Name, test = read_titanic_test()$Name)
   return(result)
 }
 
@@ -208,27 +231,32 @@ get_titanic_names<-function(train_only=FALSE,test_only=FALSE) {
 #' @importFrom utils head
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier",model="linear")
+#' explainer <- build_demo_explainer(type = "classifier", model = "linear")
 #' explainer
-#' explainer$get_importances_df(kind="shap")
-build_demo_explainer<-function(type=c("classifier","regression"),
-                               model=c("linear","xgboost","lightgbm","ranger","randomForest"),
-                               n=80) {
-  type<-match.arg(type)
-  model<-match.arg(model)
-  if(!identical(model,"linear")&&!requireNamespace(model,quietly=TRUE))
-    stop("model = \"",model,"\" needs the package ",model,call.=FALSE)
-  is_clf<-identical(type,"classifier")
-  d<-if(is_clf) get_titanic_survival() else get_titanic_fare()
-  cols<-c("Age","PassengerClass","No_of_siblings_plus_spouses_on_board","Sex_female","Sex_male",
-          if(is_clf) "Fare" else "No_of_parents_plus_children_on_board")
-  fit<-fit_demo_model(X=d$X_train[,cols],y=d$y_train,type=type,model=model)
-  labels<-if(is_clf) c("Not survived","Survived") else NULL
-  result<-build_explainer(model=fit,X=utils::head(d$X_test[,cols],n),y=utils::head(d$y_test,n),
-                          type=type,labels=labels,cats=list(Sex=c("Sex_female","Sex_male")),
-                          descriptions=feature_descriptions,
-                          target=if(is_clf) "Survival" else "Fare",units=if(is_clf) "" else "$",
-                          index_name="Passenger")
+#' explainer$get_importances_df(kind = "shap")
+build_demo_explainer <- function(type = c("classifier", "regression"),
+                                 model = c("linear", "xgboost", "lightgbm", "ranger", "randomForest"),
+                                 n = 80) {
+  type <- match.arg(type)
+  model <- match.arg(model)
+  if (!identical(model, "linear") && !requireNamespace(model, quietly = TRUE)) {
+    stop("model = \"", model, "\" needs the package ", model, call. = FALSE)
+  }
+  is_clf <- identical(type, "classifier")
+  d <- if (is_clf) get_titanic_survival() else get_titanic_fare()
+  cols <- c(
+    "Age", "PassengerClass", "No_of_siblings_plus_spouses_on_board", "Sex_female", "Sex_male",
+    if (is_clf) "Fare" else "No_of_parents_plus_children_on_board"
+  )
+  fit <- fit_demo_model(X = d$X_train[, cols], y = d$y_train, type = type, model = model)
+  labels <- if (is_clf) c("Not survived", "Survived") else NULL
+  result <- build_explainer(
+    model = fit, X = utils::head(d$X_test[, cols], n), y = utils::head(d$y_test, n),
+    type = type, labels = labels, cats = list(Sex = c("Sex_female", "Sex_male")),
+    descriptions = feature_descriptions,
+    target = if (is_clf) "Survival" else "Fare", units = if (is_clf) "" else "$",
+    index_name = "Passenger"
+  )
   return(result)
 }
 
@@ -245,37 +273,48 @@ build_demo_explainer<-function(type=c("classifier","regression"),
 #' @importFrom stats binomial glm lm
 #' @keywords internal
 #' @examples
-#' d<-get_titanic_survival()
-#' X<-d$X_train[,c("Age","Fare","Sex_female","Sex_male")]
-#' model<-rexplainerdashboard:::fit_demo_model(X=X,y=d$y_train,type="classifier",model="linear")
+#' d <- get_titanic_survival()
+#' X <- d$X_train[, c("Age", "Fare", "Sex_female", "Sex_male")]
+#' model <- rexplainerdashboard:::fit_demo_model(X = X, y = d$y_train, type = "classifier", model = "linear")
 #' stats::coef(model)
-fit_demo_model<-function(X,y,type,model) {
-  is_clf<-identical(type,"classifier")
-  if(identical(model,"linear")) {
+fit_demo_model <- function(X, y, type, model) {
+  is_clf <- identical(type, "classifier")
+  if (identical(model, "linear")) {
     # Sex_male is left out: with Sex_female and the intercept it would be redundant
-    data<-cbind(X[setdiff(names(X),"Sex_male")],y=y)
-    if(is_clf)
-      return(stats::glm(y~.,data=data,family=stats::binomial()))
-    return(stats::lm(y~.,data=data))
+    data <- cbind(X[setdiff(names(X), "Sex_male")], y = y)
+    if (is_clf) {
+      return(stats::glm(y ~ ., data = data, family = stats::binomial()))
+    }
+    return(stats::lm(y ~ ., data = data))
   }
-  if(identical(model,"xgboost")) {
-    params<-list(objective=if(is_clf) "binary:logistic" else "reg:squarederror",max_depth=3,eta=0.3,
-                 nthread=1)
-    dtrain<-xgboost::xgb.DMatrix(data=as.matrix(X),label=y)
-    return(xgboost::xgb.train(params=params,data=dtrain,nrounds=20))
+  if (identical(model, "xgboost")) {
+    params <- list(
+      objective = if (is_clf) "binary:logistic" else "reg:squarederror", max_depth = 3, eta = 0.3,
+      nthread = 1
+    )
+    dtrain <- xgboost::xgb.DMatrix(data = as.matrix(X), label = y)
+    return(xgboost::xgb.train(params = params, data = dtrain, nrounds = 20))
   }
-  if(identical(model,"lightgbm")) {
-    params<-list(objective=if(is_clf) "binary" else "regression",num_leaves=8,learning_rate=0.3,
-                 min_data_in_leaf=10,num_threads=1,verbose=-1)
-    dtrain<-lightgbm::lgb.Dataset(data=as.matrix(X),label=y)
-    return(lightgbm::lgb.train(params=params,data=dtrain,nrounds=20,verbose=-1))
+  if (identical(model, "lightgbm")) {
+    params <- list(
+      objective = if (is_clf) "binary" else "regression", num_leaves = 8, learning_rate = 0.3,
+      min_data_in_leaf = 10, num_threads = 1, verbose = -1
+    )
+    dtrain <- lightgbm::lgb.Dataset(data = as.matrix(X), label = y)
+    return(lightgbm::lgb.train(params = params, data = dtrain, nrounds = 20, verbose = -1))
   }
-  if(identical(model,"ranger")) {
-    return(ranger::ranger(x=X,y=if(is_clf) factor(y) else y,probability=is_clf,num.trees=20,
-                          max.depth=4,seed=1,num.threads=1))
+  if (identical(model, "ranger")) {
+    return(ranger::ranger(
+      x = X, y = if (is_clf) factor(y) else y, probability = is_clf, num.trees = 20,
+      max.depth = 4, seed = 1, num.threads = 1
+    ))
   }
-  result<-run_with_seed(seed=1,
-                        code=randomForest::randomForest(x=X,y=if(is_clf) factor(y) else y,ntree=20,
-                                                        maxnodes=16))
+  result <- run_with_seed(
+    seed = 1,
+    code = randomForest::randomForest(
+      x = X, y = if (is_clf) factor(y) else y, ntree = 20,
+      maxnodes = 16
+    )
+  )
   return(result)
 }

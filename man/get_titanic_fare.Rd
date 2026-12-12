@@ -17,6 +17,6 @@ list with \code{X_train}, \code{y_train}, \code{X_test} and \code{y_test}
 Gets the titanic demo data with the fare as a numeric outcome.
 }
 \examples{
-d<-get_titanic_fare()
+d <- get_titanic_fare()
 summary(d$y_train)
 }

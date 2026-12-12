@@ -21,7 +21,9 @@ Builds a slider of a range that covers all the values of \code{x}, set to the wh
 range.
 }
 \examples{
-rexplainerdashboard:::build_range_slider(input_id="filter_y",label="Observed value:",
-                                         x=c(1.234,5.678))
+rexplainerdashboard:::build_range_slider(
+  input_id = "filter_y", label = "Observed value:",
+  x = c(1.234, 5.678)
+)
 }
 \keyword{internal}

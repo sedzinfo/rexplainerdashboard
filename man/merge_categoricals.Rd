@@ -24,7 +24,7 @@ A row with none of the columns of a group set gets the level of the group in
 \code{notencoded}, or \code{NA}.
 }
 \examples{
-X<-get_titanic_survival()$X_test[1:3,]
-rexplainerdashboard:::merge_categoricals(X=X,cats=titanic_cats)
+X <- get_titanic_survival()$X_test[1:3, ]
+rexplainerdashboard:::merge_categoricals(X = X, cats = titanic_cats)
 }
 \keyword{internal}

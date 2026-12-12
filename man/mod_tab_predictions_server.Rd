@@ -22,10 +22,10 @@ reactive of the selections of the tab, for the report of the Download menu
 Runs the predictions tab, with one chosen row for every view.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-shiny::testServer(app=mod_tab_predictions_server,args=list(explainer=explainer),expr={
-  session$setInputs("index-index"=explainer$get_index(idx=3),"contrib_graph-depth"=4)
+explainer <- build_demo_explainer(type = "classifier")
+shiny::testServer(app = mod_tab_predictions_server, args = list(explainer = explainer), expr = {
+  session$setInputs("index-index" = explainer$get_index(idx = 3), "contrib_graph-depth" = 4)
   # the contributions, as plotly JSON
-  json<-output[["contrib_graph-plot"]]
+  json <- output[["contrib_graph-plot"]]
 })
 }

@@ -33,9 +33,11 @@ list of htmltools tags
 Builds one section of the HTML report for each tab that has a report function.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-tabs<-rexplainerdashboard:::get_dashboard_tabs(tabs="importances",explainer=explainer)
-sections<-rexplainerdashboard:::build_report_sections(tabs=tabs,states=list(),
-                                                      explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+sections <- rexplainerdashboard:::build_report_sections(
+  tabs = tabs, states = list(),
+  explainer = explainer
+)
 }
 \keyword{internal}

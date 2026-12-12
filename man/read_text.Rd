@@ -21,8 +21,8 @@ which plotly.js has in a string, and the page then draws no plots. A byte order 
 start is left out.
 }
 \examples{
-file<-tempfile()
-writeLines(text=c("a","b"),con=file)
-rexplainerdashboard:::read_text(path=file)
+file <- tempfile()
+writeLines(text = c("a", "b"), con = file)
+rexplainerdashboard:::read_text(path = file)
 }
 \keyword{internal}

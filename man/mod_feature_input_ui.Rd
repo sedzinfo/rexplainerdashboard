@@ -52,12 +52,14 @@ gets its lowest and highest value from the data, leaving out \code{na_fill}, or 
 \code{10^-round}.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_feature_input_ui(id="features",explainer=explainer,n_cols=3,
-                                           hide_features="Fare",
-                                           feature_input_ranges=list(Age=c(0,100))))
-server<-function(input,output,session) {
-  mod_feature_input_server(id="features",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_feature_input_ui(
+  id = "features", explainer = explainer, n_cols = 3,
+  hide_features = "Fare",
+  feature_input_ranges = list(Age = c(0, 100))
+))
+server <- function(input, output, session) {
+  mod_feature_input_server(id = "features", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

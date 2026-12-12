@@ -26,10 +26,12 @@ explainer, such as \code{get_contrib_df()}, \code{compute_pdp_df()} and \code{ge
 \code{load_from} mirrors the \code{IndexConnector} of the Python what-if tab.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-shiny::testServer(app=mod_feature_input_server,args=list(explainer=explainer),expr={
-  session$setInputs(feat_Age=30,feat_PassengerClass=1,feat_Fare=50,feat_Sex="female",
-                    feat_No_of_siblings_plus_spouses_on_board=0)
+explainer <- build_demo_explainer(type = "classifier")
+shiny::testServer(app = mod_feature_input_server, args = list(explainer = explainer), expr = {
+  session$setInputs(
+    feat_Age = 30, feat_PassengerClass = 1, feat_Fare = 50, feat_Sex = "female",
+    feat_No_of_siblings_plus_spouses_on_board = 0
+  )
   session$returned()
 })
 }

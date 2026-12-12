@@ -23,8 +23,8 @@ An emptied number input (\code{NA}) becomes the \code{na_fill} value, and "NA" i
 missing value. A factor keeps its levels and a logical column stays logical.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-row<-explainer$get_X_cats_row(index=explainer$get_index(idx=3))
-rexplainerdashboard:::expand_cats_row(row_cats=row,explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+row <- explainer$get_X_cats_row(index = explainer$get_index(idx = 3))
+rexplainerdashboard:::expand_cats_row(row_cats = row, explainer = explainer)
 }
 \keyword{internal}

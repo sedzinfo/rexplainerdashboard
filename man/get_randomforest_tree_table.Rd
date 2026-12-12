@@ -24,9 +24,9 @@ A classification tree votes for one class: the value of a leaf is 1 for \code{po
 and 0 otherwise.
 }
 \examples{
-\dontshow{if (requireNamespace("randomForest",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="randomForest")
-rexplainerdashboard:::get_randomforest_tree_table(explainer=explainer,tree_idx=1)
+\dontshow{if (requireNamespace("randomForest", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "randomForest")
+rexplainerdashboard:::get_randomforest_tree_table(explainer = explainer, tree_idx = 1)
 \dontshow{\}) # examplesIf}
 }
 \keyword{internal}

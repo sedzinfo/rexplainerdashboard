@@ -10,10 +10,10 @@
 #' @name null-default
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::`%||%`(a=NULL,b="default")
-#' rexplainerdashboard:::`%||%`(a="given",b="default")
-`%||%`<-function(a,b) {
-  result<-if(is.null(a)) b else a
+#' rexplainerdashboard:::`%||%`(a = NULL, b = "default")
+#' rexplainerdashboard:::`%||%`(a = "given", b = "default")
+`%||%` <- function(a, b) {
+  result <- if (is.null(a)) b else a
   return(result)
 }
 
@@ -31,28 +31,29 @@
 #' @return named list: group -> its one-hot columns in `X`
 #' @keywords internal
 #' @examples
-#' X<-get_titanic_survival()$X_test
-#' rexplainerdashboard:::normalize_cats(cats=c("Sex","Deck"),X=X)
-normalize_cats<-function(cats,X) {
-  if(is.null(cats)||length(cats)==0)
+#' X <- get_titanic_survival()$X_test
+#' rexplainerdashboard:::normalize_cats(cats = c("Sex", "Deck"), X = X)
+normalize_cats <- function(cats, X) {
+  if (is.null(cats) || length(cats) == 0) {
     return(list())
-  cats<-as.list(cats)
-  nms<-names(cats)%||%rep("",length(cats))
-  out<-list()
+  }
+  cats <- as.list(cats)
+  nms <- names(cats) %||% rep("", length(cats))
+  out <- list()
   for (i in seq_along(cats)) {
-    if(nzchar(nms[i])) {
-      group<-nms[i]
-      cols<-as.character(cats[[i]])
+    if (nzchar(nms[i])) {
+      group <- nms[i]
+      cols <- as.character(cats[[i]])
     } else {
-      group<-as.character(cats[[i]])[1]
-      cols<-names(X)[startsWith(names(X),paste0(group,"_"))]
+      group <- as.character(cats[[i]])[1]
+      cols <- names(X)[startsWith(names(X), paste0(group, "_"))]
     }
-    cols<-cols[cols%in%names(X)]
-    if(length(cols)==0) {
-      warning("cats: no column of X belongs to group '",group,"'",call.=FALSE)
+    cols <- cols[cols %in% names(X)]
+    if (length(cols) == 0) {
+      warning("cats: no column of X belongs to group '", group, "'", call. = FALSE)
       next
     }
-    out[[group]]<-cols
+    out[[group]] <- cols
   }
   return(out)
 }
@@ -71,12 +72,12 @@ normalize_cats<-function(cats,X) {
 #' @importFrom stats setNames
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::get_cat_level_cols(cats=titanic_cats,group="Sex")
-get_cat_level_cols<-function(cats,group) {
-  cols<-cats[[group]]
-  prefix<-paste0(group,"_")
-  lvls<-ifelse(startsWith(cols,prefix),substring(cols,nchar(prefix)+1),cols)
-  result<-stats::setNames(cols,lvls)
+#' rexplainerdashboard:::get_cat_level_cols(cats = titanic_cats, group = "Sex")
+get_cat_level_cols <- function(cats, group) {
+  cols <- cats[[group]]
+  prefix <- paste0(group, "_")
+  lvls <- ifelse(startsWith(cols, prefix), substring(cols, nchar(prefix) + 1), cols)
+  result <- stats::setNames(cols, lvls)
   return(result)
 }
 
@@ -93,30 +94,32 @@ get_cat_level_cols<-function(cats,group) {
 #' @return `X` with one factor column per group instead of its one-hot columns
 #' @keywords internal
 #' @examples
-#' X<-get_titanic_survival()$X_test[1:3,]
-#' rexplainerdashboard:::merge_categoricals(X=X,cats=titanic_cats)
-merge_categoricals<-function(X,cats,notencoded=NULL) {
-  if(length(cats)==0)
+#' X <- get_titanic_survival()$X_test[1:3, ]
+#' rexplainerdashboard:::merge_categoricals(X = X, cats = titanic_cats)
+merge_categoricals <- function(X, cats, notencoded = NULL) {
+  if (length(cats) == 0) {
     return(X)
-  X_cats<-X
+  }
+  X_cats <- X
   for (group in names(cats)) {
-    lc<-get_cat_level_cols(cats,group)
-    lc<-lc[lc%in%names(X)]
-    if(length(lc)==0)
+    lc <- get_cat_level_cols(cats, group)
+    lc <- lc[lc %in% names(X)]
+    if (length(lc) == 0) {
       next
-    hot<-as.matrix(X[,lc,drop=FALSE])==1
-    hot[is.na(hot)]<-FALSE
-    first<-max.col(hot,ties.method="first")
-    first[rowSums(hot)==0]<-NA_integer_
-    values<-names(lc)[first]
-    lvls<-names(lc)
-    label<-notencoded[[group]]
-    if(!is.null(label)&&anyNA(first)) {
-      values[is.na(first)]<-label
-      lvls<-union(lvls,label)
     }
-    X_cats[[group]]<-factor(values,levels=lvls)
-    X_cats[lc]<-NULL
+    hot <- as.matrix(X[, lc, drop = FALSE]) == 1
+    hot[is.na(hot)] <- FALSE
+    first <- max.col(hot, ties.method = "first")
+    first[rowSums(hot) == 0] <- NA_integer_
+    values <- names(lc)[first]
+    lvls <- names(lc)
+    label <- notencoded[[group]]
+    if (!is.null(label) && anyNA(first)) {
+      values[is.na(first)] <- label
+      lvls <- union(lvls, label)
+    }
+    X_cats[[group]] <- factor(values, levels = lvls)
+    X_cats[lc] <- NULL
   }
   return(X_cats)
 }
@@ -133,18 +136,23 @@ merge_categoricals<-function(X,cats,notencoded=NULL) {
 #' @return named list: group -> label
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::normalize_cats_notencoded(cats_notencoded=list(Deck="Unknown"),
-#'                                                 cats=titanic_cats)
-normalize_cats_notencoded<-function(cats_notencoded,cats) {
-  if(length(cats_notencoded)==0)
+#' rexplainerdashboard:::normalize_cats_notencoded(
+#'   cats_notencoded = list(Deck = "Unknown"),
+#'   cats = titanic_cats
+#' )
+normalize_cats_notencoded <- function(cats_notencoded, cats) {
+  if (length(cats_notencoded) == 0) {
     return(list())
-  x<-as.list(cats_notencoded)
-  if(is.null(names(x))||any(!nzchar(names(x))))
-    stop("cats_notencoded must be named: one-hot group -> label",call.=FALSE)
-  unknown<-setdiff(names(x),names(cats))
-  if(length(unknown)>0)
-    stop("cats_notencoded: these groups are not in cats: ",paste(unknown,collapse=", "),call.=FALSE)
-  result<-lapply(x,function(v) as.character(v)[1])
+  }
+  x <- as.list(cats_notencoded)
+  if (is.null(names(x)) || any(!nzchar(names(x)))) {
+    stop("cats_notencoded must be named: one-hot group -> label", call. = FALSE)
+  }
+  unknown <- setdiff(names(x), names(cats))
+  if (length(unknown) > 0) {
+    stop("cats_notencoded: these groups are not in cats: ", paste(unknown, collapse = ", "), call. = FALSE)
+  }
+  result <- lapply(x, function(v) as.character(v)[1])
   return(result)
 }
 
@@ -159,16 +167,17 @@ normalize_cats_notencoded<-function(cats_notencoded,cats) {
 #' @return data frame with one column per feature
 #' @keywords internal
 #' @examples
-#' S<-data.frame(Age=c(0.1,-0.2),Sex_female=c(0.3,-0.1),Sex_male=c(0.2,-0.1))
-#' rexplainerdashboard:::merge_shap_columns(S=S,cats=list(Sex=c("Sex_female","Sex_male")))
-merge_shap_columns<-function(S,cats) {
-  S<-as.data.frame(S)
+#' S <- data.frame(Age = c(0.1, -0.2), Sex_female = c(0.3, -0.1), Sex_male = c(0.2, -0.1))
+#' rexplainerdashboard:::merge_shap_columns(S = S, cats = list(Sex = c("Sex_female", "Sex_male")))
+merge_shap_columns <- function(S, cats) {
+  S <- as.data.frame(S)
   for (group in names(cats)) {
-    cols<-intersect(cats[[group]],names(S))
-    if(length(cols)==0)
+    cols <- intersect(cats[[group]], names(S))
+    if (length(cols) == 0) {
       next
-    S[[group]]<-rowSums(S[,cols,drop=FALSE])
-    S[cols]<-NULL
+    }
+    S[[group]] <- rowSums(S[, cols, drop = FALSE])
+    S[cols] <- NULL
   }
   return(S)
 }
@@ -183,21 +192,24 @@ merge_shap_columns<-function(S,cats) {
 #' @return class number, from 1 to the number of classes
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' rexplainerdashboard:::resolve_pos_label(explainer=explainer,pos_label="Not survived")
-#' rexplainerdashboard:::resolve_pos_label(explainer=explainer,pos_label=NULL)
-resolve_pos_label<-function(explainer,pos_label) {
-  if(is.null(pos_label))
+#' explainer <- build_demo_explainer(type = "classifier")
+#' rexplainerdashboard:::resolve_pos_label(explainer = explainer, pos_label = "Not survived")
+#' rexplainerdashboard:::resolve_pos_label(explainer = explainer, pos_label = NULL)
+resolve_pos_label <- function(explainer, pos_label) {
+  if (is.null(pos_label)) {
     return(explainer$pos_label)
-  if(is.character(pos_label)) {
-    idx<-match(pos_label,explainer$labels)
-    if(is.na(idx))
-      stop("Unknown label: ",pos_label,call.=FALSE)
+  }
+  if (is.character(pos_label)) {
+    idx <- match(pos_label, explainer$labels)
+    if (is.na(idx)) {
+      stop("Unknown label: ", pos_label, call. = FALSE)
+    }
     return(idx)
   }
-  idx<-as.integer(pos_label)
-  if(is.na(idx)||idx<1||idx>length(explainer$labels))
-    stop("pos_label must be a label or a number from 1 to ",length(explainer$labels),call.=FALSE)
+  idx <- as.integer(pos_label)
+  if (is.na(idx) || idx < 1 || idx > length(explainer$labels)) {
+    stop("pos_label must be a label or a number from 1 to ", length(explainer$labels), call. = FALSE)
+  }
   return(idx)
 }
 
@@ -213,13 +225,14 @@ resolve_pos_label<-function(explainer,pos_label) {
 #' @return numeric vector of probabilities
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::get_class_probability(p=c(0.2,0.9),pl=1)
-#' rexplainerdashboard:::get_class_probability(p=matrix(c(0.8,0.1,0.2,0.9),ncol=2),pl=2)
-get_class_probability<-function(p,pl) {
-  if(is.matrix(p))
-    return(p[,pl])
-  p<-as.numeric(p)
-  result<-if(pl==1) 1-p else p
+#' rexplainerdashboard:::get_class_probability(p = c(0.2, 0.9), pl = 1)
+#' rexplainerdashboard:::get_class_probability(p = matrix(c(0.8, 0.1, 0.2, 0.9), ncol = 2), pl = 2)
+get_class_probability <- function(p, pl) {
+  if (is.matrix(p)) {
+    return(p[, pl])
+  }
+  p <- as.numeric(p)
+  result <- if (pl == 1) 1 - p else p
   return(result)
 }
 
@@ -235,18 +248,20 @@ get_class_probability<-function(p,pl) {
 #' @return the value of `code`
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::run_with_seed(seed=1,code=sample(10,3))
-#' rexplainerdashboard:::run_with_seed(seed=1,code=sample(10,3))
-run_with_seed<-function(seed,code) {
-  if(is.null(seed))
+#' rexplainerdashboard:::run_with_seed(seed = 1, code = sample(10, 3))
+#' rexplainerdashboard:::run_with_seed(seed = 1, code = sample(10, 3))
+run_with_seed <- function(seed, code) {
+  if (is.null(seed)) {
     return(code)
-  had_seed<-exists(".Random.seed",envir=globalenv(),inherits=FALSE)
-  if(had_seed)
-    old_seed<-get(".Random.seed",envir=globalenv(),inherits=FALSE)
-  on.exit(if(had_seed) {
-    assign(".Random.seed",old_seed,envir=globalenv())
+  }
+  had_seed <- exists(".Random.seed", envir = globalenv(), inherits = FALSE)
+  if (had_seed) {
+    old_seed <- get(".Random.seed", envir = globalenv(), inherits = FALSE)
+  }
+  on.exit(if (had_seed) {
+    assign(".Random.seed", old_seed, envir = globalenv())
   } else {
-    rm(".Random.seed",envir=globalenv())
+    rm(".Random.seed", envir = globalenv())
   })
   set.seed(seed)
   return(code)
@@ -263,11 +278,12 @@ run_with_seed<-function(seed,code) {
 #' @return data frame of at most `n` rows of `X`
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::spread_rows(X=mtcars,n=4)
-spread_rows<-function(X,n=50) {
-  if(is.null(n)||nrow(X)<=n)
+#' rexplainerdashboard:::spread_rows(X = mtcars, n = 4)
+spread_rows <- function(X, n = 50) {
+  if (is.null(n) || nrow(X) <= n) {
     return(X)
-  result<-X[unique(round(seq(1,nrow(X),length.out=n))),,drop=FALSE]
+  }
+  result <- X[unique(round(seq(1, nrow(X), length.out = n))), , drop = FALSE]
   return(result)
 }
 
@@ -283,9 +299,9 @@ spread_rows<-function(X,n=50) {
 #' @return numeric vector of `n` offsets
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::spread_jitter(n=5,width=0.35)
-spread_jitter<-function(n,width=0.35) {
-  result<-((seq_len(n)*0.6180339887)%%1-0.5)*2*width
+#' rexplainerdashboard:::spread_jitter(n = 5, width = 0.35)
+spread_jitter <- function(n, width = 0.35) {
+  result <- ((seq_len(n) * 0.6180339887) %% 1 - 0.5) * 2 * width
   return(result)
 }
 
@@ -299,15 +315,16 @@ spread_jitter<-function(n,width=0.35) {
 #' @return character string
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::format_value(v=3.14159265,na_fill=-999)
-#' rexplainerdashboard:::format_value(v=-999,na_fill=-999)
-format_value<-function(v,na_fill=NULL) {
-  if(is.numeric(v)) {
-    if(!is.null(na_fill)&&!is.na(v)&&v==na_fill)
+#' rexplainerdashboard:::format_value(v = 3.14159265, na_fill = -999)
+#' rexplainerdashboard:::format_value(v = -999, na_fill = -999)
+format_value <- function(v, na_fill = NULL) {
+  if (is.numeric(v)) {
+    if (!is.null(na_fill) && !is.na(v) && v == na_fill) {
       return("missing")
-    return(as.character(signif(v,6)))
+    }
+    return(as.character(signif(v, 6)))
   }
-  result<-as.character(v)
+  result <- as.character(v)
   return(result)
 }
 
@@ -320,10 +337,10 @@ format_value<-function(v,na_fill=NULL) {
 #' @return the value of `r`, or `NULL`
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::read_reactive(r=NULL)
-#' shiny::isolate(rexplainerdashboard:::read_reactive(r=shiny::reactive(5)))
-read_reactive<-function(r) {
-  result<-if(is.null(r)) NULL else r()
+#' rexplainerdashboard:::read_reactive(r = NULL)
+#' shiny::isolate(rexplainerdashboard:::read_reactive(r = shiny::reactive(5)))
+read_reactive <- function(r) {
+  result <- if (is.null(r)) NULL else r()
   return(result)
 }
 
@@ -338,10 +355,10 @@ read_reactive<-function(r) {
 #' @return a number
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::read_number(value=5,default=10)
-#' rexplainerdashboard:::read_number(value=NA,default=10)
-#' rexplainerdashboard:::read_number(value=NULL,default=10)
-read_number<-function(value,default) {
-  result<-if(is.numeric(value)&&length(value)==1&&!is.na(value)) value else default
+#' rexplainerdashboard:::read_number(value = 5, default = 10)
+#' rexplainerdashboard:::read_number(value = NA, default = 10)
+#' rexplainerdashboard:::read_number(value = NULL, default = 10)
+read_number <- function(value, default) {
+  result <- if (is.numeric(value) && length(value) == 1 && !is.na(value)) value else default
   return(result)
 }

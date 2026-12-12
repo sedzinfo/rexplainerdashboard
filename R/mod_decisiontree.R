@@ -10,16 +10,16 @@
 #' @importFrom plotly plotlyOutput
 #' @importFrom shiny NS
 #' @export
-#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
-#' ui<-bslib::page_fluid(mod_tree_predictions_ui(id="trees"))
-#' server<-function(input,output,session) {
-#'   index<-shiny::reactive(explainer$get_index(idx=3))
-#'   mod_tree_predictions_server(id="trees",explainer=explainer,index=index)
+#' @examplesIf requireNamespace("xgboost", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+#' ui <- bslib::page_fluid(mod_tree_predictions_ui(id = "trees"))
+#' server <- function(input, output, session) {
+#'   index <- shiny::reactive(explainer$get_index(idx = 3))
+#'   mod_tree_predictions_server(id = "trees", explainer = explainer, index = index)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_tree_predictions_ui<-function(id) {
-  result<-plotly::plotlyOutput(shiny::NS(id,"plot"))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_tree_predictions_ui <- function(id) {
+  result <- plotly::plotlyOutput(shiny::NS(id, "plot"))
   return(result)
 }
 ##########################################################################################
@@ -35,33 +35,34 @@ mod_tree_predictions_ui<-function(id) {
 #' @return reactive of the picked tree, from 1
 #' @importFrom shiny moduleServer observeEvent reactiveVal req
 #' @export
-#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
-#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
-#' shiny::testServer(app=mod_tree_predictions_server,args=args,expr={
+#' @examplesIf requireNamespace("xgboost", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+#' shiny::testServer(app = mod_tree_predictions_server, args = args, expr = {
 #'   # the plot, as plotly JSON
-#'   json<-output$plot
+#'   json <- output$plot
 #'   session$returned()
 #' })
-mod_tree_predictions_server<-function(id,explainer,index,pos_label=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    src<-session$ns("plot")
-    highlight<-shiny::reactiveVal(1)
-    shiny::observeEvent(index(),highlight(1))
-    drawn<-shiny::reactiveVal(FALSE)
-    output$plot<-render_figure({
+mod_tree_predictions_server <- function(id, explainer, index, pos_label = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    src <- session$ns("plot")
+    highlight <- shiny::reactiveVal(1)
+    shiny::observeEvent(index(), highlight(1))
+    drawn <- shiny::reactiveVal(FALSE)
+    output$plot <- render_figure({
       shiny::req(index())
-      on.exit(drawn(TRUE),add=TRUE)
-      pl<-read_reactive(pos_label)
-      tdf<-get_tree_predictions(explainer,index=index(),pos_label=pl)
-      final_pred<-explainer$get_prediction(index=index(),pos_label=pl)
-      plot_tree_predictions(tdf,final_prediction=final_pred,highlight_tree=highlight(),source=src)
+      on.exit(drawn(TRUE), add = TRUE)
+      pl <- read_reactive(pos_label)
+      tdf <- get_tree_predictions(explainer, index = index(), pos_label = pl)
+      final_pred <- explainer$get_prediction(index = index(), pos_label = pl)
+      plot_tree_predictions(tdf, final_prediction = final_pred, highlight_tree = highlight(), source = src)
     })
-    shiny::observeEvent(if(drawn()) get_plot_click(src,session),{
-      ed<-get_plot_click(src,session)
-      tree<-suppressWarnings(as.integer(ed$customdata[1]))
-      if(length(tree)==1&&!is.na(tree))
+    shiny::observeEvent(if (drawn()) get_plot_click(src, session), {
+      ed <- get_plot_click(src, session)
+      tree <- suppressWarnings(as.integer(ed$customdata[1]))
+      if (length(tree) == 1 && !is.na(tree)) {
         highlight(tree)
+      }
     })
     highlight
   })
@@ -77,17 +78,19 @@ mod_tree_predictions_server<-function(id,explainer,index,pos_label=NULL) {
 #' @return a shiny tag
 #' @importFrom shiny NS tableOutput
 #' @export
-#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
-#' ui<-bslib::page_fluid(mod_decisionpath_table_ui(id="path"))
-#' server<-function(input,output,session) {
-#'   index<-shiny::reactive(explainer$get_index(idx=3))
-#'   mod_decisionpath_table_server(id="path",explainer=explainer,index=index,
-#'                                 tree_idx=shiny::reactive(1))
+#' @examplesIf requireNamespace("xgboost", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+#' ui <- bslib::page_fluid(mod_decisionpath_table_ui(id = "path"))
+#' server <- function(input, output, session) {
+#'   index <- shiny::reactive(explainer$get_index(idx = 3))
+#'   mod_decisionpath_table_server(
+#'     id = "path", explainer = explainer, index = index,
+#'     tree_idx = shiny::reactive(1)
+#'   )
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_decisionpath_table_ui<-function(id) {
-  result<-shiny::tableOutput(shiny::NS(id,"table"))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_decisionpath_table_ui <- function(id) {
+  result <- shiny::tableOutput(shiny::NS(id, "table"))
   return(result)
 }
 ##########################################################################################
@@ -103,20 +106,24 @@ mod_decisionpath_table_ui<-function(id) {
 #' @return nothing useful; the module fills `output$table`
 #' @importFrom shiny moduleServer req
 #' @export
-#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
-#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)),
-#'            tree_idx=shiny::reactive(1))
-#' shiny::testServer(app=mod_decisionpath_table_server,args=args,expr={
+#' @examplesIf requireNamespace("xgboost", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+#' args <- list(
+#'   explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)),
+#'   tree_idx = shiny::reactive(1)
+#' )
+#' shiny::testServer(app = mod_decisionpath_table_server, args = args, expr = {
 #'   # the table, as HTML
-#'   html<-output$table
+#'   html <- output$table
 #' })
-mod_decisionpath_table_server<-function(id,explainer,index,tree_idx,pos_label=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    output$table<-render_table({
-      shiny::req(index(),tree_idx())
-      get_decisionpath_summary_df(explainer,tree_idx=tree_idx(),index=index(),
-                                  pos_label=read_reactive(pos_label))
+mod_decisionpath_table_server <- function(id, explainer, index, tree_idx, pos_label = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    output$table <- render_table({
+      shiny::req(index(), tree_idx())
+      get_decisionpath_summary_df(explainer,
+        tree_idx = tree_idx(), index = index(),
+        pos_label = read_reactive(pos_label)
+      )
     })
   })
   return(result)
@@ -133,17 +140,19 @@ mod_decisionpath_table_server<-function(id,explainer,index,tree_idx,pos_label=NU
 #' @importFrom shiny NS
 #' @importFrom visNetwork visNetworkOutput
 #' @export
-#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
-#' ui<-bslib::page_fluid(mod_decisionpath_graph_ui(id="graph"))
-#' server<-function(input,output,session) {
-#'   index<-shiny::reactive(explainer$get_index(idx=3))
-#'   mod_decisionpath_graph_server(id="graph",explainer=explainer,index=index,
-#'                                 tree_idx=shiny::reactive(1))
+#' @examplesIf requireNamespace("xgboost", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+#' ui <- bslib::page_fluid(mod_decisionpath_graph_ui(id = "graph"))
+#' server <- function(input, output, session) {
+#'   index <- shiny::reactive(explainer$get_index(idx = 3))
+#'   mod_decisionpath_graph_server(
+#'     id = "graph", explainer = explainer, index = index,
+#'     tree_idx = shiny::reactive(1)
+#'   )
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_decisionpath_graph_ui<-function(id) {
-  result<-visNetwork::visNetworkOutput(shiny::NS(id,"graph"),height="500px")
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_decisionpath_graph_ui <- function(id) {
+  result <- visNetwork::visNetworkOutput(shiny::NS(id, "graph"), height = "500px")
   return(result)
 }
 ##########################################################################################
@@ -160,20 +169,24 @@ mod_decisionpath_graph_ui<-function(id) {
 #' @importFrom shiny moduleServer req
 #' @importFrom visNetwork renderVisNetwork
 #' @export
-#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
-#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)),
-#'            tree_idx=shiny::reactive(1))
-#' shiny::testServer(app=mod_decisionpath_graph_server,args=args,expr={
+#' @examplesIf requireNamespace("xgboost", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+#' args <- list(
+#'   explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)),
+#'   tree_idx = shiny::reactive(1)
+#' )
+#' shiny::testServer(app = mod_decisionpath_graph_server, args = args, expr = {
 #'   # the diagram, as JSON
-#'   json<-output$graph
+#'   json <- output$graph
 #' })
-mod_decisionpath_graph_server<-function(id,explainer,index,tree_idx,pos_label=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    output$graph<-visNetwork::renderVisNetwork({
-      shiny::req(index(),tree_idx())
-      plot_decision_tree(explainer,tree_idx=tree_idx(),index=index(),
-                         pos_label=read_reactive(pos_label))
+mod_decisionpath_graph_server <- function(id, explainer, index, tree_idx, pos_label = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    output$graph <- visNetwork::renderVisNetwork({
+      shiny::req(index(), tree_idx())
+      plot_decision_tree(explainer,
+        tree_idx = tree_idx(), index = index(),
+        pos_label = read_reactive(pos_label)
+      )
     })
   })
   return(result)

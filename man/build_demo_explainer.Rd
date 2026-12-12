@@ -29,7 +29,7 @@ the first \code{n} test rows. \code{Sex_female} and \code{Sex_male} form one fea
 models need no other package; a tree model needs its package.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier",model="linear")
+explainer <- build_demo_explainer(type = "classifier", model = "linear")
 explainer
-explainer$get_importances_df(kind="shap")
+explainer$get_importances_df(kind = "shap")
 }

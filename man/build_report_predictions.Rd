@@ -25,9 +25,9 @@ Builds the predictions tab of the HTML report: for each row, the prediction, the
 contributions, the partial dependence and the contributions table.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-state<-list(index=explainer$get_index(idx=3),depth=5)
-cards<-rexplainerdashboard:::build_report_predictions(explainer=explainer,state=state)
+explainer <- build_demo_explainer(type = "classifier")
+state <- list(index = explainer$get_index(idx = 3), depth = 5)
+cards <- rexplainerdashboard:::build_report_predictions(explainer = explainer, state = state)
 names(cards)
 }
 \keyword{internal}

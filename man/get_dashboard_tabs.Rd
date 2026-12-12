@@ -20,9 +20,11 @@ Gets the tabs of a dashboard from the \code{tabs} of \code{\link[=run_app]{run_a
 tabs and tabs from \code{\link[=build_tab]{build_tab()}}.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-tabs<-rexplainerdashboard:::get_dashboard_tabs(tabs=c("importances","whatif"),
-                                               explainer=explainer)
-vapply(tabs,function(tab) tab$title,character(1))
+explainer <- build_demo_explainer(type = "classifier")
+tabs <- rexplainerdashboard:::get_dashboard_tabs(
+  tabs = c("importances", "whatif"),
+  explainer = explainer
+)
+vapply(tabs, function(tab) tab$title, character(1))
 }
 \keyword{internal}

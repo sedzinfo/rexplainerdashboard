@@ -17,6 +17,6 @@ Checks the usernames and passwords of \code{\link[=run_app]{run_app()}} and turn
 Authorization headers that a browser sends after the login.
 }
 \examples{
-rexplainerdashboard:::check_logins(logins=list(c("ann","secret-1"),c("bob","secret-2")))
+rexplainerdashboard:::check_logins(logins = list(c("ann", "secret-1"), c("bob", "secret-2")))
 }
 \keyword{internal}

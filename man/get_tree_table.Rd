@@ -27,8 +27,8 @@ prediction of a leaf; classifiers: for \code{pos_label}) and \code{label} (the t
 row is the root.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-get_tree_table(explainer=explainer,tree_idx=1)
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+get_tree_table(explainer = explainer, tree_idx = 1)
 \dontshow{\}) # examplesIf}
 }

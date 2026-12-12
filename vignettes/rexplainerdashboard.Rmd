@@ -8,7 +8,7 @@ vignette: >
 ---
 
 ```{r setup, include = FALSE}
-knitr::opts_chunk$set(collapse=TRUE,comment="#>",eval=requireNamespace("xgboost",quietly=TRUE))
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = requireNamespace("xgboost", quietly = TRUE))
 ```
 
 This vignette explains one classifier step by step with the explainer's
@@ -25,13 +25,17 @@ The bundled titanic data is one-hot encoded: `Sex_female`, `Sex_male`, ... .
 library(rexplainerdashboard)
 library(xgboost)
 
-d<-get_titanic_survival()
-model<-xgb.train(params=list(objective="binary:logistic",max_depth=3,eta=0.3,nthread=1),
-                 data=xgb.DMatrix(data=as.matrix(d$X_train),label=d$y_train),nrounds=50)
-explainer<-build_explainer(model=model,X=d$X_test,y=d$y_test,type="classifier",
-                           labels=c("Not survived","Survived"),cats=c("Sex","Deck","Embarked"),
-                           descriptions=feature_descriptions,target="Survival",
-                           index_name="Passenger")
+d <- get_titanic_survival()
+model <- xgb.train(
+  params = list(objective = "binary:logistic", max_depth = 3, eta = 0.3, nthread = 1),
+  data = xgb.DMatrix(data = as.matrix(d$X_train), label = d$y_train), nrounds = 50
+)
+explainer <- build_explainer(
+  model = model, X = d$X_test, y = d$y_test, type = "classifier",
+  labels = c("Not survived", "Survived"), cats = c("Sex", "Deck", "Embarked"),
+  descriptions = feature_descriptions, target = "Survival",
+  index_name = "Passenger"
+)
 explainer
 ```
 
@@ -41,13 +45,13 @@ probability-scale values build the explainer with `shap = "kernel"` (slower).
 ## How good is the model?
 
 ```{r metrics}
-explainer$report_metrics(cutoff=0.5)
-explainer$compute_confusion_matrix(cutoff=0.5)
+explainer$report_metrics(cutoff = 0.5)
+explainer$compute_confusion_matrix(cutoff = 0.5)
 ```
 
 ```{r metrics-plots, eval = FALSE}
-explainer$plot_roc_auc(cutoff=0.5)
-explainer$plot_lift_curve(cutoff=0.5)
+explainer$plot_roc_auc(cutoff = 0.5)
+explainer$plot_lift_curve(cutoff = 0.5)
 ```
 
 ## What drives the predictions?
@@ -56,14 +60,14 @@ Mean absolute SHAP value and permutation importance (the drop in ROC AUC when
 a feature is shuffled):
 
 ```{r importances}
-explainer$get_importances_df(kind="shap",topx=5)
-explainer$get_importances_df(kind="permutation",topx=5)
+explainer$get_importances_df(kind = "shap", topx = 5)
+explainer$get_importances_df(kind = "permutation", topx = 5)
 ```
 
 ```{r importance-plots, eval = FALSE}
-explainer$plot_shap_summary(topx=8)
-explainer$plot_dependence(col="Age",color_col="Sex")
-explainer$plot_interactions(col="Sex")
+explainer$plot_shap_summary(topx = 8)
+explainer$plot_dependence(col = "Age", color_col = "Sex")
+explainer$plot_interactions(col = "Sex")
 ```
 
 ## One passenger
@@ -72,16 +76,16 @@ The contributions start at the average prediction and add up to this
 passenger's prediction (log-odds):
 
 ```{r one-row}
-passenger<-"Palsson, Master. Gosta Leonard"
-explainer$get_prediction_result_df(index=passenger)
-explainer$get_contrib_summary_df(index=passenger,topx=5)
+passenger <- "Palsson, Master. Gosta Leonard"
+explainer$get_prediction_result_df(index = passenger)
+explainer$get_contrib_summary_df(index = passenger, topx = 5)
 ```
 
 The same passenger explained for the other class, without changing the
 explainer: every contribution changes sign.
 
 ```{r other-class}
-explainer$get_contrib_summary_df(index=passenger,topx=3,pos_label="Not survived")
+explainer$get_contrib_summary_df(index = passenger, topx = 3, pos_label = "Not survived")
 ```
 
 ## What if?
@@ -90,32 +94,32 @@ Change the encoded row and explain it again: here the boy travels first
 class. Compare the prediction and the contributions with those above.
 
 ```{r what-if}
-row<-explainer$get_X_row(index=passenger)
-row$PassengerClass<-1
-explainer$get_prediction_result_df(X_row=row)
-explainer$get_contrib_summary_df(X_row=row,topx=3)
+row <- explainer$get_X_row(index = passenger)
+row$PassengerClass <- 1
+explainer$get_prediction_result_df(X_row = row)
+explainer$get_contrib_summary_df(X_row = row, topx = 3)
 ```
 
 Partial dependence: the average prediction when every passenger gets the same
 age.
 
 ```{r pdp}
-pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=6)
-data.frame(Age=pdp$grid,average=round(x=unname(pdp$pdp),digits=3))
+pdp <- explainer$compute_pdp_df(col = "Age", n_grid_points = 6)
+data.frame(Age = pdp$grid, average = round(x = unname(pdp$pdp), digits = 3))
 ```
 
 ## Inside the trees
 
 ```{r trees}
-get_decisionpath_summary_df(explainer=explainer,tree_idx=1,index=passenger)
+get_decisionpath_summary_df(explainer = explainer, tree_idx = 1, index = passenger)
 ```
 
 ## The dashboard and a report
 
 ```{r dashboard, eval = FALSE}
-run_app(explainer=explainer,title="Titanic survival")
-run_app(explainer=explainer,simple=TRUE)
-save_dashboard_html(explainer=explainer,file="titanic-report.html")
+run_app(explainer = explainer, title = "Titanic survival")
+run_app(explainer = explainer, simple = TRUE)
+save_dashboard_html(explainer = explainer, file = "titanic-report.html")
 ```
 
 The Download menu of the dashboard saves the tabs, with the current selections, as one
@@ -123,8 +127,10 @@ HTML file; `save_dashboard_html()` writes the same report from R. The options of
 tabs go to `run_app()` by name, and `logins` asks for a username and a password first:
 
 ```{r options, eval = FALSE}
-run_app(explainer=explainer,cutoff=0.4,hide_features="Deck",
-        logins=list(c("ann","a-long-password")))
+run_app(
+  explainer = explainer, cutoff = 0.4, hide_features = "Deck",
+  logins = list(c("ann", "a-long-password"))
+)
 ```
 
 A regression model works the same way, with `type = "regression"`; see

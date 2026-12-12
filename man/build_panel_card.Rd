@@ -26,7 +26,9 @@ dashboard.
 The card can be opened full screen.
 }
 \examples{
-card<-rexplainerdashboard:::build_panel_card(title="Feature importances",shiny::p("A plot"),
-                                             note="How much each feature moves the predictions")
+card <- rexplainerdashboard:::build_panel_card(
+  title = "Feature importances", shiny::p("A plot"),
+  note = "How much each feature moves the predictions"
+)
 }
 \keyword{internal}

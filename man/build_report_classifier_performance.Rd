@@ -30,9 +30,11 @@ Builds the performance tab of a classifier for the HTML report: the metrics, the
 confusion matrix and the curves at one cutoff.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-cards<-rexplainerdashboard:::build_report_classifier_performance(explainer=explainer,
-                                                                 state=list(cutoff=0.4))
+explainer <- build_demo_explainer(type = "classifier")
+cards <- rexplainerdashboard:::build_report_classifier_performance(
+  explainer = explainer,
+  state = list(cutoff = 0.4)
+)
 names(cards)
 }
 \keyword{internal}

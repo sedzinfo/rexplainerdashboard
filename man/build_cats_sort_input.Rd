@@ -20,6 +20,6 @@ a shiny tag
 Builds the dropdown of the order of the categories of a feature.
 }
 \examples{
-rexplainerdashboard:::build_cats_sort_input(input_id="cats_sort",selected="alphabet")
+rexplainerdashboard:::build_cats_sort_input(input_id = "cats_sort", selected = "alphabet")
 }
 \keyword{internal}

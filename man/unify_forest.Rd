@@ -20,10 +20,12 @@ a \code{model_unified} object of treeshap
 Converts a ranger or randomForest model into the form that treeshap reads.
 }
 \examples{
-\dontshow{if (requireNamespace("ranger",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="regression",model="ranger")
-unified<-rexplainerdashboard:::unify_forest(model=explainer$model,ref=explainer$X,
-                                            method="ranger")
+\dontshow{if (requireNamespace("ranger", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "regression", model = "ranger")
+unified <- rexplainerdashboard:::unify_forest(
+  model = explainer$model, ref = explainer$X,
+  method = "ranger"
+)
 class(unified)
 \dontshow{\}) # examplesIf}
 }

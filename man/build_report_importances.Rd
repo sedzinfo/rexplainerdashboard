@@ -23,8 +23,8 @@ Builds the importances tab of the HTML report: the SHAP and permutation
 importances and the feature descriptions.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-cards<-rexplainerdashboard:::build_report_importances(explainer=explainer,state=list(depth=4))
+explainer <- build_demo_explainer(type = "classifier")
+cards <- rexplainerdashboard:::build_report_importances(explainer = explainer, state = list(depth = 4))
 names(cards)
 }
 \keyword{internal}

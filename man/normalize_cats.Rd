@@ -24,7 +24,7 @@ named groups such as \code{list(Gender=c("Sex_female","Sex_male"))}, unnamed pre
 Columns that are not in \code{X} are left out, and a group without columns gives a warning.
 }
 \examples{
-X<-get_titanic_survival()$X_test
-rexplainerdashboard:::normalize_cats(cats=c("Sex","Deck"),X=X)
+X <- get_titanic_survival()$X_test
+rexplainerdashboard:::normalize_cats(cats = c("Sex", "Deck"), X = X)
 }
 \keyword{internal}

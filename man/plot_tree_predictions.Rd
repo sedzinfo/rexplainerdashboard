@@ -30,11 +30,13 @@ plotly figure
 Plots the prediction of each tree for one row as bars.
 }
 \examples{
-\dontshow{if (requireNamespace("ranger",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="ranger")
-tree_df<-get_tree_predictions(explainer=explainer,index=explainer$get_index(idx=1))
-fig<-plot_tree_predictions(tree_df=tree_df,final_prediction=explainer$get_pred_probas()[1],
-                           highlight_tree=3)
-if(interactive()) fig
+\dontshow{if (requireNamespace("ranger", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "ranger")
+tree_df <- get_tree_predictions(explainer = explainer, index = explainer$get_index(idx = 1))
+fig <- plot_tree_predictions(
+  tree_df = tree_df, final_prediction = explainer$get_pred_probas()[1],
+  highlight_tree = 3
+)
+if (interactive()) fig
 \dontshow{\}) # examplesIf}
 }

@@ -21,7 +21,7 @@ SHAP, linear models with an identity link exact linear SHAP, and any other model
 which is slower.
 }
 \examples{
-model<-stats::lm(mpg~wt,data=mtcars)
-rexplainerdashboard:::guess_shap_method(model=model)
+model <- stats::lm(mpg ~ wt, data = mtcars)
+rexplainerdashboard:::guess_shap_method(model = model)
 }
 \keyword{internal}

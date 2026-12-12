@@ -18,6 +18,6 @@ character vector
 Formats feature values as text, with the \code{na_fill} value shown as "missing".
 }
 \examples{
-rexplainerdashboard:::format_value_text(v=c(22,-999),na_fill=-999)
+rexplainerdashboard:::format_value_text(v = c(22, -999), na_fill = -999)
 }
 \keyword{internal}

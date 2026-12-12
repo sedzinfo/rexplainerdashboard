@@ -21,13 +21,13 @@ Builds the UI of the trees tab: a row, the predictions of the individual trees, 
 decision path and the tree diagram.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-tab<-mod_tab_trees_ui(id="trees",explainer=explainer)
-ui<-bslib::page_fluid(theme=get_dashboard_theme(),tab)
-server<-function(input,output,session) {
-  mod_tab_trees_server(id="trees",explainer=explainer)
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+tab <- mod_tab_trees_ui(id = "trees", explainer = explainer)
+ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
+server <- function(input, output, session) {
+  mod_tab_trees_server(id = "trees", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 \dontshow{\}) # examplesIf}
 }

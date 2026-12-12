@@ -19,9 +19,9 @@ Gets the column of class \code{pl} in the probabilities of a ranger forest, matc
 class value.
 }
 \examples{
-\dontshow{if (requireNamespace("ranger",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="ranger")
-rexplainerdashboard:::get_ranger_class_column(explainer=explainer,pl=2)
+\dontshow{if (requireNamespace("ranger", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "ranger")
+rexplainerdashboard:::get_ranger_class_column(explainer = explainer, pl = 2)
 \dontshow{\}) # examplesIf}
 }
 \keyword{internal}

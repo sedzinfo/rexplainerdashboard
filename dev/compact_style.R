@@ -10,27 +10,43 @@ args <- commandArgs(trailingOnly = TRUE)
 out_dir <- args[1]
 files <- args[-1]
 
-compact <- c("LEFT_ASSIGN", "RIGHT_ASSIGN", "EQ_ASSIGN", "EQ_SUB", "EQ_FORMALS", "'+'", "'-'", "'*'", "'/'",
+compact <- c(
+  "LEFT_ASSIGN", "RIGHT_ASSIGN", "EQ_ASSIGN", "EQ_SUB", "EQ_FORMALS", "'+'", "'-'", "'*'", "'/'",
   "'^'", "GT", "GE", "LT", "LE", "EQ", "NE", "AND", "AND2", "OR", "OR2", "'!'", "'~'", "':'", "SPECIAL",
-  "PIPE", "','", "'?'", "'$'", "'@'", "NS_GET", "NS_GET_INT")
+  "PIPE", "','", "'?'", "'$'", "'@'", "NS_GET", "NS_GET_INT"
+)
 
 token_text <- function(lines, t) {
   if (t$line1 == t$line2) {
     return(substr(lines[t$line1], t$col1, t$col2))
   }
-  parts <- c(substring(lines[t$line1], t$col1), if (t$line2 - t$line1 > 1) lines[(t$line1 + 1):(t$line2 - 1)],
-    substr(lines[t$line2], 1, t$col2))
+  parts <- c(
+    substring(lines[t$line1], t$col1), if (t$line2 - t$line1 > 1) lines[(t$line1 + 1):(t$line2 - 1)],
+    substr(lines[t$line2], 1, t$col2)
+  )
   paste(parts, collapse = "\n")
 }
 
 new_gap <- function(a, b, gap) {
-  if (a == "COMMENT" || b == "COMMENT") return(max(1, gap))
-  if (a %in% c("ELSE", "IN") || b %in% c("ELSE", "IN")) return(1)
-  if (a == "FOR" && b == "'('") return(1)
-  if (a %in% c("IF", "WHILE") && b == "'('") return(0)
-  if (b == "'{'") return(if (a == "','") 0 else if (a %in% c("')'", "REPEAT")) 1 else gap)
+  if (a == "COMMENT" || b == "COMMENT") {
+    return(max(1, gap))
+  }
+  if (a %in% c("ELSE", "IN") || b %in% c("ELSE", "IN")) {
+    return(1)
+  }
+  if (a == "FOR" && b == "'('") {
+    return(1)
+  }
+  if (a %in% c("IF", "WHILE") && b == "'('") {
+    return(0)
+  }
+  if (b == "'{'") {
+    return(if (a == "','") 0 else if (a %in% c("')'", "REPEAT")) 1 else gap)
+  }
   if (a %in% compact || b %in% compact) {
-    if (a == "LT" && b == "'-'") return(1)
+    if (a == "LT" && b == "'-'") {
+      return(1)
+    }
     return(0)
   }
   gap
@@ -165,6 +181,8 @@ for (f in files) {
   ok <- same_code(old, new)
   out <- file.path(out_dir, basename(f))
   writeLines(new, out)
-  cat(sprintf("%-28s %s  lines %d -> %d  longest %d\n", basename(f), if (ok) "same code" else "CODE DIFFERS",
-    length(old), length(new), max(nchar(new))))
+  cat(sprintf(
+    "%-28s %s  lines %d -> %d  longest %d\n", basename(f), if (ok) "same code" else "CODE DIFFERS",
+    length(old), length(new), max(nchar(new))
+  ))
 }

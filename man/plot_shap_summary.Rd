@@ -42,8 +42,10 @@ Features are sorted by their mean absolute SHAP value, the most important on top
 and the row without reading the hover text.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-fig<-plot_shap_summary(X_cats=explainer$X_cats,shap_df=explainer$get_shap_values_df_cats(),
-                       topx=5,model_output=explainer$model_output)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- plot_shap_summary(
+  X_cats = explainer$X_cats, shap_df = explainer$get_shap_values_df_cats(),
+  topx = 5, model_output = explainer$model_output
+)
+if (interactive()) fig
 }

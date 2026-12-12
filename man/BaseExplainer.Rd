@@ -21,9 +21,9 @@ logical columns of \code{X} (\code{cat_cols}): they get box plots, bars of parti
 dropdowns in the what-if tab.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 explainer
-inherits(explainer,"BaseExplainer")
+inherits(explainer, "BaseExplainer")
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$new()`

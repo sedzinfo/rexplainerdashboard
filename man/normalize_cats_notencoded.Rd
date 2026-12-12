@@ -22,7 +22,9 @@ The rows that have none of the one-hot columns of a group set show this label in
 of \code{NA}, and the what-if inputs offer it.
 }
 \examples{
-rexplainerdashboard:::normalize_cats_notencoded(cats_notencoded=list(Deck="Unknown"),
-                                                cats=titanic_cats)
+rexplainerdashboard:::normalize_cats_notencoded(
+  cats_notencoded = list(Deck = "Unknown"),
+  cats = titanic_cats
+)
 }
 \keyword{internal}

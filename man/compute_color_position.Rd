@@ -22,6 +22,6 @@ Numbers are clipped to their 5th and 95th percentiles, so a few extreme values d
 wash out the rest; categories go by level. Missing values and the \code{na_fill} value get \code{NA}.
 }
 \examples{
-rexplainerdashboard:::compute_color_position(v=c(1,5,10,-999),na_fill=-999)
+rexplainerdashboard:::compute_color_position(v = c(1, 5, 10, -999), na_fill = -999)
 }
 \keyword{internal}

@@ -19,8 +19,8 @@ Reads one number, such as the value of a numeric input, or gives the default whe
 the value is missing, empty or not a number.
 }
 \examples{
-rexplainerdashboard:::read_number(value=5,default=10)
-rexplainerdashboard:::read_number(value=NA,default=10)
-rexplainerdashboard:::read_number(value=NULL,default=10)
+rexplainerdashboard:::read_number(value = 5, default = 10)
+rexplainerdashboard:::read_number(value = NA, default = 10)
+rexplainerdashboard:::read_number(value = NULL, default = 10)
 }
 \keyword{internal}

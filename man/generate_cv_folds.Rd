@@ -25,6 +25,6 @@ the random stream: set a seed first to get the same folds again.
 }
 \examples{
 set.seed(1)
-rexplainerdashboard:::generate_cv_folds(y=c(0,0,0,0,1,1,1,1),k=2,stratify=TRUE)
+rexplainerdashboard:::generate_cv_folds(y = c(0, 0, 0, 0, 1, 1, 1, 1), k = 2, stratify = TRUE)
 }
 \keyword{internal}

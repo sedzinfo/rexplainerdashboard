@@ -34,8 +34,8 @@ ranges \code{residuals} and \code{abs_residuals}. A missing value means no filte
 label means no row. When no row matches, it stops with an error.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-filters<-list(labels="Survived",on="proba",proba=c(0.5,1))
-rexplainerdashboard:::pick_random_index(explainer=explainer,filters=filters)
+explainer <- build_demo_explainer(type = "classifier")
+filters <- list(labels = "Survived", on = "proba", proba = c(0.5, 1))
+rexplainerdashboard:::pick_random_index(explainer = explainer, filters = filters)
 }
 \keyword{internal}

@@ -20,7 +20,7 @@ The dots of the SHAP summary hold "feature::index", the bars of the importances 
 the feature.
 }
 \examples{
-rexplainerdashboard:::parse_click(customdata="Age::Palsson, Master. Gosta Leonard")
-rexplainerdashboard:::parse_click(customdata="Age")
+rexplainerdashboard:::parse_click(customdata = "Age::Palsson, Master. Gosta Leonard")
+rexplainerdashboard:::parse_click(customdata = "Age")
 }
 \keyword{internal}

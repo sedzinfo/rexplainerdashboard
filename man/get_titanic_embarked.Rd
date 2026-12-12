@@ -18,6 +18,6 @@ Southampton, 2 for Cherbourg and 3 for unknown
 Gets the titanic demo data with the port of embarkation as a multiclass outcome.
 }
 \examples{
-d<-get_titanic_embarked()
+d <- get_titanic_embarked()
 table(d$y_train)
 }

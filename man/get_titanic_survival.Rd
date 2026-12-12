@@ -18,7 +18,7 @@ survived and 0 otherwise
 Gets the titanic demo data with survival as a binary outcome.
 }
 \examples{
-d<-get_titanic_survival()
+d <- get_titanic_survival()
 dim(d$X_train)
 table(d$y_train)
 }

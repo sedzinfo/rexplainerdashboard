@@ -20,7 +20,7 @@ a shiny tag
 Builds the "Number of features" input of several plots.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::build_features_input(input_id="depth",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::build_features_input(input_id = "depth", explainer = explainer)
 }
 \keyword{internal}

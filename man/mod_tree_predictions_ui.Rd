@@ -16,13 +16,13 @@ a shiny tag
 Builds the UI of the bar chart of the predictions of the individual trees.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-ui<-bslib::page_fluid(mod_tree_predictions_ui(id="trees"))
-server<-function(input,output,session) {
-  index<-shiny::reactive(explainer$get_index(idx=3))
-  mod_tree_predictions_server(id="trees",explainer=explainer,index=index)
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+ui <- bslib::page_fluid(mod_tree_predictions_ui(id = "trees"))
+server <- function(input, output, session) {
+  index <- shiny::reactive(explainer$get_index(idx = 3))
+  mod_tree_predictions_server(id = "trees", explainer = explainer, index = index)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 \dontshow{\}) # examplesIf}
 }

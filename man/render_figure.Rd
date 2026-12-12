@@ -24,11 +24,11 @@ The counterpart of \code{plotly::renderPlotly()}: the figure goes through
 \code{style_dashboard_figure()} first.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(plotly::plotlyOutput(outputId="plot"))
-server<-function(input,output,session) {
-  output$plot<-rexplainerdashboard:::render_figure(explainer$plot_importances(kind="shap"))
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(plotly::plotlyOutput(outputId = "plot"))
+server <- function(input, output, session) {
+  output$plot <- rexplainerdashboard:::render_figure(explainer$plot_importances(kind = "shap"))
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }
 \keyword{internal}

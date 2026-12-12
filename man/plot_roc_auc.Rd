@@ -19,7 +19,7 @@ plotly figure
 Plots the ROC curve with its area under the curve and the point of a cutoff.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-fig<-plot_roc_auc(roc=explainer$compute_roc_auc_curve(),cutoff=0.5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- plot_roc_auc(roc = explainer$compute_roc_auc_curve(), cutoff = 0.5)
+if (interactive()) fig
 }

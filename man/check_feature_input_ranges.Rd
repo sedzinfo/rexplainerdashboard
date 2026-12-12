@@ -19,8 +19,10 @@ Checks that \code{feature_input_ranges} gives numeric features a lowest and a hi
 value, and stops with an error otherwise.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::check_feature_input_ranges(explainer=explainer,
-                                                 feature_input_ranges=list(Age=c(0,100)))
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::check_feature_input_ranges(
+  explainer = explainer,
+  feature_input_ranges = list(Age = c(0, 100))
+)
 }
 \keyword{internal}

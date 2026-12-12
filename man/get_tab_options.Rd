@@ -17,6 +17,6 @@ Gets the options of the tabs from the named arguments of \code{\link[=run_app]{r
 defaults for those not given.
 }
 \examples{
-str(rexplainerdashboard:::get_tab_options(cutoff=0.3,orientation="vertical"))
+str(rexplainerdashboard:::get_tab_options(cutoff = 0.3, orientation = "vertical"))
 }
 \keyword{internal}

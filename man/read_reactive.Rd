@@ -16,7 +16,7 @@ the value of \code{r}, or \code{NULL}
 Reads the value of an optional reactive argument of a module.
 }
 \examples{
-rexplainerdashboard:::read_reactive(r=NULL)
-shiny::isolate(rexplainerdashboard:::read_reactive(r=shiny::reactive(5)))
+rexplainerdashboard:::read_reactive(r = NULL)
+shiny::isolate(rexplainerdashboard:::read_reactive(r = shiny::reactive(5)))
 }
 \keyword{internal}

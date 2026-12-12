@@ -22,7 +22,7 @@ A matrix has one column per class; a vector is the probability of the second of 
 classes.
 }
 \examples{
-rexplainerdashboard:::get_class_probability(p=c(0.2,0.9),pl=1)
-rexplainerdashboard:::get_class_probability(p=matrix(c(0.8,0.1,0.2,0.9),ncol=2),pl=2)
+rexplainerdashboard:::get_class_probability(p = c(0.2, 0.9), pl = 1)
+rexplainerdashboard:::get_class_probability(p = matrix(c(0.8, 0.1, 0.2, 0.9), ncol = 2), pl = 2)
 }
 \keyword{internal}

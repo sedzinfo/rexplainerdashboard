@@ -211,6 +211,15 @@ Minor:
   Two choices to look at: R6 classes and lists of methods use a two-space
   indent instead of lining up under `R6Class(` (that would push method bodies
   past column 60); a few error messages were shortened to fit 100 characters.
+- [x] Code style changed to `styler::tidyverse_style()` (asked for 2026-12-12):
+  styler restyled R/, tests, the example apps, the dev scripts and the vignette
+  code (42 of 44 files): spaced operators, `if (`, a long call with one
+  argument to a line, ` +` and `%>%` at the end of a line. The explicit
+  `return()` and the `####` banners stay. Checked: every file parses to the
+  same code as before, apart from styler's own changes (double quotes, `<-`
+  for `=`, braces around bodies on several lines, `()` after `%>%` steps); the
+  help pages differ only in the layout of their examples; 809 test
+  expectations pass. `dev/README.md` says how to style new code.
 - [x] `generate_package.R` (asked for 2026-11-30), like the one in snp and your
   other packages: document, test, reinstall (with the vignette), load, pkgdown
   site in `docs/` (`_pkgdown.yml`: Bootstrap 5, flatly, no URL yet), PDF manual,

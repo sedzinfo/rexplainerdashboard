@@ -21,6 +21,6 @@ Computes the MSE, RMSE, MAE, MAPE and R-squared of predicted values.
 The MAPE leaves out the rows with an observed 0.
 }
 \examples{
-rexplainerdashboard:::compute_regression_metrics(y=c(1,2,3,4),p=c(1.5,2,2.5,4.5))
+rexplainerdashboard:::compute_regression_metrics(y = c(1, 2, 3, 4), p = c(1.5, 2, 2.5, 4.5))
 }
 \keyword{internal}

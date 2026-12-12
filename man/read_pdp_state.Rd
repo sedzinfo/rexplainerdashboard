@@ -16,6 +16,6 @@ named list
 Reads the feature and the options of the partial dependence plot of a tab.
 }
 \examples{
-rexplainerdashboard:::read_pdp_state(input=list("pdp-col"="Age","pdp-sample"=100))
+rexplainerdashboard:::read_pdp_state(input = list("pdp-col" = "Age", "pdp-sample" = 100))
 }
 \keyword{internal}

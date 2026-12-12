@@ -34,11 +34,15 @@ the path of the file, invisibly
 Writes the HTML report: the title, the key facts of the model and the sections.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-sections<-list(rexplainerdashboard:::build_report_section(heading="ROC",
-                                                          content=explainer$plot_roc_auc()))
-file<-tempfile(fileext=".html")
-rexplainerdashboard:::write_report_html(sections=sections,file=file,title="Titanic",
-                                        explainer=explainer,selfcontained=FALSE)
+explainer <- build_demo_explainer(type = "classifier")
+sections <- list(rexplainerdashboard:::build_report_section(
+  heading = "ROC",
+  content = explainer$plot_roc_auc()
+))
+file <- tempfile(fileext = ".html")
+rexplainerdashboard:::write_report_html(
+  sections = sections, file = file, title = "Titanic",
+  explainer = explainer, selfcontained = FALSE
+)
 }
 \keyword{internal}

@@ -17,7 +17,7 @@ Gets the color of each level of \code{\link[=fold_levels]{fold_levels()}}: the p
 "other" and "missing".
 }
 \examples{
-groups<-rexplainerdashboard:::fold_levels(x=c("a","a","b","c","d",NA),n=2)
-rexplainerdashboard:::get_level_colors(groups=groups)
+groups <- rexplainerdashboard:::fold_levels(x = c("a", "a", "b", "c", "d", NA), n = 2)
+rexplainerdashboard:::get_level_colors(groups = groups)
 }
 \keyword{internal}

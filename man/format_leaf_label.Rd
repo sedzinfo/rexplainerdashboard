@@ -16,6 +16,6 @@ character vector
 Formats the values of leaves with four significant digits.
 }
 \examples{
-rexplainerdashboard:::format_leaf_label(value=0.123456)
+rexplainerdashboard:::format_leaf_label(value = 0.123456)
 }
 \keyword{internal}

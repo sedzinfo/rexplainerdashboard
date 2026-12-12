@@ -21,6 +21,6 @@ Builds a dropdown of the row names, empty at the start, to mark one row in a plo
 The choices come from the server, with \code{\link[=fill_index_choices]{fill_index_choices()}}. The cross clears it.
 }
 \examples{
-rexplainerdashboard:::build_mark_row_input(input_id="index")
+rexplainerdashboard:::build_mark_row_input(input_id = "index")
 }
 \keyword{internal}

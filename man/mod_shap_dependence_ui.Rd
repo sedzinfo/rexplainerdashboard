@@ -24,10 +24,10 @@ than 1.5 times the interquartile range beyond the quartiles. A categorical featu
 the number and the order of its categories.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_shap_dependence_ui(id="dependence",explainer=explainer))
-server<-function(input,output,session) {
-  mod_shap_dependence_server(id="dependence",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_shap_dependence_ui(id = "dependence", explainer = explainer))
+server <- function(input, output, session) {
+  mod_shap_dependence_server(id = "dependence", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

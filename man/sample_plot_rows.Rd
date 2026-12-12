@@ -24,7 +24,7 @@ the highlighted row.
 A clicked point must stay in the plot, so the rows in \code{keep} are always drawn.
 }
 \examples{
-rows<-paste0("row",1:10)
-rexplainerdashboard:::sample_plot_rows(rows=rows,max_points=3,keep="row2")
+rows <- paste0("row", 1:10)
+rexplainerdashboard:::sample_plot_rows(rows = rows, max_points = 3, keep = "row2")
 }
 \keyword{internal}

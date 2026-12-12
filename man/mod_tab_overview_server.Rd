@@ -22,11 +22,13 @@ reactive of the selections of the page, for the report of the Download menu
 Runs the page with the main views of \code{run_app(simple=TRUE)}.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-shiny::testServer(app=mod_tab_overview_server,args=list(explainer=explainer),expr={
-  session$setInputs("summary-summary_type"="aggregate","summary-depth"=5,
-                    "index-index"=explainer$get_index(idx=3),"contrib-depth"=4)
+explainer <- build_demo_explainer(type = "classifier")
+shiny::testServer(app = mod_tab_overview_server, args = list(explainer = explainer), expr = {
+  session$setInputs(
+    "summary-summary_type" = "aggregate", "summary-depth" = 5,
+    "index-index" = explainer$get_index(idx = 3), "contrib-depth" = 4
+  )
   # the contributions, as plotly JSON
-  json<-output[["contrib-plot"]]
+  json <- output[["contrib-plot"]]
 })
 }

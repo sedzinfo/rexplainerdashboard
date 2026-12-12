@@ -24,7 +24,7 @@ randomForest, ranger probability forests and multiclass boosters. For any other 
 pass your own \verb{predict_fn=function(model,X)} to \code{\link[=build_explainer]{build_explainer()}}.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-p<-predict_model(m=explainer$model,X=explainer$X)
+explainer <- build_demo_explainer(type = "classifier")
+p <- predict_model(m = explainer$model, X = explainer$X)
 head(p)
 }

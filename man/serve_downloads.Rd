@@ -29,16 +29,18 @@ Serves the links of the Download menu: the report of all tabs and of each tab,
 with the current selections.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-tabs<-rexplainerdashboard:::get_dashboard_tabs(tabs="importances",explainer=explainer)
-server<-function(input,output,session) {
-  rexplainerdashboard:::serve_downloads(output=output,tabs=tabs,states=list(),
-                                        explainer=explainer,pos_label=NULL,
-                                        options=list(),title="Titanic")
+explainer <- build_demo_explainer(type = "classifier")
+tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+server <- function(input, output, session) {
+  rexplainerdashboard:::serve_downloads(
+    output = output, tabs = tabs, states = list(),
+    explainer = explainer, pos_label = NULL,
+    options = list(), title = "Titanic"
+  )
 }
-shiny::testServer(app=server,expr={
+shiny::testServer(app = server, expr = {
   # the path of the report
-  file<-output$download_all
+  file <- output$download_all
 })
 }
 \keyword{internal}

@@ -26,6 +26,6 @@ Multiclass boosters grow one tree per class per round, times \code{num_parallel_
 xgboost.
 }
 \examples{
-rexplainerdashboard:::get_booster_tree_id(tree_idx=2,pl=3,n_class=3,trees_per_round=3)
+rexplainerdashboard:::get_booster_tree_id(tree_idx = 2, pl = 3, n_class = 3, trees_per_round = 3)
 }
 \keyword{internal}

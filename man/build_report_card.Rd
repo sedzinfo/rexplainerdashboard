@@ -18,6 +18,6 @@ an htmltools tag
 Builds one card of the HTML report: a title and a figure, a table or other HTML.
 }
 \examples{
-rexplainerdashboard:::build_report_card(title="Cars",content=head(mtcars[,1:3],n=3))
+rexplainerdashboard:::build_report_card(title = "Cars", content = head(mtcars[, 1:3], n = 3))
 }
 \keyword{internal}

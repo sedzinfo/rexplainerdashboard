@@ -16,6 +16,6 @@ character string
 Gets the axis title of an importance column.
 }
 \examples{
-rexplainerdashboard:::get_value_title(value_col="MeanAbsShap")
+rexplainerdashboard:::get_value_title(value_col = "MeanAbsShap")
 }
 \keyword{internal}

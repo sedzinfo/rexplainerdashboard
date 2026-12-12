@@ -16,7 +16,7 @@ a \code{bslib::card()}
 Builds a card without a header for the controls that change every view of a tab.
 }
 \examples{
-cutoff<-shiny::sliderInput(inputId="cutoff",label="Cutoff:",min=0,max=1,value=0.5)
-bar<-rexplainerdashboard:::build_control_bar(cutoff)
+cutoff <- shiny::sliderInput(inputId = "cutoff", label = "Cutoff:", min = 0, max = 1, value = 0.5)
+bar <- rexplainerdashboard:::build_control_bar(cutoff)
 }
 \keyword{internal}

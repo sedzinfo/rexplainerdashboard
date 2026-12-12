@@ -31,9 +31,11 @@ metrics, the predicted against observed values, the residuals and the values aga
 feature.
 }
 \examples{
-explainer<-build_demo_explainer(type="regression")
-cards<-rexplainerdashboard:::build_report_regression_performance(explainer=explainer,
-                                                                 state=list(col="Age"))
+explainer <- build_demo_explainer(type = "regression")
+cards <- rexplainerdashboard:::build_report_regression_performance(
+  explainer = explainer,
+  state = list(col = "Age")
+)
 names(cards)
 }
 \keyword{internal}

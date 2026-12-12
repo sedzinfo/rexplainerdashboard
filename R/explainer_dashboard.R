@@ -1,5 +1,5 @@
 # name of the cookie that the page of a dashboard with logins sets, see build_login_ui()
-.login_cookie<-"rexplainerdashboard_login"
+.login_cookie <- "rexplainerdashboard_login"
 
 ##########################################################################################
 # RUN APP
@@ -43,61 +43,68 @@
 #' @importFrom shiny shinyApp
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' app<-run_app(explainer=explainer,title="Titanic survival",cutoff=0.4,
-#'              hide_features="No_of_siblings_plus_spouses_on_board")
-#' if(interactive()) app
+#' explainer <- build_demo_explainer(type = "classifier")
+#' app <- run_app(
+#'   explainer = explainer, title = "Titanic survival", cutoff = 0.4,
+#'   hide_features = "No_of_siblings_plus_spouses_on_board"
+#' )
+#' if (interactive()) app
 #' # a username and a password first
-#' app<-run_app(explainer=explainer,logins=list(c("ann","secret-1"),c("bob","secret-2")))
-run_app<-function(explainer,tabs=NULL,title="Model Explainer",bootstrap=NULL,simple=FALSE,
-                  download=TRUE,logins=NULL,...) {
-  options<-get_tab_options(...)
-  auth<-check_logins(logins)
-  is_clf<-inherits(explainer,"ClassifierExplainer")
-  theme<-bootstrap%||%get_dashboard_theme()
-  if(isTRUE(simple)) {
-    tabs<-list(get_builtin_tab("simple",explainer))
+#' app <- run_app(explainer = explainer, logins = list(c("ann", "secret-1"), c("bob", "secret-2")))
+run_app <- function(explainer, tabs = NULL, title = "Model Explainer", bootstrap = NULL, simple = FALSE,
+                    download = TRUE, logins = NULL, ...) {
+  options <- get_tab_options(...)
+  auth <- check_logins(logins)
+  is_clf <- inherits(explainer, "ClassifierExplainer")
+  theme <- bootstrap %||% get_dashboard_theme()
+  if (isTRUE(simple)) {
+    tabs <- list(get_builtin_tab("simple", explainer))
   } else {
-    tabs<-get_dashboard_tabs(tabs,explainer)
+    tabs <- get_dashboard_tabs(tabs, explainer)
   }
-  reports<-Filter(function(tab) !is.null(tab$report),tabs)
-  download<-isTRUE(download)&&length(reports)>0
+  reports <- Filter(function(tab) !is.null(tab$report), tabs)
+  download <- isTRUE(download) && length(reports) > 0
 
   # the Download menu and the positive class, at the right end of the navbar
-  right<-list(bslib::nav_spacer())
-  if(download)
-    right<-c(right,list(build_download_menu(reports)))
-  if(is_clf)
-    right<-c(right,list(bslib::nav_item(mod_pos_label_ui("pos_label",explainer))))
-  panels<-lapply(tabs,function(tab) {
-    content<-call_tab_function(tab$ui,list(id=tab$id,explainer=explainer),options)
-    bslib::nav_panel(tab$title,content,value=tab$id)
+  right <- list(bslib::nav_spacer())
+  if (download) {
+    right <- c(right, list(build_download_menu(reports)))
+  }
+  if (is_clf) {
+    right <- c(right, list(bslib::nav_item(mod_pos_label_ui("pos_label", explainer))))
+  }
+  panels <- lapply(tabs, function(tab) {
+    content <- call_tab_function(tab$ui, list(id = tab$id, explainer = explainer), options)
+    bslib::nav_panel(tab$title, content, value = tab$id)
   })
-  ui<-do.call(bslib::page_navbar,
-              c(list(title=title,id="dashboard_tabs",theme=theme,fillable=FALSE),panels,right))
-  secret<-NULL
-  if(!is.null(auth)) {
-    secret<-generate_login_secret()
-    ui<-build_login_ui(ui,auth,secret,realm=title)
+  ui <- do.call(
+    bslib::page_navbar,
+    c(list(title = title, id = "dashboard_tabs", theme = theme, fillable = FALSE), panels, right)
+  )
+  secret <- NULL
+  if (!is.null(auth)) {
+    secret <- generate_login_secret()
+    ui <- build_login_ui(ui, auth, secret, realm = title)
   }
 
-  server<-function(input,output,session) {
-    if(!is.null(auth)&&!check_login(session$request,auth,secret)) {
+  server <- function(input, output, session) {
+    if (!is.null(auth) && !check_login(session$request, auth, secret)) {
       session$close()
       return(invisible(NULL))
     }
-    pos_label<-mod_pos_label_server("pos_label",explainer)
-    states<-list()
+    pos_label <- mod_pos_label_server("pos_label", explainer)
+    states <- list()
     for (tab in tabs) {
-      if(!is.null(tab$server)) {
-        args<-list(id=tab$id,explainer=explainer,pos_label=pos_label)
-        states[[tab$id]]<-call_tab_function(tab$server,args,options)
+      if (!is.null(tab$server)) {
+        args <- list(id = tab$id, explainer = explainer, pos_label = pos_label)
+        states[[tab$id]] <- call_tab_function(tab$server, args, options)
       }
     }
-    if(download)
-      serve_downloads(output,reports,states,explainer,pos_label,options,title)
+    if (download) {
+      serve_downloads(output, reports, states, explainer, pos_label, options, title)
+    }
   }
-  result<-shiny::shinyApp(ui,server)
+  result <- shiny::shinyApp(ui, server)
   return(result)
 }
 
@@ -111,23 +118,31 @@ run_app<-function(explainer,tabs=NULL,title="Model Explainer",bootstrap=NULL,sim
 #' @return named list of every option
 #' @keywords internal
 #' @examples
-#' str(rexplainerdashboard:::get_tab_options(cutoff=0.3,orientation="vertical"))
-get_tab_options<-function(...) {
-  options<-list(...)
-  result<-list(cutoff=0.5,show_metrics=NULL,no_permutations=FALSE,orientation="horizontal",
-               feature_filters=NULL,n_cols=3,input_features=NULL,hide_features=NULL,
-               sort_features="shap",fill_row_first=TRUE,feature_input_ranges=NULL,round=2)
-  if(length(options)==0)
+#' str(rexplainerdashboard:::get_tab_options(cutoff = 0.3, orientation = "vertical"))
+get_tab_options <- function(...) {
+  options <- list(...)
+  result <- list(
+    cutoff = 0.5, show_metrics = NULL, no_permutations = FALSE, orientation = "horizontal",
+    feature_filters = NULL, n_cols = 3, input_features = NULL, hide_features = NULL,
+    sort_features = "shap", fill_row_first = TRUE, feature_input_ranges = NULL, round = 2
+  )
+  if (length(options) == 0) {
     return(result)
-  if(is.null(names(options))||any(names(options)==""))
-    stop("Give every option of the tabs by name, such as cutoff=0.4",call.=FALSE)
-  unknown<-setdiff(names(options),names(result))
-  if(length(unknown)>0)
-    stop("Unknown option(s) of the tabs: ",paste(unknown,collapse=", "),". The options are: ",
-         paste(names(result),collapse=", "),call.=FALSE)
+  }
+  if (is.null(names(options)) || any(names(options) == "")) {
+    stop("Give every option of the tabs by name, such as cutoff=0.4", call. = FALSE)
+  }
+  unknown <- setdiff(names(options), names(result))
+  if (length(unknown) > 0) {
+    stop("Unknown option(s) of the tabs: ", paste(unknown, collapse = ", "), ". The options are: ",
+      paste(names(result), collapse = ", "),
+      call. = FALSE
+    )
+  }
   # [<- with list() keeps the options set to NULL
-  for (name in names(options))
-    result[name]<-list(options[[name]])
+  for (name in names(options)) {
+    result[name] <- list(options[[name]])
+  }
   return(result)
 }
 
@@ -155,35 +170,41 @@ get_tab_options<-function(...) {
 #' @return a list of class `dashboard_tab`
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' ui<-function(id,explainer) {
-#'   plotly::plotlyOutput(shiny::NS(id,"plot"))
+#' explainer <- build_demo_explainer(type = "classifier")
+#' ui <- function(id, explainer) {
+#'   plotly::plotlyOutput(shiny::NS(id, "plot"))
 #' }
-#' server<-function(id,explainer,pos_label) {
-#'   shiny::moduleServer(id,function(input,output,session) {
-#'     output$plot<-plotly::renderPlotly(explainer$plot_roc_auc(pos_label=pos_label()))
+#' server <- function(id, explainer, pos_label) {
+#'   shiny::moduleServer(id, function(input, output, session) {
+#'     output$plot <- plotly::renderPlotly(explainer$plot_roc_auc(pos_label = pos_label()))
 #'   })
 #' }
-#' report<-function(explainer,state,pos_label) {
-#'   list("ROC curve"=explainer$plot_roc_auc(pos_label=pos_label))
+#' report <- function(explainer, state, pos_label) {
+#'   list("ROC curve" = explainer$plot_roc_auc(pos_label = pos_label))
 #' }
-#' tab<-build_tab(title="ROC curve",ui=ui,server=server,report=report)
-#' app<-run_app(explainer=explainer,tabs=list("importances",tab))
-#' if(interactive()) app
-build_tab<-function(title,ui,server=NULL,report=NULL,id=NULL) {
-  if(!is.character(title)||length(title)!=1||is.na(title)||!nzchar(title))
-    stop("title must be one string",call.=FALSE)
-  if(!is.function(ui))
-    stop("ui must be a function",call.=FALSE)
-  if(!is.null(server)&&!is.function(server))
-    stop("server must be a function or NULL",call.=FALSE)
-  if(!is.null(report)&&!is.function(report))
-    stop("report must be a function or NULL",call.=FALSE)
-  id<-id%||%generate_tab_id(title)
-  if(!is.character(id)||length(id)!=1||!grepl("^[A-Za-z][A-Za-z0-9_]*$",id))
-    stop("id must start with a letter and have only letters, digits and _",call.=FALSE)
-  result<-structure(list(id=id,title=title,ui=ui,server=server,report=report),
-                    class="dashboard_tab")
+#' tab <- build_tab(title = "ROC curve", ui = ui, server = server, report = report)
+#' app <- run_app(explainer = explainer, tabs = list("importances", tab))
+#' if (interactive()) app
+build_tab <- function(title, ui, server = NULL, report = NULL, id = NULL) {
+  if (!is.character(title) || length(title) != 1 || is.na(title) || !nzchar(title)) {
+    stop("title must be one string", call. = FALSE)
+  }
+  if (!is.function(ui)) {
+    stop("ui must be a function", call. = FALSE)
+  }
+  if (!is.null(server) && !is.function(server)) {
+    stop("server must be a function or NULL", call. = FALSE)
+  }
+  if (!is.null(report) && !is.function(report)) {
+    stop("report must be a function or NULL", call. = FALSE)
+  }
+  id <- id %||% generate_tab_id(title)
+  if (!is.character(id) || length(id) != 1 || !grepl("^[A-Za-z][A-Za-z0-9_]*$", id)) {
+    stop("id must start with a letter and have only letters, digits and _", call. = FALSE)
+  }
+  result <- structure(list(id = id, title = title, ui = ui, server = server, report = report),
+    class = "dashboard_tab"
+  )
   return(result)
 }
 
@@ -196,13 +217,14 @@ build_tab<-function(title,ui,server=NULL,report=NULL,id=NULL) {
 #' @return character string
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::generate_tab_id(title="ROC curve (test data)")
-#' rexplainerdashboard:::generate_tab_id(title="2024")
-generate_tab_id<-function(title) {
-  id<-gsub("^_+|_+$","",gsub("[^a-z0-9]+","_",tolower(title)))
-  if(!grepl("^[a-z]",id))
-    id<-paste0("tab_",id)
-  result<-sub("_$","",id)
+#' rexplainerdashboard:::generate_tab_id(title = "ROC curve (test data)")
+#' rexplainerdashboard:::generate_tab_id(title = "2024")
+generate_tab_id <- function(title) {
+  id <- gsub("^_+|_+$", "", gsub("[^a-z0-9]+", "_", tolower(title)))
+  if (!grepl("^[a-z]", id)) {
+    id <- paste0("tab_", id)
+  }
+  result <- sub("_$", "", id)
   return(result)
 }
 
@@ -218,33 +240,45 @@ generate_tab_id<-function(title) {
 #' @return list of tabs of class `dashboard_tab`
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' tabs<-rexplainerdashboard:::get_dashboard_tabs(tabs=c("importances","whatif"),
-#'                                                explainer=explainer)
-#' vapply(tabs,function(tab) tab$title,character(1))
-get_dashboard_tabs<-function(tabs,explainer) {
-  tabs<-tabs%||%get_default_tabs(explainer)
-  if(inherits(tabs,"dashboard_tab"))
-    tabs<-list(tabs)
-  if(is.character(tabs))
-    tabs<-as.list(tabs)
-  is_name<-vapply(tabs,function(tab) is.character(tab)&&length(tab)==1,logical(1))
-  is_tab<-vapply(tabs,inherits,logical(1),what="dashboard_tab")
-  if(!is.list(tabs)||length(tabs)==0||!all(is_name|is_tab))
-    stop("tabs must be names of tabs and tabs from build_tab()",call.=FALSE)
-  tab_names<-unlist(tabs[is_name])
-  unknown<-setdiff(tab_names,c("importances","model_summary","contributions","whatif",
-                               "shap_dependence","interactions","decision_trees"))
-  if(length(unknown)>0)
-    stop("Unknown tab(s): ",paste(unknown,collapse=", "),call.=FALSE)
-  if("model_summary"%in%tab_names&&is.null(explainer$y))
-    stop("The model_summary tab needs the observed outcome: build the explainer with y",call.=FALSE)
-  result<-lapply(tabs,function(tab) if(is.character(tab)) get_builtin_tab(tab,explainer) else tab)
-  ids<-vapply(result,function(tab) tab$id,character(1))
-  taken<-unique(c(ids[duplicated(ids)],intersect(ids,c("all","pos_label","dashboard_tabs"))))
-  if(length(taken)>0)
-    stop("Tab id(s) used twice or kept for the dashboard: ",paste(taken,collapse=", "),
-         ". Give the tab another id",call.=FALSE)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' tabs <- rexplainerdashboard:::get_dashboard_tabs(
+#'   tabs = c("importances", "whatif"),
+#'   explainer = explainer
+#' )
+#' vapply(tabs, function(tab) tab$title, character(1))
+get_dashboard_tabs <- function(tabs, explainer) {
+  tabs <- tabs %||% get_default_tabs(explainer)
+  if (inherits(tabs, "dashboard_tab")) {
+    tabs <- list(tabs)
+  }
+  if (is.character(tabs)) {
+    tabs <- as.list(tabs)
+  }
+  is_name <- vapply(tabs, function(tab) is.character(tab) && length(tab) == 1, logical(1))
+  is_tab <- vapply(tabs, inherits, logical(1), what = "dashboard_tab")
+  if (!is.list(tabs) || length(tabs) == 0 || !all(is_name | is_tab)) {
+    stop("tabs must be names of tabs and tabs from build_tab()", call. = FALSE)
+  }
+  tab_names <- unlist(tabs[is_name])
+  unknown <- setdiff(tab_names, c(
+    "importances", "model_summary", "contributions", "whatif",
+    "shap_dependence", "interactions", "decision_trees"
+  ))
+  if (length(unknown) > 0) {
+    stop("Unknown tab(s): ", paste(unknown, collapse = ", "), call. = FALSE)
+  }
+  if ("model_summary" %in% tab_names && is.null(explainer$y)) {
+    stop("The model_summary tab needs the observed outcome: build the explainer with y", call. = FALSE)
+  }
+  result <- lapply(tabs, function(tab) if (is.character(tab)) get_builtin_tab(tab, explainer) else tab)
+  ids <- vapply(result, function(tab) tab$id, character(1))
+  taken <- unique(c(ids[duplicated(ids)], intersect(ids, c("all", "pos_label", "dashboard_tabs"))))
+  if (length(taken) > 0) {
+    stop("Tab id(s) used twice or kept for the dashboard: ", paste(taken, collapse = ", "),
+      ". Give the tab another id",
+      call. = FALSE
+    )
+  }
   return(result)
 }
 
@@ -260,38 +294,57 @@ get_dashboard_tabs<-function(tabs,explainer) {
 #' @return a list of class `dashboard_tab`, with the heading of the tab in the report as `heading`
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' tab<-rexplainerdashboard:::get_builtin_tab(tab_id="importances",explainer=explainer)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' tab <- rexplainerdashboard:::get_builtin_tab(tab_id = "importances", explainer = explainer)
 #' tab$heading
-get_builtin_tab<-function(tab_id,explainer) {
-  is_clf<-inherits(explainer,"ClassifierExplainer")
+get_builtin_tab <- function(tab_id, explainer) {
+  is_clf <- inherits(explainer, "ClassifierExplainer")
   # short titles, so the tabs and the class selector fit on one line of the navbar
-  titles<-c(importances="Importances",model_summary="Performance",contributions="Predictions",
-            whatif="What if",shap_dependence="Dependence",interactions="Interactions",
-            decision_trees="Trees",simple="Overview")
-  headings<-c(importances="Feature importances",model_summary="Model performance",
-              contributions="Individual predictions",whatif="What if",
-              shap_dependence="SHAP summary and dependence",interactions="Feature interactions",
-              decision_trees="Decision trees",simple="Overview")
-  if(!tab_id%in%names(titles))
-    stop("Unknown tab: ",tab_id,call.=FALSE)
-  summary_ui<-if(is_clf) mod_tab_classifier_performance_ui else mod_tab_regression_performance_ui
-  summary_report<-if(is_clf) {
+  titles <- c(
+    importances = "Importances", model_summary = "Performance", contributions = "Predictions",
+    whatif = "What if", shap_dependence = "Dependence", interactions = "Interactions",
+    decision_trees = "Trees", simple = "Overview"
+  )
+  headings <- c(
+    importances = "Feature importances", model_summary = "Model performance",
+    contributions = "Individual predictions", whatif = "What if",
+    shap_dependence = "SHAP summary and dependence", interactions = "Feature interactions",
+    decision_trees = "Decision trees", simple = "Overview"
+  )
+  if (!tab_id %in% names(titles)) {
+    stop("Unknown tab: ", tab_id, call. = FALSE)
+  }
+  summary_ui <- if (is_clf) mod_tab_classifier_performance_ui else mod_tab_regression_performance_ui
+  summary_report <- if (is_clf) {
     build_report_classifier_performance
   } else {
     build_report_regression_performance
   }
-  ui<-switch(tab_id,importances=mod_tab_importances_ui,model_summary=summary_ui,
-             contributions=mod_tab_predictions_ui,whatif=mod_tab_whatif_ui,
-             shap_dependence=mod_tab_dependence_ui,interactions=mod_tab_interactions_ui,
-             decision_trees=mod_tab_trees_ui,simple=mod_tab_overview_ui)
-  report<-switch(tab_id,importances=build_report_importances,model_summary=summary_report,
-                 contributions=build_report_predictions,whatif=build_report_whatif,
-                 shap_dependence=build_report_dependence,interactions=build_report_interactions,
-                 decision_trees=build_report_trees,simple=build_report_overview)
-  result<-build_tab(titles[[tab_id]],ui=ui,server=get_tab_server(tab_id,is_clf),report=report,
-                    id=tab_id)
-  result$heading<-headings[[tab_id]]
+  ui <- switch(tab_id,
+    importances = mod_tab_importances_ui,
+    model_summary = summary_ui,
+    contributions = mod_tab_predictions_ui,
+    whatif = mod_tab_whatif_ui,
+    shap_dependence = mod_tab_dependence_ui,
+    interactions = mod_tab_interactions_ui,
+    decision_trees = mod_tab_trees_ui,
+    simple = mod_tab_overview_ui
+  )
+  report <- switch(tab_id,
+    importances = build_report_importances,
+    model_summary = summary_report,
+    contributions = build_report_predictions,
+    whatif = build_report_whatif,
+    shap_dependence = build_report_dependence,
+    interactions = build_report_interactions,
+    decision_trees = build_report_trees,
+    simple = build_report_overview
+  )
+  result <- build_tab(titles[[tab_id]],
+    ui = ui, server = get_tab_server(tab_id, is_clf), report = report,
+    id = tab_id
+  )
+  result$heading <- headings[[tab_id]]
   return(result)
 }
 
@@ -304,17 +357,20 @@ get_builtin_tab<-function(tab_id,explainer) {
 #' @return character vector of tab ids
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' rexplainerdashboard:::get_default_tabs(explainer=explainer)
-get_default_tabs<-function(explainer) {
-  tabs<-"importances"
-  if(!is.null(explainer$y))
-    tabs<-c(tabs,"model_summary")
-  tabs<-c(tabs,"contributions","whatif","shap_dependence")
-  if(explainer$check_interactions_available())
-    tabs<-c(tabs,"interactions")
-  if(isTRUE(explainer$is_tree_explainer))
-    tabs<-c(tabs,"decision_trees")
+#' explainer <- build_demo_explainer(type = "classifier")
+#' rexplainerdashboard:::get_default_tabs(explainer = explainer)
+get_default_tabs <- function(explainer) {
+  tabs <- "importances"
+  if (!is.null(explainer$y)) {
+    tabs <- c(tabs, "model_summary")
+  }
+  tabs <- c(tabs, "contributions", "whatif", "shap_dependence")
+  if (explainer$check_interactions_available()) {
+    tabs <- c(tabs, "interactions")
+  }
+  if (isTRUE(explainer$is_tree_explainer)) {
+    tabs <- c(tabs, "decision_trees")
+  }
   return(tabs)
 }
 
@@ -329,18 +385,24 @@ get_default_tabs<-function(explainer) {
 #' @return module server function
 #' @keywords internal
 #' @examples
-#' server<-rexplainerdashboard:::get_tab_server(tab_id="importances",is_clf=TRUE)
-#' identical(server,mod_tab_importances_server)
-get_tab_server<-function(tab_id,is_clf) {
-  stats_server<-if(is_clf) {
+#' server <- rexplainerdashboard:::get_tab_server(tab_id = "importances", is_clf = TRUE)
+#' identical(server, mod_tab_importances_server)
+get_tab_server <- function(tab_id, is_clf) {
+  stats_server <- if (is_clf) {
     mod_tab_classifier_performance_server
   } else {
     mod_tab_regression_performance_server
   }
-  result<-switch(tab_id,importances=mod_tab_importances_server,model_summary=stats_server,
-                 contributions=mod_tab_predictions_server,whatif=mod_tab_whatif_server,
-                 shap_dependence=mod_tab_dependence_server,interactions=mod_tab_interactions_server,
-                 decision_trees=mod_tab_trees_server,simple=mod_tab_overview_server)
+  result <- switch(tab_id,
+    importances = mod_tab_importances_server,
+    model_summary = stats_server,
+    contributions = mod_tab_predictions_server,
+    whatif = mod_tab_whatif_server,
+    shap_dependence = mod_tab_dependence_server,
+    interactions = mod_tab_interactions_server,
+    decision_trees = mod_tab_trees_server,
+    simple = mod_tab_overview_server
+  )
   return(result)
 }
 
@@ -356,17 +418,19 @@ get_tab_server<-function(tab_id,is_clf) {
 #' @return the value of `f`
 #' @keywords internal
 #' @examples
-#' f<-function(id,cutoff=0.5) paste(id,cutoff)
-#' rexplainerdashboard:::call_tab_function(f=f,args=list(id="roc",explainer=NULL),
-#'                                         options=list(cutoff=0.3,round=2))
-call_tab_function<-function(f,args,options=list()) {
-  formal_names<-names(formals(f))
-  if(!"..."%in%formal_names) {
-    args<-args[names(args)%in%formal_names]
-    options<-options[names(options)%in%formal_names]
+#' f <- function(id, cutoff = 0.5) paste(id, cutoff)
+#' rexplainerdashboard:::call_tab_function(
+#'   f = f, args = list(id = "roc", explainer = NULL),
+#'   options = list(cutoff = 0.3, round = 2)
+#' )
+call_tab_function <- function(f, args, options = list()) {
+  formal_names <- names(formals(f))
+  if (!"..." %in% formal_names) {
+    args <- args[names(args) %in% formal_names]
+    options <- options[names(options) %in% formal_names]
   }
-  options<-options[setdiff(names(options),names(args))]
-  result<-do.call(f,c(args,options))
+  options <- options[setdiff(names(options), names(args))]
+  result <- do.call(f, c(args, options))
   return(result)
 }
 
@@ -382,19 +446,23 @@ call_tab_function<-function(f,args,options=list()) {
 #' @importFrom shiny downloadLink
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' tabs<-rexplainerdashboard:::get_dashboard_tabs(tabs=c("importances","whatif"),
-#'                                                explainer=explainer)
-#' menu<-rexplainerdashboard:::build_download_menu(tabs=tabs)
-build_download_menu<-function(tabs) {
-  if(length(tabs)==1)
-    return(bslib::nav_item(shiny::downloadLink("download_all","Download",class="nav-link")))
-  links<-lapply(tabs,function(tab) {
-    bslib::nav_item(shiny::downloadLink(paste0("download_",tab$id),tab$title,
-                                        class="dropdown-item"))
+#' explainer <- build_demo_explainer(type = "classifier")
+#' tabs <- rexplainerdashboard:::get_dashboard_tabs(
+#'   tabs = c("importances", "whatif"),
+#'   explainer = explainer
+#' )
+#' menu <- rexplainerdashboard:::build_download_menu(tabs = tabs)
+build_download_menu <- function(tabs) {
+  if (length(tabs) == 1) {
+    return(bslib::nav_item(shiny::downloadLink("download_all", "Download", class = "nav-link")))
+  }
+  links <- lapply(tabs, function(tab) {
+    bslib::nav_item(shiny::downloadLink(paste0("download_", tab$id), tab$title,
+      class = "dropdown-item"
+    ))
   })
-  all<-bslib::nav_item(shiny::downloadLink("download_all","All tabs",class="dropdown-item"))
-  result<-do.call(bslib::nav_menu,c(list(title="Download",align="right",all),links))
+  all <- bslib::nav_item(shiny::downloadLink("download_all", "All tabs", class = "dropdown-item"))
+  result <- do.call(bslib::nav_menu, c(list(title = "Download", align = "right", all), links))
   return(result)
 }
 
@@ -415,30 +483,37 @@ build_download_menu<-function(tabs) {
 #' @importFrom shiny outputOptions
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' tabs<-rexplainerdashboard:::get_dashboard_tabs(tabs="importances",explainer=explainer)
-#' server<-function(input,output,session) {
-#'   rexplainerdashboard:::serve_downloads(output=output,tabs=tabs,states=list(),
-#'                                         explainer=explainer,pos_label=NULL,
-#'                                         options=list(),title="Titanic")
+#' explainer <- build_demo_explainer(type = "classifier")
+#' tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+#' server <- function(input, output, session) {
+#'   rexplainerdashboard:::serve_downloads(
+#'     output = output, tabs = tabs, states = list(),
+#'     explainer = explainer, pos_label = NULL,
+#'     options = list(), title = "Titanic"
+#'   )
 #' }
-#' shiny::testServer(app=server,expr={
+#' shiny::testServer(app = server, expr = {
 #'   # the path of the report
-#'   file<-output$download_all
+#'   file <- output$download_all
 #' })
-serve_downloads<-function(output,tabs,states,explainer,pos_label,options,title) {
-  output$download_all<-build_download_handler(tabs,states,explainer,pos_label,options,title,
-                                              "dashboard.html")
+serve_downloads <- function(output, tabs, states, explainer, pos_label, options, title) {
+  output$download_all <- build_download_handler(
+    tabs, states, explainer, pos_label, options, title,
+    "dashboard.html"
+  )
   # the links sit in a closed menu: without this they would get no address
-  shiny::outputOptions(output,"download_all",suspendWhenHidden=FALSE)
-  if(length(tabs)==1)
+  shiny::outputOptions(output, "download_all", suspendWhenHidden = FALSE)
+  if (length(tabs) == 1) {
     return(invisible(NULL))
+  }
   for (tab in tabs) {
-    output_id<-paste0("download_",tab$id)
-    output[[output_id]]<-build_download_handler(list(tab),states,explainer,pos_label,options,
-                                                paste(title,"-",tab$title),
-                                                paste0(tab$id,".html"))
-    shiny::outputOptions(output,output_id,suspendWhenHidden=FALSE)
+    output_id <- paste0("download_", tab$id)
+    output[[output_id]] <- build_download_handler(
+      list(tab), states, explainer, pos_label, options,
+      paste(title, "-", tab$title),
+      paste0(tab$id, ".html")
+    )
+    shiny::outputOptions(output, output_id, suspendWhenHidden = FALSE)
   }
   return(invisible(NULL))
 }
@@ -460,34 +535,40 @@ serve_downloads<-function(output,tabs,states,explainer,pos_label,options,title) 
 #' @importFrom shiny downloadHandler incProgress withProgress
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' tabs<-rexplainerdashboard:::get_dashboard_tabs(tabs="importances",explainer=explainer)
-#' handler<-rexplainerdashboard:::build_download_handler(tabs=tabs,states=list(),
-#'                                                       explainer=explainer,pos_label=NULL,
-#'                                                       options=list(),title="Titanic",
-#'                                                       filename="importances.html")
-build_download_handler<-function(tabs,states,explainer,pos_label,options,title,filename) {
+#' explainer <- build_demo_explainer(type = "classifier")
+#' tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+#' handler <- rexplainerdashboard:::build_download_handler(
+#'   tabs = tabs, states = list(),
+#'   explainer = explainer, pos_label = NULL,
+#'   options = list(), title = "Titanic",
+#'   filename = "importances.html"
+#' )
+build_download_handler <- function(tabs, states, explainer, pos_label, options, title, filename) {
   # the arguments are read later, when a link is clicked: force them now, inside a loop
   force(tabs)
   force(states)
   force(options)
   force(title)
   force(filename)
-  content<-function(file) {
-    pl<-read_reactive(pos_label)
-    shiny::withProgress(message="Writing the report",value=0,{
-      sections<-list()
+  content <- function(file) {
+    pl <- read_reactive(pos_label)
+    shiny::withProgress(message = "Writing the report", value = 0, {
+      sections <- list()
       for (tab in tabs) {
-        args<-list(explainer=explainer,state=read_tab_state(states[[tab$id]]),pos_label=pl)
-        sections<-c(sections,
-                    list(build_report_section(tab$heading%||%tab$title,
-                                              call_tab_function(tab$report,args,options))))
-        shiny::incProgress(1/length(tabs))
+        args <- list(explainer = explainer, state = read_tab_state(states[[tab$id]]), pos_label = pl)
+        sections <- c(
+          sections,
+          list(build_report_section(
+            tab$heading %||% tab$title,
+            call_tab_function(tab$report, args, options)
+          ))
+        )
+        shiny::incProgress(1 / length(tabs))
       }
-      write_report_html(sections,file,title=title,explainer=explainer,pos_label=pl)
+      write_report_html(sections, file, title = title, explainer = explainer, pos_label = pl)
     })
   }
-  result<-shiny::downloadHandler(filename=filename,content=content,contentType="text/html")
+  result <- shiny::downloadHandler(filename = filename, content = content, contentType = "text/html")
   return(result)
 }
 
@@ -501,14 +582,16 @@ build_download_handler<-function(tabs,states,explainer,pos_label,options,title,f
 #' @importFrom shiny is.reactive
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::read_tab_state(state=NULL)
-#' shiny::isolate(rexplainerdashboard:::read_tab_state(state=shiny::reactive(list(depth=5))))
-read_tab_state<-function(state) {
-  if(!shiny::is.reactive(state))
+#' rexplainerdashboard:::read_tab_state(state = NULL)
+#' shiny::isolate(rexplainerdashboard:::read_tab_state(state = shiny::reactive(list(depth = 5))))
+read_tab_state <- function(state) {
+  if (!shiny::is.reactive(state)) {
     return(list())
-  result<-tryCatch(state(),error=function(e) list())
-  if(!is.list(result))
-    result<-list()
+  }
+  result <- tryCatch(state(), error = function(e) list())
+  if (!is.list(result)) {
+    result <- list()
+  }
   return(result)
 }
 
@@ -523,24 +606,30 @@ read_tab_state<-function(state) {
 #' @importFrom jsonlite base64_enc
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::check_logins(logins=list(c("ann","secret-1"),c("bob","secret-2")))
-check_logins<-function(logins) {
-  if(is.null(logins))
+#' rexplainerdashboard:::check_logins(logins = list(c("ann", "secret-1"), c("bob", "secret-2")))
+check_logins <- function(logins) {
+  if (is.null(logins)) {
     return(NULL)
-  if(is.character(logins))
-    logins<-list(logins)
-  pairs<-is.list(logins)&&length(logins)>0&&
-    all(vapply(logins,function(x) is.character(x)&&length(x)==2&&!anyNA(x)&&all(nzchar(x)),
-               logical(1)))
-  if(!pairs)
-    stop("logins must be one pair c(\"username\",\"password\") or a list of pairs",call.=FALSE)
-  if(any(grepl(":",vapply(logins,function(x) x[1],character(1)),fixed=TRUE)))
-    stop("A username cannot contain \":\"",call.=FALSE)
-  result<-vapply(logins,function(x) {
+  }
+  if (is.character(logins)) {
+    logins <- list(logins)
+  }
+  pairs <- is.list(logins) && length(logins) > 0 &&
+    all(vapply(
+      logins, function(x) is.character(x) && length(x) == 2 && !anyNA(x) && all(nzchar(x)),
+      logical(1)
+    ))
+  if (!pairs) {
+    stop("logins must be one pair c(\"username\",\"password\") or a list of pairs", call. = FALSE)
+  }
+  if (any(grepl(":", vapply(logins, function(x) x[1], character(1)), fixed = TRUE))) {
+    stop("A username cannot contain \":\"", call. = FALSE)
+  }
+  result <- vapply(logins, function(x) {
     # base64_enc() breaks long text into lines, which a header does not have
-    encoded<-jsonlite::base64_enc(charToRaw(enc2utf8(paste0(x[1],":",x[2]))))
-    paste("Basic",gsub("\n","",encoded,fixed=TRUE))
-  },character(1))
+    encoded <- jsonlite::base64_enc(charToRaw(enc2utf8(paste0(x[1], ":", x[2]))))
+    paste("Basic", gsub("\n", "", encoded, fixed = TRUE))
+  }, character(1))
   return(result)
 }
 
@@ -556,19 +645,23 @@ check_logins<-function(logins) {
 #' @return `TRUE` or `FALSE`
 #' @keywords internal
 #' @examples
-#' auth<-rexplainerdashboard:::check_logins(logins=c("ann","first-secret"))
-#' rexplainerdashboard:::check_login(req=list(HTTP_AUTHORIZATION=auth),auth=auth,secret=NULL)
-#' rexplainerdashboard:::check_login(req=list(HTTP_COOKIE="rexplainerdashboard_login=abc"),
-#'                                   auth=auth,secret="abc")
-check_login<-function(req,auth,secret=NULL) {
-  header<-req$HTTP_AUTHORIZATION
-  if(is.character(header)&&length(header)==1&&header%in%auth)
+#' auth <- rexplainerdashboard:::check_logins(logins = c("ann", "first-secret"))
+#' rexplainerdashboard:::check_login(req = list(HTTP_AUTHORIZATION = auth), auth = auth, secret = NULL)
+#' rexplainerdashboard:::check_login(
+#'   req = list(HTTP_COOKIE = "rexplainerdashboard_login=abc"),
+#'   auth = auth, secret = "abc"
+#' )
+check_login <- function(req, auth, secret = NULL) {
+  header <- req$HTTP_AUTHORIZATION
+  if (is.character(header) && length(header) == 1 && header %in% auth) {
     return(TRUE)
-  cookies<-req$HTTP_COOKIE
-  if(is.null(secret)||!is.character(cookies)||length(cookies)!=1)
+  }
+  cookies <- req$HTTP_COOKIE
+  if (is.null(secret) || !is.character(cookies) || length(cookies) != 1) {
     return(FALSE)
-  pairs<-trimws(strsplit(cookies,";",fixed=TRUE)[[1]])
-  result<-paste0(.login_cookie,"=",secret)%in%pairs
+  }
+  pairs <- trimws(strsplit(cookies, ";", fixed = TRUE)[[1]])
+  result <- paste0(.login_cookie, "=", secret) %in% pairs
   return(result)
 }
 
@@ -589,21 +682,25 @@ check_login<-function(req,auth,secret=NULL) {
 #' @importFrom shiny httpResponse
 #' @keywords internal
 #' @examples
-#' auth<-rexplainerdashboard:::check_logins(logins=c("ann","first-secret"))
-#' ui<-rexplainerdashboard:::build_login_ui(page=shiny::p("The dashboard"),auth=auth,secret="abc",
-#'                                          realm="Titanic")
-#' ui(req=list())$status
-#' ui(req=list(HTTP_AUTHORIZATION=auth))
-build_login_ui<-function(page,auth,secret,realm) {
-  script<-sprintf("document.cookie='%s=%s; path=/; SameSite=Strict';",.login_cookie,secret)
-  cookie<-htmltools::tags$head(htmltools::tags$script(htmltools::HTML(script)))
-  authorized<-htmltools::tagList(cookie,page)
-  challenge<-sprintf('Basic realm="%s", charset="UTF-8"',gsub('"',"'",realm,fixed=TRUE))
-  result<-function(req) {
-    if(check_login(req,auth))
+#' auth <- rexplainerdashboard:::check_logins(logins = c("ann", "first-secret"))
+#' ui <- rexplainerdashboard:::build_login_ui(
+#'   page = shiny::p("The dashboard"), auth = auth, secret = "abc",
+#'   realm = "Titanic"
+#' )
+#' ui(req = list())$status
+#' ui(req = list(HTTP_AUTHORIZATION = auth))
+build_login_ui <- function(page, auth, secret, realm) {
+  script <- sprintf("document.cookie='%s=%s; path=/; SameSite=Strict';", .login_cookie, secret)
+  cookie <- htmltools::tags$head(htmltools::tags$script(htmltools::HTML(script)))
+  authorized <- htmltools::tagList(cookie, page)
+  challenge <- sprintf('Basic realm="%s", charset="UTF-8"', gsub('"', "'", realm, fixed = TRUE))
+  result <- function(req) {
+    if (check_login(req, auth)) {
       return(authorized)
-    return(shiny::httpResponse(401,"text/plain; charset=UTF-8","Login required",
-                               headers=list("WWW-Authenticate"=challenge)))
+    }
+    return(shiny::httpResponse(401, "text/plain; charset=UTF-8", "Login required",
+      headers = list("WWW-Authenticate" = challenge)
+    ))
   }
   return(result)
 }
@@ -620,17 +717,18 @@ build_login_ui<-function(page,auth,secret,realm) {
 #' set.seed(1)
 #' rexplainerdashboard:::generate_login_secret()
 #' runif(1) # the same as right after set.seed(1)
-generate_login_secret<-function() {
-  had_seed<-exists(".Random.seed",envir=globalenv(),inherits=FALSE)
-  if(had_seed)
-    old_seed<-get(".Random.seed",envir=globalenv(),inherits=FALSE)
-  on.exit(if(had_seed) {
-    assign(".Random.seed",old_seed,envir=globalenv())
+generate_login_secret <- function() {
+  had_seed <- exists(".Random.seed", envir = globalenv(), inherits = FALSE)
+  if (had_seed) {
+    old_seed <- get(".Random.seed", envir = globalenv(), inherits = FALSE)
+  }
+  on.exit(if (had_seed) {
+    assign(".Random.seed", old_seed, envir = globalenv())
   } else {
-    rm(".Random.seed",envir=globalenv())
+    rm(".Random.seed", envir = globalenv())
   })
   # a seed from the clock and the process id, not from the stream of the user
   set.seed(NULL)
-  result<-paste(sample(c(letters,LETTERS,0:9),40,replace=TRUE),collapse="")
+  result <- paste(sample(c(letters, LETTERS, 0:9), 40, replace = TRUE), collapse = "")
   return(result)
 }

@@ -20,9 +20,9 @@ data frame with one row per node
 Gets one tree of an xgboost model in the form of \code{\link[=get_tree_table]{get_tree_table()}}.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-rexplainerdashboard:::get_xgboost_tree_table(explainer=explainer,tree_idx=1)
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+rexplainerdashboard:::get_xgboost_tree_table(explainer = explainer, tree_idx = 1)
 \dontshow{\}) # examplesIf}
 }
 \keyword{internal}

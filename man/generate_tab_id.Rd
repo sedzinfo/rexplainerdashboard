@@ -16,7 +16,7 @@ character string
 Generates a module id from the title of a tab: lowercase letters, digits and \verb{_}.
 }
 \examples{
-rexplainerdashboard:::generate_tab_id(title="ROC curve (test data)")
-rexplainerdashboard:::generate_tab_id(title="2024")
+rexplainerdashboard:::generate_tab_id(title = "ROC curve (test data)")
+rexplainerdashboard:::generate_tab_id(title = "2024")
 }
 \keyword{internal}

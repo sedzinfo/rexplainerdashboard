@@ -48,33 +48,33 @@
 #' @importFrom utils head modifyList object.size
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
+#' explainer <- build_demo_explainer(type = "classifier")
 #' explainer
-#' inherits(explainer,"BaseExplainer")
-BaseExplainer<-R6::R6Class("BaseExplainer",
-  public=list(
-    model=NULL,
-    X=NULL,
-    y=NULL,
-    cats=NULL,
-    X_background=NULL,
-    shap_method=NULL,
-    model_output="raw",
-    descriptions=NULL,
-    index_name="index",
-    target="target",
-    units="",
-    na_fill=-999,
-    predict_fn=NULL,
-    is_tree_explainer=FALSE,
-    tree_backend=NA_character_,
-    cache=NULL,
-    interaction_rows=2000,
-    cats_notencoded=NULL,
-    shap_kwargs=NULL,
-    permutation_metric=NULL,
-    cv=NULL,
-    fit_fn=NULL,
+#' inherits(explainer, "BaseExplainer")
+BaseExplainer <- R6::R6Class("BaseExplainer",
+  public = list(
+    model = NULL,
+    X = NULL,
+    y = NULL,
+    cats = NULL,
+    X_background = NULL,
+    shap_method = NULL,
+    model_output = "raw",
+    descriptions = NULL,
+    index_name = "index",
+    target = "target",
+    units = "",
+    na_fill = -999,
+    predict_fn = NULL,
+    is_tree_explainer = FALSE,
+    tree_backend = NA_character_,
+    cache = NULL,
+    interaction_rows = 2000,
+    cats_notencoded = NULL,
+    shap_kwargs = NULL,
+    permutation_metric = NULL,
+    cv = NULL,
+    fit_fn = NULL,
     #' @description Creates an explainer; [build_explainer()] is the usual way.
     #' @param model a fitted model
     #' @param X data frame of the encoded features the model takes
@@ -106,47 +106,55 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
     #' explainer<-RegressionExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
     #'                                    target="Fare",units="$")
-    initialize=function(model,X,y=NULL,cats=NULL,X_background=NULL,shap="guess",descriptions=NULL,
-                        index_name="index",target="target",units="",na_fill=-999,predict_fn=NULL,
-                        cats_notencoded=NULL,shap_kwargs=NULL,permutation_metric=NULL,cv=NULL,
-                        fit_fn=NULL) {
-      X<-as.data.frame(X)
-      if(!is.null(y)&&length(y)!=nrow(X))
-        stop("y has ",length(y)," values but X has ",nrow(X)," rows",call.=FALSE)
-      if(!is.null(permutation_metric)&&!is.function(permutation_metric))
-        stop("permutation_metric must be a function(y,p)",call.=FALSE)
-      if(!is.null(cv)) {
-        if(length(cv)!=1||is.na(cv)||cv<2||cv>nrow(X))
-          stop("cv must be a number of folds from 2 to the number of rows",call.=FALSE)
-        if(is.null(y))
-          stop("cv needs the observed outcome y",call.=FALSE)
-        if(!is.function(fit_fn))
-          stop("cv needs fit_fn=function(X,y), which fits the model on the rows of a fold",
-               call.=FALSE)
+    initialize = function(model, X, y = NULL, cats = NULL, X_background = NULL, shap = "guess", descriptions = NULL,
+                          index_name = "index", target = "target", units = "", na_fill = -999, predict_fn = NULL,
+                          cats_notencoded = NULL, shap_kwargs = NULL, permutation_metric = NULL, cv = NULL,
+                          fit_fn = NULL) {
+      X <- as.data.frame(X)
+      if (!is.null(y) && length(y) != nrow(X)) {
+        stop("y has ", length(y), " values but X has ", nrow(X), " rows", call. = FALSE)
       }
-      self$model<-model
-      self$X<-X
-      self$y<-y
-      self$cats<-normalize_cats(cats,X)
-      self$cats_notencoded<-normalize_cats_notencoded(cats_notencoded,self$cats)
-      self$shap_kwargs<-as.list(shap_kwargs)
-      self$permutation_metric<-permutation_metric
-      self$cv<-if(is.null(cv)) NULL else as.integer(cv)
-      self$fit_fn<-fit_fn
-      self$X_background<-if(is.null(X_background)) NULL else as.data.frame(X_background)
-      self$shap_method<-if(identical(shap,"guess")) guess_shap_method(model) else shap
-      self$model_output<-get_shap_output_scale(self$shap_method,
-                                               inherits(self,"ClassifierExplainer"))
-      self$descriptions<-as.list(descriptions%||%list())
-      self$index_name<-index_name
-      self$target<-target
-      self$units<-units
-      self$na_fill<-na_fill
-      self$predict_fn<-predict_fn%||%predict_model
-      self$tree_backend<-get_tree_backend(model)
-      self$is_tree_explainer<-!is.na(self$tree_backend)
+      if (!is.null(permutation_metric) && !is.function(permutation_metric)) {
+        stop("permutation_metric must be a function(y,p)", call. = FALSE)
+      }
+      if (!is.null(cv)) {
+        if (length(cv) != 1 || is.na(cv) || cv < 2 || cv > nrow(X)) {
+          stop("cv must be a number of folds from 2 to the number of rows", call. = FALSE)
+        }
+        if (is.null(y)) {
+          stop("cv needs the observed outcome y", call. = FALSE)
+        }
+        if (!is.function(fit_fn)) {
+          stop("cv needs fit_fn=function(X,y), which fits the model on the rows of a fold",
+            call. = FALSE
+          )
+        }
+      }
+      self$model <- model
+      self$X <- X
+      self$y <- y
+      self$cats <- normalize_cats(cats, X)
+      self$cats_notencoded <- normalize_cats_notencoded(cats_notencoded, self$cats)
+      self$shap_kwargs <- as.list(shap_kwargs)
+      self$permutation_metric <- permutation_metric
+      self$cv <- if (is.null(cv)) NULL else as.integer(cv)
+      self$fit_fn <- fit_fn
+      self$X_background <- if (is.null(X_background)) NULL else as.data.frame(X_background)
+      self$shap_method <- if (identical(shap, "guess")) guess_shap_method(model) else shap
+      self$model_output <- get_shap_output_scale(
+        self$shap_method,
+        inherits(self, "ClassifierExplainer")
+      )
+      self$descriptions <- as.list(descriptions %||% list())
+      self$index_name <- index_name
+      self$target <- target
+      self$units <- units
+      self$na_fill <- na_fill
+      self$predict_fn <- predict_fn %||% predict_model
+      self$tree_backend <- get_tree_backend(model)
+      self$is_tree_explainer <- !is.na(self$tree_backend)
       {
-        self$cache<-new.env(parent=emptyenv())
+        self$cache <- new.env(parent = emptyenv())
         return(invisible(self))
       }
     },
@@ -157,11 +165,12 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$calculate_properties()
-    calculate_properties=function() {
+    calculate_properties = function() {
       invisible(self$preds)
       invisible(self$shap)
-      if(!is.null(self$y))
+      if (!is.null(self$y)) {
         invisible(self$compute_permutation_importances())
+      }
       return(invisible(self))
     },
     #' @description Gets the row number of a row name.
@@ -170,10 +179,11 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_idx(index="Palsson, Master. Gosta Leonard")
-    get_idx=function(index) {
-      idx<-match(as.character(index),rownames(self$X))
-      if(is.na(idx))
-        stop("index not found: ",index,call.=FALSE)
+    get_idx = function(index) {
+      idx <- match(as.character(index), rownames(self$X))
+      if (is.na(idx)) {
+        stop("index not found: ", index, call. = FALSE)
+      }
       return(idx)
     },
     #' @description Gets the row name of a row number.
@@ -182,8 +192,8 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_index(idx=3)
-    get_index=function(idx) {
-      result<-rownames(self$X)[idx]
+    get_index = function(idx) {
+      result <- rownames(self$X)[idx]
       return(result)
     },
     #' @description Checks whether `index` names a row: a row of `X`, a row of the list of
@@ -193,14 +203,16 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$check_index(index="Palsson, Master. Gosta Leonard")
-    check_index=function(index) {
-      index<-as.character(index)
-      result<-index%in%rownames(self$X)
-      if(!is.null(private$.index_list_func))
-        result<-result|index%in%self$get_index_list()
-      if(!is.null(private$.index_exists_func)) {
-        for (i in which(!result&!is.na(index)))
-          result[i]<-isTRUE(as.logical(private$.index_exists_func(index[i])))
+    check_index = function(index) {
+      index <- as.character(index)
+      result <- index %in% rownames(self$X)
+      if (!is.null(private$.index_list_func)) {
+        result <- result | index %in% self$get_index_list()
+      }
+      if (!is.null(private$.index_exists_func)) {
+        for (i in which(!result & !is.na(index))) {
+          result[i] <- isTRUE(as.logical(private$.index_exists_func(index[i])))
+        }
       }
       return(result)
     },
@@ -211,12 +223,14 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' head(explainer$get_index_list())
-    get_index_list=function() {
-      if(is.null(private$.index_list_func))
+    get_index_list = function() {
+      if (is.null(private$.index_list_func)) {
         return(rownames(self$X))
-      if(is.null(private$.index_list))
-        private$.index_list<-as.character(private$.index_list_func())
-      result<-private$.index_list
+      }
+      if (is.null(private$.index_list)) {
+        private$.index_list <- as.character(private$.index_list_func())
+      }
+      result <- private$.index_list
       return(result)
     },
     #' @description Reads the list of row names of `set_index_list_func()` again.
@@ -225,8 +239,8 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
     #' explainer$reset_index_list()
-    reset_index_list=function() {
-      private$.index_list<-NULL
+    reset_index_list = function() {
+      private$.index_list <- NULL
       return(invisible(self))
     },
     #' @description Sets a function that lists the row names the dashboard offers, such as the keys
@@ -239,11 +253,12 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
     #' tail(explainer$get_index_list(),2)
-    set_index_list_func=function(func) {
-      if(!is.function(func))
-        stop("func must be a function() that returns row names",call.=FALSE)
-      private$.index_list_func<-func
-      private$.index_list<-NULL
+    set_index_list_func = function(func) {
+      if (!is.function(func)) {
+        stop("func must be a function() that returns row names", call. = FALSE)
+      }
+      private$.index_list_func <- func
+      private$.index_list <- NULL
       return(invisible(self))
     },
     #' @description Sets a function that checks whether a row name that `X` does not have exists in
@@ -256,10 +271,11 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$set_index_exists_func(func=function(index) startsWith(index,"new"))
     #' explainer$check_index(index="new passenger")
-    set_index_exists_func=function(func) {
-      if(!is.function(func))
-        stop("func must be a function(index) that returns TRUE or FALSE",call.=FALSE)
-      private$.index_exists_func<-func
+    set_index_exists_func = function(func) {
+      if (!is.function(func)) {
+        stop("func must be a function(index) that returns TRUE or FALSE", call. = FALSE)
+      }
+      private$.index_exists_func <- func
       return(invisible(self))
     },
     #' @description Sets a function that gets a row of encoded features that `X` does not have, for
@@ -274,10 +290,11 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
     #' explainer$set_X_row_func(func=function(index) explainer$X[1,,drop=FALSE])
     #' explainer$get_X_row(index="new passenger")
-    set_X_row_func=function(func) {
-      if(!is.function(func))
-        stop("func must be a function(index) that returns a row of X",call.=FALSE)
-      private$.X_row_func<-func
+    set_X_row_func = function(func) {
+      if (!is.function(func)) {
+        stop("func must be a function(index) that returns a row of X", call. = FALSE)
+      }
+      private$.X_row_func <- func
       return(invisible(self))
     },
     #' @description Sets a function that gets the observed outcome of a row that `X` does not have.
@@ -288,10 +305,11 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
     #' explainer$set_y_func(func=function(index) 1)
     #' explainer$get_y(index="new passenger")
-    set_y_func=function(func) {
-      if(!is.function(func))
-        stop("func must be a function(index) that returns one observed value",call.=FALSE)
-      private$.y_func<-func
+    set_y_func = function(func) {
+      if (!is.function(func)) {
+        stop("func must be a function(index) that returns one observed value", call. = FALSE)
+      }
+      private$.y_func <- func
       return(invisible(self))
     },
     #' @description Gets one row of `X`, the encoded features.
@@ -302,12 +320,14 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_X_row(index=explainer$get_index(idx=3))
-    get_X_row=function(index=NULL,X_row=NULL) {
-      if(!is.null(X_row))
+    get_X_row = function(index = NULL, X_row = NULL) {
+      if (!is.null(X_row)) {
         return(X_row)
-      if(private$check_stored_index(index))
-        return(self$X[self$get_idx(index),,drop=FALSE])
-      result<-private$get_external_row(index)
+      }
+      if (private$check_stored_index(index)) {
+        return(self$X[self$get_idx(index), , drop = FALSE])
+      }
+      result <- private$get_external_row(index)
       return(result)
     },
     #' @description Gets one row of `X_cats`, with the one-hot groups merged.
@@ -317,11 +337,12 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_X_cats_row(index=explainer$get_index(idx=3))
-    get_X_cats_row=function(index=NULL,X_row=NULL) {
-      if(is.null(X_row)&&private$check_stored_index(index))
-        return(self$X_cats[self$get_idx(index),,drop=FALSE])
-      row<-if(is.null(X_row)) private$get_external_row(index) else X_row
-      result<-merge_categoricals(row,self$cats,self$cats_notencoded)
+    get_X_cats_row = function(index = NULL, X_row = NULL) {
+      if (is.null(X_row) && private$check_stored_index(index)) {
+        return(self$X_cats[self$get_idx(index), , drop = FALSE])
+      }
+      row <- if (is.null(X_row)) private$get_external_row(index) else X_row
+      result <- merge_categoricals(row, self$cats, self$cats_notencoded)
       return(result)
     },
     #' @description Gets the observed outcome of one row.
@@ -332,19 +353,23 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_y(index=explainer$get_index(idx=3))
-    get_y=function(index) {
-      if(private$check_stored_index(index)) {
-        if(is.null(self$y))
+    get_y = function(index) {
+      if (private$check_stored_index(index)) {
+        if (is.null(self$y)) {
           return(NA)
+        }
         return(self$y[self$get_idx(index)])
       }
-      if(!isTRUE(self$check_index(index)))
-        stop("index not found: ",index,call.=FALSE)
-      if(is.null(private$.y_func))
+      if (!isTRUE(self$check_index(index))) {
+        stop("index not found: ", index, call. = FALSE)
+      }
+      if (is.null(private$.y_func)) {
         return(NA)
-      result<-unlist(private$.y_func(index),use.names=FALSE)
-      if(length(result)!=1)
-        stop("The function of set_y_func() must return one value",call.=FALSE)
+      }
+      result <- unlist(private$.y_func(index), use.names = FALSE)
+      if (length(result) != 1) {
+        stop("The function of set_y_func() must return one value", call. = FALSE)
+      }
       return(result)
     },
     #' @description Gets the prediction of one row: the probability of `pos_label` for a
@@ -356,13 +381,14 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_prediction(index=explainer$get_index(idx=3),pos_label="Survived")
-    get_prediction=function(index=NULL,X_row=NULL,pos_label=NULL) {
-      if(is.null(X_row)) {
-        if(private$check_stored_index(index))
+    get_prediction = function(index = NULL, X_row = NULL, pos_label = NULL) {
+      if (is.null(X_row)) {
+        if (private$check_stored_index(index)) {
           return(unname(private$get_stored_preds(pos_label)[self$get_idx(index)]))
-        X_row<-self$get_X_row(index=index)
+        }
+        X_row <- self$get_X_row(index = index)
       }
-      result<-unname(private$predict_numeric(X_row,pos_label)[1])
+      result <- unname(private$predict_numeric(X_row, pos_label)[1])
       return(result)
     },
     #' @description Gets the percentile rank of every prediction: its rank among all predictions,
@@ -373,9 +399,9 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' head(explainer$get_pred_percentiles())
-    get_pred_percentiles=function(pos_label=NULL) {
-      p<-private$get_stored_preds(pos_label)
-      result<-rank(p,ties.method="min",na.last="keep")/length(p)
+    get_pred_percentiles = function(pos_label = NULL) {
+      p <- private$get_stored_preds(pos_label)
+      result <- rank(p, ties.method = "min", na.last = "keep") / length(p)
       return(result)
     },
     #' @description Gets the percentile rank of the prediction of one row among the predictions of
@@ -390,10 +416,10 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_prediction_percentile(index=explainer$get_index(idx=3))
-    get_prediction_percentile=function(index=NULL,X_row=NULL,pos_label=NULL) {
-      p<-self$get_prediction(index=index,X_row=X_row,pos_label=pos_label)
-      all<-private$get_stored_preds(pos_label)
-      result<-min(1,(sum(all<p,na.rm=TRUE)+1)/length(all))
+    get_prediction_percentile = function(index = NULL, X_row = NULL, pos_label = NULL) {
+      p <- self$get_prediction(index = index, X_row = X_row, pos_label = pos_label)
+      all <- private$get_stored_preds(pos_label)
+      result <- min(1, (sum(all < p, na.rm = TRUE) + 1) / length(all))
       return(result)
     },
     #' @description Gets one column of `X_cats`.
@@ -402,8 +428,8 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' table(explainer$get_col(col="Sex"))
-    get_col=function(col) {
-      result<-self$X_cats[[col]]
+    get_col = function(col) {
+      result <- self$X_cats[[col]]
       return(result)
     },
     #' @description Gets the description of a feature.
@@ -412,9 +438,9 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_description(col="Age")
-    get_description=function(col) {
-      d<-self$descriptions[[col]]
-      result<-if(is.null(d)) "" else d
+    get_description = function(col) {
+      d <- self$descriptions[[col]]
+      result <- if (is.null(d)) "" else d
       return(result)
     },
     #' @description Gets the descriptions of several features.
@@ -423,8 +449,8 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_description_list(cols=c("Age","Sex"))
-    get_description_list=function(cols) {
-      result<-vapply(cols,self$get_description,character(1))
+    get_description_list = function(cols) {
+      result <- vapply(cols, self$get_description, character(1))
       return(result)
     },
     #' @description Gets a table of the features and their descriptions.
@@ -434,12 +460,14 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_descriptions_df(sort="shap")
-    get_descriptions_df=function(sort=c("alphabet","shap"),pos_label=NULL) {
-      sort<-match.arg(sort)
-      cols<-names(self$X_cats)
-      cols<-if(identical(sort,"shap")) self$get_columns_ranked_by_shap(pos_label) else sort(cols)
-      result<-data.frame(Feature=cols,Description=self$get_description_list(cols),row.names=NULL,
-                         stringsAsFactors=FALSE)
+    get_descriptions_df = function(sort = c("alphabet", "shap"), pos_label = NULL) {
+      sort <- match.arg(sort)
+      cols <- names(self$X_cats)
+      cols <- if (identical(sort, "shap")) self$get_columns_ranked_by_shap(pos_label) else sort(cols)
+      result <- data.frame(
+        Feature = cols, Description = self$get_description_list(cols), row.names = NULL,
+        stringsAsFactors = FALSE
+      )
       return(result)
     },
     #' @description Gets the levels of a categorical feature in a chosen order.
@@ -452,21 +480,22 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_ordered_cats(col="Sex",sort="freq")
-    get_ordered_cats=function(col,topx=NULL,sort=c("alphabet","freq","shap"),pos_label=NULL) {
-      sort<-match.arg(sort)
-      x<-self$X_cats[[col]]
-      if(identical(sort,"alphabet")) {
-        lvls<-sort(unique(as.character(x[!is.na(x)])))
-      } else if(identical(sort,"freq")) {
+    get_ordered_cats = function(col, topx = NULL, sort = c("alphabet", "freq", "shap"), pos_label = NULL) {
+      sort <- match.arg(sort)
+      x <- self$X_cats[[col]]
+      if (identical(sort, "alphabet")) {
+        lvls <- sort(unique(as.character(x[!is.na(x)])))
+      } else if (identical(sort, "freq")) {
         # a level no row has is left out: a model may not know a level that was never seen
-        counts<-table(x)
-        lvls<-names(sort(counts[counts>0],decreasing=TRUE))
+        counts <- table(x)
+        lvls <- names(sort(counts[counts > 0], decreasing = TRUE))
       } else {
-        sv<-self$get_shap_values_df_cats(pos_label)[[col]]
-        lvls<-names(sort(tapply(abs(sv),x,mean),decreasing=TRUE))
+        sv <- self$get_shap_values_df_cats(pos_label)[[col]]
+        lvls <- names(sort(tapply(abs(sv), x, mean), decreasing = TRUE))
       }
-      if(!is.null(topx))
-        lvls<-utils::head(lvls,topx)
+      if (!is.null(topx)) {
+        lvls <- utils::head(lvls, topx)
+      }
       return(lvls)
     },
     #' @description Picks a random row name, optionally among the rows with some feature values.
@@ -477,11 +506,12 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_random_index(feature_filters=list(Sex="female",Age=list(min=30)))
-    get_random_index=function(feature_filters=NULL,...) {
-      cand<-which(check_feature_filters(self$X_cats,feature_filters,self$na_fill))
-      if(length(cand)==0)
-        stop("No observations match those filters",call.=FALSE)
-      result<-rownames(self$X)[cand[sample.int(length(cand),1)]]
+    get_random_index = function(feature_filters = NULL, ...) {
+      cand <- which(check_feature_filters(self$X_cats, feature_filters, self$na_fill))
+      if (length(cand) == 0) {
+        stop("No observations match those filters", call. = FALSE)
+      }
+      result <- rownames(self$X)[cand[sample.int(length(cand), 1)]]
       return(result)
     },
     #' @description Gets the numbers of up to `sample_size` evenly spaced rows, the same rows on
@@ -491,11 +521,12 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_idx_sample(sample_size=5)
-    get_idx_sample=function(sample_size=NULL) {
-      n<-nrow(self$X)
-      if(is.null(sample_size)||sample_size>=n)
+    get_idx_sample = function(sample_size = NULL) {
+      n <- nrow(self$X)
+      if (is.null(sample_size) || sample_size >= n) {
         return(seq_len(n))
-      result<-unique(round(seq(1,n,length.out=sample_size)))
+      }
+      result <- unique(round(seq(1, n, length.out = sample_size)))
       return(result)
     },
     #' @description Computes permutation importances: the drop in score when a feature is shuffled.
@@ -511,13 +542,13 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$compute_permutation_importances(n_repeats=3,seed=1)
-    compute_permutation_importances=function(n_repeats=5,seed=1,pos_label=NULL) {
-      key<-paste("perm",private$get_class_key(pos_label),n_repeats,seed%||%"none")
-      if(is.null(self$cache[[key]])) {
-        imp<-run_with_seed(seed,private$run_permutation_importances(n_repeats,pos_label))
-        assign(key,imp,envir=self$cache)
+    compute_permutation_importances = function(n_repeats = 5, seed = 1, pos_label = NULL) {
+      key <- paste("perm", private$get_class_key(pos_label), n_repeats, seed %||% "none")
+      if (is.null(self$cache[[key]])) {
+        imp <- run_with_seed(seed, private$run_permutation_importances(n_repeats, pos_label))
+        assign(key, imp, envir = self$cache)
       }
-      result<-self$cache[[key]]
+      result <- self$cache[[key]]
       return(result)
     },
     #' @description Gets the permutation importances, optionally only the top ones.
@@ -528,12 +559,14 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_permutation_importances_df(topx=3)
-    get_permutation_importances_df=function(topx=NULL,cutoff=NULL,pos_label=NULL) {
-      df<-self$compute_permutation_importances(pos_label=pos_label)
-      if(!is.null(cutoff))
-        df<-df[df$Importance>=cutoff,,drop=FALSE]
-      if(!is.null(topx))
-        df<-utils::head(df,topx)
+    get_permutation_importances_df = function(topx = NULL, cutoff = NULL, pos_label = NULL) {
+      df <- self$compute_permutation_importances(pos_label = pos_label)
+      if (!is.null(cutoff)) {
+        df <- df[df$Importance >= cutoff, , drop = FALSE]
+      }
+      if (!is.null(topx)) {
+        df <- utils::head(df, topx)
+      }
       return(df)
     },
     #' @description Gets the SHAP or the permutation importances.
@@ -545,11 +578,12 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_importances_df(kind="shap",topx=3)
-    get_importances_df=function(kind=c("shap","permutation"),topx=NULL,cutoff=NULL,pos_label=NULL) {
-      kind<-match.arg(kind)
-      if(identical(kind,"shap"))
-        return(self$get_mean_abs_shap_df(topx,cutoff,pos_label))
-      result<-self$get_permutation_importances_df(topx,cutoff,pos_label)
+    get_importances_df = function(kind = c("shap", "permutation"), topx = NULL, cutoff = NULL, pos_label = NULL) {
+      kind <- match.arg(kind)
+      if (identical(kind, "shap")) {
+        return(self$get_mean_abs_shap_df(topx, cutoff, pos_label))
+      }
+      result <- self$get_permutation_importances_df(topx, cutoff, pos_label)
       return(result)
     },
     #' @description Gets the SHAP values of the encoded columns.
@@ -558,8 +592,8 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' head(explainer$get_shap_values_df())
-    get_shap_values_df=function(pos_label=NULL) {
-      result<-as.data.frame(private$get_shap_parts(self$shap,pos_label)$S)
+    get_shap_values_df = function(pos_label = NULL) {
+      result <- as.data.frame(private$get_shap_parts(self$shap, pos_label)$S)
       return(result)
     },
     #' @description Gets the SHAP base value: the average prediction on the SHAP scale.
@@ -568,8 +602,8 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_shap_base_value(pos_label="Survived")
-    get_shap_base_value=function(pos_label=NULL) {
-      result<-private$get_shap_parts(self$shap,pos_label)$baseline
+    get_shap_base_value = function(pos_label = NULL) {
+      result <- private$get_shap_parts(self$shap, pos_label)$baseline
       return(result)
     },
     #' @description Gets the SHAP values with each one-hot group added up into one column.
@@ -578,12 +612,14 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' head(explainer$get_shap_values_df_cats())
-    get_shap_values_df_cats=function(pos_label=NULL) {
-      key<-paste("shap_cats",private$get_class_key(pos_label))
-      if(is.null(self$cache[[key]]))
-        assign(key,merge_shap_columns(self$get_shap_values_df(pos_label),self$cats),
-               envir=self$cache)
-      result<-self$cache[[key]]
+    get_shap_values_df_cats = function(pos_label = NULL) {
+      key <- paste("shap_cats", private$get_class_key(pos_label))
+      if (is.null(self$cache[[key]])) {
+        assign(key, merge_shap_columns(self$get_shap_values_df(pos_label), self$cats),
+          envir = self$cache
+        )
+      }
+      result <- self$cache[[key]]
       return(result)
     },
     #' @description Computes the mean absolute SHAP value of each feature.
@@ -592,10 +628,12 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$compute_mean_abs_shap_df()
-    compute_mean_abs_shap_df=function(pos_label=NULL) {
-      sv<-self$get_shap_values_df_cats(pos_label)
-      result<-data.frame(Feature=names(sv),MeanAbsShap=unname(colMeans(abs(as.matrix(sv)))),
-                         row.names=NULL,stringsAsFactors=FALSE)
+    compute_mean_abs_shap_df = function(pos_label = NULL) {
+      sv <- self$get_shap_values_df_cats(pos_label)
+      result <- data.frame(
+        Feature = names(sv), MeanAbsShap = unname(colMeans(abs(as.matrix(sv)))),
+        row.names = NULL, stringsAsFactors = FALSE
+      )
       return(result)
     },
     #' @description Gets the mean absolute SHAP values, the largest first.
@@ -607,14 +645,16 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_mean_abs_shap_df(topx=3)
-    get_mean_abs_shap_df=function(topx=NULL,cutoff=NULL,pos_label=NULL) {
-      df<-self$compute_mean_abs_shap_df(pos_label)
-      df<-df[order(-df$MeanAbsShap),,drop=FALSE]
-      if(!is.null(cutoff))
-        df<-df[df$MeanAbsShap>=cutoff,,drop=FALSE]
-      if(!is.null(topx))
-        df<-utils::head(df,topx)
-      rownames(df)<-NULL
+    get_mean_abs_shap_df = function(topx = NULL, cutoff = NULL, pos_label = NULL) {
+      df <- self$compute_mean_abs_shap_df(pos_label)
+      df <- df[order(-df$MeanAbsShap), , drop = FALSE]
+      if (!is.null(cutoff)) {
+        df <- df[df$MeanAbsShap >= cutoff, , drop = FALSE]
+      }
+      if (!is.null(topx)) {
+        df <- utils::head(df, topx)
+      }
+      rownames(df) <- NULL
       return(df)
     },
     #' @description Gets the feature names, the most important first.
@@ -623,8 +663,8 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_columns_ranked_by_shap()
-    get_columns_ranked_by_shap=function(pos_label=NULL) {
-      result<-self$get_mean_abs_shap_df(pos_label=pos_label)$Feature
+    get_columns_ranked_by_shap = function(pos_label = NULL) {
+      result <- self$get_mean_abs_shap_df(pos_label = pos_label)$Feature
       return(result)
     },
     #' @description Gets the SHAP values of one stored row, or of a what-if row.
@@ -639,27 +679,34 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' row<-explainer$get_shap_row(index=explainer$get_index(idx=3))
     #' row$S
-    get_shap_row=function(index=NULL,X_row=NULL,pos_label=NULL) {
-      if(is.null(X_row)&&!private$check_stored_index(index))
-        X_row<-self$get_X_row(index=index)
-      if(!is.null(X_row)) {
-        # the what-if tab asks for the same row more than once: keep the last one
-        key<-paste(c(names(X_row),vapply(X_row,function(v) as.character(v[1]),"")),collapse="\r")
-        if(!identical(self$cache[["whatif_key"]],key)) {
-          sv<-compute_shap(self$model,X_row,X_background=self$background,method=self$shap_method,
-                           pred_wrapper=self$predict_fn,unified=private$get_unified_forest(),
-                           shap_kwargs=self$shap_kwargs)
-          assign("whatif_sv",sv,envir=self$cache)
-          assign("whatif_key",key,envir=self$cache)
-        }
-        parts<-private$get_shap_parts(self$cache[["whatif_sv"]],pos_label)
-        return(list(S=parts$S,baseline=parts$baseline,
-                    X=merge_categoricals(X_row,self$cats,self$cats_notencoded)))
+    get_shap_row = function(index = NULL, X_row = NULL, pos_label = NULL) {
+      if (is.null(X_row) && !private$check_stored_index(index)) {
+        X_row <- self$get_X_row(index = index)
       }
-      idx<-self$get_idx(index)
-      parts<-private$get_shap_parts(self$shap,pos_label)
-      result<-list(S=parts$S[idx,,drop=FALSE],baseline=parts$baseline,
-                   X=self$X_cats[idx,,drop=FALSE])
+      if (!is.null(X_row)) {
+        # the what-if tab asks for the same row more than once: keep the last one
+        key <- paste(c(names(X_row), vapply(X_row, function(v) as.character(v[1]), "")), collapse = "\r")
+        if (!identical(self$cache[["whatif_key"]], key)) {
+          sv <- compute_shap(self$model, X_row,
+            X_background = self$background, method = self$shap_method,
+            pred_wrapper = self$predict_fn, unified = private$get_unified_forest(),
+            shap_kwargs = self$shap_kwargs
+          )
+          assign("whatif_sv", sv, envir = self$cache)
+          assign("whatif_key", key, envir = self$cache)
+        }
+        parts <- private$get_shap_parts(self$cache[["whatif_sv"]], pos_label)
+        return(list(
+          S = parts$S, baseline = parts$baseline,
+          X = merge_categoricals(X_row, self$cats, self$cats_notencoded)
+        ))
+      }
+      idx <- self$get_idx(index)
+      parts <- private$get_shap_parts(self$shap, pos_label)
+      result <- list(
+        S = parts$S[idx, , drop = FALSE], baseline = parts$baseline,
+        X = self$X_cats[idx, , drop = FALSE]
+      )
       return(result)
     },
     #' @description Ranks the other features by how much of the spread in the SHAP values of `col`
@@ -673,15 +720,17 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_top_shap_interactions(col="Age",topx=2)
-    get_top_shap_interactions=function(col,topx=NULL,pos_label=NULL) {
-      sv<-self$get_shap_values_df_cats(pos_label)[[col]]
-      others<-setdiff(names(self$X_cats),col)
-      score<-stats::setNames(numeric(length(others)),others)
-      for (oc in others)
-        score[oc]<-compute_association_score(self$X_cats[[oc]],sv,self$na_fill)
-      ord<-others[order(-score)]
-      if(!is.null(topx))
-        ord<-utils::head(ord,topx)
+    get_top_shap_interactions = function(col, topx = NULL, pos_label = NULL) {
+      sv <- self$get_shap_values_df_cats(pos_label)[[col]]
+      others <- setdiff(names(self$X_cats), col)
+      score <- stats::setNames(numeric(length(others)), others)
+      for (oc in others) {
+        score[oc] <- compute_association_score(self$X_cats[[oc]], sv, self$na_fill)
+      }
+      ord <- others[order(-score)]
+      if (!is.null(topx)) {
+        ord <- utils::head(ord, topx)
+      }
       return(ord)
     },
     #' @description Gets the contribution (SHAP value) of each feature to one prediction.
@@ -698,34 +747,42 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_contrib_df(index=explainer$get_index(idx=3),topx=3)
-    get_contrib_df=function(index=NULL,X_row=NULL,topx=NULL,cutoff=NULL,
-                            sort=c("abs","high-to-low","low-to-high","importance"),pos_label=NULL) {
-      sort<-match.arg(sort)
-      row<-self$get_shap_row(index=index,X_row=X_row,pos_label=pos_label)
-      merged<-merge_shap_columns(row$S,self$cats)
-      feats<-names(merged)
-      values<-character(length(feats))
-      for (i in seq_along(feats))
-        values[i]<-format_value(row$X[[feats[i]]][1],self$na_fill)
-      df<-data.frame(Feature=feats,Value=values,Contribution=unlist(merged[1,],use.names=FALSE),
-                     row.names=NULL,stringsAsFactors=FALSE)
-      df<-switch(sort,"abs"=df[order(-abs(df$Contribution)),,drop=FALSE],
-                 "high-to-low"=df[order(-df$Contribution),,drop=FALSE],
-                 "low-to-high"=df[order(df$Contribution),,drop=FALSE],
-                 "importance"=df[match(self$get_columns_ranked_by_shap(pos_label),df$Feature),,
-                                 drop=FALSE])
-      total<-sum(df$Contribution)
-      n_all<-nrow(df)
-      if(!is.null(cutoff))
-        df<-df[abs(df$Contribution)>=cutoff,,drop=FALSE]
-      if(!is.null(topx))
-        df<-utils::head(df,topx)
-      rownames(df)<-NULL
-      attr(df,"base_value")<-row$baseline
-      attr(df,"rest")<-total-sum(df$Contribution)
-      attr(df,"n_rest")<-n_all-nrow(df)
-      attr(df,"prediction")<-row$baseline+total
-      attr(df,"model_output")<-self$model_output
+    get_contrib_df = function(index = NULL, X_row = NULL, topx = NULL, cutoff = NULL,
+                              sort = c("abs", "high-to-low", "low-to-high", "importance"), pos_label = NULL) {
+      sort <- match.arg(sort)
+      row <- self$get_shap_row(index = index, X_row = X_row, pos_label = pos_label)
+      merged <- merge_shap_columns(row$S, self$cats)
+      feats <- names(merged)
+      values <- character(length(feats))
+      for (i in seq_along(feats)) {
+        values[i] <- format_value(row$X[[feats[i]]][1], self$na_fill)
+      }
+      df <- data.frame(
+        Feature = feats, Value = values, Contribution = unlist(merged[1, ], use.names = FALSE),
+        row.names = NULL, stringsAsFactors = FALSE
+      )
+      df <- switch(sort,
+        "abs" = df[order(-abs(df$Contribution)), , drop = FALSE],
+        "high-to-low" = df[order(-df$Contribution), , drop = FALSE],
+        "low-to-high" = df[order(df$Contribution), , drop = FALSE],
+        "importance" = df[match(self$get_columns_ranked_by_shap(pos_label), df$Feature), ,
+          drop = FALSE
+        ]
+      )
+      total <- sum(df$Contribution)
+      n_all <- nrow(df)
+      if (!is.null(cutoff)) {
+        df <- df[abs(df$Contribution) >= cutoff, , drop = FALSE]
+      }
+      if (!is.null(topx)) {
+        df <- utils::head(df, topx)
+      }
+      rownames(df) <- NULL
+      attr(df, "base_value") <- row$baseline
+      attr(df, "rest") <- total - sum(df$Contribution)
+      attr(df, "n_rest") <- n_all - nrow(df)
+      attr(df, "prediction") <- row$baseline + total
+      attr(df, "model_output") <- self$model_output
       return(df)
     },
     #' @description Gets the contributions as a readable table: the average prediction, a row per
@@ -739,19 +796,21 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_contrib_summary_df(index=explainer$get_index(idx=3))
-    get_contrib_summary_df=function(index=NULL,X_row=NULL,topx=NULL,round=3,pos_label=NULL) {
-      df<-self$get_contrib_df(index=index,X_row=X_row,topx=topx,pos_label=pos_label)
-      reason<-c("Average of population",paste0(df$Feature," = ",df$Value))
-      effect<-c(attr(df,"base_value"),df$Contribution)
-      if(attr(df,"n_rest")>0) {
-        reason<-c(reason,paste0("Other features combined (",attr(df,"n_rest"),")"))
-        effect<-c(effect,attr(df,"rest"))
+    get_contrib_summary_df = function(index = NULL, X_row = NULL, topx = NULL, round = 3, pos_label = NULL) {
+      df <- self$get_contrib_df(index = index, X_row = X_row, topx = topx, pos_label = pos_label)
+      reason <- c("Average of population", paste0(df$Feature, " = ", df$Value))
+      effect <- c(attr(df, "base_value"), df$Contribution)
+      if (attr(df, "n_rest") > 0) {
+        reason <- c(reason, paste0("Other features combined (", attr(df, "n_rest"), ")"))
+        effect <- c(effect, attr(df, "rest"))
       }
-      shown<-formatC(effect,format="f",digits=round,flag="+")
-      shown[1]<-formatC(effect[1],format="f",digits=round)
-      result<-data.frame(Reason=c(reason,"Final prediction"),
-                         Effect=c(shown,formatC(attr(df,"prediction"),format="f",digits=round)),
-                         stringsAsFactors=FALSE)
+      shown <- formatC(effect, format = "f", digits = round, flag = "+")
+      shown[1] <- formatC(effect[1], format = "f", digits = round)
+      result <- data.frame(
+        Reason = c(reason, "Final prediction"),
+        Effect = c(shown, formatC(attr(df, "prediction"), format = "f", digits = round)),
+        stringsAsFactors = FALSE
+      )
       return(result)
     },
     #' @description Computes the partial dependence of the prediction on `col`: the average of the
@@ -771,39 +830,40 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=5)
     #' pdp$pdp
-    compute_pdp_df=function(col,index=NULL,X_row=NULL,sample=500,n_grid_points=10,
-                            sort=c("freq","alphabet"),pos_label=NULL,drop_na=TRUE) {
-      sort<-match.arg(sort)
-      is_cat<-col%in%self$cat_cols
-      rows<-seq_len(nrow(self$X))
-      if(is_cat) {
-        grid<-self$get_ordered_cats(col,topx=n_grid_points,sort=sort)
+    compute_pdp_df = function(col, index = NULL, X_row = NULL, sample = 500, n_grid_points = 10,
+                              sort = c("freq", "alphabet"), pos_label = NULL, drop_na = TRUE) {
+      sort <- match.arg(sort)
+      is_cat <- col %in% self$cat_cols
+      rows <- seq_len(nrow(self$X))
+      if (is_cat) {
+        grid <- self$get_ordered_cats(col, topx = n_grid_points, sort = sort)
       } else {
-        v<-self$X_cats[[col]]
-        if(drop_na&&is.numeric(v)) {
+        v <- self$X_cats[[col]]
+        if (drop_na && is.numeric(v)) {
           # na_fill marks a missing value: not a grid point, and not a row to vary
-          rows<-which(!is.na(v)&v!=self$na_fill)
-          v<-v[rows]
+          rows <- which(!is.na(v) & v != self$na_fill)
+          v <- v[rows]
         }
-        v<-v[!is.na(v)]
-        grid<-unique(stats::quantile(v,probs=seq(0,1,length.out=n_grid_points),names=FALSE,type=1))
+        v <- v[!is.na(v)]
+        grid <- unique(stats::quantile(v, probs = seq(0, 1, length.out = n_grid_points), names = FALSE, type = 1))
       }
-      if(!is.null(sample)&&sample<length(rows))
-        rows<-rows[unique(round(seq(1,length(rows),length.out=sample)))]
-      Xs<-self$X[rows,,drop=FALSE]
+      if (!is.null(sample) && sample < length(rows)) {
+        rows <- rows[unique(round(seq(1, length(rows), length.out = sample)))]
+      }
+      Xs <- self$X[rows, , drop = FALSE]
       # one predict() call for all grid values: each grid value gets a copy of Xs
-      n<-nrow(Xs)
-      Xg<-Xs[rep(seq_len(n),length(grid)),,drop=FALSE]
-      Xg<-set_feature_value(Xg,col,grid[rep(seq_along(grid),each=n)],self$cats)
-      ice<-matrix(private$predict_numeric(Xg,pos_label),nrow=n,ncol=length(grid))
-      colnames(ice)<-as.character(grid)
-      highlight<-NULL
-      if(!is.null(index)||!is.null(X_row)) {
-        row<-self$get_X_row(index=index,X_row=X_row)
-        Xh<-set_feature_value(row[rep(1,length(grid)),,drop=FALSE],col,grid,self$cats)
-        highlight<-private$predict_numeric(Xh,pos_label)
+      n <- nrow(Xs)
+      Xg <- Xs[rep(seq_len(n), length(grid)), , drop = FALSE]
+      Xg <- set_feature_value(Xg, col, grid[rep(seq_along(grid), each = n)], self$cats)
+      ice <- matrix(private$predict_numeric(Xg, pos_label), nrow = n, ncol = length(grid))
+      colnames(ice) <- as.character(grid)
+      highlight <- NULL
+      if (!is.null(index) || !is.null(X_row)) {
+        row <- self$get_X_row(index = index, X_row = X_row)
+        Xh <- set_feature_value(row[rep(1, length(grid)), , drop = FALSE], col, grid, self$cats)
+        highlight <- private$predict_numeric(Xh, pos_label)
       }
-      result<-list(grid=grid,ice=ice,pdp=colMeans(ice),highlight=highlight,is_cat=is_cat)
+      result <- list(grid = grid, ice = ice, pdp = colMeans(ice), highlight = highlight, is_cat = is_cat)
       return(result)
     },
     #' @description Checks whether SHAP interaction values can be computed for the model.
@@ -813,12 +873,14 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$check_interactions_available()
-    check_interactions_available=function() {
-      if(isTRUE(private$.interactions_set))
+    check_interactions_available = function() {
+      if (isTRUE(private$.interactions_set)) {
         return(TRUE)
-      if(!self$shap_method%in%c("xgboost","ranger","randomForest"))
+      }
+      if (!self$shap_method %in% c("xgboost", "ranger", "randomForest")) {
         return(FALSE)
-      result<-self$shap_method=="xgboost"||length(self$labels)<=2
+      }
+      result <- self$shap_method == "xgboost" || length(self$labels) <= 2
       return(result)
     },
     #' @description Computes the SHAP interaction values with the one-hot groups merged.
@@ -832,22 +894,25 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #'   A<-explainer$compute_shap_interactions_cats()
     #'   dim(A)
     #' }
-    compute_shap_interactions_cats=function(pos_label=NULL) {
-      if(!self$check_interactions_available())
-        stop("SHAP interaction values need an xgboost, ranger or randomForest model",call.=FALSE)
-      key<-paste("inter_cats",private$get_class_key(pos_label))
-      if(is.null(self$cache[[key]])) {
-        if(is.null(self$cache[["inter_raw"]])) {
-          rows<-sample_plot_rows(rownames(self$X),self$interaction_rows)
-          sv<-compute_shap(self$model,self$X[rows,,drop=FALSE],X_background=self$background,
-                           method=self$shap_method,pred_wrapper=self$predict_fn,interactions=TRUE,
-                           shap_kwargs=self$shap_kwargs)
-          assign("inter_raw",sv,envir=self$cache)
-        }
-        A<-private$get_interaction_parts(self$cache[["inter_raw"]],pos_label)
-        assign(key,merge_interaction_columns(A,self$cats),envir=self$cache)
+    compute_shap_interactions_cats = function(pos_label = NULL) {
+      if (!self$check_interactions_available()) {
+        stop("SHAP interaction values need an xgboost, ranger or randomForest model", call. = FALSE)
       }
-      result<-self$cache[[key]]
+      key <- paste("inter_cats", private$get_class_key(pos_label))
+      if (is.null(self$cache[[key]])) {
+        if (is.null(self$cache[["inter_raw"]])) {
+          rows <- sample_plot_rows(rownames(self$X), self$interaction_rows)
+          sv <- compute_shap(self$model, self$X[rows, , drop = FALSE],
+            X_background = self$background,
+            method = self$shap_method, pred_wrapper = self$predict_fn, interactions = TRUE,
+            shap_kwargs = self$shap_kwargs
+          )
+          assign("inter_raw", sv, envir = self$cache)
+        }
+        A <- private$get_interaction_parts(self$cache[["inter_raw"]], pos_label)
+        assign(key, merge_interaction_columns(A, self$cats), envir = self$cache)
+      }
+      result <- self$cache[[key]]
       return(result)
     },
     #' @description Gets the mean absolute SHAP interaction value of `col` with each feature, the
@@ -862,14 +927,17 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #'   explainer<-build_demo_explainer(type="classifier",model="xgboost")
     #'   explainer$get_interactions_df(col="Sex")
     #' }
-    get_interactions_df=function(col,topx=NULL,pos_label=NULL) {
-      A<-self$compute_shap_interactions_cats(pos_label)
-      df<-data.frame(Feature=dimnames(A)[[3]],MeanAbsInteraction=unname(colMeans(abs(A[,col,]))),
-                     stringsAsFactors=FALSE)
-      df<-df[order(-df$MeanAbsInteraction),,drop=FALSE]
-      if(!is.null(topx))
-        df<-utils::head(df,topx)
-      rownames(df)<-NULL
+    get_interactions_df = function(col, topx = NULL, pos_label = NULL) {
+      A <- self$compute_shap_interactions_cats(pos_label)
+      df <- data.frame(
+        Feature = dimnames(A)[[3]], MeanAbsInteraction = unname(colMeans(abs(A[, col, ]))),
+        stringsAsFactors = FALSE
+      )
+      df <- df[order(-df$MeanAbsInteraction), , drop = FALSE]
+      if (!is.null(topx)) {
+        df <- utils::head(df, topx)
+      }
+      rownames(df) <- NULL
       return(df)
     },
     #' @description Plots the feature importances as bars.
@@ -882,11 +950,11 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' fig<-explainer$plot_importances(kind="permutation",topx=5)
     #' if(interactive()) fig
-    plot_importances=function(kind=c("shap","permutation"),topx=10,pos_label=NULL,source="A") {
-      kind<-match.arg(kind)
-      df<-self$get_importances_df(kind=kind,topx=topx,pos_label=pos_label)
-      title<-if(kind=="shap") "Mean absolute SHAP value" else "Permutation importance"
-      result<-plot_importances(df,descriptions=unlist(self$descriptions),title=title,source=source)
+    plot_importances = function(kind = c("shap", "permutation"), topx = 10, pos_label = NULL, source = "A") {
+      kind <- match.arg(kind)
+      df <- self$get_importances_df(kind = kind, topx = topx, pos_label = pos_label)
+      title <- if (kind == "shap") "Mean absolute SHAP value" else "Permutation importance"
+      result <- plot_importances(df, descriptions = unlist(self$descriptions), title = title, source = source)
       return(result)
     },
     #' @description Plots the SHAP summary: the mean absolute SHAP values as bars, or every row as a
@@ -902,16 +970,21 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' fig<-explainer$plot_shap_summary(topx=5,detailed=TRUE)
     #' if(interactive()) fig
-    plot_shap_summary=function(topx=10,detailed=TRUE,pos_label=NULL,max_points=2000,
-                               highlight_index=NULL,source="A") {
-      if(!detailed)
-        return(self$plot_importances("shap",topx=topx,pos_label=pos_label,source=source))
-      pos<-match(sample_plot_rows(rownames(self$X_cats),max_points,highlight_index),
-                 rownames(self$X_cats))
-      result<-plot_shap_summary(self$X_cats[pos,,drop=FALSE],
-                                self$get_shap_values_df_cats(pos_label)[pos,,drop=FALSE],topx=topx,
-                                na_fill=self$na_fill,model_output=self$model_output,
-                                highlight_index=highlight_index,source=source)
+    plot_shap_summary = function(topx = 10, detailed = TRUE, pos_label = NULL, max_points = 2000,
+                                 highlight_index = NULL, source = "A") {
+      if (!detailed) {
+        return(self$plot_importances("shap", topx = topx, pos_label = pos_label, source = source))
+      }
+      pos <- match(
+        sample_plot_rows(rownames(self$X_cats), max_points, highlight_index),
+        rownames(self$X_cats)
+      )
+      result <- plot_shap_summary(self$X_cats[pos, , drop = FALSE],
+        self$get_shap_values_df_cats(pos_label)[pos, , drop = FALSE],
+        topx = topx,
+        na_fill = self$na_fill, model_output = self$model_output,
+        highlight_index = highlight_index, source = source
+      )
       return(result)
     },
     #' @description Plots the SHAP values of one feature against its values.
@@ -929,21 +1002,24 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' fig<-explainer$plot_dependence(col="Fare",color_col="Sex",remove_outliers=TRUE)
     #' if(interactive()) fig
-    plot_dependence=function(col,color_col=NULL,highlight_index=NULL,pos_label=NULL,
-                             max_points=5000,topx=NULL,sort=c("alphabet","freq","shap"),
-                             remove_outliers=FALSE) {
-      sort<-match.arg(sort)
-      is_cat<-col%in%self$cat_cols
-      rows<-private$get_plot_rows(rownames(self$X_cats),c(col,color_col),max_points,
-                                  highlight_index,remove_outliers)
-      pos<-match(rows,rownames(self$X_cats))
-      Xc<-self$X_cats[pos,,drop=FALSE]
-      cats_order<-if(is_cat) self$get_ordered_cats(col,topx=topx,sort=sort,pos_label=pos_label)
-      result<-plot_dependence(Xc[[col]],self$get_shap_values_df_cats(pos_label)[[col]][pos],
-                              feature_name=col,color_values=if(!is.null(color_col)) Xc[[color_col]],
-                              color_name=color_col,is_cat=is_cat,highlight_index=highlight_index,
-                              index=rownames(Xc),na_fill=self$na_fill,
-                              model_output=self$model_output,cats_order=cats_order)
+    plot_dependence = function(col, color_col = NULL, highlight_index = NULL, pos_label = NULL,
+                               max_points = 5000, topx = NULL, sort = c("alphabet", "freq", "shap"),
+                               remove_outliers = FALSE) {
+      sort <- match.arg(sort)
+      is_cat <- col %in% self$cat_cols
+      rows <- private$get_plot_rows(
+        rownames(self$X_cats), c(col, color_col), max_points,
+        highlight_index, remove_outliers
+      )
+      pos <- match(rows, rownames(self$X_cats))
+      Xc <- self$X_cats[pos, , drop = FALSE]
+      cats_order <- if (is_cat) self$get_ordered_cats(col, topx = topx, sort = sort, pos_label = pos_label)
+      result <- plot_dependence(Xc[[col]], self$get_shap_values_df_cats(pos_label)[[col]][pos],
+        feature_name = col, color_values = if (!is.null(color_col)) Xc[[color_col]],
+        color_name = color_col, is_cat = is_cat, highlight_index = highlight_index,
+        index = rownames(Xc), na_fill = self$na_fill,
+        model_output = self$model_output, cats_order = cats_order
+      )
       return(result)
     },
     #' @description Plots the contributions to one prediction as a waterfall.
@@ -958,11 +1034,13 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' fig<-explainer$plot_contributions(index=explainer$get_index(idx=3),topx=4)
     #' if(interactive()) fig
-    plot_contributions=function(index=NULL,X_row=NULL,topx=10,sort="abs",pos_label=NULL,
-                                orientation=c("horizontal","vertical")) {
-      cdf<-self$get_contrib_df(index=index,X_row=X_row,topx=topx,sort=sort,pos_label=pos_label)
-      result<-plot_contributions(cdf,target=private$get_target_label(pos_label),
-                                 orientation=match.arg(orientation))
+    plot_contributions = function(index = NULL, X_row = NULL, topx = 10, sort = "abs", pos_label = NULL,
+                                  orientation = c("horizontal", "vertical")) {
+      cdf <- self$get_contrib_df(index = index, X_row = X_row, topx = topx, sort = sort, pos_label = pos_label)
+      result <- plot_contributions(cdf,
+        target = private$get_target_label(pos_label),
+        orientation = match.arg(orientation)
+      )
       return(result)
     },
     #' @description Plots the partial dependence of the prediction on one feature.
@@ -980,13 +1058,17 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' fig<-explainer$plot_pdp(col="Age",index=explainer$get_index(idx=3))
     #' if(interactive()) fig
-    plot_pdp=function(col,index=NULL,X_row=NULL,sample=300,n_grid_points=10,pos_label=NULL,
-                      sort=c("freq","alphabet"),drop_na=TRUE,n_ice=100) {
-      pdp<-self$compute_pdp_df(col,index=index,X_row=X_row,sample=sample,
-                               n_grid_points=n_grid_points,sort=match.arg(sort),
-                               pos_label=pos_label,drop_na=drop_na)
-      result<-plot_pdp(pdp,feature_name=col,y_title=private$get_target_label(pos_label),
-                       n_ice=n_ice)
+    plot_pdp = function(col, index = NULL, X_row = NULL, sample = 300, n_grid_points = 10, pos_label = NULL,
+                        sort = c("freq", "alphabet"), drop_na = TRUE, n_ice = 100) {
+      pdp <- self$compute_pdp_df(col,
+        index = index, X_row = X_row, sample = sample,
+        n_grid_points = n_grid_points, sort = match.arg(sort),
+        pos_label = pos_label, drop_na = drop_na
+      )
+      result <- plot_pdp(pdp,
+        feature_name = col, y_title = private$get_target_label(pos_label),
+        n_ice = n_ice
+      )
       return(result)
     },
     #' @description Plots the SHAP interactions of `col` with the other features: the mean absolute
@@ -1004,23 +1086,28 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #'   explainer<-build_demo_explainer(type="classifier",model="xgboost")
     #'   fig<-explainer$plot_interactions(col="Sex",detailed=TRUE)
     #' }
-    plot_interactions=function(col,topx=10,pos_label=NULL,detailed=FALSE,max_points=2000,
-                               highlight_index=NULL,source="A") {
-      df<-self$get_interactions_df(col,topx=topx,pos_label=pos_label)
-      if(!detailed) {
-        result<-plot_importances(df,descriptions=unlist(self$descriptions),source=source,
-                                 title=paste("Mean absolute SHAP interaction with",col))
+    plot_interactions = function(col, topx = 10, pos_label = NULL, detailed = FALSE, max_points = 2000,
+                                 highlight_index = NULL, source = "A") {
+      df <- self$get_interactions_df(col, topx = topx, pos_label = pos_label)
+      if (!detailed) {
+        result <- plot_importances(df,
+          descriptions = unlist(self$descriptions), source = source,
+          title = paste("Mean absolute SHAP interaction with", col)
+        )
         return(result)
       }
-      A<-self$compute_shap_interactions_cats(pos_label)
-      rows<-sample_plot_rows(dimnames(A)[[1]],max_points,highlight_index)
-      shown<-df$Feature
-      inter<-as.data.frame(matrix(A[rows,col,shown],nrow=length(rows),
-                                  dimnames=list(rows,shown)))
-      result<-plot_shap_summary(self$X_cats[rows,shown,drop=FALSE],inter,
-                                highlight_index=highlight_index,source=source,
-                                na_fill=self$na_fill,model_output=self$model_output) %>%
-        plotly::layout(title=paste("SHAP interaction values of",col))
+      A <- self$compute_shap_interactions_cats(pos_label)
+      rows <- sample_plot_rows(dimnames(A)[[1]], max_points, highlight_index)
+      shown <- df$Feature
+      inter <- as.data.frame(matrix(A[rows, col, shown],
+        nrow = length(rows),
+        dimnames = list(rows, shown)
+      ))
+      result <- plot_shap_summary(self$X_cats[rows, shown, drop = FALSE], inter,
+        highlight_index = highlight_index, source = source,
+        na_fill = self$na_fill, model_output = self$model_output
+      ) %>%
+        plotly::layout(title = paste("SHAP interaction values of", col))
       return(result)
     },
     #' @description Plots the SHAP interaction value of `col` and `interact_col` against the value
@@ -1040,23 +1127,27 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #'   explainer<-build_demo_explainer(type="classifier",model="xgboost")
     #'   fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
     #' }
-    plot_interaction_dependence=function(col,interact_col,highlight_index=NULL,pos_label=NULL,
-                                         topx=NULL,sort=c("alphabet","freq","shap"),
-                                         remove_outliers=FALSE,max_points=NULL) {
-      sort<-match.arg(sort)
-      is_cat<-col%in%self$cat_cols
-      A<-self$compute_shap_interactions_cats(pos_label)
-      rows<-private$get_plot_rows(dimnames(A)[[1]],c(col,interact_col),max_points,
-                                  highlight_index,remove_outliers)
-      Xc<-self$X_cats[rows,,drop=FALSE]
-      cats_order<-if(is_cat) self$get_ordered_cats(col,topx=topx,sort=sort,pos_label=pos_label)
-      result<-plot_dependence(Xc[[col]],A[rows,col,interact_col],feature_name=col,
-                              color_values=Xc[[interact_col]],color_name=interact_col,
-                              is_cat=is_cat,highlight_index=highlight_index,
-                              index=rownames(Xc),na_fill=self$na_fill,
-                              model_output=self$model_output,
-                              y_title=paste("SHAP interaction",col,"x",interact_col),
-                              cats_order=cats_order)
+    plot_interaction_dependence = function(col, interact_col, highlight_index = NULL, pos_label = NULL,
+                                           topx = NULL, sort = c("alphabet", "freq", "shap"),
+                                           remove_outliers = FALSE, max_points = NULL) {
+      sort <- match.arg(sort)
+      is_cat <- col %in% self$cat_cols
+      A <- self$compute_shap_interactions_cats(pos_label)
+      rows <- private$get_plot_rows(
+        dimnames(A)[[1]], c(col, interact_col), max_points,
+        highlight_index, remove_outliers
+      )
+      Xc <- self$X_cats[rows, , drop = FALSE]
+      cats_order <- if (is_cat) self$get_ordered_cats(col, topx = topx, sort = sort, pos_label = pos_label)
+      result <- plot_dependence(Xc[[col]], A[rows, col, interact_col],
+        feature_name = col,
+        color_values = Xc[[interact_col]], color_name = interact_col,
+        is_cat = is_cat, highlight_index = highlight_index,
+        index = rownames(Xc), na_fill = self$na_fill,
+        model_output = self$model_output,
+        y_title = paste("SHAP interaction", col, "x", interact_col),
+        cats_order = cats_order
+      )
       return(result)
     },
     #' @description Sets SHAP values computed elsewhere, so the explainer does not compute them.
@@ -1072,8 +1163,8 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="regression")
     #' S<-shapviz::get_shap_values(explainer$shap)
     #' explainer$set_shap_values(base_value=explainer$get_shap_base_value(),shap_values=S)
-    set_shap_values=function(base_value,shap_values) {
-      private$.shap<-private$build_shap(base_value,shap_values)
+    set_shap_values = function(base_value, shap_values) {
+      private$.shap <- private$build_shap(base_value, shap_values)
       private$clear_cache("^shap_cats ")
       return(invisible(self))
     },
@@ -1090,10 +1181,10 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' A<-array(0,dim=c(n,p,p))
     #' explainer$set_shap_interaction_values(shap_interaction_values=A)
     #' explainer$check_interactions_available()
-    set_shap_interaction_values=function(shap_interaction_values) {
-      assign("inter_raw",private$build_shap_interactions(shap_interaction_values),envir=self$cache)
+    set_shap_interaction_values = function(shap_interaction_values) {
+      assign("inter_raw", private$build_shap_interactions(shap_interaction_values), envir = self$cache)
       private$clear_cache("^inter_cats ")
-      private$.interactions_set<-TRUE
+      private$.interactions_set <- TRUE
       return(invisible(self))
     },
     #' @description Computes how much memory each part of the explainer takes.
@@ -1104,29 +1195,34 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' explainer<-build_demo_explainer(type="classifier")
     #' invisible(explainer$preds)
     #' explainer$compute_memory_usage(cutoff=1000)
-    compute_memory_usage=function(cutoff=0) {
-      items<-list()
-      for (nm in ls(self,all.names=TRUE)) {
+    compute_memory_usage = function(cutoff = 0) {
+      items <- list()
+      for (nm in ls(self, all.names = TRUE)) {
         # active fields would compute their value; the cache is listed item by item below
-        if(startsWith(nm,".__")||bindingIsActive(nm,self)||is.function(self[[nm]])||
-           identical(nm,"cache"))
+        if (startsWith(nm, ".__") || bindingIsActive(nm, self) || is.function(self[[nm]]) ||
+          identical(nm, "cache")) {
           next
-        items[[nm]]<-self[[nm]]
+        }
+        items[[nm]] <- self[[nm]]
       }
-      for (nm in ls(private,all.names=TRUE)) {
-        if(!is.function(private[[nm]]))
-          items[[paste0("private$",nm)]]<-private[[nm]]
+      for (nm in ls(private, all.names = TRUE)) {
+        if (!is.function(private[[nm]])) {
+          items[[paste0("private$", nm)]] <- private[[nm]]
+        }
       }
-      for (nm in ls(self$cache,all.names=TRUE))
-        items[[paste0("cache$",nm)]]<-self$cache[[nm]]
-      bytes<-vapply(items,function(x) as.numeric(utils::object.size(x)),numeric(1))
-      size<-vapply(items,function(x) format(utils::object.size(x),units="auto",standard="IEC"),"")
-      type<-vapply(items,function(x) class(x)[1],"")
-      df<-data.frame(property=names(items),type=unname(type),bytes=unname(bytes),size=unname(size),
-                     stringsAsFactors=FALSE)
-      df<-df[df$bytes>cutoff,,drop=FALSE]
-      df<-df[order(-df$bytes),,drop=FALSE]
-      rownames(df)<-NULL
+      for (nm in ls(self$cache, all.names = TRUE)) {
+        items[[paste0("cache$", nm)]] <- self$cache[[nm]]
+      }
+      bytes <- vapply(items, function(x) as.numeric(utils::object.size(x)), numeric(1))
+      size <- vapply(items, function(x) format(utils::object.size(x), units = "auto", standard = "IEC"), "")
+      type <- vapply(items, function(x) class(x)[1], "")
+      df <- data.frame(
+        property = names(items), type = unname(type), bytes = unname(bytes), size = unname(size),
+        stringsAsFactors = FALSE
+      )
+      df <- df[df$bytes > cutoff, , drop = FALSE]
+      df <- df[order(-df$bytes), , drop = FALSE]
+      rownames(df) <- NULL
       return(df)
     },
     #' @description Saves the explainer to a file with `saveRDS()`; `readRDS()` reads it back.
@@ -1137,8 +1233,8 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' file<-tempfile(fileext=".rds")
     #' explainer$dump(path=file)
     #' copy<-readRDS(file)
-    dump=function(path) {
-      saveRDS(self,path)
+    dump = function(path) {
+      saveRDS(self, path)
       return(invisible(NULL))
     },
     #' @description Prints a one-line summary of the explainer.
@@ -1147,148 +1243,163 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$print()
-    print=function(...) {
-      cat("<",class(self)[1],"> n = ",nrow(self$X),", features = ",ncol(self$X_cats),", SHAP: ",
-          self$shap_method," (",self$model_output,")\n",sep="")
+    print = function(...) {
+      cat("<", class(self)[1], "> n = ", nrow(self$X), ", features = ", ncol(self$X_cats), ", SHAP: ",
+        self$shap_method, " (", self$model_output, ")\n",
+        sep = ""
+      )
       return(invisible(self))
     }
   ),
-  active=list(
+  active = list(
     #' @field X_cats `X` with the one-hot groups merged into factor columns
-    X_cats=function() {
-      if(is.null(private$.X_cats))
-        private$.X_cats<-merge_categoricals(self$X,self$cats,self$cats_notencoded)
-      result<-private$.X_cats
+    X_cats = function() {
+      if (is.null(private$.X_cats)) {
+        private$.X_cats <- merge_categoricals(self$X, self$cats, self$cats_notencoded)
+      }
+      result <- private$.X_cats
       return(result)
     },
     #' @field cat_cols names of the categorical features: the one-hot groups, and the factor,
     #'   character and logical columns of `X`
-    cat_cols=function() {
-      result<-names(self$X_cats)[!vapply(self$X_cats,is.numeric,logical(1))]
+    cat_cols = function() {
+      result <- names(self$X_cats)[!vapply(self$X_cats, is.numeric, logical(1))]
       return(result)
     },
     #' @field n_features number of (merged) features
-    n_features=function() {
-      result<-ncol(self$X_cats)
+    n_features = function() {
+      result <- ncol(self$X_cats)
       return(result)
     },
     #' @field preds predictions for `X` (classifiers: probability of `pos_label`)
-    preds=function() {
-      if(is.null(private$.preds))
-        private$.preds<-private$predict_numeric(self$X)
-      result<-private$.preds
+    preds = function() {
+      if (is.null(private$.preds)) {
+        private$.preds <- private$predict_numeric(self$X)
+      }
+      result <- private$.preds
       return(result)
     },
     #' @field shap the SHAP values of `X` as a shapviz (or mshapviz) object
-    shap=function() {
-      if(is.null(private$.shap)) {
-        private$.shap<-compute_shap(self$model,self$X,X_background=self$background,
-                                    method=self$shap_method,pred_wrapper=self$predict_fn,
-                                    unified=private$get_unified_forest(),
-                                    shap_kwargs=self$shap_kwargs)
+    shap = function() {
+      if (is.null(private$.shap)) {
+        private$.shap <- compute_shap(self$model, self$X,
+          X_background = self$background,
+          method = self$shap_method, pred_wrapper = self$predict_fn,
+          unified = private$get_unified_forest(),
+          shap_kwargs = self$shap_kwargs
+        )
       }
-      result<-private$.shap
+      result <- private$.shap
       return(result)
     },
     #' @field background reference data for SHAP: `X_background`, else `X`
     #'   (kernel SHAP: 50 evenly spaced rows of `X`)
-    background=function() {
-      if(!is.null(self$X_background))
+    background = function() {
+      if (!is.null(self$X_background)) {
         return(self$X_background)
-      result<-if(identical(self$shap_method,"kernel")) spread_rows(self$X,50) else self$X
+      }
+      result <- if (identical(self$shap_method, "kernel")) spread_rows(self$X, 50) else self$X
       return(result)
     }
   ),
-  private=list(
-    .X_cats=NULL,
-    .preds=NULL,
-    .shap=NULL,
-    .X_row_func=NULL,
-    .y_func=NULL,
-    .index_list_func=NULL,
-    .index_exists_func=NULL,
-    .index_list=NULL,
-    .interactions_set=FALSE,
+  private = list(
+    .X_cats = NULL,
+    .preds = NULL,
+    .shap = NULL,
+    .X_row_func = NULL,
+    .y_func = NULL,
+    .index_list_func = NULL,
+    .index_exists_func = NULL,
+    .index_list = NULL,
+    .interactions_set = FALSE,
     # Predicts numbers for `X`: the output of `predict_fn` as a vector.
     # X: data frame of encoded features
     # pos_label: class; not used here, the classifier uses it
     # model: the fitted model; NULL for the model of the explainer
     # return: numeric vector with one value per row
-    predict_numeric=function(X,pos_label=NULL,model=NULL) {
-      result<-as.numeric(self$predict_fn(model%||%self$model,X))
+    predict_numeric = function(X, pos_label = NULL, model = NULL) {
+      result <- as.numeric(self$predict_fn(model %||% self$model, X))
       return(result)
     },
     # Gets the stored predictions of all rows: the predictions, or for a classifier the
     # probabilities of pos_label.
     # pos_label: class (classifiers)
     # return: numeric vector with one value per row of X
-    get_stored_preds=function(pos_label=NULL) {
-      result<-self$preds
+    get_stored_preds = function(pos_label = NULL) {
+      result <- self$preds
       return(result)
     },
     # Checks whether `index` is one row name of X.
     # index: a row name
     # return: TRUE or FALSE
-    check_stored_index=function(index) {
-      result<-length(index)==1&&!is.na(match(as.character(index),rownames(self$X)))
+    check_stored_index = function(index) {
+      result <- length(index) == 1 && !is.na(match(as.character(index), rownames(self$X)))
       return(result)
     },
     # Gets a row that X does not have from the function of set_X_row_func(), with the columns of X
     # in their order.
     # index: a row name known to check_index()
     # return: data frame with one row
-    get_external_row=function(index) {
-      if(length(index)!=1||is.null(private$.X_row_func)||!isTRUE(self$check_index(index)))
-        stop("index not found: ",paste(index,collapse=", "),call.=FALSE)
-      row<-as.data.frame(private$.X_row_func(index))
-      missing_cols<-setdiff(names(self$X),names(row))
-      if(nrow(row)!=1||length(missing_cols)>0) {
-        stop("The function of set_X_row_func() must return one row with the columns of X",
-             if(length(missing_cols)>0) paste0("; missing: ",paste(missing_cols,collapse=", ")),
-             call.=FALSE)
+    get_external_row = function(index) {
+      if (length(index) != 1 || is.null(private$.X_row_func) || !isTRUE(self$check_index(index))) {
+        stop("index not found: ", paste(index, collapse = ", "), call. = FALSE)
       }
-      row<-row[,names(self$X),drop=FALSE]
-      rownames(row)<-as.character(index)
+      row <- as.data.frame(private$.X_row_func(index))
+      missing_cols <- setdiff(names(self$X), names(row))
+      if (nrow(row) != 1 || length(missing_cols) > 0) {
+        stop("The function of set_X_row_func() must return one row with the columns of X",
+          if (length(missing_cols) > 0) paste0("; missing: ", paste(missing_cols, collapse = ", ")),
+          call. = FALSE
+        )
+      }
+      row <- row[, names(self$X), drop = FALSE]
+      rownames(row) <- as.character(index)
       return(row)
     },
     # Builds a shapviz object from SHAP values computed elsewhere.
     # base_value: one number, the average prediction on the SHAP scale
     # S: matrix or data frame with a row per row and a column per column of X
     # return: shapviz object
-    build_shap=function(base_value,S) {
-      S<-as.matrix(S)
-      if(!is.numeric(S)||nrow(S)!=nrow(self$X)||ncol(S)!=ncol(self$X)) {
-        stop("SHAP values must be a numeric matrix of ",nrow(self$X)," rows and ",ncol(self$X),
-             " columns, one per column of X",call.=FALSE)
+    build_shap = function(base_value, S) {
+      S <- as.matrix(S)
+      if (!is.numeric(S) || nrow(S) != nrow(self$X) || ncol(S) != ncol(self$X)) {
+        stop("SHAP values must be a numeric matrix of ", nrow(self$X), " rows and ", ncol(self$X),
+          " columns, one per column of X",
+          call. = FALSE
+        )
       }
-      if(is.null(colnames(S)))
-        colnames(S)<-names(self$X)
-      if(!setequal(colnames(S),names(self$X)))
-        stop("The columns of the SHAP values must be the columns of X",call.=FALSE)
-      if(!is.numeric(base_value)||length(base_value)!=1)
-        stop("base_value must be one number",call.=FALSE)
-      result<-shapviz::shapviz(S[,names(self$X),drop=FALSE],X=self$X,baseline=base_value)
+      if (is.null(colnames(S))) {
+        colnames(S) <- names(self$X)
+      }
+      if (!setequal(colnames(S), names(self$X))) {
+        stop("The columns of the SHAP values must be the columns of X", call. = FALSE)
+      }
+      if (!is.numeric(base_value) || length(base_value) != 1) {
+        stop("base_value must be one number", call. = FALSE)
+      }
+      result <- shapviz::shapviz(S[, names(self$X), drop = FALSE], X = self$X, baseline = base_value)
       return(result)
     },
     # Builds a shapviz object that holds SHAP interaction values computed elsewhere.
     # A: array of rows by columns by columns of X
     # return: shapviz object with interactions
-    build_shap_interactions=function(A) {
-      p<-ncol(self$X)
-      if(!is.array(A)||!is.numeric(A)||!identical(as.integer(dim(A)),c(nrow(self$X),p,p))) {
-        stop("SHAP interaction values must be a numeric array of ",nrow(self$X)," x ",p," x ",p,
-             call.=FALSE)
+    build_shap_interactions = function(A) {
+      p <- ncol(self$X)
+      if (!is.array(A) || !is.numeric(A) || !identical(as.integer(dim(A)), c(nrow(self$X), p, p))) {
+        stop("SHAP interaction values must be a numeric array of ", nrow(self$X), " x ", p, " x ", p,
+          call. = FALSE
+        )
       }
-      dimnames(A)<-list(rownames(self$X),names(self$X),names(self$X))
+      dimnames(A) <- list(rownames(self$X), names(self$X), names(self$X))
       # the SHAP values of a row are the sums of its interaction values
-      result<-shapviz::shapviz(apply(A,c(1,2),sum),X=self$X,baseline=0,S_inter=A)
+      result <- shapviz::shapviz(apply(A, c(1, 2), sum), X = self$X, baseline = 0, S_inter = A)
       return(result)
     },
     # Removes the results of the cache whose names match a pattern.
     # pattern: regular expression
     # return: NULL, invisibly
-    clear_cache=function(pattern) {
-      rm(list=grep(pattern,ls(self$cache,all.names=TRUE),value=TRUE),envir=self$cache)
+    clear_cache = function(pattern) {
+      rm(list = grep(pattern, ls(self$cache, all.names = TRUE), value = TRUE), envir = self$cache)
       return(invisible(NULL))
     },
     # Picks the rows of a dependence plot. With remove_outliers it leaves out, feature by feature,
@@ -1300,68 +1411,73 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     # highlight_index: row name to keep
     # remove_outliers: leave out the outliers
     # return: character vector of row names
-    get_plot_rows=function(rows,cols,max_points,highlight_index,remove_outliers) {
-      all_rows<-rows
-      if(remove_outliers) {
+    get_plot_rows = function(rows, cols, max_points, highlight_index, remove_outliers) {
+      all_rows <- rows
+      if (remove_outliers) {
         for (col in cols) {
-          x<-self$X_cats[rows,col]
-          if(!col%in%names(self$cats)&&is.numeric(x))
-            rows<-rows[check_inliers(x,self$na_fill)]
+          x <- self$X_cats[rows, col]
+          if (!col %in% names(self$cats) && is.numeric(x)) {
+            rows <- rows[check_inliers(x, self$na_fill)]
+          }
         }
       }
-      result<-union(sample_plot_rows(rows,max_points,highlight_index),
-                    intersect(highlight_index,all_rows))
+      result <- union(
+        sample_plot_rows(rows, max_points, highlight_index),
+        intersect(highlight_index, all_rows)
+      )
       return(result)
     },
     # Gets the cross-validation folds: the held-out rows of each fold, the model fitted by fit_fn on
     # the other rows and its predictions for the held-out rows. They are made once and kept.
     # return: list with one list(test, model, pred) per fold
-    get_cv_folds=function() {
-      if(is.null(self$cache[["cv_folds"]])) {
+    get_cv_folds = function() {
+      if (is.null(self$cache[["cv_folds"]])) {
         private$check_y()
-        is_clf<-inherits(self,"ClassifierExplainer")
-        folds<-run_with_seed(1,{
-          fold<-generate_cv_folds(self$y,self$cv,stratify=is_clf)
-          lapply(seq_len(self$cv),function(k) {
-            test<-which(fold==k)
-            train<-which(fold!=k)
-            model<-self$fit_fn(self$X[train,,drop=FALSE],self$y[train])
-            Xt<-self$X[test,,drop=FALSE]
-            pred<-if(is_clf) {
-              private$predict_proba_matrix(Xt,model)
+        is_clf <- inherits(self, "ClassifierExplainer")
+        folds <- run_with_seed(1, {
+          fold <- generate_cv_folds(self$y, self$cv, stratify = is_clf)
+          lapply(seq_len(self$cv), function(k) {
+            test <- which(fold == k)
+            train <- which(fold != k)
+            model <- self$fit_fn(self$X[train, , drop = FALSE], self$y[train])
+            Xt <- self$X[test, , drop = FALSE]
+            pred <- if (is_clf) {
+              private$predict_proba_matrix(Xt, model)
             } else {
-              private$predict_numeric(Xt,NULL,model)
+              private$predict_numeric(Xt, NULL, model)
             }
-            list(test=test,model=model,pred=pred)
+            list(test = test, model = model, pred = pred)
           })
         })
-        assign("cv_folds",folds,envir=self$cache)
+        assign("cv_folds", folds, envir = self$cache)
       }
-      result<-self$cache[["cv_folds"]]
+      result <- self$cache[["cv_folds"]]
       return(result)
     },
     # Gets the treeshap version of a ranger or randomForest model, built once and kept in the cache.
     # return: the unified model, or NULL for other models
-    get_unified_forest=function() {
-      if(!self$shap_method%in%c("ranger","randomForest"))
+    get_unified_forest = function() {
+      if (!self$shap_method %in% c("ranger", "randomForest")) {
         return(NULL)
-      if(is.null(self$cache[["unified"]]))
-        assign("unified",unify_forest(self$model,self$background,self$shap_method),envir=self$cache)
-      result<-self$cache[["unified"]]
+      }
+      if (is.null(self$cache[["unified"]])) {
+        assign("unified", unify_forest(self$model, self$background, self$shap_method), envir = self$cache)
+      }
+      result <- self$cache[["unified"]]
       return(result)
     },
     # Gets the cache key of the results that depend on the class: one key for regression.
     # pos_label: class (classifiers)
     # return: character string
-    get_class_key=function(pos_label) {
-      result<-"all"
+    get_class_key = function(pos_label) {
+      result <- "all"
       return(result)
     },
     # Gets the name of the outcome for the titles of the plots.
     # pos_label: class (classifiers)
     # return: character string
-    get_target_label=function(pos_label) {
-      result<-self$target
+    get_target_label = function(pos_label) {
+      result <- self$target
       return(result)
     },
     # Gets the SHAP values and the base value of a shapviz object; the classifier picks or mirrors
@@ -1369,23 +1485,24 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     # sv: shapviz object
     # pos_label: class (classifiers)
     # return: list(S, baseline)
-    get_shap_parts=function(sv,pos_label=NULL) {
-      result<-list(S=shapviz::get_shap_values(sv),baseline=unname(shapviz::get_baseline(sv)))
+    get_shap_parts = function(sv, pos_label = NULL) {
+      result <- list(S = shapviz::get_shap_values(sv), baseline = unname(shapviz::get_baseline(sv)))
       return(result)
     },
     # Gets the SHAP interaction values of a shapviz object.
     # sv: shapviz object with interactions
     # pos_label: class (classifiers)
     # return: array of rows by columns by columns
-    get_interaction_parts=function(sv,pos_label=NULL) {
-      result<-shapviz::get_shap_interactions(sv)
+    get_interaction_parts = function(sv, pos_label = NULL) {
+      result <- shapviz::get_shap_interactions(sv)
       return(result)
     },
     # Stops with an error when the explainer has no observed outcome.
     # return: NULL, invisibly
-    check_y=function() {
-      if(is.null(self$y))
-        stop("This needs the observed outcome: build the explainer with y",call.=FALSE)
+    check_y = function() {
+      if (is.null(self$y)) {
+        stop("This needs the observed outcome: build the explainer with y", call. = FALSE)
+      }
       return(invisible(NULL))
     },
     # Computes the score of the predictions for permutation importance; each subclass has its own.
@@ -1393,7 +1510,7 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     # rows: row numbers of y that p belongs to
     # pos_label: class (classifiers)
     # return: one number
-    compute_permutation_score=function(p,rows,pos_label) {
+    compute_permutation_score = function(p, rows, pos_label) {
       stop("compute_permutation_score() comes from a subclass")
     },
     # Computes the drop in score when each feature, or one-hot group, is shuffled among some rows.
@@ -1402,23 +1519,27 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     # n_repeats: number of shuffles per feature
     # pos_label: class (classifiers)
     # return: named numeric vector, one drop per feature
-    compute_permutation_drops=function(model,rows,n_repeats,pos_label) {
-      Xr<-self$X[rows,,drop=FALSE]
-      base_score<-private$compute_permutation_score(private$predict_numeric(Xr,pos_label,model),
-                                                    rows,pos_label)
-      feats<-names(self$X_cats)
-      imp<-stats::setNames(numeric(length(feats)),feats)
+    compute_permutation_drops = function(model, rows, n_repeats, pos_label) {
+      Xr <- self$X[rows, , drop = FALSE]
+      base_score <- private$compute_permutation_score(
+        private$predict_numeric(Xr, pos_label, model),
+        rows, pos_label
+      )
+      feats <- names(self$X_cats)
+      imp <- stats::setNames(numeric(length(feats)), feats)
       for (f in feats) {
-        cols<-if(f%in%names(self$cats)) self$cats[[f]] else f
-        drops<-numeric(n_repeats)
+        cols <- if (f %in% names(self$cats)) self$cats[[f]] else f
+        drops <- numeric(n_repeats)
         for (i in seq_len(n_repeats)) {
-          Xp<-Xr
-          Xp[cols]<-Xr[sample.int(nrow(Xr)),cols,drop=FALSE]
-          score<-private$compute_permutation_score(private$predict_numeric(Xp,pos_label,model),
-                                                   rows,pos_label)
-          drops[i]<-base_score-score
+          Xp <- Xr
+          Xp[cols] <- Xr[sample.int(nrow(Xr)), cols, drop = FALSE]
+          score <- private$compute_permutation_score(
+            private$predict_numeric(Xp, pos_label, model),
+            rows, pos_label
+          )
+          drops[i] <- base_score - score
         }
-        imp[f]<-mean(drops)
+        imp[f] <- mean(drops)
       }
       return(imp)
     },
@@ -1427,20 +1548,20 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     # n_repeats: number of shuffles per feature
     # pos_label: class (classifiers)
     # return: data frame with Feature and Importance, the most important first
-    run_permutation_importances=function(n_repeats,pos_label) {
+    run_permutation_importances = function(n_repeats, pos_label) {
       private$check_y()
-      if(is.null(self$cv)) {
-        imp<-private$compute_permutation_drops(self$model,seq_len(nrow(self$X)),n_repeats,pos_label)
+      if (is.null(self$cv)) {
+        imp <- private$compute_permutation_drops(self$model, seq_len(nrow(self$X)), n_repeats, pos_label)
       } else {
-        drops<-lapply(private$get_cv_folds(),function(f) {
-          private$compute_permutation_drops(f$model,f$test,n_repeats,pos_label)
+        drops <- lapply(private$get_cv_folds(), function(f) {
+          private$compute_permutation_drops(f$model, f$test, n_repeats, pos_label)
         })
-        imp<-Reduce(`+`,drops)/length(drops)
+        imp <- Reduce(`+`, drops) / length(drops)
       }
-      feats<-names(imp)
-      df<-data.frame(Feature=feats,Importance=unname(imp),stringsAsFactors=FALSE)
-      df<-df[order(-df$Importance),,drop=FALSE]
-      rownames(df)<-NULL
+      feats <- names(imp)
+      df <- data.frame(Feature = feats, Importance = unname(imp), stringsAsFactors = FALSE)
+      df <- df[order(-df$Importance), , drop = FALSE]
+      rownames(df) <- NULL
       return(df)
     }
   )
@@ -1459,13 +1580,14 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
 #' @return character vector of row names
 #' @keywords internal
 #' @examples
-#' rows<-paste0("row",1:10)
-#' rexplainerdashboard:::sample_plot_rows(rows=rows,max_points=3,keep="row2")
-sample_plot_rows<-function(rows,max_points=NULL,keep=NULL) {
-  if(is.null(max_points)||length(rows)<=max_points)
+#' rows <- paste0("row", 1:10)
+#' rexplainerdashboard:::sample_plot_rows(rows = rows, max_points = 3, keep = "row2")
+sample_plot_rows <- function(rows, max_points = NULL, keep = NULL) {
+  if (is.null(max_points) || length(rows) <= max_points) {
     return(rows)
-  picked<-rows[unique(round(seq(1,length(rows),length.out=max_points)))]
-  result<-union(picked,intersect(keep,rows))
+  }
+  picked <- rows[unique(round(seq(1, length(rows), length.out = max_points)))]
+  result <- union(picked, intersect(keep, rows))
   return(result)
 }
 
@@ -1482,16 +1604,18 @@ sample_plot_rows<-function(rows,max_points=NULL,keep=NULL) {
 #' @importFrom stats quantile
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::check_inliers(x=c(1:10,100,-999),na_fill=-999)
-check_inliers<-function(x,na_fill=NULL) {
-  v<-as.numeric(x)
-  if(!is.null(na_fill))
-    v[!is.na(v)&v==na_fill]<-NA
-  if(all(is.na(v)))
-    return(rep(TRUE,length(v)))
-  q<-stats::quantile(v,c(0.25,0.75),na.rm=TRUE,names=FALSE)
-  iqr<-q[2]-q[1]
-  result<-is.na(v)|(v>=q[1]-1.5*iqr&v<=q[2]+1.5*iqr)
+#' rexplainerdashboard:::check_inliers(x = c(1:10, 100, -999), na_fill = -999)
+check_inliers <- function(x, na_fill = NULL) {
+  v <- as.numeric(x)
+  if (!is.null(na_fill)) {
+    v[!is.na(v) & v == na_fill] <- NA
+  }
+  if (all(is.na(v))) {
+    return(rep(TRUE, length(v)))
+  }
+  q <- stats::quantile(v, c(0.25, 0.75), na.rm = TRUE, names = FALSE)
+  iqr <- q[2] - q[1]
+  result <- is.na(v) | (v >= q[1] - 1.5 * iqr & v <= q[2] + 1.5 * iqr)
   return(result)
 }
 
@@ -1510,30 +1634,32 @@ check_inliers<-function(x,na_fill=NULL) {
 #' @return `X` with the new values
 #' @keywords internal
 #' @examples
-#' X<-get_titanic_survival()$X_test[1:2,c("Age","Sex_female","Sex_male")]
-#' rexplainerdashboard:::set_feature_value(X=X,col="Sex",values=c("male","female"),
-#'                                         cats=list(Sex=c("Sex_female","Sex_male")))
-#' X<-data.frame(Sex=factor(c("female","male")),Alone=c(TRUE,FALSE))
-#' str(rexplainerdashboard:::set_feature_value(X=X,col="Sex",values="male",cats=list()))
-set_feature_value<-function(X,col,values,cats) {
-  if(!col%in%names(cats)) {
-    old<-X[[col]]
-    values<-rep_len(values,nrow(X))
-    if(is.factor(old)) {
-      values<-factor(as.character(values),levels=levels(old),ordered=is.ordered(old))
-    } else if(is.logical(old)) {
-      values<-as.logical(values)
-    } else if(is.character(old)) {
-      values<-as.character(values)
+#' X <- get_titanic_survival()$X_test[1:2, c("Age", "Sex_female", "Sex_male")]
+#' rexplainerdashboard:::set_feature_value(
+#'   X = X, col = "Sex", values = c("male", "female"),
+#'   cats = list(Sex = c("Sex_female", "Sex_male"))
+#' )
+#' X <- data.frame(Sex = factor(c("female", "male")), Alone = c(TRUE, FALSE))
+#' str(rexplainerdashboard:::set_feature_value(X = X, col = "Sex", values = "male", cats = list()))
+set_feature_value <- function(X, col, values, cats) {
+  if (!col %in% names(cats)) {
+    old <- X[[col]]
+    values <- rep_len(values, nrow(X))
+    if (is.factor(old)) {
+      values <- factor(as.character(values), levels = levels(old), ordered = is.ordered(old))
+    } else if (is.logical(old)) {
+      values <- as.logical(values)
+    } else if (is.character(old)) {
+      values <- as.character(values)
     }
-    X[[col]]<-values
+    X[[col]] <- values
     return(X)
   }
-  lc<-get_cat_level_cols(cats,col)
-  X[unname(lc)]<-0
-  values<-rep_len(as.character(values),nrow(X))
-  for (lvl in intersect(unique(values),names(lc))) {
-    X[values==lvl,lc[[lvl]]]<-1
+  lc <- get_cat_level_cols(cats, col)
+  X[unname(lc)] <- 0
+  values <- rep_len(as.character(values), nrow(X))
+  for (lvl in intersect(unique(values), names(lc))) {
+    X[values == lvl, lc[[lvl]]] <- 1
   }
   return(X)
 }
@@ -1553,25 +1679,28 @@ set_feature_value<-function(X,col,values,cats) {
 #' @importFrom stats cor sd
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' sv<-explainer$get_shap_values_df_cats()$Age
-#' rexplainerdashboard:::compute_association_score(v=explainer$X_cats$Sex,sv=sv)
-compute_association_score<-function(v,sv,na_fill=NULL) {
-  ok<-!is.na(v)&!is.na(sv)
-  if(is.numeric(v)&&!is.null(na_fill))
-    ok<-ok&v!=na_fill
-  if(sum(ok)<3||stats::sd(sv[ok])==0)
-    return(0)
-  if(is.numeric(v)) {
-    if(stats::sd(v[ok])==0)
-      return(0)
-    return(abs(stats::cor(v[ok],sv[ok])))
+#' explainer <- build_demo_explainer(type = "classifier")
+#' sv <- explainer$get_shap_values_df_cats()$Age
+#' rexplainerdashboard:::compute_association_score(v = explainer$X_cats$Sex, sv = sv)
+compute_association_score <- function(v, sv, na_fill = NULL) {
+  ok <- !is.na(v) & !is.na(sv)
+  if (is.numeric(v) && !is.null(na_fill)) {
+    ok <- ok & v != na_fill
   }
-  g<-as.character(v[ok])
-  s<-sv[ok]
-  group_mean<-tapply(s,g,mean)
-  group_n<-tapply(s,g,length)
-  result<-sum(group_n*(group_mean-mean(s))^2)/sum((s-mean(s))^2)
+  if (sum(ok) < 3 || stats::sd(sv[ok]) == 0) {
+    return(0)
+  }
+  if (is.numeric(v)) {
+    if (stats::sd(v[ok]) == 0) {
+      return(0)
+    }
+    return(abs(stats::cor(v[ok], sv[ok])))
+  }
+  g <- as.character(v[ok])
+  s <- sv[ok]
+  group_mean <- tapply(s, g, mean)
+  group_n <- tapply(s, g, length)
+  result <- sum(group_n * (group_mean - mean(s))^2) / sum((s - mean(s))^2)
   return(result)
 }
 
@@ -1586,26 +1715,26 @@ compute_association_score<-function(v,sv,na_fill=NULL) {
 #' @return array of rows by features by features
 #' @keywords internal
 #' @examples
-#' cols<-c("Age","Sex_female","Sex_male")
-#' A<-array(1,dim=c(2,3,3),dimnames=list(NULL,cols,cols))
-#' M<-rexplainerdashboard:::merge_interaction_columns(A=A,cats=list(Sex=c("Sex_female","Sex_male")))
-#' M[1,,]
-merge_interaction_columns<-function(A,cats) {
-  cols<-dimnames(A)[[2]]
-  feats<-names(merge_shap_columns(matrix(0,1,length(cols),dimnames=list(NULL,cols)),cats))
-  M<-matrix(0,length(cols),length(feats),dimnames=list(cols,feats))
+#' cols <- c("Age", "Sex_female", "Sex_male")
+#' A <- array(1, dim = c(2, 3, 3), dimnames = list(NULL, cols, cols))
+#' M <- rexplainerdashboard:::merge_interaction_columns(A = A, cats = list(Sex = c("Sex_female", "Sex_male")))
+#' M[1, , ]
+merge_interaction_columns <- function(A, cats) {
+  cols <- dimnames(A)[[2]]
+  feats <- names(merge_shap_columns(matrix(0, 1, length(cols), dimnames = list(NULL, cols)), cats))
+  M <- matrix(0, length(cols), length(feats), dimnames = list(cols, feats))
   for (f in feats) {
-    members<-if(f%in%names(cats)) intersect(cats[[f]],cols) else f
-    M[members,f]<-1
+    members <- if (f %in% names(cats)) intersect(cats[[f]], cols) else f
+    M[members, f] <- 1
   }
-  n<-dim(A)[1]
-  p<-length(cols)
-  q<-length(feats)
+  n <- dim(A)[1]
+  p <- length(cols)
+  q <- length(feats)
   # out[i, a, b] = sum over j, k of M[j, a] * A[i, j, k] * M[k, b], as two matrix products
-  B<-array(matrix(A,n*p,p)%*%M,c(n,p,q))
-  C<-array(matrix(aperm(B,c(1,3,2)),n*q,p)%*%M,c(n,q,q))
-  out<-aperm(C,c(1,3,2))
-  dimnames(out)<-list(dimnames(A)[[1]],feats,feats)
+  B <- array(matrix(A, n * p, p) %*% M, c(n, p, q))
+  C <- array(matrix(aperm(B, c(1, 3, 2)), n * q, p) %*% M, c(n, q, q))
+  out <- aperm(C, c(1, 3, 2))
+  dimnames(out) <- list(dimnames(A)[[1]], feats, feats)
   return(out)
 }
 
@@ -1620,13 +1749,15 @@ merge_interaction_columns<-function(A,cats) {
 #' @return logical vector; `FALSE` for missing values
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::check_in_range(x=c(1,5,NA,9),lo=2,hi=9)
-check_in_range<-function(x,lo=NULL,hi=NULL) {
-  result<-!is.na(x)
-  if(!is.null(lo))
-    result<-result&x>=lo
-  if(!is.null(hi))
-    result<-result&x<=hi
+#' rexplainerdashboard:::check_in_range(x = c(1, 5, NA, 9), lo = 2, hi = 9)
+check_in_range <- function(x, lo = NULL, hi = NULL) {
+  result <- !is.na(x)
+  if (!is.null(lo)) {
+    result <- result & x >= lo
+  }
+  if (!is.null(hi)) {
+    result <- result & x <= hi
+  }
   return(result)
 }
 
@@ -1644,35 +1775,43 @@ check_in_range<-function(x,lo=NULL,hi=NULL) {
 #' @return logical vector, one value per row
 #' @keywords internal
 #' @examples
-#' X<-data.frame(Age=c(20,35,-999,50),Sex=factor(c("male","female","female","male")))
-#' rexplainerdashboard:::check_feature_filters(X_cats=X,
-#'                                             feature_filters=list(Age=list(min=30),Sex="male"),
-#'                                             na_fill=-999)
-check_feature_filters<-function(X_cats,feature_filters=NULL,na_fill=NULL) {
-  keep<-rep(TRUE,nrow(X_cats))
-  if(length(feature_filters)==0)
+#' X <- data.frame(Age = c(20, 35, -999, 50), Sex = factor(c("male", "female", "female", "male")))
+#' rexplainerdashboard:::check_feature_filters(
+#'   X_cats = X,
+#'   feature_filters = list(Age = list(min = 30), Sex = "male"),
+#'   na_fill = -999
+#' )
+check_feature_filters <- function(X_cats, feature_filters = NULL, na_fill = NULL) {
+  keep <- rep(TRUE, nrow(X_cats))
+  if (length(feature_filters) == 0) {
     return(keep)
-  if(!is.list(feature_filters)||is.null(names(feature_filters))||
-     any(!nzchar(names(feature_filters))))
-    stop("feature_filters must be a named list: feature -> filter",call.=FALSE)
+  }
+  if (!is.list(feature_filters) || is.null(names(feature_filters)) ||
+    any(!nzchar(names(feature_filters)))) {
+    stop("feature_filters must be a named list: feature -> filter", call. = FALSE)
+  }
   for (col in names(feature_filters)) {
-    if(!col%in%names(X_cats))
-      stop("feature_filters: unknown feature ",col,call.=FALSE)
-    f<-feature_filters[[col]]
-    v<-X_cats[[col]]
-    missing_v<-is.na(v)
-    if(is.numeric(v)&&!is.null(na_fill))
-      missing_v<-missing_v|(!is.na(v)&v==na_fill)
-    if(is.list(f)) {
-      if(!is.numeric(v))
-        stop("feature_filters: a range needs a numeric feature, and ",col," is not",call.=FALSE)
-      ok<-!missing_v&check_in_range(v,f$min,f$max)
-    } else {
-      ok<-!missing_v&as.character(v)%in%as.character(f[!is.na(f)])
-      if(anyNA(f))
-        ok<-ok|missing_v
+    if (!col %in% names(X_cats)) {
+      stop("feature_filters: unknown feature ", col, call. = FALSE)
     }
-    keep<-keep&ok
+    f <- feature_filters[[col]]
+    v <- X_cats[[col]]
+    missing_v <- is.na(v)
+    if (is.numeric(v) && !is.null(na_fill)) {
+      missing_v <- missing_v | (!is.na(v) & v == na_fill)
+    }
+    if (is.list(f)) {
+      if (!is.numeric(v)) {
+        stop("feature_filters: a range needs a numeric feature, and ", col, " is not", call. = FALSE)
+      }
+      ok <- !missing_v & check_in_range(v, f$min, f$max)
+    } else {
+      ok <- !missing_v & as.character(v) %in% as.character(f[!is.na(f)])
+      if (anyNA(f)) {
+        ok <- ok | missing_v
+      }
+    }
+    keep <- keep & ok
   }
   return(keep)
 }
@@ -1692,12 +1831,12 @@ check_feature_filters<-function(X_cats,feature_filters=NULL,na_fill=NULL) {
 #' @keywords internal
 #' @examples
 #' set.seed(1)
-#' rexplainerdashboard:::generate_cv_folds(y=c(0,0,0,0,1,1,1,1),k=2,stratify=TRUE)
-generate_cv_folds<-function(y,k,stratify=FALSE) {
-  n<-length(y)
-  ord<-if(stratify) order(as.character(y),stats::runif(n)) else sample.int(n)
-  fold<-integer(n)
-  fold[ord]<-rep_len(seq_len(k),n)
+#' rexplainerdashboard:::generate_cv_folds(y = c(0, 0, 0, 0, 1, 1, 1, 1), k = 2, stratify = TRUE)
+generate_cv_folds <- function(y, k, stratify = FALSE) {
+  n <- length(y)
+  ord <- if (stratify) order(as.character(y), stats::runif(n)) else sample.int(n)
+  fold <- integer(n)
+  fold[ord] <- rep_len(seq_len(k), n)
   return(fold)
 }
 
@@ -1714,30 +1853,37 @@ generate_cv_folds<-function(y,k,stratify=FALSE) {
 #' @return named list: name shown -> metric name or function; `NULL` for all metrics
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::normalize_show_metrics(show_metrics=list("f1",AUC="roc_auc",
-#'                                                                 function(y,p) mean(y==p)),
-#'                                               available=c("accuracy","f1","roc_auc"))
-normalize_show_metrics<-function(show_metrics,available) {
-  if(length(show_metrics)==0)
+#' rexplainerdashboard:::normalize_show_metrics(
+#'   show_metrics = list("f1",
+#'     AUC = "roc_auc",
+#'     function(y, p) mean(y == p)
+#'   ),
+#'   available = c("accuracy", "f1", "roc_auc")
+#' )
+normalize_show_metrics <- function(show_metrics, available) {
+  if (length(show_metrics) == 0) {
     return(NULL)
-  sm<-if(is.function(show_metrics)) list(show_metrics) else as.list(show_metrics)
-  nms<-names(sm)%||%rep("",length(sm))
-  nms[is.na(nms)]<-""
-  out<-list()
-  n_custom<-0
+  }
+  sm <- if (is.function(show_metrics)) list(show_metrics) else as.list(show_metrics)
+  nms <- names(sm) %||% rep("", length(sm))
+  nms[is.na(nms)] <- ""
+  out <- list()
+  n_custom <- 0
   for (i in seq_along(sm)) {
-    m<-sm[[i]]
-    if(is.function(m)) {
-      n_custom<-n_custom+1
-      out[[if(nzchar(nms[i])) nms[i] else paste0("custom_",n_custom)]]<-m
+    m <- sm[[i]]
+    if (is.function(m)) {
+      n_custom <- n_custom + 1
+      out[[if (nzchar(nms[i])) nms[i] else paste0("custom_", n_custom)]] <- m
       next
     }
-    m<-as.character(m)
-    if(length(m)!=1||!m%in%available) {
-      stop("Unknown metric: ",paste(m,collapse=", "),". Choose from ",
-           paste(available,collapse=", "),", or pass a function",call.=FALSE)
+    m <- as.character(m)
+    if (length(m) != 1 || !m %in% available) {
+      stop("Unknown metric: ", paste(m, collapse = ", "), ". Choose from ",
+        paste(available, collapse = ", "), ", or pass a function",
+        call. = FALSE
+      )
     }
-    out[[if(nzchar(nms[i])) nms[i] else m]]<-m
+    out[[if (nzchar(nms[i])) nms[i] else m]] <- m
   }
   return(out)
 }
@@ -1752,14 +1898,15 @@ normalize_show_metrics<-function(show_metrics,available) {
 #' @return named list of means
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::compute_mean_metrics(metrics=list(list(r2=0.5,mae=2),list(r2=0.7,mae=NA)))
-compute_mean_metrics<-function(metrics) {
-  if(length(metrics)==1)
+#' rexplainerdashboard:::compute_mean_metrics(metrics = list(list(r2 = 0.5, mae = 2), list(r2 = 0.7, mae = NA)))
+compute_mean_metrics <- function(metrics) {
+  if (length(metrics) == 1) {
     return(metrics[[1]])
-  result<-list()
+  }
+  result <- list()
   for (nm in names(metrics[[1]])) {
-    v<-vapply(metrics,function(m) as.numeric(m[[nm]])[1],numeric(1))
-    result[[nm]]<-if(all(is.na(v))) NA_real_ else mean(v,na.rm=TRUE)
+    v <- vapply(metrics, function(m) as.numeric(m[[nm]])[1], numeric(1))
+    result[[nm]] <- if (all(is.na(v))) NA_real_ else mean(v, na.rm = TRUE)
   }
   return(result)
 }

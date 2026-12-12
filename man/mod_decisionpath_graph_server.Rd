@@ -24,13 +24,15 @@ nothing useful; the module fills \code{output$graph}
 Runs the diagram of one tree, with the path of one row in orange.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)),
-           tree_idx=shiny::reactive(1))
-shiny::testServer(app=mod_decisionpath_graph_server,args=args,expr={
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+args <- list(
+  explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)),
+  tree_idx = shiny::reactive(1)
+)
+shiny::testServer(app = mod_decisionpath_graph_server, args = args, expr = {
   # the diagram, as JSON
-  json<-output$graph
+  json <- output$graph
 })
 \dontshow{\}) # examplesIf}
 }

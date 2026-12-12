@@ -14,7 +14,7 @@ one-hot sex, deck and port columns
 Reads the training rows of the titanic demo data from the package.
 }
 \examples{
-d<-rexplainerdashboard:::read_titanic_train()
+d <- rexplainerdashboard:::read_titanic_train()
 dim(d)
 }
 \keyword{internal}

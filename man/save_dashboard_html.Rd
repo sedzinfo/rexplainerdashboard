@@ -60,9 +60,11 @@ the interactions of the most important feature; the trees, for the first row of 
 the first tree. A tab of your own from \code{\link[=build_tab]{build_tab()}} gets an empty list as its selections.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-file<-tempfile(fileext=".html")
-save_dashboard_html(explainer=explainer,file=file,title="Titanic survival",
-                    tabs=c("importances","model_summary"),selfcontained=FALSE)
+explainer <- build_demo_explainer(type = "classifier")
+file <- tempfile(fileext = ".html")
+save_dashboard_html(
+  explainer = explainer, file = file, title = "Titanic survival",
+  tabs = c("importances", "model_summary"), selfcontained = FALSE
+)
 file.exists(file)
 }

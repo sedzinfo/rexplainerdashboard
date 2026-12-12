@@ -22,7 +22,7 @@ Boosters explain the raw margin, log-odds for classifiers; the other methods exp
 the output of \code{predict_fn}.
 }
 \examples{
-rexplainerdashboard:::get_shap_output_scale(method="xgboost",is_classifier=TRUE)
-rexplainerdashboard:::get_shap_output_scale(method="kernel",is_classifier=TRUE)
+rexplainerdashboard:::get_shap_output_scale(method = "xgboost", is_classifier = TRUE)
+rexplainerdashboard:::get_shap_output_scale(method = "kernel", is_classifier = TRUE)
 }
 \keyword{internal}

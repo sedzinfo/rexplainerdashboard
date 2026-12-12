@@ -36,9 +36,9 @@ Plots one tree as an interactive network, with the path of one row in orange.
 The diagram of the trees tab and of the HTML report.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-graph<-plot_decision_tree(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
-if(interactive()) graph
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+graph <- plot_decision_tree(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
+if (interactive()) graph
 \dontshow{\}) # examplesIf}
 }

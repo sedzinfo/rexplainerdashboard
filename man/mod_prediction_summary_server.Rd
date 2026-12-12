@@ -30,11 +30,11 @@ nothing useful; the module fills \code{output$hero} and \code{output$table}
 Runs the prediction of one row with the module that fits the explainer.
 }
 \examples{
-explainer<-build_demo_explainer(type="regression")
-args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
-shiny::testServer(app=rexplainerdashboard:::mod_prediction_summary_server,args=args,expr={
+explainer <- build_demo_explainer(type = "regression")
+args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+shiny::testServer(app = rexplainerdashboard:::mod_prediction_summary_server, args = args, expr = {
   # the table, as HTML
-  html<-output$table
+  html <- output$table
 })
 }
 \keyword{internal}

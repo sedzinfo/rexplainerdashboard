@@ -16,7 +16,7 @@ character vector of tab ids
 Gets the tabs that fit an explainer, for when \code{tabs} is not given.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::get_default_tabs(explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::get_default_tabs(explainer = explainer)
 }
 \keyword{internal}

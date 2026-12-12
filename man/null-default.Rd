@@ -22,7 +22,7 @@ Returns \code{a}, or \code{b} when \code{a} is \code{NULL}.
 Base R has this operator only from R 4.4 on; this package supports R 4.1 and later.
 }
 \examples{
-rexplainerdashboard:::`\%||\%`(a=NULL,b="default")
-rexplainerdashboard:::`\%||\%`(a="given",b="default")
+rexplainerdashboard:::`\%||\%`(a = NULL, b = "default")
+rexplainerdashboard:::`\%||\%`(a = "given", b = "default")
 }
 \keyword{internal}

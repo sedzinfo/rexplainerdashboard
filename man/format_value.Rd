@@ -18,7 +18,7 @@ character string
 Formats one feature value as text, with the \code{na_fill} value shown as "missing".
 }
 \examples{
-rexplainerdashboard:::format_value(v=3.14159265,na_fill=-999)
-rexplainerdashboard:::format_value(v=-999,na_fill=-999)
+rexplainerdashboard:::format_value(v = 3.14159265, na_fill = -999)
+rexplainerdashboard:::format_value(v = -999, na_fill = -999)
 }
 \keyword{internal}

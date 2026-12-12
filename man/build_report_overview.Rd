@@ -26,8 +26,8 @@ Builds the page of \code{run_app(simple=TRUE)} for the HTML report: the performa
 the SHAP summary and dependence, and one prediction.
 }
 \examples{
-explainer<-build_demo_explainer(type="regression")
-cards<-rexplainerdashboard:::build_report_overview(explainer=explainer)
+explainer <- build_demo_explainer(type = "regression")
+cards <- rexplainerdashboard:::build_report_overview(explainer = explainer)
 names(cards)
 }
 \keyword{internal}

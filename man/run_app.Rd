@@ -67,10 +67,12 @@ With \code{logins}, the browser asks for a username and a password before the da
 plain text, so serve such a dashboard over HTTPS.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-app<-run_app(explainer=explainer,title="Titanic survival",cutoff=0.4,
-             hide_features="No_of_siblings_plus_spouses_on_board")
-if(interactive()) app
+explainer <- build_demo_explainer(type = "classifier")
+app <- run_app(
+  explainer = explainer, title = "Titanic survival", cutoff = 0.4,
+  hide_features = "No_of_siblings_plus_spouses_on_board"
+)
+if (interactive()) app
 # a username and a password first
-app<-run_app(explainer=explainer,logins=list(c("ann","secret-1"),c("bob","secret-2")))
+app <- run_app(explainer = explainer, logins = list(c("ann", "secret-1"), c("bob", "secret-2")))
 }

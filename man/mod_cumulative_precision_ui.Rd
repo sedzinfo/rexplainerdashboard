@@ -16,10 +16,10 @@ a shiny tag
 Builds the UI of the cumulative precision plot.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_cumulative_precision_ui(id="cumprec"))
-server<-function(input,output,session) {
-  mod_cumulative_precision_server(id="cumprec",explainer=explainer,cutoff=shiny::reactive(0.5))
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_cumulative_precision_ui(id = "cumprec"))
+server <- function(input, output, session) {
+  mod_cumulative_precision_server(id = "cumprec", explainer = explainer, cutoff = shiny::reactive(0.5))
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

@@ -18,10 +18,10 @@ a shiny tag, or \code{NULL} for a regression explainer
 Builds the UI of the class selector: a dropdown of the classes of a classifier.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_pos_label_ui(id="pos_label",explainer=explainer))
-server<-function(input,output,session) {
-  mod_pos_label_server(id="pos_label",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_pos_label_ui(id = "pos_label", explainer = explainer))
+server <- function(input, output, session) {
+  mod_pos_label_server(id = "pos_label", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

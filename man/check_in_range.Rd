@@ -20,6 +20,6 @@ logical vector; \code{FALSE} for missing values
 Checks which values lie between a lowest and a highest value, both included.
 }
 \examples{
-rexplainerdashboard:::check_in_range(x=c(1,5,NA,9),lo=2,hi=9)
+rexplainerdashboard:::check_in_range(x = c(1, 5, NA, 9), lo = 2, hi = 9)
 }
 \keyword{internal}

@@ -13,7 +13,7 @@ data frame of 200 passengers with the columns of the training rows
 Reads the test rows of the titanic demo data from the package.
 }
 \examples{
-d<-rexplainerdashboard:::read_titanic_test()
+d <- rexplainerdashboard:::read_titanic_test()
 dim(d)
 }
 \keyword{internal}

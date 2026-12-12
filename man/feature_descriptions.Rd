@@ -18,6 +18,6 @@ Describes each feature of the titanic demo data in one sentence.
 }
 \examples{
 feature_descriptions$Age
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_description(col="PassengerClass")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_description(col = "PassengerClass")
 }

@@ -23,10 +23,10 @@ matrix of all classes. The percentages are of all rows, of each observed class o
 predicted class.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_confusion_matrix_ui(id="cm",explainer=explainer))
-server<-function(input,output,session) {
-  mod_confusion_matrix_server(id="cm",explainer=explainer,cutoff=shiny::reactive(0.5))
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_confusion_matrix_ui(id = "cm", explainer = explainer))
+server <- function(input, output, session) {
+  mod_confusion_matrix_server(id = "cm", explainer = explainer, cutoff = shiny::reactive(0.5))
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

@@ -37,10 +37,12 @@ Builds the cards of one row for the HTML report: the prediction, the
 contributions, the partial dependence and the contributions table.
 }
 \examples{
-explainer<-build_demo_explainer(type="regression")
-cards<-rexplainerdashboard:::build_report_prediction(explainer=explainer,state=list(),
-                                                     pos_label=NULL,options=list(),
-                                                     index=explainer$get_index(idx=2))
+explainer <- build_demo_explainer(type = "regression")
+cards <- rexplainerdashboard:::build_report_prediction(
+  explainer = explainer, state = list(),
+  pos_label = NULL, options = list(),
+  index = explainer$get_index(idx = 2)
+)
 names(cards)
 }
 \keyword{internal}

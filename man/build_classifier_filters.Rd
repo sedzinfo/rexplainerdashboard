@@ -19,7 +19,7 @@ Builds the filters of a classifier: the observed classes, and a range of the
 predicted probability or of its percentile.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::build_classifier_filters(ns=shiny::NS("index"),explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::build_classifier_filters(ns = shiny::NS("index"), explainer = explainer)
 }
 \keyword{internal}

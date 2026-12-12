@@ -20,7 +20,7 @@ toolbar without the buttons the dashboard does not use.
 The header of the card names the plot, so the plot needs no title.
 }
 \examples{
-fig<-plotly::plot_ly(x=1:3,y=c(2,1,3),type="bar")
-fig<-rexplainerdashboard:::style_dashboard_figure(fig=fig)
+fig <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "bar")
+fig <- rexplainerdashboard:::style_dashboard_figure(fig = fig)
 }
 \keyword{internal}

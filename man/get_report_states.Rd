@@ -31,8 +31,8 @@ Gets the selections of every built-in tab for \code{\link[=save_dashboard_html]{
 the number of features and the dependence plots.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-index<-rexplainerdashboard:::get_report_rows(explainer=explainer)
-str(rexplainerdashboard:::get_report_states(explainer=explainer,index=index))
+explainer <- build_demo_explainer(type = "classifier")
+index <- rexplainerdashboard:::get_report_rows(explainer = explainer)
+str(rexplainerdashboard:::get_report_states(explainer = explainer, index = index))
 }
 \keyword{internal}

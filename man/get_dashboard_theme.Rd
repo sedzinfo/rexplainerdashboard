@@ -18,6 +18,6 @@ It is the default theme of \code{\link[=run_app]{run_app()}}, as on the pkgdown 
 own \code{bslib::bs_theme()} as \code{bootstrap} to \code{\link[=run_app]{run_app()}}.
 }
 \examples{
-theme<-get_dashboard_theme()
+theme <- get_dashboard_theme()
 bslib::theme_bootswatch(theme)
 }

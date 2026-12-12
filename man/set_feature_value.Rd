@@ -27,10 +27,12 @@ group 0. Any other column keeps its type: a factor keeps its levels, so the mode
 coding it was fitted on, and a logical or character column stays so.
 }
 \examples{
-X<-get_titanic_survival()$X_test[1:2,c("Age","Sex_female","Sex_male")]
-rexplainerdashboard:::set_feature_value(X=X,col="Sex",values=c("male","female"),
-                                        cats=list(Sex=c("Sex_female","Sex_male")))
-X<-data.frame(Sex=factor(c("female","male")),Alone=c(TRUE,FALSE))
-str(rexplainerdashboard:::set_feature_value(X=X,col="Sex",values="male",cats=list()))
+X <- get_titanic_survival()$X_test[1:2, c("Age", "Sex_female", "Sex_male")]
+rexplainerdashboard:::set_feature_value(
+  X = X, col = "Sex", values = c("male", "female"),
+  cats = list(Sex = c("Sex_female", "Sex_male"))
+)
+X <- data.frame(Sex = factor(c("female", "male")), Alone = c(TRUE, FALSE))
+str(rexplainerdashboard:::set_feature_value(X = X, col = "Sex", values = "male", cats = list()))
 }
 \keyword{internal}

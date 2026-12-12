@@ -20,10 +20,10 @@ nothing useful; the module fills \code{output$plot}
 Runs the feature importances plot: SHAP or permutation importances.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-shiny::testServer(app=mod_importances_server,args=list(explainer=explainer),expr={
-  session$setInputs(kind="permutation",depth=5)
+explainer <- build_demo_explainer(type = "classifier")
+shiny::testServer(app = mod_importances_server, args = list(explainer = explainer), expr = {
+  session$setInputs(kind = "permutation", depth = 5)
   # the plot, as plotly JSON
-  json<-output$plot
+  json <- output$plot
 })
 }

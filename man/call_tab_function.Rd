@@ -21,8 +21,10 @@ Calls the UI, server or report function of a tab with the arguments it takes: a
 function with \code{...} gets every argument and every option, another one only those it names.
 }
 \examples{
-f<-function(id,cutoff=0.5) paste(id,cutoff)
-rexplainerdashboard:::call_tab_function(f=f,args=list(id="roc",explainer=NULL),
-                                        options=list(cutoff=0.3,round=2))
+f <- function(id, cutoff = 0.5) paste(id, cutoff)
+rexplainerdashboard:::call_tab_function(
+  f = f, args = list(id = "roc", explainer = NULL),
+  options = list(cutoff = 0.3, round = 2)
+)
 }
 \keyword{internal}

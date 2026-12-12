@@ -23,11 +23,11 @@ Renders a table in Shiny with the look of the dashboard: striped, compact and as
 wide as its card.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(shiny::tableOutput(outputId="table"))
-server<-function(input,output,session) {
-  output$table<-rexplainerdashboard:::render_table(expr=explainer$report_metrics(cutoff=0.5))
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(shiny::tableOutput(outputId = "table"))
+server <- function(input, output, session) {
+  output$table <- rexplainerdashboard:::render_table(expr = explainer$report_metrics(cutoff = 0.5))
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }
 \keyword{internal}

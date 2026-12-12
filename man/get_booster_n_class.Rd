@@ -16,7 +16,7 @@ number of classes; 1 for regression and binary models
 Counts the classes that have their own trees in a booster.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::get_booster_n_class(explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::get_booster_n_class(explainer = explainer)
 }
 \keyword{internal}

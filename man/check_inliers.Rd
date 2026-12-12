@@ -22,6 +22,6 @@ The quartiles leave out the missing values and the \code{na_fill} value. Those v
 kept (\code{TRUE}): the plots show them as missing.
 }
 \examples{
-rexplainerdashboard:::check_inliers(x=c(1:10,100,-999),na_fill=-999)
+rexplainerdashboard:::check_inliers(x = c(1:10, 100, -999), na_fill = -999)
 }
 \keyword{internal}

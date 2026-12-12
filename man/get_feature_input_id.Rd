@@ -16,6 +16,6 @@ character string
 Gets the input id of the what-if input of a feature.
 }
 \examples{
-rexplainerdashboard:::get_feature_input_id(col="No_of_siblings_plus_spouses_on_board")
+rexplainerdashboard:::get_feature_input_id(col = "No_of_siblings_plus_spouses_on_board")
 }
 \keyword{internal}

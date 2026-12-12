@@ -13,24 +13,25 @@
 #' @importFrom stats predict
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' p<-predict_model(m=explainer$model,X=explainer$X)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' p <- predict_model(m = explainer$model, X = explainer$X)
 #' head(p)
-predict_model<-function(m,X) {
-  if(inherits(m,c("xgb.Booster","lgb.Booster"))) {
-    p<-stats::predict(m,as.matrix(X))
-    return(if(is.matrix(p)) p else as.numeric(p))
+predict_model <- function(m, X) {
+  if (inherits(m, c("xgb.Booster", "lgb.Booster"))) {
+    p <- stats::predict(m, as.matrix(X))
+    return(if (is.matrix(p)) p else as.numeric(p))
   }
-  if(inherits(m,"ranger")) {
-    p<-stats::predict(m,X)$predictions
-    return(if(is.matrix(p)) p else as.numeric(p))
+  if (inherits(m, "ranger")) {
+    p <- stats::predict(m, X)$predictions
+    return(if (is.matrix(p)) p else as.numeric(p))
   }
-  if(inherits(m,"randomForest")) {
-    if(identical(m$type,"classification"))
-      return(stats::predict(m,X,type="prob"))
-    return(as.numeric(stats::predict(m,X)))
+  if (inherits(m, "randomForest")) {
+    if (identical(m$type, "classification")) {
+      return(stats::predict(m, X, type = "prob"))
+    }
+    return(as.numeric(stats::predict(m, X)))
   }
-  result<-as.numeric(stats::predict(m,X,type="response"))
+  result <- as.numeric(stats::predict(m, X, type = "response"))
   return(result)
 }
 
@@ -46,24 +47,29 @@ predict_model<-function(m,X) {
 #' @return "xgboost", "lightgbm", "ranger", "randomForest", "linear" or "kernel"
 #' @keywords internal
 #' @examples
-#' model<-stats::lm(mpg~wt,data=mtcars)
-#' rexplainerdashboard:::guess_shap_method(model=model)
-guess_shap_method<-function(model) {
-  if(inherits(model,"xgb.Booster"))
+#' model <- stats::lm(mpg ~ wt, data = mtcars)
+#' rexplainerdashboard:::guess_shap_method(model = model)
+guess_shap_method <- function(model) {
+  if (inherits(model, "xgb.Booster")) {
     return("xgboost")
-  if(inherits(model,"lgb.Booster"))
-    return("lightgbm")
-  if(inherits(model,"ranger"))
-    return("ranger")
-  if(inherits(model,"randomForest"))
-    return("randomForest")
-  if(inherits(model,"glm")) {
-    is_identity<-identical(model$family$family,"gaussian")&&identical(model$family$link,"identity")
-    return(if(is_identity) "linear" else "kernel")
   }
-  if(inherits(model,"lm"))
+  if (inherits(model, "lgb.Booster")) {
+    return("lightgbm")
+  }
+  if (inherits(model, "ranger")) {
+    return("ranger")
+  }
+  if (inherits(model, "randomForest")) {
+    return("randomForest")
+  }
+  if (inherits(model, "glm")) {
+    is_identity <- identical(model$family$family, "gaussian") && identical(model$family$link, "identity")
+    return(if (is_identity) "linear" else "kernel")
+  }
+  if (inherits(model, "lm")) {
     return("linear")
-  result<-"kernel"
+  }
+  result <- "kernel"
   return(result)
 }
 
@@ -79,12 +85,13 @@ guess_shap_method<-function(model) {
 #' @return "raw", "logodds" or "probability"
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::get_shap_output_scale(method="xgboost",is_classifier=TRUE)
-#' rexplainerdashboard:::get_shap_output_scale(method="kernel",is_classifier=TRUE)
-get_shap_output_scale<-function(method,is_classifier) {
-  if(!is_classifier)
+#' rexplainerdashboard:::get_shap_output_scale(method = "xgboost", is_classifier = TRUE)
+#' rexplainerdashboard:::get_shap_output_scale(method = "kernel", is_classifier = TRUE)
+get_shap_output_scale <- function(method, is_classifier) {
+  if (!is_classifier) {
     return("raw")
-  result<-if(method%in%c("xgboost","lightgbm")) "logodds" else "probability"
+  }
+  result <- if (method %in% c("xgboost", "lightgbm")) "logodds" else "probability"
   return(result)
 }
 
@@ -118,74 +125,80 @@ get_shap_output_scale<-function(method,is_classifier) {
 #' @importFrom utils modifyList
 #' @export
 #' @examples
-#' d<-get_titanic_fare()
-#' cols<-c("Age","PassengerClass")
-#' model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
-#' sv<-compute_shap(model=model,X=d$X_test[1:20,cols],method="linear")
+#' d <- get_titanic_fare()
+#' cols <- c("Age", "PassengerClass")
+#' model <- stats::lm(y ~ ., data = cbind(d$X_train[, cols], y = d$y_train))
+#' sv <- compute_shap(model = model, X = d$X_test[1:20, cols], method = "linear")
 #' head(shapviz::get_shap_values(sv))
-compute_shap<-function(model,X,X_background=NULL,method="guess",pred_wrapper=NULL,
-                       interactions=FALSE,unified=NULL,shap_kwargs=NULL) {
-  if(identical(method,"guess"))
-    method<-guess_shap_method(model)
-  pw<-pred_wrapper%||%predict_model
-  if(interactions&&!method%in%c("xgboost","ranger","randomForest"))
+compute_shap <- function(model, X, X_background = NULL, method = "guess", pred_wrapper = NULL,
+                         interactions = FALSE, unified = NULL, shap_kwargs = NULL) {
+  if (identical(method, "guess")) {
+    method <- guess_shap_method(model)
+  }
+  pw <- pred_wrapper %||% predict_model
+  if (interactions && !method %in% c("xgboost", "ranger", "randomForest")) {
     stop("SHAP interaction values need an xgboost, ranger or randomForest model")
+  }
 
-  if(method%in%c("xgboost","lightgbm")) {
-    Xm<-as.matrix(X)
-    storage.mode(Xm)<-"double"
+  if (method %in% c("xgboost", "lightgbm")) {
+    Xm <- as.matrix(X)
+    storage.mode(Xm) <- "double"
     # no `interactions` argument without interactions: shapviz passes it on to lightgbm's predict()
     # the data go in as names, so that an error message does not print them
-    args<-list(object=quote(model),X_pred=quote(Xm),X=quote(X))
-    if(interactions)
-      args$interactions<-TRUE
-    return(do.call(shapviz::shapviz,utils::modifyList(args,as.list(shap_kwargs))))
+    args <- list(object = quote(model), X_pred = quote(Xm), X = quote(X))
+    if (interactions) {
+      args$interactions <- TRUE
+    }
+    return(do.call(shapviz::shapviz, utils::modifyList(args, as.list(shap_kwargs))))
   }
-  if(method%in%c("ranger","randomForest")) {
-    ref<-X_background%||%X
-    p_ref<-pw(model,ref)
-    if(is.matrix(p_ref)&&ncol(p_ref)>2) {
+  if (method %in% c("ranger", "randomForest")) {
+    ref <- X_background %||% X
+    p_ref <- pw(model, ref)
+    if (is.matrix(p_ref) && ncol(p_ref) > 2) {
       # treeshap explains one output only; multiclass forests go through kernel SHAP
-      method<-"kernel"
+      method <- "kernel"
     } else {
-      unified<-unified%||%unify_forest(model,ref,method)
-      ts<-treeshap::treeshap(unified,X,interactions=interactions,verbose=FALSE)
+      unified <- unified %||% unify_forest(model, ref, method)
+      ts <- treeshap::treeshap(unified, X, interactions = interactions, verbose = FALSE)
       # treeshap values add up to f(x) minus the mean prediction over the data
       # the tree covers came from, which is `ref` (binary: second class)
-      baseline<-mean(get_class_probability(p_ref,2))
-      if(interactions)
-        return(shapviz::shapviz(ts,X=X,baseline=baseline))
-      return(shapviz::shapviz(as.matrix(ts$shaps),X=X,baseline=baseline))
+      baseline <- mean(get_class_probability(p_ref, 2))
+      if (interactions) {
+        return(shapviz::shapviz(ts, X = X, baseline = baseline))
+      }
+      return(shapviz::shapviz(as.matrix(ts$shaps), X = X, baseline = baseline))
     }
   }
-  if(method=="linear") {
+  if (method == "linear") {
     # exact linear-model SHAP: phi_j(x) = beta_j * (x_j - mean(bg_j)), which
     # adds up exactly to pred(x) - mean(pred(bg)) for an additive linear model
-    bg<-X_background%||%X
-    beta<-stats::coef(model)
-    beta<-beta[setdiff(names(beta),"(Intercept)")]
-    missing_cols<-setdiff(names(beta),names(X))
-    if(length(missing_cols)>0) {
-      stop("Linear SHAP needs one coefficient per column of X; these coefficients have no column: ",
-           paste(missing_cols,collapse=", "),
-           ". Use shap = \"kernel\" for factors, interactions or poly().")
+    bg <- X_background %||% X
+    beta <- stats::coef(model)
+    beta <- beta[setdiff(names(beta), "(Intercept)")]
+    missing_cols <- setdiff(names(beta), names(X))
+    if (length(missing_cols) > 0) {
+      stop(
+        "Linear SHAP needs one coefficient per column of X; these coefficients have no column: ",
+        paste(missing_cols, collapse = ", "),
+        ". Use shap = \"kernel\" for factors, interactions or poly()."
+      )
     }
-    beta[is.na(beta)]<-0
-    cols<-names(X)
-    beta_all<-stats::setNames(rep(0,length(cols)),cols)
-    beta_all[names(beta)]<-beta
-    num<-vapply(bg,is.numeric,logical(1))
-    bg_mean<-stats::setNames(rep(0,length(cols)),cols)
-    bg_mean[num]<-vapply(bg[num],mean,numeric(1),na.rm=TRUE)
-    S<-sweep(as.matrix(X[cols]),2,bg_mean,"-")
-    S<-sweep(S,2,beta_all,"*")
-    baseline<-mean(as.numeric(pw(model,bg)))
-    return(shapviz::shapviz(S,X=X,baseline=baseline))
+    beta[is.na(beta)] <- 0
+    cols <- names(X)
+    beta_all <- stats::setNames(rep(0, length(cols)), cols)
+    beta_all[names(beta)] <- beta
+    num <- vapply(bg, is.numeric, logical(1))
+    bg_mean <- stats::setNames(rep(0, length(cols)), cols)
+    bg_mean[num] <- vapply(bg[num], mean, numeric(1), na.rm = TRUE)
+    S <- sweep(as.matrix(X[cols]), 2, bg_mean, "-")
+    S <- sweep(S, 2, beta_all, "*")
+    baseline <- mean(as.numeric(pw(model, bg)))
+    return(shapviz::shapviz(S, X = X, baseline = baseline))
   }
-  bg<-X_background%||%spread_rows(X,50)
-  args<-list(object=quote(model),X=quote(X),bg_X=quote(bg),pred_fun=quote(pw),verbose=FALSE)
-  ks<-do.call(kernelshap::kernelshap,utils::modifyList(args,as.list(shap_kwargs)))
-  result<-shapviz::shapviz(ks)
+  bg <- X_background %||% spread_rows(X, 50)
+  args <- list(object = quote(model), X = quote(X), bg_X = quote(bg), pred_fun = quote(pw), verbose = FALSE)
+  ks <- do.call(kernelshap::kernelshap, utils::modifyList(args, as.list(shap_kwargs)))
+  result <- shapviz::shapviz(ks)
   return(result)
 }
 
@@ -200,14 +213,17 @@ compute_shap<-function(model,X,X_background=NULL,method="guess",pred_wrapper=NUL
 #' @return a `model_unified` object of treeshap
 #' @importFrom treeshap randomForest.unify ranger.unify
 #' @keywords internal
-#' @examplesIf requireNamespace("ranger",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="regression",model="ranger")
-#' unified<-rexplainerdashboard:::unify_forest(model=explainer$model,ref=explainer$X,
-#'                                             method="ranger")
+#' @examplesIf requireNamespace("ranger", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "regression", model = "ranger")
+#' unified <- rexplainerdashboard:::unify_forest(
+#'   model = explainer$model, ref = explainer$X,
+#'   method = "ranger"
+#' )
 #' class(unified)
-unify_forest<-function(model,ref,method) {
-  if(method=="ranger")
-    return(treeshap::ranger.unify(model,ref))
-  result<-treeshap::randomForest.unify(model,ref)
+unify_forest <- function(model, ref, method) {
+  if (method == "ranger") {
+    return(treeshap::ranger.unify(model, ref))
+  }
+  result <- treeshap::randomForest.unify(model, ref)
   return(result)
 }

@@ -21,21 +21,28 @@
 #' @importFrom shiny conditionalPanel NS selectInput tagList
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' ui<-bslib::page_fluid(mod_shap_summary_ui(id="summary",explainer=explainer))
-#' server<-function(input,output,session) {
-#'   mod_shap_summary_server(id="summary",explainer=explainer)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' ui <- bslib::page_fluid(mod_shap_summary_ui(id = "summary", explainer = explainer))
+#' server <- function(input, output, session) {
+#'   mod_shap_summary_server(id = "summary", explainer = explainer)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_shap_summary_ui<-function(id,explainer) {
-  ns<-shiny::NS(id)
-  type_input<-shiny::selectInput(ns("summary_type"),"Summary type:",
-                                 choices=c("aggregate","detailed"))
-  mark<-shiny::conditionalPanel("input.summary_type=='detailed'",
-                                build_mark_row_input(ns("index")),ns=ns)
-  result<-shiny::tagList(build_two_columns(NULL,type_input,NULL,
-                                           build_features_input(ns("depth"),explainer)),
-                         mark,plotly::plotlyOutput(ns("plot")))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_shap_summary_ui <- function(id, explainer) {
+  ns <- shiny::NS(id)
+  type_input <- shiny::selectInput(ns("summary_type"), "Summary type:",
+    choices = c("aggregate", "detailed")
+  )
+  mark <- shiny::conditionalPanel("input.summary_type=='detailed'",
+    build_mark_row_input(ns("index")),
+    ns = ns
+  )
+  result <- shiny::tagList(
+    build_two_columns(
+      NULL, type_input, NULL,
+      build_features_input(ns("depth"), explainer)
+    ),
+    mark, plotly::plotlyOutput(ns("plot"))
+  )
   return(result)
 }
 ##########################################################################################
@@ -53,28 +60,30 @@ mod_shap_summary_ui<-function(id,explainer) {
 #' @importFrom shiny moduleServer reactive reactiveVal req
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' shiny::testServer(app=mod_shap_summary_server,args=list(explainer=explainer),expr={
-#'   session$setInputs(summary_type="detailed",depth=5,index=explainer$get_index(idx=3))
+#' explainer <- build_demo_explainer(type = "classifier")
+#' shiny::testServer(app = mod_shap_summary_server, args = list(explainer = explainer), expr = {
+#'   session$setInputs(summary_type = "detailed", depth = 5, index = explainer$get_index(idx = 3))
 #'   # the plot, as plotly JSON
-#'   json<-output$plot
+#'   json <- output$plot
 #' })
-mod_shap_summary_server<-function(id,explainer,pos_label=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    src<-session$ns("plot")
-    drawn<-shiny::reactiveVal(FALSE)
-    fill_index_choices(session,"index",explainer)
-    output$plot<-render_figure({
+mod_shap_summary_server <- function(id, explainer, pos_label = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    src <- session$ns("plot")
+    drawn <- shiny::reactiveVal(FALSE)
+    fill_index_choices(session, "index", explainer)
+    output$plot <- render_figure({
       shiny::req(input$depth)
-      on.exit(drawn(TRUE),add=TRUE)
-      explainer$plot_shap_summary(topx=input$depth,
-                                  detailed=identical(input$summary_type,"detailed"),
-                                  pos_label=read_reactive(pos_label),
-                                  highlight_index=read_mark_row(input$index),source=src)
+      on.exit(drawn(TRUE), add = TRUE)
+      explainer$plot_shap_summary(
+        topx = input$depth,
+        detailed = identical(input$summary_type, "detailed"),
+        pos_label = read_reactive(pos_label),
+        highlight_index = read_mark_row(input$index), source = src
+      )
     })
     shiny::reactive({
       shiny::req(drawn())
-      ed<-get_plot_click(src,session)
+      ed <- get_plot_click(src, session)
       shiny::req(ed)
       parse_click(ed$customdata)
     })
@@ -96,14 +105,14 @@ mod_shap_summary_server<-function(id,explainer,pos_label=NULL) {
 #' @importFrom plotly event_data
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' shiny::testServer(app=mod_shap_summary_server,args=list(explainer=explainer),expr={
-#'   session$setInputs(summary_type="aggregate",depth=5)
-#'   json<-output$plot
-#'   rexplainerdashboard:::get_plot_click(source=session$ns("plot"),session=session)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' shiny::testServer(app = mod_shap_summary_server, args = list(explainer = explainer), expr = {
+#'   session$setInputs(summary_type = "aggregate", depth = 5)
+#'   json <- output$plot
+#'   rexplainerdashboard:::get_plot_click(source = session$ns("plot"), session = session)
 #' })
-get_plot_click<-function(source,session) {
-  result<-plotly::event_data("plotly_click",source=source,session=session)
+get_plot_click <- function(source, session) {
+  result <- plotly::event_data("plotly_click", source = source, session = session)
   return(result)
 }
 
@@ -118,15 +127,15 @@ get_plot_click<-function(source,session) {
 #' @return list with `feature` and `index`; `index` is `NULL` for a bar
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::parse_click(customdata="Age::Palsson, Master. Gosta Leonard")
-#' rexplainerdashboard:::parse_click(customdata="Age")
-parse_click<-function(customdata) {
-  cd<-as.character(customdata)[1]
-  if(grepl("::",cd,fixed=TRUE)) {
-    parts<-strsplit(cd,"::",fixed=TRUE)[[1]]
-    return(list(feature=parts[1],index=paste(parts[-1],collapse="::")))
+#' rexplainerdashboard:::parse_click(customdata = "Age::Palsson, Master. Gosta Leonard")
+#' rexplainerdashboard:::parse_click(customdata = "Age")
+parse_click <- function(customdata) {
+  cd <- as.character(customdata)[1]
+  if (grepl("::", cd, fixed = TRUE)) {
+    parts <- strsplit(cd, "::", fixed = TRUE)[[1]]
+    return(list(feature = parts[1], index = paste(parts[-1], collapse = "::")))
   }
-  result<-list(feature=cd,index=NULL)
+  result <- list(feature = cd, index = NULL)
   return(result)
 }
 
@@ -146,21 +155,25 @@ parse_click<-function(customdata) {
 #' @importFrom shiny checkboxInput NS tagList
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' ui<-bslib::page_fluid(mod_shap_dependence_ui(id="dependence",explainer=explainer))
-#' server<-function(input,output,session) {
-#'   mod_shap_dependence_server(id="dependence",explainer=explainer)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' ui <- bslib::page_fluid(mod_shap_dependence_ui(id = "dependence", explainer = explainer))
+#' server <- function(input, output, session) {
+#'   mod_shap_dependence_server(id = "dependence", explainer = explainer)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_shap_dependence_ui<-function(id,explainer) {
-  ns<-shiny::NS(id)
-  color_input<-build_feature_select(ns("color_col"),explainer,"Color by:",none=TRUE)
-  outliers<-shiny::checkboxInput(ns("remove_outliers"),"Leave out outliers",value=FALSE)
-  result<-shiny::tagList(build_two_columns(NULL,build_feature_select(ns("col"),explainer),NULL,
-                                           color_input),
-                         build_two_columns(NULL,build_mark_row_input(ns("index")),NULL,outliers),
-                         build_cats_panel(ns,explainer,"col",build_cats_inputs(ns)),
-                         plotly::plotlyOutput(ns("plot")))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_shap_dependence_ui <- function(id, explainer) {
+  ns <- shiny::NS(id)
+  color_input <- build_feature_select(ns("color_col"), explainer, "Color by:", none = TRUE)
+  outliers <- shiny::checkboxInput(ns("remove_outliers"), "Leave out outliers", value = FALSE)
+  result <- shiny::tagList(
+    build_two_columns(
+      NULL, build_feature_select(ns("col"), explainer), NULL,
+      color_input
+    ),
+    build_two_columns(NULL, build_mark_row_input(ns("index")), NULL, outliers),
+    build_cats_panel(ns, explainer, "col", build_cats_inputs(ns)),
+    plotly::plotlyOutput(ns("plot"))
+  )
   return(result)
 }
 ##########################################################################################
@@ -177,37 +190,42 @@ mod_shap_dependence_ui<-function(id,explainer) {
 #' @importFrom shiny moduleServer observeEvent req updateSelectInput
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' shiny::testServer(app=mod_shap_dependence_server,args=list(explainer=explainer),expr={
-#'   session$setInputs(col="Age",color_col="Sex",remove_outliers=TRUE)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' shiny::testServer(app = mod_shap_dependence_server, args = list(explainer = explainer), expr = {
+#'   session$setInputs(col = "Age", color_col = "Sex", remove_outliers = TRUE)
 #'   # the plot, as plotly JSON
-#'   json<-output$plot
+#'   json <- output$plot
 #' })
-mod_shap_dependence_server<-function(id,explainer,pos_label=NULL,click=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    fill_index_choices(session,"index",explainer)
-    if(!is.null(click)) {
-      shiny::observeEvent(click(),{
-        sel<-click()
-        if(!is.null(sel$feature)&&sel$feature%in%names(explainer$X_cats)) {
-          shiny::updateSelectInput(session,"col",selected=sel$feature)
-          top<-explainer$get_top_shap_interactions(sel$feature,topx=1,
-                                                   pos_label=read_reactive(pos_label))
-          shiny::updateSelectInput(session,"color_col",selected=if(length(top)) top else "None")
+mod_shap_dependence_server <- function(id, explainer, pos_label = NULL, click = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    fill_index_choices(session, "index", explainer)
+    if (!is.null(click)) {
+      shiny::observeEvent(click(), {
+        sel <- click()
+        if (!is.null(sel$feature) && sel$feature %in% names(explainer$X_cats)) {
+          shiny::updateSelectInput(session, "col", selected = sel$feature)
+          top <- explainer$get_top_shap_interactions(sel$feature,
+            topx = 1,
+            pos_label = read_reactive(pos_label)
+          )
+          shiny::updateSelectInput(session, "color_col", selected = if (length(top)) top else "None")
         }
-        if(!is.null(sel$index))
-          fill_index_choices(session,"index",explainer,selected=sel$index)
+        if (!is.null(sel$index)) {
+          fill_index_choices(session, "index", explainer, selected = sel$index)
+        }
       })
     }
-    output$plot<-render_figure({
+    output$plot <- render_figure({
       shiny::req(input$col)
-      no_color<-is.null(input$color_col)||identical(input$color_col,"None")
-      color_col<-if(no_color) NULL else input$color_col
-      explainer$plot_dependence(input$col,color_col=color_col,
-                                highlight_index=read_mark_row(input$index),
-                                pos_label=read_reactive(pos_label),
-                                topx=read_topx(input$cats_topx),sort=input$cats_sort%||%"freq",
-                                remove_outliers=isTRUE(input$remove_outliers))
+      no_color <- is.null(input$color_col) || identical(input$color_col, "None")
+      color_col <- if (no_color) NULL else input$color_col
+      explainer$plot_dependence(input$col,
+        color_col = color_col,
+        highlight_index = read_mark_row(input$index),
+        pos_label = read_reactive(pos_label),
+        topx = read_topx(input$cats_topx), sort = input$cats_sort %||% "freq",
+        remove_outliers = isTRUE(input$remove_outliers)
+      )
     })
   })
   return(result)
@@ -227,24 +245,30 @@ mod_shap_dependence_server<-function(id,explainer,pos_label=NULL,click=NULL) {
 #' @importFrom shiny column fluidRow NS selectInput tagList
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' ui<-bslib::page_fluid(mod_contributions_graph_ui(id="contrib",explainer=explainer,
-#'                                                  orientation="vertical"))
-#' server<-function(input,output,session) {
-#'   index<-shiny::reactive(explainer$get_index(idx=3))
-#'   mod_contributions_graph_server(id="contrib",explainer=explainer,index=index)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' ui <- bslib::page_fluid(mod_contributions_graph_ui(
+#'   id = "contrib", explainer = explainer,
+#'   orientation = "vertical"
+#' ))
+#' server <- function(input, output, session) {
+#'   index <- shiny::reactive(explainer$get_index(idx = 3))
+#'   mod_contributions_graph_server(id = "contrib", explainer = explainer, index = index)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_contributions_graph_ui<-function(id,explainer,orientation=c("horizontal","vertical")) {
-  ns<-shiny::NS(id)
-  sort_input<-shiny::selectInput(ns("sort"),"Sort:",
-                                 choices=c("abs","high-to-low","low-to-high","importance"))
-  orientation_input<-shiny::selectInput(ns("orientation"),"Bars:",
-                                        choices=c("horizontal","vertical"),
-                                        selected=match.arg(orientation))
-  controls<-shiny::fluidRow(shiny::column(4,build_features_input(ns("depth"),explainer)),
-                            shiny::column(4,sort_input),shiny::column(4,orientation_input))
-  result<-shiny::tagList(controls,plotly::plotlyOutput(ns("plot")))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_contributions_graph_ui <- function(id, explainer, orientation = c("horizontal", "vertical")) {
+  ns <- shiny::NS(id)
+  sort_input <- shiny::selectInput(ns("sort"), "Sort:",
+    choices = c("abs", "high-to-low", "low-to-high", "importance")
+  )
+  orientation_input <- shiny::selectInput(ns("orientation"), "Bars:",
+    choices = c("horizontal", "vertical"),
+    selected = match.arg(orientation)
+  )
+  controls <- shiny::fluidRow(
+    shiny::column(4, build_features_input(ns("depth"), explainer)),
+    shiny::column(4, sort_input), shiny::column(4, orientation_input)
+  )
+  result <- shiny::tagList(controls, plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
@@ -261,22 +285,24 @@ mod_contributions_graph_ui<-function(id,explainer,orientation=c("horizontal","ve
 #' @importFrom shiny moduleServer req
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
-#' shiny::testServer(app=mod_contributions_graph_server,args=args,expr={
-#'   session$setInputs(depth=4,sort="abs",orientation="vertical")
+#' explainer <- build_demo_explainer(type = "classifier")
+#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+#' shiny::testServer(app = mod_contributions_graph_server, args = args, expr = {
+#'   session$setInputs(depth = 4, sort = "abs", orientation = "vertical")
 #'   # the plot, as plotly JSON
-#'   json<-output$plot
+#'   json <- output$plot
 #' })
-mod_contributions_graph_server<-function(id,explainer,index=NULL,X_row=NULL,pos_label=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    output$plot<-render_figure({
-      idx<-read_reactive(index)
-      xrow<-read_reactive(X_row)
-      shiny::req(!is.null(idx)||!is.null(xrow),input$depth)
-      explainer$plot_contributions(index=idx,X_row=xrow,topx=input$depth,sort=input$sort%||%"abs",
-                                   pos_label=read_reactive(pos_label),
-                                   orientation=input$orientation%||%"horizontal")
+mod_contributions_graph_server <- function(id, explainer, index = NULL, X_row = NULL, pos_label = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    output$plot <- render_figure({
+      idx <- read_reactive(index)
+      xrow <- read_reactive(X_row)
+      shiny::req(!is.null(idx) || !is.null(xrow), input$depth)
+      explainer$plot_contributions(
+        index = idx, X_row = xrow, topx = input$depth, sort = input$sort %||% "abs",
+        pos_label = read_reactive(pos_label),
+        orientation = input$orientation %||% "horizontal"
+      )
     })
   })
   return(result)
@@ -292,15 +318,15 @@ mod_contributions_graph_server<-function(id,explainer,index=NULL,X_row=NULL,pos_
 #' @importFrom shiny NS tableOutput
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' ui<-bslib::page_fluid(mod_contributions_table_ui(id="contrib"))
-#' server<-function(input,output,session) {
-#'   index<-shiny::reactive(explainer$get_index(idx=3))
-#'   mod_contributions_table_server(id="contrib",explainer=explainer,index=index)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' ui <- bslib::page_fluid(mod_contributions_table_ui(id = "contrib"))
+#' server <- function(input, output, session) {
+#'   index <- shiny::reactive(explainer$get_index(idx = 3))
+#'   mod_contributions_table_server(id = "contrib", explainer = explainer, index = index)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_contributions_table_ui<-function(id) {
-  result<-shiny::tableOutput(shiny::NS(id,"table"))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_contributions_table_ui <- function(id) {
+  result <- shiny::tableOutput(shiny::NS(id, "table"))
   return(result)
 }
 ##########################################################################################
@@ -317,19 +343,19 @@ mod_contributions_table_ui<-function(id) {
 #' @importFrom shiny moduleServer req
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
-#' shiny::testServer(app=mod_contributions_table_server,args=args,expr={
+#' explainer <- build_demo_explainer(type = "classifier")
+#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+#' shiny::testServer(app = mod_contributions_table_server, args = args, expr = {
 #'   # the table, as HTML
-#'   html<-output$table
+#'   html <- output$table
 #' })
-mod_contributions_table_server<-function(id,explainer,index=NULL,X_row=NULL,pos_label=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    output$table<-render_table({
-      idx<-read_reactive(index)
-      xrow<-read_reactive(X_row)
-      shiny::req(!is.null(idx)||!is.null(xrow))
-      explainer$get_contrib_summary_df(index=idx,X_row=xrow,pos_label=read_reactive(pos_label))
+mod_contributions_table_server <- function(id, explainer, index = NULL, X_row = NULL, pos_label = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    output$table <- render_table({
+      idx <- read_reactive(index)
+      xrow <- read_reactive(X_row)
+      shiny::req(!is.null(idx) || !is.null(xrow))
+      explainer$get_contrib_summary_df(index = idx, X_row = xrow, pos_label = read_reactive(pos_label))
     })
   })
   return(result)
@@ -348,24 +374,31 @@ mod_contributions_table_server<-function(id,explainer,index=NULL,X_row=NULL,pos_
 #' @importFrom plotly plotlyOutput
 #' @importFrom shiny column conditionalPanel fluidRow NS selectInput tagList
 #' @export
-#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
-#' ui<-bslib::page_fluid(mod_interaction_summary_ui(id="summary",explainer=explainer))
-#' server<-function(input,output,session) {
-#'   mod_interaction_summary_server(id="summary",explainer=explainer)
+#' @examplesIf requireNamespace("xgboost", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+#' ui <- bslib::page_fluid(mod_interaction_summary_ui(id = "summary", explainer = explainer))
+#' server <- function(input, output, session) {
+#'   mod_interaction_summary_server(id = "summary", explainer = explainer)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_interaction_summary_ui<-function(id,explainer) {
-  ns<-shiny::NS(id)
-  type_input<-shiny::selectInput(ns("summary_type"),"Summary type:",
-                                 choices=c("aggregate","detailed"))
-  controls<-shiny::fluidRow(shiny::column(6,build_feature_select(ns("col"),explainer)),
-                            shiny::column(3,type_input),
-                            shiny::column(3,
-                                          build_features_input(ns("depth"),explainer,"Features:")))
-  mark<-shiny::conditionalPanel("input.summary_type=='detailed'",
-                                build_mark_row_input(ns("index")),ns=ns)
-  result<-shiny::tagList(controls,mark,plotly::plotlyOutput(ns("plot")))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_interaction_summary_ui <- function(id, explainer) {
+  ns <- shiny::NS(id)
+  type_input <- shiny::selectInput(ns("summary_type"), "Summary type:",
+    choices = c("aggregate", "detailed")
+  )
+  controls <- shiny::fluidRow(
+    shiny::column(6, build_feature_select(ns("col"), explainer)),
+    shiny::column(3, type_input),
+    shiny::column(
+      3,
+      build_features_input(ns("depth"), explainer, "Features:")
+    )
+  )
+  mark <- shiny::conditionalPanel("input.summary_type=='detailed'",
+    build_mark_row_input(ns("index")),
+    ns = ns
+  )
+  result <- shiny::tagList(controls, mark, plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
@@ -381,29 +414,31 @@ mod_interaction_summary_ui<-function(id,explainer) {
 #'   the last click
 #' @importFrom shiny moduleServer reactive reactiveVal req
 #' @export
-#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
-#' shiny::testServer(app=mod_interaction_summary_server,args=list(explainer=explainer),expr={
-#'   session$setInputs(col="Sex",summary_type="detailed",depth=4,index=explainer$get_index(idx=3))
+#' @examplesIf requireNamespace("xgboost", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+#' shiny::testServer(app = mod_interaction_summary_server, args = list(explainer = explainer), expr = {
+#'   session$setInputs(col = "Sex", summary_type = "detailed", depth = 4, index = explainer$get_index(idx = 3))
 #'   # the plot, as plotly JSON
-#'   json<-output$plot
+#'   json <- output$plot
 #' })
-mod_interaction_summary_server<-function(id,explainer,pos_label=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    src<-session$ns("plot")
-    drawn<-shiny::reactiveVal(FALSE)
-    fill_index_choices(session,"index",explainer)
-    output$plot<-render_figure({
-      shiny::req(input$col,input$depth)
-      on.exit(drawn(TRUE),add=TRUE)
-      explainer$plot_interactions(input$col,topx=input$depth,pos_label=read_reactive(pos_label),
-                                  detailed=identical(input$summary_type,"detailed"),
-                                  highlight_index=read_mark_row(input$index),source=src)
+mod_interaction_summary_server <- function(id, explainer, pos_label = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    src <- session$ns("plot")
+    drawn <- shiny::reactiveVal(FALSE)
+    fill_index_choices(session, "index", explainer)
+    output$plot <- render_figure({
+      shiny::req(input$col, input$depth)
+      on.exit(drawn(TRUE), add = TRUE)
+      explainer$plot_interactions(input$col,
+        topx = input$depth, pos_label = read_reactive(pos_label),
+        detailed = identical(input$summary_type, "detailed"),
+        highlight_index = read_mark_row(input$index), source = src
+      )
     })
     shiny::reactive({
-      ed<-if(drawn()) get_plot_click(src,session)
-      sel<-if(is.null(ed)) list(feature=NULL,index=NULL) else parse_click(ed$customdata)
-      c(list(col=input$col),sel)
+      ed <- if (drawn()) get_plot_click(src, session)
+      sel <- if (is.null(ed)) list(feature = NULL, index = NULL) else parse_click(ed$customdata)
+      c(list(col = input$col), sel)
     })
   })
   return(result)
@@ -425,25 +460,32 @@ mod_interaction_summary_server<-function(id,explainer,pos_label=NULL) {
 #' @importFrom plotly plotlyOutput
 #' @importFrom shiny checkboxInput NS tagList
 #' @export
-#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
-#' ui<-bslib::page_fluid(mod_interaction_dependence_ui(id="dependence",explainer=explainer))
-#' server<-function(input,output,session) {
-#'   mod_interaction_dependence_server(id="dependence",explainer=explainer)
+#' @examplesIf requireNamespace("xgboost", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+#' ui <- bslib::page_fluid(mod_interaction_dependence_ui(id = "dependence", explainer = explainer))
+#' server <- function(input, output, session) {
+#'   mod_interaction_dependence_server(id = "dependence", explainer = explainer)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_interaction_dependence_ui<-function(id,explainer) {
-  ns<-shiny::NS(id)
-  cols<-explainer$get_columns_ranked_by_shap()
-  second<-build_feature_select(ns("interact_col"),explainer,"Interaction with:",
-                               selected=cols[min(2,length(cols))])
-  outliers<-shiny::checkboxInput(ns("remove_outliers"),"Leave out outliers",value=FALSE)
-  result<-shiny::tagList(build_two_columns(NULL,build_feature_select(ns("col"),explainer),NULL,
-                                           second),
-                         build_two_columns(NULL,build_mark_row_input(ns("index")),NULL,outliers),
-                         build_cats_panel(ns,explainer,c("col","interact_col"),
-                                          build_cats_inputs(ns)),
-                         plotly::plotlyOutput(ns("plot")),plotly::plotlyOutput(ns("plot_reverse")))
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_interaction_dependence_ui <- function(id, explainer) {
+  ns <- shiny::NS(id)
+  cols <- explainer$get_columns_ranked_by_shap()
+  second <- build_feature_select(ns("interact_col"), explainer, "Interaction with:",
+    selected = cols[min(2, length(cols))]
+  )
+  outliers <- shiny::checkboxInput(ns("remove_outliers"), "Leave out outliers", value = FALSE)
+  result <- shiny::tagList(
+    build_two_columns(
+      NULL, build_feature_select(ns("col"), explainer), NULL,
+      second
+    ),
+    build_two_columns(NULL, build_mark_row_input(ns("index")), NULL, outliers),
+    build_cats_panel(
+      ns, explainer, c("col", "interact_col"),
+      build_cats_inputs(ns)
+    ),
+    plotly::plotlyOutput(ns("plot")), plotly::plotlyOutput(ns("plot_reverse"))
+  )
   return(result)
 }
 ##########################################################################################
@@ -460,43 +502,52 @@ mod_interaction_dependence_ui<-function(id,explainer) {
 #' @return nothing useful; the module fills `output$plot` and `output$plot_reverse`
 #' @importFrom shiny moduleServer observeEvent reactive req updateSelectInput
 #' @export
-#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
-#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
-#' shiny::testServer(app=mod_interaction_dependence_server,args=list(explainer=explainer),expr={
-#'   session$setInputs(col="Age",interact_col="Sex",remove_outliers=TRUE)
+#' @examplesIf requireNamespace("xgboost", quietly = TRUE)
+#' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+#' shiny::testServer(app = mod_interaction_dependence_server, args = list(explainer = explainer), expr = {
+#'   session$setInputs(col = "Age", interact_col = "Sex", remove_outliers = TRUE)
 #'   # the plots, as plotly JSON
-#'   json<-output$plot
-#'   json_reverse<-output$plot_reverse
+#'   json <- output$plot
+#'   json_reverse <- output$plot_reverse
 #' })
-mod_interaction_dependence_server<-function(id,explainer,pos_label=NULL,selection=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    fill_index_choices(session,"index",explainer)
-    if(!is.null(selection)) {
-      shiny::observeEvent(selection(),{
-        sel<-selection()
-        if(!is.null(sel$col))
-          shiny::updateSelectInput(session,"col",selected=sel$col)
-        if(!is.null(sel$feature)&&!identical(sel$feature,sel$col))
-          shiny::updateSelectInput(session,"interact_col",selected=sel$feature)
-        if(!is.null(sel$index))
-          fill_index_choices(session,"index",explainer,selected=sel$index)
+mod_interaction_dependence_server <- function(id, explainer, pos_label = NULL, selection = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    fill_index_choices(session, "index", explainer)
+    if (!is.null(selection)) {
+      shiny::observeEvent(selection(), {
+        sel <- selection()
+        if (!is.null(sel$col)) {
+          shiny::updateSelectInput(session, "col", selected = sel$col)
+        }
+        if (!is.null(sel$feature) && !identical(sel$feature, sel$col)) {
+          shiny::updateSelectInput(session, "interact_col", selected = sel$feature)
+        }
+        if (!is.null(sel$index)) {
+          fill_index_choices(session, "index", explainer, selected = sel$index)
+        }
       })
     }
     # the options of both plots
-    plot_options<-shiny::reactive(list(highlight_index=read_mark_row(input$index),
-                                       pos_label=read_reactive(pos_label),
-                                       topx=read_topx(input$cats_topx),
-                                       sort=input$cats_sort%||%"freq",
-                                       remove_outliers=isTRUE(input$remove_outliers)))
-    output$plot<-render_figure({
-      shiny::req(input$col,input$interact_col)
-      do.call(explainer$plot_interaction_dependence,
-              c(list(input$col,input$interact_col),plot_options()))
+    plot_options <- shiny::reactive(list(
+      highlight_index = read_mark_row(input$index),
+      pos_label = read_reactive(pos_label),
+      topx = read_topx(input$cats_topx),
+      sort = input$cats_sort %||% "freq",
+      remove_outliers = isTRUE(input$remove_outliers)
+    ))
+    output$plot <- render_figure({
+      shiny::req(input$col, input$interact_col)
+      do.call(
+        explainer$plot_interaction_dependence,
+        c(list(input$col, input$interact_col), plot_options())
+      )
     })
-    output$plot_reverse<-render_figure({
-      shiny::req(input$col,input$interact_col)
-      do.call(explainer$plot_interaction_dependence,
-              c(list(input$interact_col,input$col),plot_options()))
+    output$plot_reverse <- render_figure({
+      shiny::req(input$col, input$interact_col)
+      do.call(
+        explainer$plot_interaction_dependence,
+        c(list(input$interact_col, input$col), plot_options())
+      )
     })
   })
   return(result)

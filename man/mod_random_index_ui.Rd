@@ -27,10 +27,10 @@ and of the residual or the absolute residual. The filters that need the observed
 left out when the explainer has no \code{y}.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_random_index_ui(id="index",explainer=explainer))
-server<-function(input,output,session) {
-  mod_random_index_server(id="index",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_random_index_ui(id = "index", explainer = explainer))
+server <- function(input, output, session) {
+  mod_random_index_server(id = "index", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

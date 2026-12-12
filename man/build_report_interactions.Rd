@@ -25,10 +25,12 @@ Builds the interactions tab of the HTML report: the interaction summary of one
 feature and the interaction dependence of one pair, both ways.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-cards<-rexplainerdashboard:::build_report_interactions(explainer=explainer,
-                                                       state=list(summary_col="Sex"))
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+cards <- rexplainerdashboard:::build_report_interactions(
+  explainer = explainer,
+  state = list(summary_col = "Sex")
+)
 names(cards)
 \dontshow{\}) # examplesIf}
 }

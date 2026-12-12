@@ -37,19 +37,19 @@ them to \code{report(explainer=,state=,pos_label=)}, where \code{pos_label} is t
 becomes a card of the report, with its name in the list as the title.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-function(id,explainer) {
-  plotly::plotlyOutput(shiny::NS(id,"plot"))
+explainer <- build_demo_explainer(type = "classifier")
+ui <- function(id, explainer) {
+  plotly::plotlyOutput(shiny::NS(id, "plot"))
 }
-server<-function(id,explainer,pos_label) {
-  shiny::moduleServer(id,function(input,output,session) {
-    output$plot<-plotly::renderPlotly(explainer$plot_roc_auc(pos_label=pos_label()))
+server <- function(id, explainer, pos_label) {
+  shiny::moduleServer(id, function(input, output, session) {
+    output$plot <- plotly::renderPlotly(explainer$plot_roc_auc(pos_label = pos_label()))
   })
 }
-report<-function(explainer,state,pos_label) {
-  list("ROC curve"=explainer$plot_roc_auc(pos_label=pos_label))
+report <- function(explainer, state, pos_label) {
+  list("ROC curve" = explainer$plot_roc_auc(pos_label = pos_label))
 }
-tab<-build_tab(title="ROC curve",ui=ui,server=server,report=report)
-app<-run_app(explainer=explainer,tabs=list("importances",tab))
-if(interactive()) app
+tab <- build_tab(title = "ROC curve", ui = ui, server = server, report = report)
+app <- run_app(explainer = explainer, tabs = list("importances", tab))
+if (interactive()) app
 }

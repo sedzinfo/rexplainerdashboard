@@ -19,7 +19,7 @@ module server function
 Gets the module server function of one tab.
 }
 \examples{
-server<-rexplainerdashboard:::get_tab_server(tab_id="importances",is_clf=TRUE)
-identical(server,mod_tab_importances_server)
+server <- rexplainerdashboard:::get_tab_server(tab_id = "importances", is_clf = TRUE)
+identical(server, mod_tab_importances_server)
 }
 \keyword{internal}

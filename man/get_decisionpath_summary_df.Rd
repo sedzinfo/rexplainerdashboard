@@ -33,8 +33,8 @@ data frame with \code{Step} and \code{Description}
 Describes each split of the decision path of one row in one line of text.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-get_decisionpath_summary_df(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+get_decisionpath_summary_df(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
 \dontshow{\}) # examplesIf}
 }

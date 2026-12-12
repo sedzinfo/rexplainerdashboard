@@ -25,9 +25,9 @@ Builds the dependence tab of the HTML report: the SHAP summary and the SHAP
 dependence plots.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-state<-list(summary_type="aggregate",col=c("Age","Fare"))
-cards<-rexplainerdashboard:::build_report_dependence(explainer=explainer,state=state)
+explainer <- build_demo_explainer(type = "classifier")
+state <- list(summary_type = "aggregate", col = c("Age", "Fare"))
+cards <- rexplainerdashboard:::build_report_dependence(explainer = explainer, state = state)
 names(cards)
 }
 \keyword{internal}

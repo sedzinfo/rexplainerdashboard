@@ -17,6 +17,6 @@ Computes the ends of a range slider: the lowest and the highest value, rounded
 outward to two decimals, so the slider at its ends keeps every row.
 }
 \examples{
-rexplainerdashboard:::compute_slider_range(x=c(3.14159,512.3291,NA))
+rexplainerdashboard:::compute_slider_range(x = c(3.14159, 512.3291, NA))
 }
 \keyword{internal}

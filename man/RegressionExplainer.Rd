@@ -12,7 +12,7 @@ Build one with \code{\link[=build_explainer]{build_explainer()}} (\code{type="re
 It inherits the fields and methods of \link{BaseExplainer}.
 }
 \examples{
-explainer<-build_demo_explainer(type="regression")
+explainer <- build_demo_explainer(type = "regression")
 explainer$report_metrics()
 
 ## ------------------------------------------------

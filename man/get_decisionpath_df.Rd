@@ -31,8 +31,8 @@ data frame with \code{Feature} ("Leaf" in the last row), \code{Split}, \code{Val
 Gets the split conditions that one row meets in one tree.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-get_decisionpath_df(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+get_decisionpath_df(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
 \dontshow{\}) # examplesIf}
 }

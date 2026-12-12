@@ -28,8 +28,10 @@ character vector of features
 Gets the features that get a visible what-if input, in their order.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::get_input_features(explainer=explainer,hide_features="Fare",
-                                         sort_features="alphabet")
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::get_input_features(
+  explainer = explainer, hide_features = "Fare",
+  sort_features = "alphabet"
+)
 }
 \keyword{internal}

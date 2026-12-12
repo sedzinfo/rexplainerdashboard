@@ -7,13 +7,17 @@
 library(rexplainerdashboard)
 library(xgboost)
 
-d<-get_titanic_fare()
-model<-xgb.train(params=list(objective="reg:squarederror",max_depth=3,eta=0.3),
-                 data=xgb.DMatrix(data=as.matrix(d$X_train),label=d$y_train),nrounds=50)
+d <- get_titanic_fare()
+model <- xgb.train(
+  params = list(objective = "reg:squarederror", max_depth = 3, eta = 0.3),
+  data = xgb.DMatrix(data = as.matrix(d$X_train), label = d$y_train), nrounds = 50
+)
 
-explainer<-build_explainer(model=model,X=d$X_test,y=d$y_test,type="regression",cats=titanic_cats,
-                           descriptions=feature_descriptions,target="Fare",units="$",
-                           index_name="Passenger")
+explainer <- build_explainer(
+  model = model, X = d$X_test, y = d$y_test, type = "regression", cats = titanic_cats,
+  descriptions = feature_descriptions, target = "Fare", units = "$",
+  index_name = "Passenger"
+)
 explainer$calculate_properties()
 
-run_app(explainer=explainer,title="Titanic Fare Regression")
+run_app(explainer = explainer, title = "Titanic Fare Regression")

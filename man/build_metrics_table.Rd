@@ -22,9 +22,11 @@ data frame with \code{Metric}, \code{Value} and \code{Description}
 Builds the table of the metrics with a description of each.
 }
 \examples{
-rexplainerdashboard:::build_metrics_table(metrics=list(rmse=1.234,own=0.5),
-                                          descriptions=list(rmse="Root Mean Squared Error"),
-                                          show_metrics=list(rmse="rmse",own=function(y,p) 0.5),
-                                          round=2)
+rexplainerdashboard:::build_metrics_table(
+  metrics = list(rmse = 1.234, own = 0.5),
+  descriptions = list(rmse = "Root Mean Squared Error"),
+  show_metrics = list(rmse = "rmse", own = function(y, p) 0.5),
+  round = 2
+)
 }
 \keyword{internal}

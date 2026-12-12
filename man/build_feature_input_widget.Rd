@@ -40,8 +40,10 @@ row has. A category with missing values, such as a one-hot group with rows that 
 its columns set, also offers "NA".
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::build_feature_input_widget(input_id="feat_Age",col="Age",
-                                                 v=explainer$X_cats$Age,na_fill=-999)
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::build_feature_input_widget(
+  input_id = "feat_Age", col = "Age",
+  v = explainer$X_cats$Age, na_fill = -999
+)
 }
 \keyword{internal}

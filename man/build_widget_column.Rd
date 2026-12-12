@@ -22,8 +22,10 @@ a \code{shiny::column()}
 Builds column \code{i} of the what-if inputs.
 }
 \examples{
-widgets<-list(shiny::numericInput(inputId="a",label="a",value=1),
-              shiny::numericInput(inputId="b",label="b",value=2))
-rexplainerdashboard:::build_widget_column(widgets=widgets,i=1,per_col=1,n_cols=2)
+widgets <- list(
+  shiny::numericInput(inputId = "a", label = "a", value = 1),
+  shiny::numericInput(inputId = "b", label = "b", value = 2)
+)
+rexplainerdashboard:::build_widget_column(widgets = widgets, i = 1, per_col = 1, n_cols = 2)
 }
 \keyword{internal}

@@ -21,6 +21,6 @@ Picks up to \code{n} evenly spaced rows of a data frame.
 The background sample is the same on every run, and the random stream is not used.
 }
 \examples{
-rexplainerdashboard:::spread_rows(X=mtcars,n=4)
+rexplainerdashboard:::spread_rows(X = mtcars, n = 4)
 }
 \keyword{internal}

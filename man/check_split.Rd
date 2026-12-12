@@ -24,7 +24,7 @@ Checks whether \verb{value op split} holds.
 written as "1||4||7".
 }
 \examples{
-rexplainerdashboard:::check_split(value=3,op="<=",split="3")
-rexplainerdashboard:::check_split(value=4,op="==",split="1||4||7")
+rexplainerdashboard:::check_split(value = 3, op = "<=", split = "3")
+rexplainerdashboard:::check_split(value = 4, op = "==", split = "1||4||7")
 }
 \keyword{internal}

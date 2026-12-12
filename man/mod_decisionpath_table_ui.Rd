@@ -16,14 +16,16 @@ a shiny tag
 Builds the UI of the decision path of one row in one tree: a table.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-ui<-bslib::page_fluid(mod_decisionpath_table_ui(id="path"))
-server<-function(input,output,session) {
-  index<-shiny::reactive(explainer$get_index(idx=3))
-  mod_decisionpath_table_server(id="path",explainer=explainer,index=index,
-                                tree_idx=shiny::reactive(1))
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+ui <- bslib::page_fluid(mod_decisionpath_table_ui(id = "path"))
+server <- function(input, output, session) {
+  index <- shiny::reactive(explainer$get_index(idx = 3))
+  mod_decisionpath_table_server(
+    id = "path", explainer = explainer, index = index,
+    tree_idx = shiny::reactive(1)
+  )
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 \dontshow{\}) # examplesIf}
 }

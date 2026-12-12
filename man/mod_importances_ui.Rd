@@ -22,10 +22,10 @@ Builds the UI of the feature importances: the kind of importance, the number of
 features and a plot.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_importances_ui(id="importances",explainer=explainer))
-server<-function(input,output,session) {
-  mod_importances_server(id="importances",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_importances_ui(id = "importances", explainer = explainer))
+server <- function(input, output, session) {
+  mod_importances_server(id = "importances", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

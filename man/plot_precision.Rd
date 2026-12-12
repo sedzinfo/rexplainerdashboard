@@ -28,7 +28,7 @@ every class gets a line, the positive class a thick one: the share of each class
 rows of a bin.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-fig<-plot_precision(precision_df=explainer$get_precision_df(bin_size=0.1),cutoff=0.5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- plot_precision(precision_df = explainer$get_precision_df(bin_size = 0.1), cutoff = 0.5)
+if (interactive()) fig
 }

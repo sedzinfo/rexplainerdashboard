@@ -16,7 +16,7 @@ get_tree_backend(model)
 Finds out whether a model is one of the supported tree ensembles.
 }
 \examples{
-model<-stats::lm(mpg~wt,data=mtcars)
-rexplainerdashboard:::get_tree_backend(model=model)
+model <- stats::lm(mpg ~ wt, data = mtcars)
+rexplainerdashboard:::get_tree_backend(model = model)
 }
 \keyword{internal}

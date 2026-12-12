@@ -22,6 +22,6 @@ sequence.
 The dots of the SHAP summary keep their place when the plot is drawn again.
 }
 \examples{
-rexplainerdashboard:::spread_jitter(n=5,width=0.35)
+rexplainerdashboard:::spread_jitter(n = 5, width = 0.35)
 }
 \keyword{internal}

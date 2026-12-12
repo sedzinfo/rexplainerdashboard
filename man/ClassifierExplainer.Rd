@@ -12,9 +12,9 @@ Build one with \code{\link[=build_explainer]{build_explainer()}} (\code{type="cl
 It inherits the fields and methods of \link{BaseExplainer}, which also tells how \code{pos_label} works.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 explainer$labels
-explainer$report_metrics(cutoff=0.5)
+explainer$report_metrics(cutoff = 0.5)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$new()`

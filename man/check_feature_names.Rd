@@ -21,7 +21,9 @@ Checks that feature names are known and given once, and stops with an error
 otherwise.
 }
 \examples{
-rexplainerdashboard:::check_feature_names(x=c("Age","Fare"),features=c("Age","Fare","Sex"),
-                                          name="input_features")
+rexplainerdashboard:::check_feature_names(
+  x = c("Age", "Fare"), features = c("Age", "Fare", "Sex"),
+  name = "input_features"
+)
 }
 \keyword{internal}

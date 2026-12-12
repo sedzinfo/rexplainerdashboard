@@ -18,9 +18,11 @@ a shiny tag list of \code{shiny::fluidRow()}
 Builds the what-if inputs row by row, \code{n_cols} inputs per row.
 }
 \examples{
-widgets<-list(shiny::numericInput(inputId="a",label="a",value=1),
-              shiny::numericInput(inputId="b",label="b",value=2),
-              shiny::numericInput(inputId="c",label="c",value=3))
-rexplainerdashboard:::build_widget_rows(widgets=widgets,n_cols=2)
+widgets <- list(
+  shiny::numericInput(inputId = "a", label = "a", value = 1),
+  shiny::numericInput(inputId = "b", label = "b", value = 2),
+  shiny::numericInput(inputId = "c", label = "c", value = 3)
+)
+rexplainerdashboard:::build_widget_rows(widgets = widgets, n_cols = 2)
 }
 \keyword{internal}

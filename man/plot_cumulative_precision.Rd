@@ -18,7 +18,7 @@ plotly figure
 Plots the share of positives among the rows with the highest predictions.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-fig<-plot_cumulative_precision(lift_df=explainer$get_liftcurve_df(),percentile=0.3)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- plot_cumulative_precision(lift_df = explainer$get_liftcurve_df(), percentile = 0.3)
+if (interactive()) fig
 }

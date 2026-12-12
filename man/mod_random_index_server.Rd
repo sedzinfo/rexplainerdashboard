@@ -35,11 +35,13 @@ The dropdown gets its choices from the server, so it stays quick with many rows.
 \code{get_random_index()}.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-args<-list(explainer=explainer,feature_filters=list(Sex="female"))
-shiny::testServer(app=mod_random_index_server,args=args,expr={
-  session$setInputs(index="Palsson, Master. Gosta Leonard",filter_labels="Survived",
-                    filter_on="percentile",filter_percentile=c(0.5,1),random=1)
+explainer <- build_demo_explainer(type = "classifier")
+args <- list(explainer = explainer, feature_filters = list(Sex = "female"))
+shiny::testServer(app = mod_random_index_server, args = args, expr = {
+  session$setInputs(
+    index = "Palsson, Master. Gosta Leonard", filter_labels = "Survived",
+    filter_on = "percentile", filter_percentile = c(0.5, 1), random = 1
+  )
   session$returned()
 })
 }

@@ -17,6 +17,6 @@ Reads the value of a "Categories" input: \code{NULL} (all categories) when it is
 or less than 1.
 }
 \examples{
-rexplainerdashboard:::read_topx(value=NA)
+rexplainerdashboard:::read_topx(value = NA)
 }
 \keyword{internal}

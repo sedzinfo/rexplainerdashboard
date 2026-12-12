@@ -23,10 +23,10 @@ Runs the table of feature descriptions, by name or by importance.
 A long feature name may break after each "_", so the table fits on a phone.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-shiny::testServer(app=mod_feature_descriptions_server,args=list(explainer=explainer),expr={
-  session$setInputs(sort="shap")
+explainer <- build_demo_explainer(type = "classifier")
+shiny::testServer(app = mod_feature_descriptions_server, args = list(explainer = explainer), expr = {
+  session$setInputs(sort = "shap")
   # the table, as HTML
-  html<-output$table
+  html <- output$table
 })
 }

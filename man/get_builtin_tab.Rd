@@ -20,8 +20,8 @@ Gets one of the tabs of the package as a tab of \code{\link[=build_tab]{build_ta
 and report.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-tab<-rexplainerdashboard:::get_builtin_tab(tab_id="importances",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+tab <- rexplainerdashboard:::get_builtin_tab(tab_id = "importances", explainer = explainer)
 tab$heading
 }
 \keyword{internal}

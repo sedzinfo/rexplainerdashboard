@@ -24,7 +24,9 @@ a \code{shiny::fluidRow()}
 Builds a row of two half-width columns, each with an optional heading above it.
 }
 \examples{
-rexplainerdashboard:::build_two_columns(left_title="Left",left=shiny::p("one"),
-                                        right_title=NULL,right=shiny::p("two"))
+rexplainerdashboard:::build_two_columns(
+  left_title = "Left", left = shiny::p("one"),
+  right_title = NULL, right = shiny::p("two")
+)
 }
 \keyword{internal}

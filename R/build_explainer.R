@@ -20,19 +20,24 @@
 #' @return a `ClassifierExplainer` or `RegressionExplainer`
 #' @export
 #' @examples
-#' d<-get_titanic_survival()
-#' cols<-c("Age","Fare","PassengerClass","Sex_female","Sex_male")
-#' model<-stats::glm(y~Age+Fare+PassengerClass+Sex_female,data=cbind(d$X_train[,cols],y=d$y_train),
-#'                   family=stats::binomial())
-#' explainer<-build_explainer(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
-#'                            type="classifier",labels=c("Not survived","Survived"),cats=c("Sex"),
-#'                            target="Survival")
-#' explainer$get_contrib_df(index=explainer$get_index(idx=1))
-build_explainer<-function(model,X,y=NULL,type=c("classifier","regression"),labels=NULL,cats=NULL,
-                          ...) {
-  type<-match.arg(type)
-  if(identical(type,"classifier"))
-    return(ClassifierExplainer$new(model,X,y,labels=labels,cats=cats,...))
-  result<-RegressionExplainer$new(model,X,y,cats=cats,...)
+#' d <- get_titanic_survival()
+#' cols <- c("Age", "Fare", "PassengerClass", "Sex_female", "Sex_male")
+#' model <- stats::glm(y ~ Age + Fare + PassengerClass + Sex_female,
+#'   data = cbind(d$X_train[, cols], y = d$y_train),
+#'   family = stats::binomial()
+#' )
+#' explainer <- build_explainer(
+#'   model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
+#'   type = "classifier", labels = c("Not survived", "Survived"), cats = c("Sex"),
+#'   target = "Survival"
+#' )
+#' explainer$get_contrib_df(index = explainer$get_index(idx = 1))
+build_explainer <- function(model, X, y = NULL, type = c("classifier", "regression"), labels = NULL, cats = NULL,
+                            ...) {
+  type <- match.arg(type)
+  if (identical(type, "classifier")) {
+    return(ClassifierExplainer$new(model, X, y, labels = labels, cats = cats, ...))
+  }
+  result <- RegressionExplainer$new(model, X, y, cats = cats, ...)
   return(result)
 }

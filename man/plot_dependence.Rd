@@ -56,10 +56,12 @@ value are left out. For a categorical feature, \code{cats_order} picks the level
 order.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-shap<-explainer$get_shap_values_df_cats()
-fig<-plot_dependence(x=explainer$X_cats$Age,shap_values=shap$Age,feature_name="Age",
-                     color_values=explainer$X_cats$Sex,color_name="Sex",
-                     index=rownames(explainer$X_cats))
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+shap <- explainer$get_shap_values_df_cats()
+fig <- plot_dependence(
+  x = explainer$X_cats$Age, shap_values = shap$Age, feature_name = "Age",
+  color_values = explainer$X_cats$Sex, color_name = "Sex",
+  index = rownames(explainer$X_cats)
+)
+if (interactive()) fig
 }

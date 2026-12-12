@@ -21,10 +21,10 @@ Runs the cutoff slider and returns the chosen cutoff; with an explainer it keeps
 slider of the share of rows labeled positive in step with it.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-shiny::testServer(app=mod_cutoff_server,args=list(explainer=explainer),expr={
-  session$setInputs(cutoff=0.5,percentile=50)
-  session$setInputs(percentile=20)
+explainer <- build_demo_explainer(type = "classifier")
+shiny::testServer(app = mod_cutoff_server, args = list(explainer = explainer), expr = {
+  session$setInputs(cutoff = 0.5, percentile = 50)
+  session$setInputs(percentile = 20)
   session$returned()
 })
 }

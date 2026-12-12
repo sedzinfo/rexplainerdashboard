@@ -20,6 +20,6 @@ a \code{shiny::fluidRow()}
 Builds the inputs of the number and the order of the categories of a feature.
 }
 \examples{
-rexplainerdashboard:::build_cats_inputs(ns=shiny::NS("dependence"),topx=10,sort="freq")
+rexplainerdashboard:::build_cats_inputs(ns = shiny::NS("dependence"), topx = 10, sort = "freq")
 }
 \keyword{internal}

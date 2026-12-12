@@ -22,6 +22,6 @@ Finds the point of a probability cutoff on a curve whose thresholds decrease.
 cutoff.
 }
 \examples{
-rexplainerdashboard:::get_cutoff_point(thresholds=c(Inf,0.9,0.6,0.4,0.1),cutoff=0.5)
+rexplainerdashboard:::get_cutoff_point(thresholds = c(Inf, 0.9, 0.6, 0.4, 0.1), cutoff = 0.5)
 }
 \keyword{internal}

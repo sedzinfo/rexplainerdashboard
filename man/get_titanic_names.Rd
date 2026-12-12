@@ -22,6 +22,6 @@ character vector of names, or a list with \code{train} and \code{test}
 Gets the passenger names of the titanic demo data.
 }
 \examples{
-passengers<-get_titanic_names(test_only=TRUE)
+passengers <- get_titanic_names(test_only = TRUE)
 head(passengers)
 }

@@ -16,6 +16,6 @@ negate_op(op)
 Gives the comparison that holds when \code{op} does not.
 }
 \examples{
-rexplainerdashboard:::negate_op(op="<=")
+rexplainerdashboard:::negate_op(op = "<=")
 }
 \keyword{internal}

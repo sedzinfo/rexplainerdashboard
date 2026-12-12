@@ -20,7 +20,9 @@ a \code{shiny::div()}
 Builds one large number with what it is under it.
 }
 \examples{
-rexplainerdashboard:::build_hero_number(value="72\%",label="predicted probability of Survived",
-                                        note="percentile among all predictions: 85\%")
+rexplainerdashboard:::build_hero_number(
+  value = "72\%", label = "predicted probability of Survived",
+  note = "percentile among all predictions: 85\%"
+)
 }
 \keyword{internal}

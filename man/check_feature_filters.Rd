@@ -25,9 +25,11 @@ either end optional. Any other filter is the set of values to keep; \code{NA} am
 missing values (\code{NA} or \code{na_fill}).
 }
 \examples{
-X<-data.frame(Age=c(20,35,-999,50),Sex=factor(c("male","female","female","male")))
-rexplainerdashboard:::check_feature_filters(X_cats=X,
-                                            feature_filters=list(Age=list(min=30),Sex="male"),
-                                            na_fill=-999)
+X <- data.frame(Age = c(20, 35, -999, 50), Sex = factor(c("male", "female", "female", "male")))
+rexplainerdashboard:::check_feature_filters(
+  X_cats = X,
+  feature_filters = list(Age = list(min = 30), Sex = "male"),
+  na_fill = -999
+)
 }
 \keyword{internal}

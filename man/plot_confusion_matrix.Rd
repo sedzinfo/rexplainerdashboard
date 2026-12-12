@@ -33,8 +33,8 @@ The colors follow the percentages of \code{normalize}: of all rows, of each obse
 (each column adds up to 100) or of each predicted class (each row adds up to 100).
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-cm<-explainer$compute_confusion_matrix(cutoff=0.5)
-fig<-plot_confusion_matrix(cm=cm,percentage=TRUE,labels=rownames(cm),normalize="observed")
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+cm <- explainer$compute_confusion_matrix(cutoff = 0.5)
+fig <- plot_confusion_matrix(cm = cm, percentage = TRUE, labels = rownames(cm), normalize = "observed")
+if (interactive()) fig
 }

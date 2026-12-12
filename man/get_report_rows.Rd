@@ -19,7 +19,7 @@ Gets the rows with the lowest, the middle and the highest prediction, for the
 report.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::get_report_rows(explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::get_report_rows(explainer = explainer)
 }
 \keyword{internal}

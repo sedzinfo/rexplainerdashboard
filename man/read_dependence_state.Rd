@@ -17,6 +17,6 @@ Reads the marked row, the outliers and the categories of the SHAP or interaction
 dependence plot of a tab.
 }
 \examples{
-rexplainerdashboard:::read_dependence_state(input=list("dependence-remove_outliers"=TRUE))
+rexplainerdashboard:::read_dependence_state(input = list("dependence-remove_outliers" = TRUE))
 }
 \keyword{internal}

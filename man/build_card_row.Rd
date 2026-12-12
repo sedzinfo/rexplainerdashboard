@@ -19,8 +19,8 @@ Builds a row of cards, side by side on a wide screen and one below the other on 
 narrow one.
 }
 \examples{
-left<-rexplainerdashboard:::build_panel_card(title="Left",shiny::p("one"))
-right<-rexplainerdashboard:::build_panel_card(title="Right",shiny::p("two"))
-row<-rexplainerdashboard:::build_card_row(left,right,widths=c(7,5))
+left <- rexplainerdashboard:::build_panel_card(title = "Left", shiny::p("one"))
+right <- rexplainerdashboard:::build_panel_card(title = "Right", shiny::p("two"))
+row <- rexplainerdashboard:::build_card_row(left, right, widths = c(7, 5))
 }
 \keyword{internal}

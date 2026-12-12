@@ -36,8 +36,8 @@ each feature, in the order of \code{contrib_df}, to the prediction. The features
 prediction.
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-contrib<-explainer$get_contrib_df(index=explainer$get_index(idx=1),topx=4)
-fig<-plot_contributions(contrib_df=contrib,target="Survival",orientation="vertical")
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+contrib <- explainer$get_contrib_df(index = explainer$get_index(idx = 1), topx = 4)
+fig <- plot_contributions(contrib_df = contrib, target = "Survival", orientation = "vertical")
+if (interactive()) fig
 }

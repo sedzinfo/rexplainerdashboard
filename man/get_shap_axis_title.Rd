@@ -16,6 +16,6 @@ character string
 Gets the axis title of SHAP values on the scale they are on.
 }
 \examples{
-rexplainerdashboard:::get_shap_axis_title(model_output="logodds")
+rexplainerdashboard:::get_shap_axis_title(model_output = "logodds")
 }
 \keyword{internal}

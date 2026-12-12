@@ -14,9 +14,9 @@
 #' @return character string
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::get_feature_input_id(col="No_of_siblings_plus_spouses_on_board")
-get_feature_input_id<-function(col) {
-  result<-paste0("feat_",make.names(col))
+#' rexplainerdashboard:::get_feature_input_id(col = "No_of_siblings_plus_spouses_on_board")
+get_feature_input_id <- function(col) {
+  result <- paste0("feat_", make.names(col))
   return(result)
 }
 
@@ -46,41 +46,49 @@ get_feature_input_id<-function(col) {
 #' @importFrom shiny actionButton column div fluidRow NS selectizeInput tagList
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' ui<-bslib::page_fluid(mod_feature_input_ui(id="features",explainer=explainer,n_cols=3,
-#'                                            hide_features="Fare",
-#'                                            feature_input_ranges=list(Age=c(0,100))))
-#' server<-function(input,output,session) {
-#'   mod_feature_input_server(id="features",explainer=explainer)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' ui <- bslib::page_fluid(mod_feature_input_ui(
+#'   id = "features", explainer = explainer, n_cols = 3,
+#'   hide_features = "Fare",
+#'   feature_input_ranges = list(Age = c(0, 100))
+#' ))
+#' server <- function(input, output, session) {
+#'   mod_feature_input_server(id = "features", explainer = explainer)
 #' }
-#' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_feature_input_ui<-function(id,explainer,n_cols=3,input_features=NULL,hide_features=NULL,
-                               sort_features=c("shap","alphabet"),fill_row_first=TRUE,
-                               feature_input_ranges=NULL,round=2) {
-  ns<-shiny::NS(id)
-  Xc<-explainer$X_cats
-  shown<-get_input_features(explainer,input_features,hide_features,match.arg(sort_features))
-  check_feature_input_ranges(explainer,feature_input_ranges)
+#' if (interactive()) shiny::shinyApp(ui = ui, server = server)
+mod_feature_input_ui <- function(id, explainer, n_cols = 3, input_features = NULL, hide_features = NULL,
+                                 sort_features = c("shap", "alphabet"), fill_row_first = TRUE,
+                                 feature_input_ranges = NULL, round = 2) {
+  ns <- shiny::NS(id)
+  Xc <- explainer$X_cats
+  shown <- get_input_features(explainer, input_features, hide_features, match.arg(sort_features))
+  check_feature_input_ranges(explainer, feature_input_ranges)
   # every feature gets an input: the hidden ones still make up the row
-  widgets<-lapply(names(Xc),function(col) {
-    build_feature_input_widget(ns(get_feature_input_id(col)),col,Xc[[col]],explainer$na_fill,
-                               feature_input_ranges[[col]],round)
+  widgets <- lapply(names(Xc), function(col) {
+    build_feature_input_widget(
+      ns(get_feature_input_id(col)), col, Xc[[col]], explainer$na_fill,
+      feature_input_ranges[[col]], round
+    )
   })
-  names(widgets)<-names(Xc)
-  hidden<-unname(widgets[setdiff(names(Xc),shown)])
-  widgets<-unname(widgets[shown])
-  n_cols<-max(1,min(as.integer(n_cols),length(widgets)))
-  if(fill_row_first) {
-    grid<-build_widget_rows(widgets,n_cols)
+  names(widgets) <- names(Xc)
+  hidden <- unname(widgets[setdiff(names(Xc), shown)])
+  widgets <- unname(widgets[shown])
+  n_cols <- max(1, min(as.integer(n_cols), length(widgets)))
+  if (fill_row_first) {
+    grid <- build_widget_rows(widgets, n_cols)
   } else {
-    per_col<-ceiling(length(widgets)/n_cols)
-    grid<-shiny::fluidRow(lapply(seq_len(n_cols),
-                                 function(i) build_widget_column(widgets,i,per_col,n_cols)))
+    per_col <- ceiling(length(widgets) / n_cols)
+    grid <- shiny::fluidRow(lapply(
+      seq_len(n_cols),
+      function(i) build_widget_column(widgets, i, per_col, n_cols)
+    ))
   }
-  load_select<-shiny::selectizeInput(ns("load_index"),"Load values from observation:",choices=NULL)
-  load_button<-shiny::actionButton(ns("load"),"Load",style="margin-top:25px;")
-  result<-shiny::tagList(shiny::fluidRow(shiny::column(6,load_select),shiny::column(2,load_button)),
-                         grid,shiny::div(style="display: none;",hidden))
+  load_select <- shiny::selectizeInput(ns("load_index"), "Load values from observation:", choices = NULL)
+  load_button <- shiny::actionButton(ns("load"), "Load", style = "margin-top:25px;")
+  result <- shiny::tagList(
+    shiny::fluidRow(shiny::column(6, load_select), shiny::column(2, load_button)),
+    grid, shiny::div(style = "display: none;", hidden)
+  )
   return(result)
 }
 
@@ -97,23 +105,26 @@ mod_feature_input_ui<-function(id,explainer,n_cols=3,input_features=NULL,hide_fe
 #' @return character vector of features
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' rexplainerdashboard:::get_input_features(explainer=explainer,hide_features="Fare",
-#'                                          sort_features="alphabet")
-get_input_features<-function(explainer,input_features=NULL,hide_features=NULL,
-                             sort_features="shap") {
-  features<-names(explainer$X_cats)
-  hide_features<-check_feature_names(hide_features,features,"hide_features")
-  if(!is.null(input_features)) {
-    shown<-check_feature_names(input_features,features,"input_features")
-  } else if(identical(sort_features,"alphabet")) {
-    shown<-sort(features)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' rexplainerdashboard:::get_input_features(
+#'   explainer = explainer, hide_features = "Fare",
+#'   sort_features = "alphabet"
+#' )
+get_input_features <- function(explainer, input_features = NULL, hide_features = NULL,
+                               sort_features = "shap") {
+  features <- names(explainer$X_cats)
+  hide_features <- check_feature_names(hide_features, features, "hide_features")
+  if (!is.null(input_features)) {
+    shown <- check_feature_names(input_features, features, "input_features")
+  } else if (identical(sort_features, "alphabet")) {
+    shown <- sort(features)
   } else {
-    shown<-explainer$get_columns_ranked_by_shap()
+    shown <- explainer$get_columns_ranked_by_shap()
   }
-  result<-setdiff(shown,hide_features)
-  if(length(result)==0)
-    stop("No what-if inputs are left after input_features and hide_features",call.=FALSE)
+  result <- setdiff(shown, hide_features)
+  if (length(result) == 0) {
+    stop("No what-if inputs are left after input_features and hide_features", call. = FALSE)
+  }
   return(result)
 }
 
@@ -129,15 +140,19 @@ get_input_features<-function(explainer,input_features=NULL,hide_features=NULL,
 #' @return `x` as a character vector
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::check_feature_names(x=c("Age","Fare"),features=c("Age","Fare","Sex"),
-#'                                           name="input_features")
-check_feature_names<-function(x,features,name) {
-  x<-as.character(x)
-  if(anyDuplicated(x))
-    stop(name," has a feature twice",call.=FALSE)
-  unknown<-setdiff(x,features)
-  if(length(unknown)>0)
-    stop(name," has unknown features: ",paste(unknown,collapse=", "),call.=FALSE)
+#' rexplainerdashboard:::check_feature_names(
+#'   x = c("Age", "Fare"), features = c("Age", "Fare", "Sex"),
+#'   name = "input_features"
+#' )
+check_feature_names <- function(x, features, name) {
+  x <- as.character(x)
+  if (anyDuplicated(x)) {
+    stop(name, " has a feature twice", call. = FALSE)
+  }
+  unknown <- setdiff(x, features)
+  if (length(unknown) > 0) {
+    stop(name, " has unknown features: ", paste(unknown, collapse = ", "), call. = FALSE)
+  }
   return(x)
 }
 
@@ -152,20 +167,26 @@ check_feature_names<-function(x,features,name) {
 #' @return `NULL`, invisibly
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' rexplainerdashboard:::check_feature_input_ranges(explainer=explainer,
-#'                                                  feature_input_ranges=list(Age=c(0,100)))
-check_feature_input_ranges<-function(explainer,feature_input_ranges) {
-  if(length(feature_input_ranges)==0)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' rexplainerdashboard:::check_feature_input_ranges(
+#'   explainer = explainer,
+#'   feature_input_ranges = list(Age = c(0, 100))
+#' )
+check_feature_input_ranges <- function(explainer, feature_input_ranges) {
+  if (length(feature_input_ranges) == 0) {
     return(invisible(NULL))
-  if(!is.list(feature_input_ranges)||is.null(names(feature_input_ranges)))
-    stop("feature_input_ranges must be a named list: feature -> c(lowest,highest)",call.=FALSE)
+  }
+  if (!is.list(feature_input_ranges) || is.null(names(feature_input_ranges))) {
+    stop("feature_input_ranges must be a named list: feature -> c(lowest,highest)", call. = FALSE)
+  }
   for (col in names(feature_input_ranges)) {
-    if(!is.numeric(explainer$X_cats[[col]]))
-      stop("feature_input_ranges: ",col," is not a numeric feature",call.=FALSE)
-    rng<-feature_input_ranges[[col]]
-    if(!is.numeric(rng)||length(rng)!=2||anyNA(rng)||rng[1]>rng[2])
-      stop("feature_input_ranges: ",col," needs c(lowest,highest)",call.=FALSE)
+    if (!is.numeric(explainer$X_cats[[col]])) {
+      stop("feature_input_ranges: ", col, " is not a numeric feature", call. = FALSE)
+    }
+    rng <- feature_input_ranges[[col]]
+    if (!is.numeric(rng) || length(rng) != 2 || anyNA(rng) || rng[1] > rng[2]) {
+      stop("feature_input_ranges: ", col, " needs c(lowest,highest)", call. = FALSE)
+    }
   }
   return(invisible(NULL))
 }
@@ -192,33 +213,44 @@ check_feature_input_ranges<-function(explainer,feature_input_ranges) {
 #' @importFrom stats median
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' rexplainerdashboard:::build_feature_input_widget(input_id="feat_Age",col="Age",
-#'                                                  v=explainer$X_cats$Age,na_fill=-999)
-build_feature_input_widget<-function(input_id,col,v,na_fill=NULL,range=NULL,round=2) {
-  if(is.numeric(v)) {
-    ok<-!is.na(v)
-    if(!is.null(na_fill))
-      ok<-ok&v!=na_fill
-    x<-v[ok]
-    whole<-length(x)>0&&all(x==base::round(x))
-    rng<-if(length(x)>0) base::round(base::range(x),round)
-    if(!is.null(range))
-      rng<-as.numeric(range)
-    start<-if(length(x)>0) stats::median(x) else 0
-    if(!whole)
-      start<-base::round(start,round)
-    input<-shiny::numericInput(input_id,col,value=start,min=rng[1]%||%NA,max=rng[2]%||%NA,
-                               step=if(whole) 1 else 10^(-round))
-    if(length(rng)==2)
-      input<-htmltools::tagAppendChild(input,shiny::div(class="form-text",
-                                                        paste("Range:",rng[1],"to",rng[2])))
+#' explainer <- build_demo_explainer(type = "classifier")
+#' rexplainerdashboard:::build_feature_input_widget(
+#'   input_id = "feat_Age", col = "Age",
+#'   v = explainer$X_cats$Age, na_fill = -999
+#' )
+build_feature_input_widget <- function(input_id, col, v, na_fill = NULL, range = NULL, round = 2) {
+  if (is.numeric(v)) {
+    ok <- !is.na(v)
+    if (!is.null(na_fill)) {
+      ok <- ok & v != na_fill
+    }
+    x <- v[ok]
+    whole <- length(x) > 0 && all(x == base::round(x))
+    rng <- if (length(x) > 0) base::round(base::range(x), round)
+    if (!is.null(range)) {
+      rng <- as.numeric(range)
+    }
+    start <- if (length(x) > 0) stats::median(x) else 0
+    if (!whole) {
+      start <- base::round(start, round)
+    }
+    input <- shiny::numericInput(input_id, col,
+      value = start, min = rng[1] %||% NA, max = rng[2] %||% NA,
+      step = if (whole) 1 else 10^(-round)
+    )
+    if (length(rng) == 2) {
+      input <- htmltools::tagAppendChild(input, shiny::div(
+        class = "form-text",
+        paste("Range:", rng[1], "to", rng[2])
+      ))
+    }
     return(input)
   }
-  lv<-levels(droplevels(as.factor(v)))
-  if(anyNA(v))
-    lv<-c(lv,"NA")
-  result<-shiny::selectInput(input_id,col,choices=lv,selected=lv[1])
+  lv <- levels(droplevels(as.factor(v)))
+  if (anyNA(v)) {
+    lv <- c(lv, "NA")
+  }
+  result <- shiny::selectInput(input_id, col, choices = lv, selected = lv[1])
   return(result)
 }
 
@@ -233,17 +265,19 @@ build_feature_input_widget<-function(input_id,col,v,na_fill=NULL,range=NULL,roun
 #' @importFrom shiny column fluidRow tagList
 #' @keywords internal
 #' @examples
-#' widgets<-list(shiny::numericInput(inputId="a",label="a",value=1),
-#'               shiny::numericInput(inputId="b",label="b",value=2),
-#'               shiny::numericInput(inputId="c",label="c",value=3))
-#' rexplainerdashboard:::build_widget_rows(widgets=widgets,n_cols=2)
-build_widget_rows<-function(widgets,n_cols) {
-  starts<-seq(1,length(widgets),by=n_cols)
-  rows<-lapply(starts,function(s) {
-    part<-widgets[s:min(s+n_cols-1,length(widgets))]
-    shiny::fluidRow(lapply(part,function(w) shiny::column(12%/%n_cols,w)))
+#' widgets <- list(
+#'   shiny::numericInput(inputId = "a", label = "a", value = 1),
+#'   shiny::numericInput(inputId = "b", label = "b", value = 2),
+#'   shiny::numericInput(inputId = "c", label = "c", value = 3)
+#' )
+#' rexplainerdashboard:::build_widget_rows(widgets = widgets, n_cols = 2)
+build_widget_rows <- function(widgets, n_cols) {
+  starts <- seq(1, length(widgets), by = n_cols)
+  rows <- lapply(starts, function(s) {
+    part <- widgets[s:min(s + n_cols - 1, length(widgets))]
+    shiny::fluidRow(lapply(part, function(w) shiny::column(12 %/% n_cols, w)))
   })
-  result<-shiny::tagList(rows)
+  result <- shiny::tagList(rows)
   return(result)
 }
 
@@ -264,31 +298,33 @@ build_widget_rows<-function(widgets,n_cols) {
 #' @importFrom stats setNames
 #' @export
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' shiny::testServer(app=mod_feature_input_server,args=list(explainer=explainer),expr={
-#'   session$setInputs(feat_Age=30,feat_PassengerClass=1,feat_Fare=50,feat_Sex="female",
-#'                     feat_No_of_siblings_plus_spouses_on_board=0)
+#' explainer <- build_demo_explainer(type = "classifier")
+#' shiny::testServer(app = mod_feature_input_server, args = list(explainer = explainer), expr = {
+#'   session$setInputs(
+#'     feat_Age = 30, feat_PassengerClass = 1, feat_Fare = 50, feat_Sex = "female",
+#'     feat_No_of_siblings_plus_spouses_on_board = 0
+#'   )
 #'   session$returned()
 #' })
-mod_feature_input_server<-function(id,explainer,load_from=NULL) {
-  result<-shiny::moduleServer(id,function(input,output,session) {
-    cols<-names(explainer$X_cats)
-    shiny::updateSelectizeInput(session,"load_index",choices=explainer$get_index_list(),server=TRUE)
-    shiny::observeEvent(input$load,{
+mod_feature_input_server <- function(id, explainer, load_from = NULL) {
+  result <- shiny::moduleServer(id, function(input, output, session) {
+    cols <- names(explainer$X_cats)
+    shiny::updateSelectizeInput(session, "load_index", choices = explainer$get_index_list(), server = TRUE)
+    shiny::observeEvent(input$load, {
       shiny::req(input$load_index)
-      fill_feature_inputs(session,explainer,input$load_index)
+      fill_feature_inputs(session, explainer, input$load_index)
     })
-    if(!is.null(load_from)) {
-      shiny::observeEvent(load_from(),{
+    if (!is.null(load_from)) {
+      shiny::observeEvent(load_from(), {
         shiny::req(load_from())
-        fill_feature_inputs(session,explainer,load_from())
+        fill_feature_inputs(session, explainer, load_from())
       })
     }
     shiny::reactive({
-      shiny::req(length(cols)>0)
-      vals<-stats::setNames(lapply(cols,function(col) input[[get_feature_input_id(col)]]),cols)
-      shiny::req(!any(vapply(vals,is.null,logical(1))))
-      expand_cats_row(as.data.frame(vals,stringsAsFactors=FALSE,check.names=FALSE),explainer)
+      shiny::req(length(cols) > 0)
+      vals <- stats::setNames(lapply(cols, function(col) input[[get_feature_input_id(col)]]), cols)
+      shiny::req(!any(vapply(vals, is.null, logical(1))))
+      expand_cats_row(as.data.frame(vals, stringsAsFactors = FALSE, check.names = FALSE), explainer)
     })
   })
   return(result)
@@ -307,20 +343,23 @@ mod_feature_input_server<-function(id,explainer,load_from=NULL) {
 #' @importFrom shiny updateNumericInput updateSelectInput
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' shiny::testServer(app=mod_feature_input_server,args=list(explainer=explainer),expr={
-#'   rexplainerdashboard:::fill_feature_inputs(session=session,explainer=explainer,
-#'                                             index=explainer$get_index(idx=3))
+#' explainer <- build_demo_explainer(type = "classifier")
+#' shiny::testServer(app = mod_feature_input_server, args = list(explainer = explainer), expr = {
+#'   rexplainerdashboard:::fill_feature_inputs(
+#'     session = session, explainer = explainer,
+#'     index = explainer$get_index(idx = 3)
+#'   )
 #' })
-fill_feature_inputs<-function(session,explainer,index) {
-  row<-explainer$get_X_cats_row(index=index)
+fill_feature_inputs <- function(session, explainer, index) {
+  row <- explainer$get_X_cats_row(index = index)
   for (col in names(row)) {
-    v<-row[[col]][1]
-    if(is.numeric(explainer$X_cats[[col]])) {
-      shiny::updateNumericInput(session,get_feature_input_id(col),value=v)
+    v <- row[[col]][1]
+    if (is.numeric(explainer$X_cats[[col]])) {
+      shiny::updateNumericInput(session, get_feature_input_id(col), value = v)
     } else {
-      shiny::updateSelectInput(session,get_feature_input_id(col),
-                               selected=if(is.na(v)) "NA" else as.character(v))
+      shiny::updateSelectInput(session, get_feature_input_id(col),
+        selected = if (is.na(v)) "NA" else as.character(v)
+      )
     }
   }
   return(invisible(NULL))
@@ -339,24 +378,25 @@ fill_feature_inputs<-function(session,explainer,index) {
 #' @return data frame with one row and the columns of `explainer$X`
 #' @keywords internal
 #' @examples
-#' explainer<-build_demo_explainer(type="classifier")
-#' row<-explainer$get_X_cats_row(index=explainer$get_index(idx=3))
-#' rexplainerdashboard:::expand_cats_row(row_cats=row,explainer=explainer)
-expand_cats_row<-function(row_cats,explainer) {
-  out<-explainer$X[1,,drop=FALSE]
-  rownames(out)<-"what-if"
+#' explainer <- build_demo_explainer(type = "classifier")
+#' row <- explainer$get_X_cats_row(index = explainer$get_index(idx = 3))
+#' rexplainerdashboard:::expand_cats_row(row_cats = row, explainer = explainer)
+expand_cats_row <- function(row_cats, explainer) {
+  out <- explainer$X[1, , drop = FALSE]
+  rownames(out) <- "what-if"
   for (col in names(row_cats)) {
-    v<-row_cats[[col]][1]
-    if(col%in%names(explainer$cats)) {
-      out<-set_feature_value(out,col,as.character(v),explainer$cats)
-    } else if(col%in%names(out)) {
-      if(is.numeric(explainer$X[[col]])) {
-        v<-suppressWarnings(as.numeric(v))
-        out[[col]]<-if(is.na(v)) explainer$na_fill else v
+    v <- row_cats[[col]][1]
+    if (col %in% names(explainer$cats)) {
+      out <- set_feature_value(out, col, as.character(v), explainer$cats)
+    } else if (col %in% names(out)) {
+      if (is.numeric(explainer$X[[col]])) {
+        v <- suppressWarnings(as.numeric(v))
+        out[[col]] <- if (is.na(v)) explainer$na_fill else v
       } else {
-        if(identical(as.character(v),"NA"))
-          v<-NA
-        out<-set_feature_value(out,col,v,explainer$cats)
+        if (identical(as.character(v), "NA")) {
+          v <- NA
+        }
+        out <- set_feature_value(out, col, v, explainer$cats)
       }
     }
   }
@@ -376,14 +416,17 @@ expand_cats_row<-function(row_cats,explainer) {
 #' @importFrom shiny column
 #' @keywords internal
 #' @examples
-#' widgets<-list(shiny::numericInput(inputId="a",label="a",value=1),
-#'               shiny::numericInput(inputId="b",label="b",value=2))
-#' rexplainerdashboard:::build_widget_column(widgets=widgets,i=1,per_col=1,n_cols=2)
-build_widget_column<-function(widgets,i,per_col,n_cols) {
-  lo<-(i-1)*per_col+1
-  hi<-min(i*per_col,length(widgets))
-  if(lo>hi)
-    return(shiny::column(12%/%n_cols))
-  result<-shiny::column(12%/%n_cols,widgets[lo:hi])
+#' widgets <- list(
+#'   shiny::numericInput(inputId = "a", label = "a", value = 1),
+#'   shiny::numericInput(inputId = "b", label = "b", value = 2)
+#' )
+#' rexplainerdashboard:::build_widget_column(widgets = widgets, i = 1, per_col = 1, n_cols = 2)
+build_widget_column <- function(widgets, i, per_col, n_cols) {
+  lo <- (i - 1) * per_col + 1
+  hi <- min(i * per_col, length(widgets))
+  if (lo > hi) {
+    return(shiny::column(12 %/% n_cols))
+  }
+  result <- shiny::column(12 %/% n_cols, widgets[lo:hi])
   return(result)
 }

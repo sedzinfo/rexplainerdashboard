@@ -16,8 +16,8 @@ number of trees or rounds
 Gets the number of trees of a forest, or of boosting rounds of a booster.
 }
 \examples{
-\dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-get_n_trees(model=explainer$model)
+\dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+get_n_trees(model = explainer$model)
 \dontshow{\}) # examplesIf}
 }

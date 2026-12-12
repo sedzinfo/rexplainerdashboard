@@ -24,6 +24,6 @@ A line ends after "_", a space, "." or "-" where it can, so a long feature name 
 joined by "\if{html}{\out{<br>}}", which plotly draws as a line break.
 }
 \examples{
-rexplainerdashboard:::wrap_labels(x=c("Age","No_of_siblings_plus_spouses_on_board"),width=20)
+rexplainerdashboard:::wrap_labels(x = c("Age", "No_of_siblings_plus_spouses_on_board"), width = 20)
 }
 \keyword{internal}

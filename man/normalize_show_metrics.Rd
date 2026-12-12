@@ -23,8 +23,12 @@ A name picks a metric of the explainer, and a name in the list renames it, as in
 "custom_1", "custom_2" and so on.
 }
 \examples{
-rexplainerdashboard:::normalize_show_metrics(show_metrics=list("f1",AUC="roc_auc",
-                                                                function(y,p) mean(y==p)),
-                                              available=c("accuracy","f1","roc_auc"))
+rexplainerdashboard:::normalize_show_metrics(
+  show_metrics = list("f1",
+    AUC = "roc_auc",
+    function(y, p) mean(y == p)
+  ),
+  available = c("accuracy", "f1", "roc_auc")
+)
 }
 \keyword{internal}

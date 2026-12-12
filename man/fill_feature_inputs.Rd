@@ -23,10 +23,12 @@ Puts the values of a stored row into the what-if inputs.
 A missing category selects "NA".
 }
 \examples{
-explainer<-build_demo_explainer(type="classifier")
-shiny::testServer(app=mod_feature_input_server,args=list(explainer=explainer),expr={
-  rexplainerdashboard:::fill_feature_inputs(session=session,explainer=explainer,
-                                            index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+shiny::testServer(app = mod_feature_input_server, args = list(explainer = explainer), expr = {
+  rexplainerdashboard:::fill_feature_inputs(
+    session = session, explainer = explainer,
+    index = explainer$get_index(idx = 3)
+  )
 })
 }
 \keyword{internal}

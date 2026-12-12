@@ -16,7 +16,7 @@ named list; empty when the server returned no reactive, or when the reactive fai
 Reads the selections of a tab from the reactive that its server returns.
 }
 \examples{
-rexplainerdashboard:::read_tab_state(state=NULL)
-shiny::isolate(rexplainerdashboard:::read_tab_state(state=shiny::reactive(list(depth=5))))
+rexplainerdashboard:::read_tab_state(state = NULL)
+shiny::isolate(rexplainerdashboard:::read_tab_state(state = shiny::reactive(list(depth = 5))))
 }
 \keyword{internal}
