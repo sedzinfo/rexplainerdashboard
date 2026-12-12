@@ -150,6 +150,7 @@ importFrom(jsonlite,
 importFrom(kernelshap,kernelshap)
 importFrom(plotly,
   "%>%",
+  add_bars,
   add_trace,
   config,
   event_data,

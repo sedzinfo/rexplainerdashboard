@@ -12,9 +12,10 @@ for comparing or restoring (made before the package was renamed).
 
 ## Status
 
-- `R CMD check --no-manual` with tests, the vignette and the examples of all 194
-  help pages: **Status: OK** (0 errors, 0 warnings, 0 notes; 2026-12-08). At the
-  start: 3 warnings, 2 notes, and `devtools::test()` could not start.
+- `R CMD check --no-manual` with tests, the vignette and the examples of all 255
+  help pages: **Status: OK** (0 errors, 0 warnings, 0 notes; 2026-12-12, on Windows,
+  after section 8; 194 pages on 2026-12-08). At the start: 3 warnings, 2 notes, and
+  `devtools::test()` could not start.
 - Tests: 425 expectations in 38 tests, 10 files (24 expectations at the start),
   all passing, none skipped (xgboost, lightgbm, ranger and randomForest are
   installed here).
@@ -31,6 +32,21 @@ for comparing or restoring (made before the package was renamed).
   (`shiny::runApp(system.file("examples", ...))`), render every tab.
 - Fixed on the way: plotly's "event not registered" warnings at start-up (clicks
   are read only after a plot is drawn).
+- 2026-12-12, after section 8: 734 expectations in 73 tests, 13 files, all passing,
+  none skipped. Headless Chrome on Windows, xgboost classifier demo with the options
+  `cutoff = 0.4` and `orientation = "vertical"`: all 7 tabs render at 1400 px and at
+  390 px (phone, no sideways scrolling), no Shiny or JavaScript errors; the options
+  reach the page; the share slider moves the cutoff slider; every Download link has an
+  address, and "All tabs" downloads in 3 s (4.8 MB) with the current cutoff; on the
+  phone the menu folds and Download is in it. The report draws all 26 plots and the
+  tree diagram at both widths. Logins: 401 without a login and with a wrong password,
+  the page with the right one; the WebSocket is accepted with the cookie only (as
+  Safari) and closed without login or cookie.
+- Found by that check, fixed and tested: on Windows the self-contained report drew no
+  plots (`readLines()` stopped a line of plotly.js at the byte 0x1A; the scripts are now
+  read and written as bytes), and the classification plot was 700 px wide in the report
+  (`width = 0.3` in `plot_ly()` is the width of the figure, not of the bars). The
+  earlier report checks ran on Linux, where the byte does no harm.
 
 ## 1. Packaging
 

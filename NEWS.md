@@ -80,6 +80,11 @@
 * The `na_fill` value (-999) is no longer plotted as data.
 * "Random" with an empty filter no longer raises an error.
 * ROC and PR curves are computed in one pass.
+* The self-contained HTML report drew no plots on Windows: reading plotly.js as text stopped
+  each line at the byte 0x1A in one of its strings. The scripts are now read and written as
+  bytes.
+* The classification plot was 700 pixels wide in the HTML report, wider than a phone:
+  `width = 0.3` went to the figure instead of the bars.
 
 ## Package
 

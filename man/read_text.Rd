@@ -13,7 +13,12 @@ read_text(path)
 character string
 }
 \description{
-Reads a text file into one string.
+Reads a UTF-8 text file into one string, byte for byte.
+}
+\details{
+The file is read as bytes: on Windows a text connection stops a line at the byte 0x1A,
+which plotly.js has in a string, and the page then draws no plots. A byte order mark at the
+start is left out.
 }
 \examples{
 file<-tempfile()

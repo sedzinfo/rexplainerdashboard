@@ -648,9 +648,10 @@ write_selfcontained_html<-function(page,file) {
   html<-c("<!DOCTYPE html>","<html>","<head>",'<meta charset="utf-8"/>',inlined,
           as.character(rendered$head),"</head>","<body>",as.character(rendered$html),"</body>",
           "</html>")
-  con<-file(file,open="w",encoding="UTF-8")
+  # as bytes, so the scripts reach the file unchanged
+  con<-file(file,open="wb")
   on.exit(close(con))
-  writeLines(html,con)
+  writeBin(charToRaw(enc2utf8(paste0(paste(html,collapse="\n"),"\n"))),con)
   return(invisible(NULL))
 }
 
@@ -658,7 +659,10 @@ write_selfcontained_html<-function(page,file) {
 # READ TEXT
 ##########################################################################################
 #' @title Read a text file
-#' @description Reads a text file into one string.
+#' @description Reads a UTF-8 text file into one string, byte for byte.
+#' @details The file is read as bytes: on Windows a text connection stops a line at the byte 0x1A,
+#'   which plotly.js has in a string, and the page then draws no plots. A byte order mark at the
+#'   start is left out.
 #' @param path path of the file
 #' @return character string
 #' @keywords internal
@@ -667,7 +671,11 @@ write_selfcontained_html<-function(page,file) {
 #' writeLines(text=c("a","b"),con=file)
 #' rexplainerdashboard:::read_text(path=file)
 read_text<-function(path) {
-  result<-paste(readLines(path,warn=FALSE,encoding="UTF-8"),collapse="\n")
+  bytes<-readBin(path,what="raw",n=file.size(path))
+  if(length(bytes)>=3&&identical(bytes[1:3],as.raw(c(0xef,0xbb,0xbf))))
+    bytes<-bytes[-(1:3)]
+  result<-rawToChar(bytes)
+  Encoding(result)<-"UTF-8"
   return(result)
 }
 

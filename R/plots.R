@@ -507,7 +507,7 @@ plot_cumulative_precision<-function(lift_df,percentile=NULL) {
 #' @param classification_df data frame from `ClassifierExplainer$get_classification_df()`
 #' @param percentage percentages within each group instead of counts
 #' @return plotly figure
-#' @importFrom plotly %>% layout plot_ly
+#' @importFrom plotly %>% add_bars layout plot_ly
 #' @importFrom stats ave
 #' @export
 #' @examples
@@ -521,8 +521,9 @@ plot_classification<-function(classification_df,percentage=FALSE) {
     df$count<-stats::ave(df$count,df$group,FUN=function(x) if(sum(x)>0) 100*x/sum(x) else x)
   df$label<-factor(df$label,levels=unique(df$label))
   df$group<-factor(df$group,levels=unique(df$group))
-  result<-plotly::plot_ly(df,x=~group,y=~count,color=~label,type="bar",colors=.series[1:2],
-                          width=0.3,marker=list(line=list(color="#ffffff",width=2))) %>%
+  # the width of the bars goes to the trace: width in plot_ly() is the width of the figure
+  result<-plotly::plot_ly(df,x=~group,y=~count,color=~label,colors=.series[1:2]) %>%
+    plotly::add_bars(width=0.3,marker=list(line=list(color="#ffffff",width=2))) %>%
     plotly::layout(title="Classification plot",barmode="stack",xaxis=list(title=""),
                    yaxis=list(title=if(percentage) "%" else "count"))
   return(style_plot(result))

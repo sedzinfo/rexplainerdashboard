@@ -26,6 +26,25 @@ test_that("save_dashboard_html writes a static report",{
   expect_true(file.size(one)>1e6) # the plotly library is inside the file
 })
 
+test_that("the self-contained page keeps every byte of the scripts",{
+  dir<-tempfile("dep")
+  dir.create(dir)
+  on.exit(unlink(dir,recursive=TRUE))
+  # plotly.js has the byte 0x1A in a string: on Windows a text connection stopped the line there,
+  # and the report drew no plots
+  js<-c(charToRaw('var signature="PNG'),as.raw(0x1a),charToRaw('";var after="kept";'))
+  writeBin(js,file.path(dir,"test.js"))
+  writeBin(c(as.raw(c(0xef,0xbb,0xbf)),charToRaw("h1 { color: red; }")),file.path(dir,"test.css"))
+  dep<-htmltools::htmlDependency("test","1.0",src=c(file=dir),script="test.js",
+                                 stylesheet="test.css")
+  page<-htmltools::attachDependencies(htmltools::tags$h1("A page"),dep)
+  file<-file.path(dir,"page.html")
+  write_selfcontained_html(page,file)
+  html<-readBin(file,"raw",file.size(file))
+  expect_length(grepRaw(js,html,fixed=TRUE),1)
+  expect_length(grepRaw(charToRaw("<style>h1 { color: red; }</style>"),html,fixed=TRUE),1)
+})
+
 test_that("save_dashboard_html takes tabs, options and tabs of your own",{
   ex<-build_demo_explainer(type="classifier")
   file<-tempfile(fileext=".html")
