@@ -4,17 +4,19 @@
 \alias{mod_tab_regression_performance_server}
 \title{Run the regression performance tab server}
 \usage{
-mod_tab_regression_performance_server(id, explainer, ...)
+mod_tab_regression_performance_server(id, explainer, pos_label = NULL, ...)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{a \code{RegressionExplainer}}
 
-\item{...}{not used; every tab server takes the same arguments}
+\item{pos_label}{not used; every tab server takes the same arguments}
+
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}; this tab uses \code{show_metrics}}
 }
 \value{
-nothing useful; the modules of the tab fill its outputs
+reactive of the selections of the tab, for the report of the Download menu
 }
 \description{
 Runs the performance tab of a regression model.

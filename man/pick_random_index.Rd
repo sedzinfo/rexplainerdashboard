@@ -4,14 +4,21 @@
 \alias{pick_random_index}
 \title{Pick a random row within the filters}
 \usage{
-pick_random_index(explainer, filter_labels = NULL, filter_y = NULL)
+pick_random_index(
+  explainer,
+  filters = list(),
+  pos_label = NULL,
+  feature_filters = NULL
+)
 }
 \arguments{
 \item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer}}
 
-\item{filter_labels}{observed labels to choose from (classifiers)}
+\item{filters}{named list of the values of the filter inputs}
 
-\item{filter_y}{lowest and highest observed value (regression)}
+\item{pos_label}{class of the probability and percentile filters (classifiers)}
+
+\item{feature_filters}{named list of feature filters, see \code{get_random_index()}}
 }
 \value{
 row name
@@ -20,11 +27,15 @@ row name
 Picks a random row name within the filters of the row selector.
 }
 \details{
-The filters are the observed labels for a classifier and a range of observed values
-for regression. When no row matches, it stops with an error.
+\code{filters} holds the values of the filter inputs: \code{labels} (observed classes), \code{on}
+("proba" or "percentile" for a classifier, "preds" or "y" for regression), the ranges \code{proba},
+\code{percentile}, \code{preds} and \code{y}, \code{residuals_kind} ("residuals" or "abs_residuals") and the
+ranges \code{residuals} and \code{abs_residuals}. A missing value means no filter, except \code{labels}: no
+label means no row. When no row matches, it stops with an error.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::pick_random_index(explainer=explainer,filter_labels="Survived")
+filters<-list(labels="Survived",on="proba",proba=c(0.5,1))
+rexplainerdashboard:::pick_random_index(explainer=explainer,filters=filters)
 }
 \keyword{internal}

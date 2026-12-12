@@ -25,7 +25,7 @@ feature, the color and the row to mark.
 \examples{
 explainer<-build_demo_explainer(type="classifier")
 shiny::testServer(app=mod_shap_dependence_server,args=list(explainer=explainer),expr={
-  session$setInputs(col="Age",color_col="Sex")
+  session$setInputs(col="Age",color_col="Sex",remove_outliers=TRUE)
   # the plot, as plotly JSON
   json<-output$plot
 })

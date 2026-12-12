@@ -4,20 +4,26 @@
 \alias{mod_precision_ui}
 \title{Build the calibration UI}
 \usage{
-mod_precision_ui(id)
+mod_precision_ui(id, explainer = NULL)
 }
 \arguments{
 \item{id}{module id}
+
+\item{explainer}{a \code{ClassifierExplainer}, or \code{NULL} without the "All classes" checkbox}
 }
 \value{
 a shiny tag list
 }
 \description{
-Builds the UI of the calibration plot: a slider of the bin size and a plot.
+Builds the UI of the calibration plot: the bins and a plot.
+}
+\details{
+The bins have one width, or the same number of rows. Given the explainer of a
+multiclass model, an "All classes" checkbox draws the share of every class.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_precision_ui(id="precision"))
+ui<-bslib::page_fluid(mod_precision_ui(id="precision",explainer=explainer))
 server<-function(input,output,session) {
   mod_precision_server(id="precision",explainer=explainer,cutoff=shiny::reactive(0.5))
 }

@@ -229,6 +229,37 @@ build_tree_network<-function(explainer,tree_idx,index=NULL,X_row=NULL,pos_label=
 }
 
 ##########################################################################################
+# PLOT DECISION TREE
+##########################################################################################
+#' @title Plot a decision tree
+#' @description Plots one tree as an interactive network, with the path of one row in orange.
+#' @details The diagram of the trees tab and of the HTML report.
+#' @param explainer an explainer of a tree model
+#' @param tree_idx tree (forests) or boosting round (boosters), from 1
+#' @param index row name; or give `X_row`
+#' @param X_row data frame with one row of encoded features
+#' @param pos_label class (classifiers)
+#' @param height height of the diagram, as CSS
+#' @return a visNetwork htmlwidget
+#' @importFrom plotly %>%
+#' @importFrom visNetwork visEdges visHierarchicalLayout visNetwork visOptions
+#' @export
+#' @examplesIf requireNamespace("xgboost",quietly=TRUE)
+#' explainer<-build_demo_explainer(type="classifier",model="xgboost")
+#' graph<-plot_decision_tree(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
+#' if(interactive()) graph
+plot_decision_tree<-function(explainer,tree_idx,index=NULL,X_row=NULL,pos_label=NULL,
+                             height="500px") {
+  net<-build_tree_network(explainer,tree_idx=tree_idx,index=index,X_row=X_row,
+                          pos_label=pos_label)
+  result<-visNetwork::visNetwork(net$nodes,net$edges,height=height,width="100%") %>%
+    visNetwork::visEdges(arrows="to") %>%
+    visNetwork::visHierarchicalLayout(direction="UD",sortMethod="directed") %>%
+    visNetwork::visOptions(highlightNearest=TRUE)
+  return(result)
+}
+
+##########################################################################################
 # GET DECISIONPATH SUMMARY DF
 ##########################################################################################
 #' @title Describe the decision path of a row

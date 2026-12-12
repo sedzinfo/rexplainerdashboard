@@ -24,6 +24,7 @@ Runs the lift curve with the cutoff as a vertical line.
 \examples{
 explainer<-build_demo_explainer(type="classifier")
 shiny::testServer(app=mod_lift_curve_server,args=list(explainer=explainer),expr={
+  session$setInputs(percentage=FALSE,wizard=TRUE)
   # the plot, as plotly JSON
   json<-output$plot
 })

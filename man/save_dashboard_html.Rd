@@ -8,12 +8,14 @@ save_dashboard_html(
   explainer,
   file,
   title = "Model Explainer",
+  tabs = NULL,
   index = NULL,
   topx = 10,
   n_dependence = 4,
   cutoff = 0.5,
   pos_label = NULL,
-  selfcontained = TRUE
+  selfcontained = TRUE,
+  ...
 )
 }
 \arguments{
@@ -23,10 +25,13 @@ save_dashboard_html(
 
 \item{title}{title of the page}
 
-\item{index}{row names whose contributions are shown; \code{NULL} for the rows with the lowest, the
+\item{tabs}{tabs to save, as the \code{tabs} of \code{\link[=run_app]{run_app()}}; \code{NULL} for the tabs that fit the
+explainer}
+
+\item{index}{row names whose predictions are shown; \code{NULL} for the rows with the lowest, the
 middle and the highest prediction}
 
-\item{topx}{number of features in the importance and contribution plots}
+\item{topx}{number of features in the importance, summary and contribution plots}
 
 \item{n_dependence}{number of dependence plots, most important features first}
 
@@ -36,20 +41,28 @@ middle and the highest prediction}
 
 \item{selfcontained}{\code{TRUE}: one file with every script inside (about 4 MB, mostly plotly.js);
 \code{FALSE}: the scripts go to a folder \verb{<file>_files} next to the file}
+
+\item{...}{options of the tabs, as in \code{\link[=run_app]{run_app()}}, such as \code{show_metrics} or \code{no_permutations}}
 }
 \value{
 the path of the file, invisibly
 }
 \description{
-Saves the main views of an explainer as plotly figures in one HTML page.
+Saves the tabs of a dashboard as one HTML page of plotly figures and tables.
 }
 \details{
-The R counterpart of \code{to_html()} and \code{save_html()} in Python. Zoom and hover work;
-without a server there are no dropdowns or click links.
+The R counterpart of \code{to_html()} and \code{save_html()} in Python, and the page that the
+Download menu of \code{\link[=run_app]{run_app()}} saves. Zoom and hover work; without a server there are no
+dropdowns or click links. Each tab is a section: the importances and the feature
+descriptions; the performance; the predictions of the rows of \code{index}; what if, for the first
+of them; the SHAP summary and the dependence of the \code{n_dependence} most important features;
+the interactions of the most important feature; the trees, for the first row of \code{index} and
+the first tree. A tab of your own from \code{\link[=build_tab]{build_tab()}} gets an empty list as its selections.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
 file<-tempfile(fileext=".html")
-save_dashboard_html(explainer=explainer,file=file,title="Titanic survival",selfcontained=FALSE)
+save_dashboard_html(explainer=explainer,file=file,title="Titanic survival",
+                    tabs=c("importances","model_summary"),selfcontained=FALSE)
 file.exists(file)
 }

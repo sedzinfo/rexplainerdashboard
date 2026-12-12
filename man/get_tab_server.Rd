@@ -7,7 +7,8 @@
 get_tab_server(tab_id, is_clf)
 }
 \arguments{
-\item{tab_id}{id of the tab, such as "importances"}
+\item{tab_id}{id of the tab, such as "importances"; "simple" for the page of
+\code{run_app(simple=TRUE)}}
 
 \item{is_clf}{\code{TRUE} for a classifier}
 }

@@ -16,7 +16,11 @@ a shiny tag list
 }
 \description{
 Builds the UI of the partial dependence plot: a feature, the sample size, the
-number of grid points and a plot.
+number of grid points, the number of lines of single rows and a plot.
+}
+\details{
+"Leave out missing values" drops the \code{na_fill} value from the grid and its rows from
+the lines. A categorical feature also gets the order of its categories.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")

@@ -9,22 +9,43 @@ run_app(
   tabs = NULL,
   title = "Model Explainer",
   bootstrap = NULL,
-  simple = FALSE
+  simple = FALSE,
+  download = TRUE,
+  logins = NULL,
+  ...
 )
 }
 \arguments{
 \item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer} from \code{\link[=build_explainer]{build_explainer()}}}
 
-\item{tabs}{tabs to show, in order: "importances", "model_summary", "contributions", "whatif",
-"shap_dependence", "interactions" and "decision_trees"; \code{NULL} for the tabs that fit the
-explainer: "model_summary" needs \code{y}, "interactions" an xgboost, ranger or randomForest model,
-and "decision_trees" a tree model}
+\item{tabs}{tabs to show, in order: the names "importances", "model_summary", "contributions",
+"whatif", "shap_dependence", "interactions" and "decision_trees", and tabs of your own from
+\code{\link[=build_tab]{build_tab()}}, in a list; \code{NULL} for the tabs that fit the explainer: "model_summary" needs
+\code{y}, "interactions" an xgboost, ranger or randomForest model (or interaction values from
+\code{set_shap_interaction_values()}), and "decision_trees" a tree model}
 
 \item{title}{title in the navbar}
 
 \item{bootstrap}{a \code{bslib::bs_theme()}; \code{NULL} for \code{\link[=get_dashboard_theme]{get_dashboard_theme()}}}
 
 \item{simple}{one page with the main views instead of tabs, as \code{simple=True} in Python}
+
+\item{download}{\code{TRUE} for the Download menu in the navbar}
+
+\item{logins}{\code{NULL} for none, or who may open the dashboard: one pair
+\code{c("username","password")} or a list of pairs}
+
+\item{...}{options of the tabs, by name, as the \verb{**kwargs} of Python:
+\itemize{
+\item \code{cutoff}: start of the cutoff of a classifier (0.5)
+\item \code{show_metrics}: the metrics of the performance tables, in order (see \code{compute_metrics()})
+\item \code{no_permutations}: \code{TRUE} for SHAP importances only
+\item \code{orientation}: "horizontal" or "vertical" bars of the contributions
+\item \code{feature_filters}: the rows that "Random" picks from (see \code{get_random_index()})
+\item \code{n_cols}, \code{input_features}, \code{hide_features}, \code{sort_features}, \code{fill_row_first},
+\code{feature_input_ranges} and \code{round}: the inputs of the what-if tab (see
+\code{\link[=mod_feature_input_ui]{mod_feature_input_ui()}})
+}}
 }
 \value{
 a Shiny app object; printing it runs the app, as does \code{shiny::runApp()}
@@ -37,9 +58,19 @@ and one class selector for every tab.
 The R counterpart of \verb{ExplainerDashboard(explainer, tabs=[...])} in Python. The class
 selector at the right of the navbar is passed to the methods of the explainer, never stored in
 it, so several users can open the same app at once.
+
+The Download menu saves an HTML report of all tabs or of one tab, with the current
+selections: the row, the cutoff, the features (see \code{\link[=save_dashboard_html]{save_dashboard_html()}}).
+
+With \code{logins}, the browser asks for a username and a password before the dashboard opens
+(basic authentication, as \code{logins} in Python). Basic authentication sends the password as
+plain text, so serve such a dashboard over HTTPS.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-app<-run_app(explainer=explainer,title="Titanic survival")
+app<-run_app(explainer=explainer,title="Titanic survival",cutoff=0.4,
+             hide_features="No_of_siblings_plus_spouses_on_board")
 if(interactive()) app
+# a username and a password first
+app<-run_app(explainer=explainer,logins=list(c("ann","secret-1"),c("bob","secret-2")))
 }

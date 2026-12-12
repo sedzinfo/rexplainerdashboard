@@ -4,12 +4,14 @@
 \alias{mod_tab_dependence_ui}
 \title{Build the dependence tab UI}
 \usage{
-mod_tab_dependence_ui(id, explainer)
+mod_tab_dependence_ui(id, explainer, ...)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer}}
+
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}}
 }
 \value{
 a shiny tag

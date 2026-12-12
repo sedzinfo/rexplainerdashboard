@@ -27,18 +27,21 @@ mod_regression_summary_ui<-function(id) {
 #' @description Runs the metrics table of a regression model.
 #' @param id module id
 #' @param explainer a `RegressionExplainer`
+#' @param show_metrics metrics to show, in order, and metrics of your own, see
+#'   `RegressionExplainer$compute_metrics()`; `NULL` for all
 #' @return nothing useful; the module fills `output$table`
 #' @importFrom shiny moduleServer
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="regression")
-#' shiny::testServer(app=mod_regression_summary_server,args=list(explainer=explainer),expr={
+#' args<-list(explainer=explainer,show_metrics=c("rmse","r2"))
+#' shiny::testServer(app=mod_regression_summary_server,args=args,expr={
 #'   # the table, as HTML
 #'   html<-output$table
 #' })
-mod_regression_summary_server<-function(id,explainer) {
+mod_regression_summary_server<-function(id,explainer,show_metrics=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
-    output$table<-render_table(explainer$report_metrics())
+    output$table<-render_table(explainer$report_metrics(show_metrics=show_metrics))
   })
   return(result)
 }
@@ -47,11 +50,12 @@ mod_regression_summary_server<-function(id,explainer) {
 # MOD PREDICTED VS ACTUAL UI
 ##########################################################################################
 #' @title Build the predicted against observed UI
-#' @description Builds the UI of the plot of the predicted against the observed values.
+#' @description Builds the UI of the plot of the predicted against the observed values: log axes
+#'   and a plot.
 #' @param id module id
-#' @return a shiny tag
+#' @return a shiny tag list
 #' @importFrom plotly plotlyOutput
-#' @importFrom shiny NS
+#' @importFrom shiny checkboxInput NS tagList
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="regression")
@@ -61,7 +65,10 @@ mod_regression_summary_server<-function(id,explainer) {
 #' }
 #' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_predicted_vs_actual_ui<-function(id) {
-  result<-plotly::plotlyOutput(shiny::NS(id,"plot"))
+  ns<-shiny::NS(id)
+  log_x<-shiny::checkboxInput(ns("log_x"),"Log scale for the observed values",value=FALSE)
+  log_y<-shiny::checkboxInput(ns("log_y"),"Log scale for the predicted values",value=FALSE)
+  result<-shiny::tagList(build_two_columns(NULL,log_x,NULL,log_y),plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
@@ -77,12 +84,15 @@ mod_predicted_vs_actual_ui<-function(id) {
 #' @examples
 #' explainer<-build_demo_explainer(type="regression")
 #' shiny::testServer(app=mod_predicted_vs_actual_server,args=list(explainer=explainer),expr={
+#'   session$setInputs(log_x=TRUE,log_y=FALSE)
 #'   # the plot, as plotly JSON
 #'   json<-output$plot
 #' })
 mod_predicted_vs_actual_server<-function(id,explainer) {
   result<-shiny::moduleServer(id,function(input,output,session) {
-    output$plot<-render_figure(explainer$plot_predicted_vs_actual())
+    output$plot<-render_figure({
+      explainer$plot_predicted_vs_actual(log_x=isTRUE(input$log_x),log_y=isTRUE(input$log_y))
+    })
   })
   return(result)
 }
@@ -146,11 +156,13 @@ mod_residuals_server<-function(id,explainer) {
 #' @title Build the values against a feature UI
 #' @description Builds the UI of the plot of the observed, predicted or residual values against a
 #'   feature.
+#' @details "Winsor" leaves the lowest and the highest values off the y axis. A categorical feature
+#'   also gets the number and the order of its categories, and whether to show every point.
 #' @param id module id
 #' @param explainer a `RegressionExplainer`
 #' @return a shiny tag list
 #' @importFrom plotly plotlyOutput
-#' @importFrom shiny NS selectInput tagList
+#' @importFrom shiny checkboxInput NS numericInput selectInput tagList
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="regression")
@@ -164,9 +176,13 @@ mod_regression_vs_col_ui<-function(id,explainer) {
   displays<-if(is.null(explainer$y)) "predicted" else c("observed","predicted","difference","ratio",
                                                         "log-ratio")
   display_input<-shiny::selectInput(ns("display"),"Display:",choices=displays)
+  winsor<-shiny::numericInput(ns("winsor"),"Winsor (% off each end of the y axis):",value=0,min=0,
+                              max=49)
+  points<-shiny::checkboxInput(ns("points"),"Show every point",value=TRUE)
+  cats<-build_cats_panel(ns,explainer,"col",build_cats_inputs(ns),points)
   result<-shiny::tagList(build_two_columns(NULL,build_feature_select(ns("col"),explainer),NULL,
                                            display_input),
-                         plotly::plotlyOutput(ns("plot")))
+                         winsor,cats,plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
@@ -182,7 +198,7 @@ mod_regression_vs_col_ui<-function(id,explainer) {
 #' @examples
 #' explainer<-build_demo_explainer(type="regression")
 #' shiny::testServer(app=mod_regression_vs_col_server,args=list(explainer=explainer),expr={
-#'   session$setInputs(col="PassengerClass",display="observed")
+#'   session$setInputs(col="Sex",display="observed",winsor=2,cats_topx=2,cats_sort="freq")
 #'   # the plot, as plotly JSON
 #'   json<-output$plot
 #' })
@@ -190,7 +206,11 @@ mod_regression_vs_col_server<-function(id,explainer) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     output$plot<-render_figure({
       shiny::req(input$col,input$display)
-      explainer$plot_y_vs_feature(input$col,display=input$display)
+      winsor<-input$winsor
+      winsor<-if(is.numeric(winsor)&&length(winsor)==1&&!is.na(winsor)) min(49,max(0,winsor)) else 0
+      explainer$plot_y_vs_feature(input$col,display=input$display,points=!isFALSE(input$points),
+                                  winsor=winsor,topx=read_topx(input$cats_topx),
+                                  sort=input$cats_sort%||%"freq")
     })
   })
   return(result)
@@ -200,10 +220,11 @@ mod_regression_vs_col_server<-function(id,explainer) {
 # MOD REGRESSION PREDICTION SUMMARY UI
 ##########################################################################################
 #' @title Build the predicted value UI
-#' @description Builds the UI of the predicted value of one row: one large number and a table.
+#' @description Builds the UI of the predicted value of one row: one large number, a table and the
+#'   percentile of the prediction.
 #' @param id module id
 #' @return a shiny tag list
-#' @importFrom shiny NS tableOutput tagList uiOutput
+#' @importFrom shiny checkboxInput NS tableOutput tagList uiOutput
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="regression")
@@ -215,15 +236,16 @@ mod_regression_vs_col_server<-function(id,explainer) {
 #' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_regression_prediction_summary_ui<-function(id) {
   ns<-shiny::NS(id)
-  result<-shiny::tagList(shiny::uiOutput(ns("hero")),shiny::tableOutput(ns("table")))
+  result<-shiny::tagList(shiny::uiOutput(ns("hero")),shiny::tableOutput(ns("table")),
+                         shiny::checkboxInput(ns("percentile"),"Show percentile",value=TRUE))
   return(result)
 }
 ##########################################################################################
 # MOD REGRESSION PREDICTION SUMMARY SERVER
 ##########################################################################################
 #' @title Run the predicted value server
-#' @description Runs the predicted value of one row: the value, large, and a table with the
-#'   observed value.
+#' @description Runs the predicted value of one row: the value, large, a table with the observed
+#'   value and, if asked, the percentile of the prediction among all rows.
 #' @param id module id
 #' @param explainer a `RegressionExplainer`
 #' @param index reactive of a row name; or give `X_row`
@@ -235,7 +257,9 @@ mod_regression_prediction_summary_ui<-function(id) {
 #' explainer<-build_demo_explainer(type="regression")
 #' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
 #' shiny::testServer(app=mod_regression_prediction_summary_server,args=args,expr={
-#'   # the table, as HTML
+#'   session$setInputs(percentile=TRUE)
+#'   # the large number and the table, as HTML
+#'   hero<-output$hero
 #'   html<-output$table
 #' })
 mod_regression_prediction_summary_server<-function(id,explainer,index=NULL,X_row=NULL) {
@@ -249,7 +273,13 @@ mod_regression_prediction_summary_server<-function(id,explainer,index=NULL,X_row
     output$hero<-shiny::renderUI({
       df<-prediction()
       value<-trimws(paste(format(df$Predicted,big.mark=","),explainer$units))
-      build_hero_number(value,paste("predicted",explainer$target))
+      note<-NULL
+      if(!isFALSE(input$percentile)) {
+        pct<-explainer$get_prediction_percentile(index=read_reactive(index),
+                                                 X_row=read_reactive(X_row))
+        note<-paste0("percentile among all predictions: ",round(100*pct),"%")
+      }
+      build_hero_number(value,paste("predicted",explainer$target),note=note)
     })
     output$table<-render_table(prediction())
   })

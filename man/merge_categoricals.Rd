@@ -4,12 +4,14 @@
 \alias{merge_categoricals}
 \title{Merge one-hot columns into factors}
 \usage{
-merge_categoricals(X, cats)
+merge_categoricals(X, cats, notencoded = NULL)
 }
 \arguments{
 \item{X}{data frame of encoded features}
 
 \item{cats}{named list of one-hot groups}
+
+\item{notencoded}{named list: group -> level of the rows with none of its columns set}
 }
 \value{
 \code{X} with one factor column per group instead of its one-hot columns
@@ -18,7 +20,8 @@ merge_categoricals(X, cats)
 Merges the one-hot columns of each group into one factor column.
 }
 \details{
-A row with none of the columns of a group set gets \code{NA}.
+A row with none of the columns of a group set gets the level of the group in
+\code{notencoded}, or \code{NA}.
 }
 \examples{
 X<-get_titanic_survival()$X_test[1:3,]

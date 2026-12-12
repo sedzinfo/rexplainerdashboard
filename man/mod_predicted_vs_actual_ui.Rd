@@ -10,10 +10,11 @@ mod_predicted_vs_actual_ui(id)
 \item{id}{module id}
 }
 \value{
-a shiny tag
+a shiny tag list
 }
 \description{
-Builds the UI of the plot of the predicted against the observed values.
+Builds the UI of the plot of the predicted against the observed values: log axes
+and a plot.
 }
 \examples{
 explainer<-build_demo_explainer(type="regression")

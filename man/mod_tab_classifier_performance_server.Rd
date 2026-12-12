@@ -13,17 +13,18 @@ mod_tab_classifier_performance_server(id, explainer, pos_label = NULL, ...)
 
 \item{pos_label}{reactive of the positive class, or \code{NULL}}
 
-\item{...}{not used; every tab server takes the same arguments}
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}; this tab uses \code{show_metrics}}
 }
 \value{
-nothing useful; the modules of the tab fill its outputs
+reactive of the selections of the tab, for the report of the Download menu
 }
 \description{
 Runs the performance tab of a classifier, with one cutoff for every view.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-args<-list(explainer=explainer,pos_label=shiny::reactive("Survived"))
+args<-list(explainer=explainer,pos_label=shiny::reactive("Survived"),
+           show_metrics=c("accuracy","roc_auc"))
 shiny::testServer(app=mod_tab_classifier_performance_server,args=args,expr={
   session$setInputs("cutoff-cutoff"=0.4,"precision-bin_size"=0.1)
   # the ROC curve, as plotly JSON

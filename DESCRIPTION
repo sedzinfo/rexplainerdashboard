@@ -21,6 +21,7 @@ Imports:
     bslib,
     shiny,
     htmltools,
+    jsonlite,
     plotly,
     shapviz,
     treeshap,

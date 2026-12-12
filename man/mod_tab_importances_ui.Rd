@@ -4,12 +4,14 @@
 \alias{mod_tab_importances_ui}
 \title{Build the importances tab UI}
 \usage{
-mod_tab_importances_ui(id, explainer)
+mod_tab_importances_ui(id, explainer, ...)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer}}
+
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}; this tab uses \code{no_permutations}}
 }
 \value{
 a shiny tag
@@ -20,7 +22,7 @@ descriptions, the table of feature descriptions.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-tab<-mod_tab_importances_ui(id="importances",explainer=explainer)
+tab<-mod_tab_importances_ui(id="importances",explainer=explainer,no_permutations=TRUE)
 ui<-bslib::page_fluid(theme=get_dashboard_theme(),tab)
 server<-function(input,output,session) {
   mod_tab_importances_server(id="importances",explainer=explainer)

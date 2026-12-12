@@ -4,12 +4,15 @@
 \alias{mod_importances_ui}
 \title{Build the importances UI}
 \usage{
-mod_importances_ui(id, explainer)
+mod_importances_ui(id, explainer, no_permutations = FALSE)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer}}
+
+\item{no_permutations}{offer only the SHAP importances, so the permutation importances, which
+take long for large data, are never computed}
 }
 \value{
 a shiny tag list

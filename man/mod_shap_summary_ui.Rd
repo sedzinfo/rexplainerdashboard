@@ -18,6 +18,9 @@ a shiny tag list
 Builds the UI of the SHAP summary: the summary type, the number of features and a
 plot.
 }
+\details{
+The detailed summary also offers a row to mark in every feature.
+}
 \examples{
 explainer<-build_demo_explainer(type="classifier")
 ui<-bslib::page_fluid(mod_shap_summary_ui(id="summary",explainer=explainer))

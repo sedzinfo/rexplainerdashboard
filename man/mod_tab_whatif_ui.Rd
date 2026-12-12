@@ -4,12 +4,16 @@
 \alias{mod_tab_whatif_ui}
 \title{Build the what-if tab UI}
 \usage{
-mod_tab_whatif_ui(id, explainer)
+mod_tab_whatif_ui(id, explainer, ...)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer}}
+
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}; this tab uses \code{orientation} and the options of
+the inputs: \code{n_cols}, \code{input_features}, \code{hide_features}, \code{sort_features}, \code{fill_row_first},
+\code{feature_input_ranges} and \code{round}}
 }
 \value{
 a shiny tag list
@@ -20,7 +24,7 @@ change, the prediction, the contributions and the partial dependence.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-tab<-mod_tab_whatif_ui(id="whatif",explainer=explainer)
+tab<-mod_tab_whatif_ui(id="whatif",explainer=explainer,hide_features="Fare",n_cols=2)
 ui<-bslib::page_fluid(theme=get_dashboard_theme(),tab)
 server<-function(input,output,session) {
   mod_tab_whatif_server(id="whatif",explainer=explainer)

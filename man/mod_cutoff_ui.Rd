@@ -4,23 +4,32 @@
 \alias{mod_cutoff_ui}
 \title{Build the cutoff UI}
 \usage{
-mod_cutoff_ui(id, value = 0.5)
+mod_cutoff_ui(id, value = 0.5, explainer = NULL)
 }
 \arguments{
 \item{id}{module id}
 
 \item{value}{cutoff to start with}
+
+\item{explainer}{a \code{ClassifierExplainer} for the second slider; \code{NULL} for the cutoff only}
 }
 \value{
 a shiny tag
 }
 \description{
-Builds the UI of the cutoff: a slider of the probability cutoff of a classifier.
+Builds the UI of the cutoff: a slider of the probability cutoff of a classifier,
+and with an explainer a slider of the share of rows to label positive.
+}
+\details{
+The two sliders follow each other: moving the share sets the cutoff that labels that
+share of the rows, those with the highest probabilities, positive (Python's
+CutoffPercentileComponent).
 }
 \examples{
-ui<-bslib::page_fluid(mod_cutoff_ui(id="cutoff",value=0.5))
+explainer<-build_demo_explainer(type="classifier")
+ui<-bslib::page_fluid(mod_cutoff_ui(id="cutoff",value=0.5,explainer=explainer))
 server<-function(input,output,session) {
-  mod_cutoff_server(id="cutoff")
+  mod_cutoff_server(id="cutoff",explainer=explainer)
 }
 if(interactive()) shiny::shinyApp(ui=ui,server=server)
 }

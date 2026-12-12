@@ -37,6 +37,7 @@
 #' @field cv number of cross-validation folds of the metrics and permutation importances; `NULL`
 #'   for none
 #' @field fit_fn `function(X,y)` that fits the model again on the rows of one fold (with `cv`)
+#' @importFrom plotly %>% layout
 #' @importFrom R6 R6Class
 #' @importFrom shapviz get_baseline get_shap_interactions get_shap_values mshapviz shapviz
 #' @importFrom stats quantile setNames
@@ -226,8 +227,8 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     },
     #' @description Sets a function that lists the row names the dashboard offers, such as the keys
     #'   of a database table.
-    #' @details Rows that are not in `X` need `set_X_row_func()` too. The list is read once, on first
-    #'   use; `reset_index_list()` reads it again.
+    #' @details Rows that are not in `X` need `set_X_row_func()` too. The list is read once, on
+    #'   first use; `reset_index_list()` reads it again.
     #' @param func `function()` that returns the row names
     #' @return the explainer, invisibly
     #' @examples
@@ -371,6 +372,24 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     get_pred_percentiles=function(pos_label=NULL) {
       p<-private$get_stored_preds(pos_label)
       result<-rank(p,ties.method="min",na.last="keep")/length(p)
+      return(result)
+    },
+    #' @description Gets the percentile rank of the prediction of one row among the predictions of
+    #'   all rows of `X`.
+    #' @details For a row of `X` it is the value of `get_pred_percentiles()`. A row that is not in
+    #'   `X` (what-if, or loaded by `set_X_row_func()`) is ranked the same way among the rows of
+    #'   `X`, at most 1.
+    #' @param index a row name
+    #' @param X_row data frame with one row of encoded features (what-if)
+    #' @param pos_label class (classifiers)
+    #' @return number from 0 to 1
+    #' @examples
+    #' explainer<-build_demo_explainer(type="classifier")
+    #' explainer$get_prediction_percentile(index=explainer$get_index(idx=3))
+    get_prediction_percentile=function(index=NULL,X_row=NULL,pos_label=NULL) {
+      p<-self$get_prediction(index=index,X_row=X_row,pos_label=pos_label)
+      all<-private$get_stored_preds(pos_label)
+      result<-min(1,(sum(all<p,na.rm=TRUE)+1)/length(all))
       return(result)
     },
     #' @description Gets one column of `X_cats`.
@@ -895,21 +914,30 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @param highlight_index row name to mark; it is always among the dots
     #' @param pos_label class (classifiers)
     #' @param max_points at most this many evenly spaced rows as dots
+    #' @param topx categorical `col`: number of levels shown; `NULL` for all
+    #' @param sort categorical `col`: order of the levels, "alphabet", "freq" or "shap"
+    #' @param remove_outliers leave out the rows whose numeric `col` or `color_col` lies more than
+    #'   1.5 times the interquartile range beyond the quartiles
     #' @return plotly figure
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_dependence(col="Age",color_col="Sex")
+    #' fig<-explainer$plot_dependence(col="Fare",color_col="Sex",remove_outliers=TRUE)
     #' if(interactive()) fig
     plot_dependence=function(col,color_col=NULL,highlight_index=NULL,pos_label=NULL,
-                             max_points=5000) {
-      pos<-match(sample_plot_rows(rownames(self$X_cats),max_points,highlight_index),
-                 rownames(self$X_cats))
+                             max_points=5000,topx=NULL,sort=c("alphabet","freq","shap"),
+                             remove_outliers=FALSE) {
+      sort<-match.arg(sort)
+      is_cat<-col%in%names(self$cats)
+      rows<-private$get_plot_rows(rownames(self$X_cats),c(col,color_col),max_points,
+                                  highlight_index,remove_outliers)
+      pos<-match(rows,rownames(self$X_cats))
       Xc<-self$X_cats[pos,,drop=FALSE]
+      cats_order<-if(is_cat) self$get_ordered_cats(col,topx=topx,sort=sort,pos_label=pos_label)
       result<-plot_dependence(Xc[[col]],self$get_shap_values_df_cats(pos_label)[[col]][pos],
                               feature_name=col,color_values=if(!is.null(color_col)) Xc[[color_col]],
-                              color_name=color_col,is_cat=col%in%names(self$cats),
-                              highlight_index=highlight_index,index=rownames(Xc),
-                              na_fill=self$na_fill,model_output=self$model_output)
+                              color_name=color_col,is_cat=is_cat,highlight_index=highlight_index,
+                              index=rownames(Xc),na_fill=self$na_fill,
+                              model_output=self$model_output,cats_order=cats_order)
       return(result)
     },
     #' @description Plots the contributions to one prediction as a waterfall.
@@ -918,14 +946,17 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
     #' @param topx number of features shown; the rest form one bar
     #' @param sort order of the features, see `get_contrib_df()`
     #' @param pos_label class (classifiers)
+    #' @param orientation "horizontal" or "vertical" bars
     #' @return plotly figure
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' fig<-explainer$plot_contributions(index=explainer$get_index(idx=3),topx=4)
     #' if(interactive()) fig
-    plot_contributions=function(index=NULL,X_row=NULL,topx=10,sort="abs",pos_label=NULL) {
+    plot_contributions=function(index=NULL,X_row=NULL,topx=10,sort="abs",pos_label=NULL,
+                                orientation=c("horizontal","vertical")) {
       cdf<-self$get_contrib_df(index=index,X_row=X_row,topx=topx,sort=sort,pos_label=pos_label)
-      result<-plot_contributions(cdf,target=private$get_target_label(pos_label))
+      result<-plot_contributions(cdf,target=private$get_target_label(pos_label),
+                                 orientation=match.arg(orientation))
       return(result)
     },
     #' @description Plots the partial dependence of the prediction on one feature.
@@ -952,43 +983,74 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
                        n_ice=n_ice)
       return(result)
     },
-    #' @description Plots the mean absolute SHAP interaction of `col` with each feature as bars.
+    #' @description Plots the SHAP interactions of `col` with the other features: the mean absolute
+    #'   values as bars, or every row as a dot.
     #' @param col feature name
     #' @param topx number of features
     #' @param pos_label class (classifiers)
+    #' @param detailed a dot per row instead of bars, as in the SHAP summary
+    #' @param max_points at most this many evenly spaced rows as dots
+    #' @param highlight_index row name to mark; it is always among the dots
+    #' @param source plotly source id, for click events in Shiny
     #' @return plotly figure
     #' @examples
     #' if(requireNamespace("xgboost",quietly=TRUE)) {
     #'   explainer<-build_demo_explainer(type="classifier",model="xgboost")
-    #'   fig<-explainer$plot_interactions(col="Sex")
+    #'   fig<-explainer$plot_interactions(col="Sex",detailed=TRUE)
     #' }
-    plot_interactions=function(col,topx=10,pos_label=NULL) {
+    plot_interactions=function(col,topx=10,pos_label=NULL,detailed=FALSE,max_points=2000,
+                               highlight_index=NULL,source="A") {
       df<-self$get_interactions_df(col,topx=topx,pos_label=pos_label)
-      result<-plot_importances(df,descriptions=unlist(self$descriptions),
-                               title=paste("Mean absolute SHAP interaction with",col))
+      if(!detailed) {
+        result<-plot_importances(df,descriptions=unlist(self$descriptions),source=source,
+                                 title=paste("Mean absolute SHAP interaction with",col))
+        return(result)
+      }
+      A<-self$compute_shap_interactions_cats(pos_label)
+      rows<-sample_plot_rows(dimnames(A)[[1]],max_points,highlight_index)
+      shown<-df$Feature
+      inter<-as.data.frame(matrix(A[rows,col,shown],nrow=length(rows),
+                                  dimnames=list(rows,shown)))
+      result<-plot_shap_summary(self$X_cats[rows,shown,drop=FALSE],inter,
+                                highlight_index=highlight_index,source=source,
+                                na_fill=self$na_fill,model_output=self$model_output) %>%
+        plotly::layout(title=paste("SHAP interaction values of",col))
       return(result)
     },
     #' @description Plots the SHAP interaction value of `col` and `interact_col` against the value
     #'   of `col`, colored by `interact_col`.
     #' @param col feature name
     #' @param interact_col the other feature
-    #' @param highlight_index row name to mark
+    #' @param highlight_index row name to mark; it is always among the dots
     #' @param pos_label class (classifiers)
+    #' @param topx categorical `col`: number of levels shown; `NULL` for all
+    #' @param sort categorical `col`: order of the levels, "alphabet", "freq" or "shap"
+    #' @param remove_outliers leave out the rows whose numeric `col` or `interact_col` lies more
+    #'   than 1.5 times the interquartile range beyond the quartiles
+    #' @param max_points at most this many evenly spaced rows as dots; `NULL` for all
     #' @return plotly figure
     #' @examples
     #' if(requireNamespace("xgboost",quietly=TRUE)) {
     #'   explainer<-build_demo_explainer(type="classifier",model="xgboost")
     #'   fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
     #' }
-    plot_interaction_dependence=function(col,interact_col,highlight_index=NULL,pos_label=NULL) {
+    plot_interaction_dependence=function(col,interact_col,highlight_index=NULL,pos_label=NULL,
+                                         topx=NULL,sort=c("alphabet","freq","shap"),
+                                         remove_outliers=FALSE,max_points=NULL) {
+      sort<-match.arg(sort)
+      is_cat<-col%in%names(self$cats)
       A<-self$compute_shap_interactions_cats(pos_label)
-      Xc<-self$X_cats[dimnames(A)[[1]],,drop=FALSE]
-      result<-plot_dependence(Xc[[col]],A[,col,interact_col],feature_name=col,
+      rows<-private$get_plot_rows(dimnames(A)[[1]],c(col,interact_col),max_points,
+                                  highlight_index,remove_outliers)
+      Xc<-self$X_cats[rows,,drop=FALSE]
+      cats_order<-if(is_cat) self$get_ordered_cats(col,topx=topx,sort=sort,pos_label=pos_label)
+      result<-plot_dependence(Xc[[col]],A[rows,col,interact_col],feature_name=col,
                               color_values=Xc[[interact_col]],color_name=interact_col,
-                              is_cat=col%in%names(self$cats),highlight_index=highlight_index,
+                              is_cat=is_cat,highlight_index=highlight_index,
                               index=rownames(Xc),na_fill=self$na_fill,
                               model_output=self$model_output,
-                              y_title=paste("SHAP interaction",col,"x",interact_col))
+                              y_title=paste("SHAP interaction",col,"x",interact_col),
+                              cats_order=cats_order)
       return(result)
     },
     #' @description Sets SHAP values computed elsewhere, so the explainer does not compute them.
@@ -1217,6 +1279,28 @@ BaseExplainer<-R6::R6Class("BaseExplainer",
       rm(list=grep(pattern,ls(self$cache,all.names=TRUE),value=TRUE),envir=self$cache)
       return(invisible(NULL))
     },
+    # Picks the rows of a dependence plot. With remove_outliers it leaves out, feature by feature,
+    # the rows whose numeric feature is an outlier among the rows still left, as Python does. Then
+    # it keeps at most max_points rows, and adds the highlighted row back in any case.
+    # rows: row names to start from
+    # cols: features whose outliers are left out; categorical ones are skipped
+    # max_points: largest number of rows; NULL for all
+    # highlight_index: row name to keep
+    # remove_outliers: leave out the outliers
+    # return: character vector of row names
+    get_plot_rows=function(rows,cols,max_points,highlight_index,remove_outliers) {
+      all_rows<-rows
+      if(remove_outliers) {
+        for (col in cols) {
+          x<-self$X_cats[rows,col]
+          if(!col%in%names(self$cats)&&is.numeric(x))
+            rows<-rows[check_inliers(x,self$na_fill)]
+        }
+      }
+      result<-union(sample_plot_rows(rows,max_points,highlight_index),
+                    intersect(highlight_index,all_rows))
+      return(result)
+    },
     # Gets the cross-validation folds: the held-out rows of each fold, the model fitted by fit_fn on
     # the other rows and its predictions for the held-out rows. They are made once and kept.
     # return: list with one list(test, model, pred) per fold
@@ -1370,6 +1454,32 @@ sample_plot_rows<-function(rows,max_points=NULL,keep=NULL) {
     return(rows)
   picked<-rows[unique(round(seq(1,length(rows),length.out=max_points)))]
   result<-union(picked,intersect(keep,rows))
+  return(result)
+}
+
+##########################################################################################
+# CHECK INLIERS
+##########################################################################################
+#' @title Check which values are not outliers
+#' @description Checks which values lie within 1.5 times the interquartile range of the quartiles.
+#' @details The quartiles leave out the missing values and the `na_fill` value. Those values are
+#'   kept (`TRUE`): the plots show them as missing.
+#' @param x numeric vector
+#' @param na_fill value that stands for a missing value
+#' @return logical vector, `TRUE` for the values to keep
+#' @importFrom stats quantile
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::check_inliers(x=c(1:10,100,-999),na_fill=-999)
+check_inliers<-function(x,na_fill=NULL) {
+  v<-as.numeric(x)
+  if(!is.null(na_fill))
+    v[!is.na(v)&v==na_fill]<-NA
+  if(all(is.na(v)))
+    return(rep(TRUE,length(v)))
+  q<-stats::quantile(v,c(0.25,0.75),na.rm=TRUE,names=FALSE)
+  iqr<-q[2]-q[1]
+  result<-is.na(v)|(v>=q[1]-1.5*iqr&v<=q[2]+1.5*iqr)
   return(result)
 }
 

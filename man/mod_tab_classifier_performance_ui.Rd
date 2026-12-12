@@ -4,12 +4,14 @@
 \alias{mod_tab_classifier_performance_ui}
 \title{Build the classifier performance tab UI}
 \usage{
-mod_tab_classifier_performance_ui(id, explainer)
+mod_tab_classifier_performance_ui(id, explainer, ...)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{a \code{ClassifierExplainer}}
+
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}; this tab uses \code{cutoff}}
 }
 \value{
 a shiny tag list
@@ -20,7 +22,7 @@ confusion matrix and the curves.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-tab<-mod_tab_classifier_performance_ui(id="performance",explainer=explainer)
+tab<-mod_tab_classifier_performance_ui(id="performance",explainer=explainer,cutoff=0.4)
 ui<-bslib::page_fluid(theme=get_dashboard_theme(),tab)
 server<-function(input,output,session) {
   mod_tab_classifier_performance_server(id="performance",explainer=explainer)

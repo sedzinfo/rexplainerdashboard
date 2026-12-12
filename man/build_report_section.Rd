@@ -4,28 +4,24 @@
 \alias{build_report_section}
 \title{Build a section of the report}
 \usage{
-build_report_section(heading, figures, table = NULL, note = NULL)
+build_report_section(heading, content)
 }
 \arguments{
 \item{heading}{heading of the section}
 
-\item{figures}{list of plotly figures}
-
-\item{table}{data frame to show above the figures; \code{NULL} for none}
-
-\item{note}{text under the heading; \code{NULL} for none}
+\item{content}{what a report function returns: plotly figures, data frames, htmlwidgets or
+htmltools tags, alone or in a list; the names of the list are the titles of the cards}
 }
 \value{
 an htmltools tag
 }
 \description{
-Builds a section of the HTML report: a heading, an optional note and table, and a
-grid of figures.
+Builds a section of the HTML report: a heading and a grid of cards.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-figures<-list(explainer$plot_importances(kind="shap"))
+content<-list("SHAP importances"=explainer$plot_importances(kind="shap"))
 section<-rexplainerdashboard:::build_report_section(heading="Feature importances",
-                                                    figures=figures)
+                                                    content=content)
 }
 \keyword{internal}

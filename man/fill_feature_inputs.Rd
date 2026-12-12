@@ -19,6 +19,9 @@ fill_feature_inputs(session, explainer, index)
 \description{
 Puts the values of a stored row into the what-if inputs.
 }
+\details{
+A missing category selects "NA".
+}
 \examples{
 explainer<-build_demo_explainer(type="classifier")
 shiny::testServer(app=mod_feature_input_server,args=list(explainer=explainer),expr={

@@ -4,12 +4,15 @@
 \alias{mod_regression_summary_server}
 \title{Run the regression metrics server}
 \usage{
-mod_regression_summary_server(id, explainer)
+mod_regression_summary_server(id, explainer, show_metrics = NULL)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{a \code{RegressionExplainer}}
+
+\item{show_metrics}{metrics to show, in order, and metrics of your own, see
+\code{RegressionExplainer$compute_metrics()}; \code{NULL} for all}
 }
 \value{
 nothing useful; the module fills \code{output$table}
@@ -19,7 +22,8 @@ Runs the metrics table of a regression model.
 }
 \examples{
 explainer<-build_demo_explainer(type="regression")
-shiny::testServer(app=mod_regression_summary_server,args=list(explainer=explainer),expr={
+args<-list(explainer=explainer,show_metrics=c("rmse","r2"))
+shiny::testServer(app=mod_regression_summary_server,args=args,expr={
   # the table, as HTML
   html<-output$table
 })

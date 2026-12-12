@@ -4,7 +4,12 @@
 \alias{plot_lift_curve}
 \title{Plot a lift curve}
 \usage{
-plot_lift_curve(lift_df, percentile = NULL, add_wizard = TRUE)
+plot_lift_curve(
+  lift_df,
+  percentile = NULL,
+  add_wizard = TRUE,
+  percentage = TRUE
+)
 }
 \arguments{
 \item{lift_df}{data frame from \code{ClassifierExplainer$get_liftcurve_df()}}
@@ -12,6 +17,8 @@ plot_lift_curve(lift_df, percentile = NULL, add_wizard = TRUE)
 \item{percentile}{share of rows above the cutoff, drawn as a vertical line; \code{NULL} for none}
 
 \item{add_wizard}{also draw the perfect model}
+
+\item{percentage}{percentages of the rows and of the positives instead of counts}
 }
 \value{
 plotly figure

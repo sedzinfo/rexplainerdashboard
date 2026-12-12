@@ -9,18 +9,19 @@ mod_tab_interactions_server(id, explainer, pos_label = NULL, ...)
 \arguments{
 \item{id}{module id}
 
-\item{explainer}{an explainer of an xgboost, ranger or randomForest model}
+\item{explainer}{an explainer of an xgboost, ranger or randomForest model, or with interaction
+values from \code{set_shap_interaction_values()}}
 
 \item{pos_label}{reactive of the positive class (classifiers), or \code{NULL}}
 
-\item{...}{not used; every tab server takes the same arguments}
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}}
 }
 \value{
-nothing useful; the modules of the tab fill its outputs
+reactive of the selections of the tab, for the report of the Download menu
 }
 \description{
 Runs the interactions tab: a click in the summary shows that pair of features in
-the dependence plot.
+the dependence plots.
 }
 \examples{
 \dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}

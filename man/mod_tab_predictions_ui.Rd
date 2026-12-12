@@ -4,12 +4,14 @@
 \alias{mod_tab_predictions_ui}
 \title{Build the predictions tab UI}
 \usage{
-mod_tab_predictions_ui(id, explainer)
+mod_tab_predictions_ui(id, explainer, ...)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer}}
+
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}; this tab uses \code{orientation}}
 }
 \value{
 a shiny tag list
@@ -20,7 +22,7 @@ the partial dependence.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-tab<-mod_tab_predictions_ui(id="predictions",explainer=explainer)
+tab<-mod_tab_predictions_ui(id="predictions",explainer=explainer,orientation="vertical")
 ui<-bslib::page_fluid(theme=get_dashboard_theme(),tab)
 server<-function(input,output,session) {
   mod_tab_predictions_server(id="predictions",explainer=explainer)

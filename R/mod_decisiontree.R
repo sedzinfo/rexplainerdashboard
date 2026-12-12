@@ -54,9 +54,7 @@ mod_tree_predictions_server<-function(id,explainer,index,pos_label=NULL) {
       on.exit(drawn(TRUE),add=TRUE)
       pl<-read_reactive(pos_label)
       tdf<-get_tree_predictions(explainer,index=index(),pos_label=pl)
-      idx<-explainer$get_idx(index())
-      is_clf<-inherits(explainer,"ClassifierExplainer")
-      final_pred<-if(is_clf) explainer$get_pred_probas(pl)[idx] else explainer$preds[idx]
+      final_pred<-explainer$get_prediction(index=index(),pos_label=pl)
       plot_tree_predictions(tdf,final_prediction=final_pred,highlight_tree=highlight(),source=src)
     })
     shiny::observeEvent(if(drawn()) get_plot_click(src,session),{
@@ -159,9 +157,8 @@ mod_decisionpath_graph_ui<-function(id) {
 #' @param tree_idx reactive of the tree, from 1
 #' @param pos_label reactive of the positive class (classifiers), or `NULL`
 #' @return nothing useful; the module fills `output$graph`
-#' @importFrom plotly %>%
 #' @importFrom shiny moduleServer req
-#' @importFrom visNetwork renderVisNetwork visEdges visHierarchicalLayout visNetwork visOptions
+#' @importFrom visNetwork renderVisNetwork
 #' @export
 #' @examplesIf requireNamespace("xgboost",quietly=TRUE)
 #' explainer<-build_demo_explainer(type="classifier",model="xgboost")
@@ -175,12 +172,8 @@ mod_decisionpath_graph_server<-function(id,explainer,index,tree_idx,pos_label=NU
   result<-shiny::moduleServer(id,function(input,output,session) {
     output$graph<-visNetwork::renderVisNetwork({
       shiny::req(index(),tree_idx())
-      net<-build_tree_network(explainer,tree_idx=tree_idx(),index=index(),
-                              pos_label=read_reactive(pos_label))
-      visNetwork::visNetwork(net$nodes,net$edges) %>%
-        visNetwork::visEdges(arrows="to") %>%
-        visNetwork::visHierarchicalLayout(direction="UD",sortMethod="directed") %>%
-        visNetwork::visOptions(highlightNearest=TRUE)
+      plot_decision_tree(explainer,tree_idx=tree_idx(),index=index(),
+                         pos_label=read_reactive(pos_label))
     })
   })
   return(result)

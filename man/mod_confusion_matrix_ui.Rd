@@ -19,7 +19,8 @@ Builds the UI of the confusion matrix: a plot and its options.
 }
 \details{
 Given the explainer of a multiclass model, an "All classes" checkbox switches to the
-matrix of all classes.
+matrix of all classes. The percentages are of all rows, of each observed class or of each
+predicted class.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")

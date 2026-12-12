@@ -4,7 +4,14 @@
 \alias{build_feature_input_widget}
 \title{Build the input of a feature}
 \usage{
-build_feature_input_widget(input_id, col, v, na_fill = NULL)
+build_feature_input_widget(
+  input_id,
+  col,
+  v,
+  na_fill = NULL,
+  range = NULL,
+  round = 2
+)
 }
 \arguments{
 \item{input_id}{id of the input}
@@ -14,6 +21,10 @@ build_feature_input_widget(input_id, col, v, na_fill = NULL)
 \item{v}{values of the feature}
 
 \item{na_fill}{value that stands for a missing value}
+
+\item{range}{lowest and highest value of a number; \code{NULL} for those of the data}
+
+\item{round}{number of decimals of the range and of the step}
 }
 \value{
 a shiny tag
@@ -23,7 +34,9 @@ Builds the what-if input of one feature: a number that starts at the median, or 
 dropdown of the levels of a category.
 }
 \details{
-The median leaves out the \code{na_fill} value.
+The median and the range leave out the \code{na_fill} value. The range goes under the
+number. A category with missing values, such as a one-hot group with rows that have none of
+its columns set, also offers "NA".
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")

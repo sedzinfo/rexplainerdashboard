@@ -4,12 +4,14 @@
 \alias{build_hero_number}
 \title{Build a large number}
 \usage{
-build_hero_number(value, label)
+build_hero_number(value, label, note = NULL)
 }
 \arguments{
 \item{value}{the number, as text}
 
 \item{label}{what the number is}
+
+\item{note}{one more line under the label; \code{NULL} for none}
 }
 \value{
 a \code{shiny::div()}
@@ -18,6 +20,7 @@ a \code{shiny::div()}
 Builds one large number with what it is under it.
 }
 \examples{
-rexplainerdashboard:::build_hero_number(value="72\%",label="predicted probability of Survived")
+rexplainerdashboard:::build_hero_number(value="72\%",label="predicted probability of Survived",
+                                        note="percentile among all predictions: 85\%")
 }
 \keyword{internal}

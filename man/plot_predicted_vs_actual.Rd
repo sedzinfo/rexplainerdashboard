@@ -4,7 +4,14 @@
 \alias{plot_predicted_vs_actual}
 \title{Plot predicted against observed values}
 \usage{
-plot_predicted_vs_actual(y, preds, target = "", units = "")
+plot_predicted_vs_actual(
+  y,
+  preds,
+  target = "",
+  units = "",
+  log_x = FALSE,
+  log_y = FALSE
+)
 }
 \arguments{
 \item{y}{observed values}
@@ -14,6 +21,10 @@ plot_predicted_vs_actual(y, preds, target = "", units = "")
 \item{target}{name of the outcome}
 
 \item{units}{units of the outcome}
+
+\item{log_x}{log scale for the observed values}
+
+\item{log_y}{log scale for the predicted values}
 }
 \value{
 plotly figure
@@ -21,8 +32,12 @@ plotly figure
 \description{
 Plots the predicted against the observed values of a regression model.
 }
+\details{
+On a log axis the values of 0 or less are left out.
+}
 \examples{
 explainer<-build_demo_explainer(type="regression")
-fig<-plot_predicted_vs_actual(y=explainer$y,preds=explainer$preds,target="Fare",units="$")
+fig<-plot_predicted_vs_actual(y=explainer$y,preds=explainer$preds,target="Fare",units="$",
+                              log_x=TRUE,log_y=TRUE)
 if(interactive()) fig
 }

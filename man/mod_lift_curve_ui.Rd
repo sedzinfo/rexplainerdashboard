@@ -10,10 +10,11 @@ mod_lift_curve_ui(id)
 \item{id}{module id}
 }
 \value{
-a shiny tag
+a shiny tag list
 }
 \description{
-Builds the UI of the lift curve: a plot.
+Builds the UI of the lift curve: percentages or counts, the perfect model and a
+plot.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")

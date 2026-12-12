@@ -5,6 +5,7 @@ export(ClassifierExplainer)
 export(RegressionExplainer)
 export(build_demo_explainer)
 export(build_explainer)
+export(build_tab)
 export(build_tree_network)
 export(compute_shap)
 export(feature_descriptions)
@@ -100,6 +101,7 @@ export(plot_classification)
 export(plot_confusion_matrix)
 export(plot_contributions)
 export(plot_cumulative_precision)
+export(plot_decision_tree)
 export(plot_dependence)
 export(plot_importances)
 export(plot_lift_curve)
@@ -127,16 +129,23 @@ importFrom(bslib,
   font_collection,
   layout_columns,
   nav_item,
+  nav_menu,
   nav_panel,
   nav_spacer,
   page_navbar
 )
 importFrom(htmltools,
+  HTML,
   renderTags,
   resolveDependencies,
   save_html,
+  tagAppendChild,
   tagList,
   tags
+)
+importFrom(jsonlite,
+  base64_enc,
+  toJSON
 )
 importFrom(kernelshap,kernelshap)
 importFrom(plotly,
@@ -155,6 +164,7 @@ importFrom(shapviz,
   get_baseline,
   get_shap_interactions,
   get_shap_values,
+  mshapviz,
   shapviz
 )
 importFrom(shiny,
@@ -162,13 +172,20 @@ importFrom(shiny,
   actionButton,
   checkboxInput,
   column,
+  conditionalPanel,
   div,
+  downloadHandler,
+  downloadLink,
   fluidRow,
   h5,
+  httpResponse,
   icon,
+  incProgress,
+  is.reactive,
   moduleServer,
   numericInput,
   observeEvent,
+  outputOptions,
   reactive,
   reactiveVal,
   renderTable,
@@ -185,7 +202,9 @@ importFrom(shiny,
   uiOutput,
   updateNumericInput,
   updateSelectInput,
-  updateSelectizeInput
+  updateSelectizeInput,
+  updateSliderInput,
+  withProgress
 )
 importFrom(stats,
   aggregate,
@@ -198,6 +217,7 @@ importFrom(stats,
   median,
   predict,
   quantile,
+  runif,
   sd,
   setNames
 )
@@ -208,6 +228,8 @@ importFrom(treeshap,
 )
 importFrom(utils,
   head,
+  modifyList,
+  object.size,
   read.csv,
   tail
 )

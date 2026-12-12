@@ -18,6 +18,9 @@ a shiny tag list
 Builds the UI of the SHAP interaction summary of one feature: the feature, the
 summary type, the number of features and a plot.
 }
+\details{
+The detailed summary also offers a row to mark in every feature.
+}
 \examples{
 \dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}
 explainer<-build_demo_explainer(type="classifier",model="xgboost")

@@ -4,7 +4,17 @@
 \alias{mod_feature_input_ui}
 \title{Build the what-if inputs UI}
 \usage{
-mod_feature_input_ui(id, explainer, n_cols = 3)
+mod_feature_input_ui(
+  id,
+  explainer,
+  n_cols = 3,
+  input_features = NULL,
+  hide_features = NULL,
+  sort_features = c("shap", "alphabet"),
+  fill_row_first = TRUE,
+  feature_input_ranges = NULL,
+  round = 2
+)
 }
 \arguments{
 \item{id}{module id}
@@ -12,6 +22,20 @@ mod_feature_input_ui(id, explainer, n_cols = 3)
 \item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer}}
 
 \item{n_cols}{number of columns of inputs}
+
+\item{input_features}{features to show, in this order; \code{NULL} for all}
+
+\item{hide_features}{features not to show}
+
+\item{sort_features}{order of the features when \code{input_features} is \code{NULL}: "shap" (the most
+important first) or "alphabet"}
+
+\item{fill_row_first}{fill the inputs row by row, the most important on the top row; \code{FALSE}
+fills them column by column}
+
+\item{feature_input_ranges}{named list: numeric feature -> its lowest and highest value}
+
+\item{round}{number of decimals of the ranges and of the step}
 }
 \value{
 a shiny tag list
@@ -20,9 +44,18 @@ a shiny tag list
 Builds the UI of the what-if editor: an input per feature and a control to load the
 values of a row.
 }
+\details{
+The features not shown (\code{input_features}, \code{hide_features}) keep inputs out of sight:
+the model needs every feature, so they take their values from the loaded row. A number input
+gets its lowest and highest value from the data, leaving out \code{na_fill}, or from
+\code{feature_input_ranges}, with the range under it; whole numbers step by 1, others by
+\code{10^-round}.
+}
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_feature_input_ui(id="features",explainer=explainer,n_cols=3))
+ui<-bslib::page_fluid(mod_feature_input_ui(id="features",explainer=explainer,n_cols=3,
+                                           hide_features="Fare",
+                                           feature_input_ranges=list(Age=c(0,100))))
 server<-function(input,output,session) {
   mod_feature_input_server(id="features",explainer=explainer)
 }

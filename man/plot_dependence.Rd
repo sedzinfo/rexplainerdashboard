@@ -15,7 +15,8 @@ plot_dependence(
   index = NULL,
   na_fill = NULL,
   model_output = "raw",
-  y_title = NULL
+  y_title = NULL,
+  cats_order = NULL
 )
 }
 \arguments{
@@ -40,6 +41,8 @@ plot_dependence(
 \item{model_output}{scale of the SHAP values, for the axis title}
 
 \item{y_title}{title of the y axis; \code{NULL} for one from \code{model_output}}
+
+\item{cats_order}{levels of a categorical \code{x} to show, in order; \code{NULL} for all}
 }
 \value{
 plotly figure
@@ -49,7 +52,8 @@ Plots the SHAP values of one feature against its values.
 }
 \details{
 A second feature can color the dots. Rows where a numeric feature has the \code{na_fill}
-value are left out.
+value are left out. For a categorical feature, \code{cats_order} picks the levels shown and their
+order.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")

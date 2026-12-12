@@ -4,18 +4,28 @@
 \alias{plot_precision}
 \title{Plot the calibration}
 \usage{
-plot_precision(precision_df, cutoff = NULL)
+plot_precision(precision_df, cutoff = NULL, labels = NULL, pos_label = NULL)
 }
 \arguments{
 \item{precision_df}{data frame from \code{ClassifierExplainer$get_precision_df()}}
 
 \item{cutoff}{probability cutoff, drawn as a vertical line; \code{NULL} for none}
+
+\item{labels}{names of the classes, for the lines of the \code{multiclass} table}
+
+\item{pos_label}{number of the positive class, for the lines of the \code{multiclass} table; \code{NULL}
+for the last}
 }
 \value{
 plotly figure
 }
 \description{
 Plots the observed share of positives against the predicted probability, per bin.
+}
+\details{
+When \code{precision_df} has a column \verb{precision_<k>} per class (the \code{multiclass} table),
+every class gets a line, the positive class a thick one: the share of each class among the
+rows of a bin.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")

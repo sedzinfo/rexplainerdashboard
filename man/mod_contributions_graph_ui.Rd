@@ -4,23 +4,30 @@
 \alias{mod_contributions_graph_ui}
 \title{Build the contributions plot UI}
 \usage{
-mod_contributions_graph_ui(id, explainer)
+mod_contributions_graph_ui(
+  id,
+  explainer,
+  orientation = c("horizontal", "vertical")
+)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer}}
+
+\item{orientation}{bars to start with: "horizontal" or "vertical"}
 }
 \value{
 a shiny tag list
 }
 \description{
 Builds the UI of the contributions to one prediction: the number of features, the
-order and a plot.
+order, the direction of the bars and a plot.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_contributions_graph_ui(id="contrib",explainer=explainer))
+ui<-bslib::page_fluid(mod_contributions_graph_ui(id="contrib",explainer=explainer,
+                                                 orientation="vertical"))
 server<-function(input,output,session) {
   index<-shiny::reactive(explainer$get_index(idx=3))
   mod_contributions_graph_server(id="contrib",explainer=explainer,index=index)

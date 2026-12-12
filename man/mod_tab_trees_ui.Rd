@@ -4,12 +4,14 @@
 \alias{mod_tab_trees_ui}
 \title{Build the trees tab UI}
 \usage{
-mod_tab_trees_ui(id, explainer)
+mod_tab_trees_ui(id, explainer, ...)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{an explainer of a tree model}
+
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}}
 }
 \value{
 a shiny tag list

@@ -21,6 +21,7 @@ explainer$report_metrics()
 
 explainer<-build_demo_explainer(type="regression")
 explainer$get_random_index(y_min=50)
+explainer$get_random_index(abs_residuals_min=20,feature_filters=list(PassengerClass=1))
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$get_prediction_result_df()`
@@ -35,6 +36,7 @@ explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
 
 explainer<-build_demo_explainer(type="regression")
 explainer$compute_metrics()
+explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(abs(y-p))))
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$report_metrics()`
@@ -48,7 +50,7 @@ explainer$report_metrics(round=2)
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_predicted_vs_actual()
+fig<-explainer$plot_predicted_vs_actual(log_x=TRUE,log_y=TRUE)
 if(interactive()) fig
 
 ## ------------------------------------------------
@@ -64,7 +66,7 @@ if(interactive()) fig
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed")
+fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed",winsor=2)
 if(interactive()) fig
 }
 \section{Super class}{
@@ -98,6 +100,7 @@ if(interactive()) fig
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="check_index"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-check_index'><code>BaseExplainer$check_index()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="check_interactions_available"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-check_interactions_available'><code>BaseExplainer$check_interactions_available()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_mean_abs_shap_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_mean_abs_shap_df'><code>BaseExplainer$compute_mean_abs_shap_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_memory_usage"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_memory_usage'><code>BaseExplainer$compute_memory_usage()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_pdp_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_pdp_df'><code>BaseExplainer$compute_pdp_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_permutation_importances"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_permutation_importances'><code>BaseExplainer$compute_permutation_importances()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_shap_interactions_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_shap_interactions_cats'><code>BaseExplainer$compute_shap_interactions_cats()</code></a></span></li>
@@ -120,6 +123,9 @@ if(interactive()) fig
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_mean_abs_shap_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_mean_abs_shap_df'><code>BaseExplainer$get_mean_abs_shap_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_ordered_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_ordered_cats'><code>BaseExplainer$get_ordered_cats()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_permutation_importances_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_permutation_importances_df'><code>BaseExplainer$get_permutation_importances_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_pred_percentiles"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_pred_percentiles'><code>BaseExplainer$get_pred_percentiles()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_prediction"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_prediction'><code>BaseExplainer$get_prediction()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_prediction_percentile"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_prediction_percentile'><code>BaseExplainer$get_prediction_percentile()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_base_value"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_base_value'><code>BaseExplainer$get_shap_base_value()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_row"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_row'><code>BaseExplainer$get_shap_row()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_values_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_values_df'><code>BaseExplainer$get_shap_values_df()</code></a></span></li>
@@ -135,6 +141,13 @@ if(interactive()) fig
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_pdp"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_pdp'><code>BaseExplainer$plot_pdp()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_shap_summary"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_shap_summary'><code>BaseExplainer$plot_shap_summary()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="print"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-print'><code>BaseExplainer$print()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="reset_index_list"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-reset_index_list'><code>BaseExplainer$reset_index_list()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_X_row_func"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_X_row_func'><code>BaseExplainer$set_X_row_func()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_index_exists_func"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_index_exists_func'><code>BaseExplainer$set_index_exists_func()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_index_list_func"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_index_list_func'><code>BaseExplainer$set_index_list_func()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_shap_interaction_values"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_shap_interaction_values'><code>BaseExplainer$set_shap_interaction_values()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_shap_values"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_shap_values'><code>BaseExplainer$set_shap_values()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_y_func"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_y_func'><code>BaseExplainer$set_y_func()</code></a></span></li>
 </ul>
 </details>}}
 \if{html}{\out{<hr>}}
@@ -142,7 +155,7 @@ if(interactive()) fig
 \if{latex}{\out{\hypertarget{method-RegressionExplainer-get_random_index}{}}}
 \subsection{\code{RegressionExplainer$get_random_index()}}{
   Picks a random row name, optionally within a range of observed or predicted
-values.
+values or residuals, or with some feature values.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{RegressionExplainer$get_random_index(
@@ -150,6 +163,11 @@ values.
   y_max = NULL,
   pred_min = NULL,
   pred_max = NULL,
+  residuals_min = NULL,
+  residuals_max = NULL,
+  abs_residuals_min = NULL,
+  abs_residuals_max = NULL,
+  feature_filters = NULL,
   ...
 )}
     \if{html}{\out{</div>}}
@@ -161,6 +179,12 @@ values.
       \item{\code{y_max}}{highest observed value}
       \item{\code{pred_min}}{lowest predicted value}
       \item{\code{pred_max}}{highest predicted value}
+      \item{\code{residuals_min}}{lowest residual (observed minus predicted)}
+      \item{\code{residuals_max}}{highest residual}
+      \item{\code{abs_residuals_min}}{lowest absolute residual}
+      \item{\code{abs_residuals_max}}{highest absolute residual}
+      \item{\code{feature_filters}}{named list: feature -> \code{list(min=,max=)} for a range, or the values
+to keep; \code{NA} among them keeps the missing values}
       \item{\code{...}}{not used}
     }
     \if{html}{\out{</div>}}
@@ -172,6 +196,7 @@ values.
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="regression")
 explainer$get_random_index(y_min=50)
+explainer$get_random_index(abs_residuals_min=20,feature_filters=list(PassengerClass=1))
 }
     \if{html}{\out{</div>}}
   }
@@ -219,16 +244,30 @@ explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
   Computes the performance metrics of the predictions.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{RegressionExplainer$compute_metrics()}
+    \preformatted{RegressionExplainer$compute_metrics(show_metrics = NULL)}
     \if{html}{\out{</div>}}
   }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{show_metrics}}{the metrics to compute, in order: names such as \code{c("rmse","r2")}, or a
+list that may hold functions of your own and new names, such as
+\code{list("rmse",R2="r2",max_error=function(y,p) max(abs(y-p)))}; \code{NULL} for all}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    A metric of your own in \code{show_metrics} is a \verb{function(y,p)} of the observed and the
+predicted values. With \code{cv} every metric is the mean over the held-out rows of the folds.
+  }
   \subsection{Returns}{
-    named list: mse, rmse, mae, mape and r2
+    named list: mse, rmse, mae, mape and r2, or the metrics of \code{show_metrics}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="regression")
 explainer$compute_metrics()
+explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(abs(y-p))))
 }
     \if{html}{\out{</div>}}
   }
@@ -241,13 +280,14 @@ explainer$compute_metrics()
   Reports the metrics as a table with a description of each.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{RegressionExplainer$report_metrics(round = 3)}
+    \preformatted{RegressionExplainer$report_metrics(round = 3, show_metrics = NULL)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{round}}{number of decimals}
+      \item{\code{show_metrics}}{the metrics to show, see \code{compute_metrics()}; \code{NULL} for all}
     }
     \if{html}{\out{</div>}}
   }
@@ -270,7 +310,15 @@ explainer$report_metrics(round=2)
   Plots the predicted against the observed values.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{RegressionExplainer$plot_predicted_vs_actual()}
+    \preformatted{RegressionExplainer$plot_predicted_vs_actual(log_x = FALSE, log_y = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{log_x}}{log scale for the observed values}
+      \item{\code{log_y}}{log scale for the predicted values}
+    }
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
@@ -279,7 +327,7 @@ explainer$report_metrics(round=2)
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_predicted_vs_actual()
+fig<-explainer$plot_predicted_vs_actual(log_x=TRUE,log_y=TRUE)
 if(interactive()) fig
 }
     \if{html}{\out{</div>}}
@@ -329,7 +377,11 @@ if(interactive()) fig
     \if{html}{\out{<div class="r">}}
     \preformatted{RegressionExplainer$plot_y_vs_feature(
   col,
-  display = c("observed", "predicted", "difference", "ratio", "log-ratio")
+  display = c("observed", "predicted", "difference", "ratio", "log-ratio"),
+  points = TRUE,
+  winsor = 0,
+  topx = NULL,
+  sort = c("alphabet", "freq", "shap")
 )}
     \if{html}{\out{</div>}}
   }
@@ -338,6 +390,11 @@ if(interactive()) fig
     \describe{
       \item{\code{col}}{feature name}
       \item{\code{display}}{"observed", "predicted", "difference", "ratio" or "log-ratio"}
+      \item{\code{points}}{show every point on the box plots of a categorical \code{col}}
+      \item{\code{winsor}}{percentage of the lowest and of the highest values left off the y axis, from 0
+to 49}
+      \item{\code{topx}}{categorical \code{col}: number of levels shown; \code{NULL} for all}
+      \item{\code{sort}}{categorical \code{col}: order of the levels, "alphabet", "freq" or "shap"}
     }
     \if{html}{\out{</div>}}
   }
@@ -347,7 +404,7 @@ if(interactive()) fig
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed")
+fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed",winsor=2)
 if(interactive()) fig
 }
     \if{html}{\out{</div>}}

@@ -46,6 +46,7 @@ head(explainer$get_y_binary(pos_label="Survived"))
 
 explainer<-build_demo_explainer(type="classifier")
 explainer$get_random_index(y_values=1,pred_proba_min=0.5)
+explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="male"))
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_prediction_result_df()`
@@ -74,6 +75,7 @@ explainer$compute_percentile_from_cutoff(cutoff=0.5)
 
 explainer<-build_demo_explainer(type="classifier")
 explainer$compute_metrics(cutoff=0.5)
+explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) mean(y!=p)))
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$report_metrics()`
@@ -103,7 +105,7 @@ pr$score
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="classifier")
-explainer$get_precision_df(bin_size=0.2)
+explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_liftcurve_df()`
@@ -147,7 +149,7 @@ if(interactive()) fig
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_confusion_matrix(cutoff=0.5,percentage=FALSE)
+fig<-explainer$plot_confusion_matrix(cutoff=0.5,normalize="observed")
 if(interactive()) fig
 
 ## ------------------------------------------------
@@ -155,7 +157,7 @@ if(interactive()) fig
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_precision(bin_size=0.2,cutoff=0.5)
+fig<-explainer$plot_precision(cutoff=0.5,quantiles=8,multiclass=TRUE)
 if(interactive()) fig
 
 ## ------------------------------------------------
@@ -163,7 +165,7 @@ if(interactive()) fig
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_lift_curve(cutoff=0.5)
+fig<-explainer$plot_lift_curve(cutoff=0.5,percentage=FALSE)
 if(interactive()) fig
 
 ## ------------------------------------------------
@@ -241,6 +243,7 @@ if(interactive()) fig
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="check_index"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-check_index'><code>BaseExplainer$check_index()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="check_interactions_available"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-check_interactions_available'><code>BaseExplainer$check_interactions_available()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_mean_abs_shap_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_mean_abs_shap_df'><code>BaseExplainer$compute_mean_abs_shap_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_memory_usage"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_memory_usage'><code>BaseExplainer$compute_memory_usage()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_pdp_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_pdp_df'><code>BaseExplainer$compute_pdp_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_permutation_importances"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_permutation_importances'><code>BaseExplainer$compute_permutation_importances()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_shap_interactions_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-compute_shap_interactions_cats'><code>BaseExplainer$compute_shap_interactions_cats()</code></a></span></li>
@@ -263,6 +266,9 @@ if(interactive()) fig
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_mean_abs_shap_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_mean_abs_shap_df'><code>BaseExplainer$get_mean_abs_shap_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_ordered_cats"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_ordered_cats'><code>BaseExplainer$get_ordered_cats()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_permutation_importances_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_permutation_importances_df'><code>BaseExplainer$get_permutation_importances_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_pred_percentiles"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_pred_percentiles'><code>BaseExplainer$get_pred_percentiles()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_prediction"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_prediction'><code>BaseExplainer$get_prediction()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_prediction_percentile"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_prediction_percentile'><code>BaseExplainer$get_prediction_percentile()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_base_value"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_base_value'><code>BaseExplainer$get_shap_base_value()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_row"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_row'><code>BaseExplainer$get_shap_row()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_values_df"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-get_shap_values_df'><code>BaseExplainer$get_shap_values_df()</code></a></span></li>
@@ -277,6 +283,13 @@ if(interactive()) fig
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_pdp"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_pdp'><code>BaseExplainer$plot_pdp()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_shap_summary"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-plot_shap_summary'><code>BaseExplainer$plot_shap_summary()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="print"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-print'><code>BaseExplainer$print()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="reset_index_list"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-reset_index_list'><code>BaseExplainer$reset_index_list()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_X_row_func"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_X_row_func'><code>BaseExplainer$set_X_row_func()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_index_exists_func"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_index_exists_func'><code>BaseExplainer$set_index_exists_func()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_index_list_func"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_index_list_func'><code>BaseExplainer$set_index_list_func()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_shap_interaction_values"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_shap_interaction_values'><code>BaseExplainer$set_shap_interaction_values()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_shap_values"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_shap_values'><code>BaseExplainer$set_shap_values()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_y_func"><a href='../../rexplainerdashboard/html/BaseExplainer.html#method-BaseExplainer-set_y_func'><code>BaseExplainer$set_y_func()</code></a></span></li>
 </ul>
 </details>}}
 \if{html}{\out{<hr>}}
@@ -300,7 +313,12 @@ if(interactive()) fig
   units = "",
   na_fill = -999,
   predict_fn = NULL,
-  pos_label = NULL
+  pos_label = NULL,
+  cats_notencoded = NULL,
+  shap_kwargs = NULL,
+  permutation_metric = NULL,
+  cv = NULL,
+  fit_fn = NULL
 )}
     \if{html}{\out{</div>}}
   }
@@ -323,6 +341,15 @@ if(interactive()) fig
 \code{\link[=predict_model]{predict_model()}}}
       \item{\code{pos_label}}{the class explained by default, a label or a number; \code{NULL} for the last
 class}
+      \item{\code{cats_notencoded}}{named list: one-hot group -> the level shown for the rows that have
+none of its columns set; other groups show \code{NA}}
+      \item{\code{shap_kwargs}}{named list of extra arguments of the SHAP backend, see \code{\link[=compute_shap]{compute_shap()}}}
+      \item{\code{permutation_metric}}{\verb{function(y,p)} that scores the predictions for the permutation
+importances, higher is better: \code{y} is 0/1 for the class and \code{p} its probability; \code{NULL}
+for the ROC AUC}
+      \item{\code{cv}}{number of cross-validation folds: the metrics and permutation importances are then
+averaged over models fitted again by \code{fit_fn}; pass the training data as \code{X} and \code{y}}
+      \item{\code{fit_fn}}{\verb{function(X,y)} that returns the model fitted on \code{X} and \code{y}, needed with \code{cv}}
     }
     \if{html}{\out{</div>}}
   }
@@ -403,14 +430,17 @@ head(explainer$get_y_binary(pos_label="Survived"))
 \if{html}{\out{<a id="method-ClassifierExplainer-get_random_index"></a>}}
 \if{latex}{\out{\hypertarget{method-ClassifierExplainer-get_random_index}{}}}
 \subsection{\code{ClassifierExplainer$get_random_index()}}{
-  Picks a random row name, optionally among the rows of some observed classes or
-within a range of predicted probabilities.
+  Picks a random row name, optionally among the rows of some observed classes,
+within a range of predicted probabilities or percentiles, or with some feature values.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{ClassifierExplainer$get_random_index(
   y_values = NULL,
   pred_proba_min = NULL,
   pred_proba_max = NULL,
+  pred_percentile_min = NULL,
+  pred_percentile_max = NULL,
+  feature_filters = NULL,
   pos_label = NULL,
   ...
 )}
@@ -422,6 +452,10 @@ within a range of predicted probabilities.
       \item{\code{y_values}}{observed values to choose from, see the field \code{y_values}}
       \item{\code{pred_proba_min}}{lowest predicted probability of \code{pos_label}}
       \item{\code{pred_proba_max}}{highest predicted probability of \code{pos_label}}
+      \item{\code{pred_percentile_min}}{lowest percentile of the predicted probability, from 0 to 1}
+      \item{\code{pred_percentile_max}}{highest percentile of the predicted probability, from 0 to 1}
+      \item{\code{feature_filters}}{named list: feature -> \code{list(min=,max=)} for a range, or the values
+to keep; \code{NA} among them keeps the missing values}
       \item{\code{pos_label}}{class, a label or a number}
       \item{\code{...}}{not used}
     }
@@ -434,6 +468,7 @@ within a range of predicted probabilities.
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="classifier")
 explainer$get_random_index(y_values=1,pred_proba_min=0.5)
+explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="male"))
 }
     \if{html}{\out{</div>}}
   }
@@ -544,7 +579,11 @@ explainer$compute_percentile_from_cutoff(cutoff=0.5)
   Computes the performance metrics at a probability cutoff.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$compute_metrics(cutoff = 0.5, pos_label = NULL)}
+    \preformatted{ClassifierExplainer$compute_metrics(
+  cutoff = 0.5,
+  pos_label = NULL,
+  show_metrics = NULL
+)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -552,16 +591,29 @@ explainer$compute_percentile_from_cutoff(cutoff=0.5)
     \describe{
       \item{\code{cutoff}}{probability cutoff for a positive prediction}
       \item{\code{pos_label}}{class, a label or a number}
+      \item{\code{show_metrics}}{the metrics to compute, in order: names such as \code{c("accuracy","f1")}, or
+a list that may hold functions of your own and new names, such as
+\code{list("f1",AUC="roc_auc",my_metric=function(y,p) mean(y==p))}; \code{NULL} for all}
     }
     \if{html}{\out{</div>}}
   }
+  \subsection{Details}{
+    A metric of your own in \code{show_metrics} is a \verb{function(y,p)}: \code{y} is 0/1 for
+\code{pos_label} and \code{p} is 0/1 for "probability of at least \code{cutoff}". It gets the
+probabilities instead when it has an argument \code{cutoff}, which then gets the cutoff. When it
+has an argument \code{pos_label}, \code{y} is the observed classes, \code{p} the matrix of the
+probabilities of all classes and \code{pos_label} the class number. With \code{cv} every metric is
+the mean over the held-out rows of the folds.
+  }
   \subsection{Returns}{
-    named list: accuracy, precision, recall, f1, roc_auc, pr_auc and log_loss
+    named list: accuracy, precision, recall, f1, roc_auc, pr_auc and log_loss, or the
+metrics of \code{show_metrics}
   }
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="classifier")
 explainer$compute_metrics(cutoff=0.5)
+explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) mean(y!=p)))
 }
     \if{html}{\out{</div>}}
   }
@@ -574,7 +626,12 @@ explainer$compute_metrics(cutoff=0.5)
   Reports the metrics as a table with a description of each.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$report_metrics(cutoff = 0.5, round = 3, pos_label = NULL)}
+    \preformatted{ClassifierExplainer$report_metrics(
+  cutoff = 0.5,
+  round = 3,
+  pos_label = NULL,
+  show_metrics = NULL
+)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -583,6 +640,7 @@ explainer$compute_metrics(cutoff=0.5)
       \item{\code{cutoff}}{probability cutoff for a positive prediction}
       \item{\code{round}}{number of decimals}
       \item{\code{pos_label}}{class, a label or a number}
+      \item{\code{show_metrics}}{the metrics to show, see \code{compute_metrics()}; \code{NULL} for all}
     }
     \if{html}{\out{</div>}}
   }
@@ -671,7 +729,8 @@ pr$score
     \preformatted{ClassifierExplainer$get_precision_df(
   bin_size = 0.1,
   quantiles = NULL,
-  pos_label = NULL
+  pos_label = NULL,
+  multiclass = FALSE
 )}
     \if{html}{\out{</div>}}
   }
@@ -682,8 +741,13 @@ pr$score
       \item{\code{quantiles}}{number of equally filled bins instead of bins of one width; \code{NULL} for one
 width}
       \item{\code{pos_label}}{class, a label or a number}
+      \item{\code{multiclass}}{add a column \verb{precision_<k>} per class \code{k} (the numbers of \code{labels})}
     }
     \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    With \code{multiclass=TRUE} the rows are still binned by the probability of \code{pos_label},
+and the table gets the share of every class in each bin as well.
   }
   \subsection{Returns}{
     data frame with \code{p_min}, \code{p_max}, \code{p_avg}, \code{precision} and \code{count} per bin
@@ -691,7 +755,7 @@ width}
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="classifier")
-explainer$get_precision_df(bin_size=0.2)
+explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
 }
     \if{html}{\out{</div>}}
   }
@@ -870,7 +934,8 @@ if(interactive()) fig
   cutoff = 0.5,
   percentage = TRUE,
   pos_label = NULL,
-  binary = TRUE
+  binary = TRUE,
+  normalize = c("all", "observed", "pred")
 )}
     \if{html}{\out{</div>}}
   }
@@ -881,6 +946,8 @@ if(interactive()) fig
       \item{\code{percentage}}{percentages instead of counts}
       \item{\code{pos_label}}{class, a label or a number}
       \item{\code{binary}}{2 x 2 (\code{TRUE}) or all classes (\code{FALSE})}
+      \item{\code{normalize}}{percentages of "all" rows, of each "observed" class or of each "pred"(icted)
+class}
     }
     \if{html}{\out{</div>}}
   }
@@ -890,7 +957,7 @@ if(interactive()) fig
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_confusion_matrix(cutoff=0.5,percentage=FALSE)
+fig<-explainer$plot_confusion_matrix(cutoff=0.5,normalize="observed")
 if(interactive()) fig
 }
     \if{html}{\out{</div>}}
@@ -907,7 +974,9 @@ if(interactive()) fig
     \preformatted{ClassifierExplainer$plot_precision(
   bin_size = 0.1,
   cutoff = 0.5,
-  pos_label = NULL
+  pos_label = NULL,
+  quantiles = NULL,
+  multiclass = FALSE
 )}
     \if{html}{\out{</div>}}
   }
@@ -917,6 +986,9 @@ if(interactive()) fig
       \item{\code{bin_size}}{width of the bins}
       \item{\code{cutoff}}{probability cutoff}
       \item{\code{pos_label}}{class, a label or a number}
+      \item{\code{quantiles}}{number of equally filled bins instead of bins of one width; \code{NULL} for one
+width}
+      \item{\code{multiclass}}{a line per class: the share of each class in the bins of \code{pos_label}}
     }
     \if{html}{\out{</div>}}
   }
@@ -926,7 +998,7 @@ if(interactive()) fig
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_precision(bin_size=0.2,cutoff=0.5)
+fig<-explainer$plot_precision(cutoff=0.5,quantiles=8,multiclass=TRUE)
 if(interactive()) fig
 }
     \if{html}{\out{</div>}}
@@ -941,7 +1013,12 @@ if(interactive()) fig
 predictions are taken first.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ClassifierExplainer$plot_lift_curve(cutoff = 0.5, pos_label = NULL)}
+    \preformatted{ClassifierExplainer$plot_lift_curve(
+  cutoff = 0.5,
+  pos_label = NULL,
+  percentage = TRUE,
+  add_wizard = TRUE
+)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
@@ -949,6 +1026,8 @@ predictions are taken first.
     \describe{
       \item{\code{cutoff}}{probability cutoff, drawn as a vertical line}
       \item{\code{pos_label}}{class, a label or a number}
+      \item{\code{percentage}}{percentages of the rows and of the positives instead of counts}
+      \item{\code{add_wizard}}{also draw the perfect model}
     }
     \if{html}{\out{</div>}}
   }
@@ -958,7 +1037,7 @@ predictions are taken first.
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_lift_curve(cutoff=0.5)
+fig<-explainer$plot_lift_curve(cutoff=0.5,percentage=FALSE)
 if(interactive()) fig
 }
     \if{html}{\out{</div>}}

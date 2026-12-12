@@ -20,6 +20,7 @@ Runs the plot of the predicted against the observed values.
 \examples{
 explainer<-build_demo_explainer(type="regression")
 shiny::testServer(app=mod_predicted_vs_actual_server,args=list(explainer=explainer),expr={
+  session$setInputs(log_x=TRUE,log_y=FALSE)
   # the plot, as plotly JSON
   json<-output$plot
 })

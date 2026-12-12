@@ -4,15 +4,23 @@
 \alias{plot_confusion_matrix}
 \title{Plot a confusion matrix}
 \usage{
-plot_confusion_matrix(cm, percentage = TRUE, labels = c("neg", "pos"))
+plot_confusion_matrix(
+  cm,
+  percentage = TRUE,
+  labels = c("neg", "pos"),
+  normalize = c("all", "observed", "pred")
+)
 }
 \arguments{
 \item{cm}{square matrix with the predicted classes in rows and the observed classes in columns,
 as from \code{ClassifierExplainer$compute_confusion_matrix()}}
 
-\item{percentage}{percentages of all rows instead of counts}
+\item{percentage}{show percentages instead of counts}
 
 \item{labels}{names of the classes}
+
+\item{normalize}{percentages of "all" rows, of each "observed" class or of each "pred"(icted)
+class}
 }
 \value{
 plotly figure
@@ -20,9 +28,13 @@ plotly figure
 \description{
 Plots a confusion matrix as a heatmap of counts or percentages.
 }
+\details{
+The colors follow the percentages of \code{normalize}: of all rows, of each observed class
+(each column adds up to 100) or of each predicted class (each row adds up to 100).
+}
 \examples{
 explainer<-build_demo_explainer(type="classifier")
 cm<-explainer$compute_confusion_matrix(cutoff=0.5)
-fig<-plot_confusion_matrix(cm=cm,percentage=TRUE,labels=rownames(cm))
+fig<-plot_confusion_matrix(cm=cm,percentage=TRUE,labels=rownames(cm),normalize="observed")
 if(interactive()) fig
 }

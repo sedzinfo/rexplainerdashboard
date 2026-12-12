@@ -326,3 +326,22 @@ read_reactive<-function(r) {
   result<-if(is.null(r)) NULL else r()
   return(result)
 }
+
+##########################################################################################
+# READ NUMBER
+##########################################################################################
+#' @title Read a number
+#' @description Reads one number, such as the value of a numeric input, or gives the default when
+#'   the value is missing, empty or not a number.
+#' @param value value to read
+#' @param default value when `value` is not one number
+#' @return a number
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::read_number(value=5,default=10)
+#' rexplainerdashboard:::read_number(value=NA,default=10)
+#' rexplainerdashboard:::read_number(value=NULL,default=10)
+read_number<-function(value,default) {
+  result<-if(is.numeric(value)&&length(value)==1&&!is.na(value)) value else default
+  return(result)
+}

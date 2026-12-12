@@ -87,7 +87,7 @@ test_that("Random with an empty label filter shows a notice instead of failing",
     expect_no_error(session$setInputs(random=1))
     expect_equal(session$returned(),ex$get_index_list()[1])
   })
-  expect_error(pick_random_index(ex,character(0)),"No observations")
+  expect_error(pick_random_index(ex,list(labels=character(0))),"No observations")
 })
 
 test_that("run_app builds apps with the right tabs",{

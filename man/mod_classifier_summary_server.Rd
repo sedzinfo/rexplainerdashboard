@@ -4,7 +4,13 @@
 \alias{mod_classifier_summary_server}
 \title{Run the classifier metrics server}
 \usage{
-mod_classifier_summary_server(id, explainer, cutoff, pos_label = NULL)
+mod_classifier_summary_server(
+  id,
+  explainer,
+  cutoff,
+  pos_label = NULL,
+  show_metrics = NULL
+)
 }
 \arguments{
 \item{id}{module id}
@@ -14,6 +20,9 @@ mod_classifier_summary_server(id, explainer, cutoff, pos_label = NULL)
 \item{cutoff}{reactive of the probability cutoff}
 
 \item{pos_label}{reactive of the positive class, or \code{NULL}}
+
+\item{show_metrics}{metrics to show, in order, and metrics of your own, see
+\code{ClassifierExplainer$compute_metrics()}; \code{NULL} for all}
 }
 \value{
 nothing useful; the module fills \code{output$table}
@@ -23,7 +32,8 @@ Runs the metrics table of a classifier at the cutoff.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")
-args<-list(explainer=explainer,cutoff=shiny::reactive(0.5))
+args<-list(explainer=explainer,cutoff=shiny::reactive(0.5),
+           show_metrics=c("accuracy","roc_auc"))
 shiny::testServer(app=mod_classifier_summary_server,args=args,expr={
   # the table, as HTML
   html<-output$table

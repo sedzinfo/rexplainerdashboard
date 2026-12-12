@@ -11,7 +11,9 @@ plot_y_vs_feature(
   y_name = "y",
   points = TRUE,
   is_cat = FALSE,
-  na_fill = NULL
+  na_fill = NULL,
+  winsor = 0,
+  cats_order = NULL
 )
 }
 \arguments{
@@ -23,11 +25,16 @@ plot_y_vs_feature(
 
 \item{y_name}{name of \code{y}}
 
-\item{points}{show the points (box plots: all points; numbers: markers instead of lines)}
+\item{points}{show every point on the box plots of a categorical \code{x}}
 
 \item{is_cat}{\code{x} is categorical: a box plot per level}
 
 \item{na_fill}{value that stands for a missing feature value}
+
+\item{winsor}{percentage of the lowest and of the highest values of \code{y} left off the y axis,
+from 0 to 49}
+
+\item{cats_order}{levels of a categorical \code{x} to show, in order; \code{NULL} for all}
 }
 \value{
 plotly figure
@@ -37,11 +44,12 @@ Plots observed, predicted or residual values against the values of one feature.
 }
 \details{
 A categorical feature gets a box plot per level, a numeric one a scatter plot; the
-\code{na_fill} value is left out.
+\code{na_fill} value is left out. With \code{winsor} the y axis shows the values between the
+\code{winsor} and the \code{100 - winsor} percentile, so a few extreme values do not squeeze the rest.
 }
 \examples{
 explainer<-build_demo_explainer(type="regression")
 fig<-plot_y_vs_feature(x=explainer$X_cats$Sex,y=explainer$y,col_name="Sex",y_name="Fare",
-                       is_cat=TRUE)
+                       is_cat=TRUE,winsor=2)
 if(interactive()) fig
 }

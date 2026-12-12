@@ -13,8 +13,8 @@ mod_classifier_prediction_summary_ui(id)
 a shiny tag list
 }
 \description{
-Builds the UI of the predicted probability of one row: one large number and a
-table.
+Builds the UI of the predicted probability of one row: one large number, a table
+and the percentile of the prediction.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")

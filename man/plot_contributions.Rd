@@ -4,7 +4,13 @@
 \alias{plot_contributions}
 \title{Plot the contributions to a prediction}
 \usage{
-plot_contributions(contrib_df, target = "", higher_is_better = TRUE, round = 3)
+plot_contributions(
+  contrib_df,
+  target = "",
+  higher_is_better = TRUE,
+  round = 3,
+  orientation = c("horizontal", "vertical")
+)
 }
 \arguments{
 \item{contrib_df}{data frame from \verb{$get_contrib_df()}, with its attributes}
@@ -14,6 +20,8 @@ plot_contributions(contrib_df, target = "", higher_is_better = TRUE, round = 3)
 \item{higher_is_better}{positive contributions in red (\code{TRUE}) or in blue (\code{FALSE})}
 
 \item{round}{number of decimals of the labels}
+
+\item{orientation}{"horizontal" bars from top to bottom, or "vertical" bars from left to right}
 }
 \value{
 plotly figure
@@ -30,6 +38,6 @@ prediction.
 \examples{
 explainer<-build_demo_explainer(type="classifier")
 contrib<-explainer$get_contrib_df(index=explainer$get_index(idx=1),topx=4)
-fig<-plot_contributions(contrib_df=contrib,target="Survival")
+fig<-plot_contributions(contrib_df=contrib,target="Survival",orientation="vertical")
 if(interactive()) fig
 }

@@ -15,8 +15,13 @@ mod_shap_dependence_ui(id, explainer)
 a shiny tag list
 }
 \description{
-Builds the UI of the SHAP dependence plot: a feature, a feature for the color and a
-plot.
+Builds the UI of the SHAP dependence plot: a feature, a feature for the color, a row
+to mark, the outliers and a plot.
+}
+\details{
+"Leave out outliers" drops the rows whose numeric feature, or color feature, lies more
+than 1.5 times the interquartile range beyond the quartiles. A categorical feature also gets
+the number and the order of its categories.
 }
 \examples{
 explainer<-build_demo_explainer(type="classifier")

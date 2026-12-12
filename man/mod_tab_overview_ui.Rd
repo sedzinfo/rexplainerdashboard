@@ -4,12 +4,14 @@
 \alias{mod_tab_overview_ui}
 \title{Build the overview page UI}
 \usage{
-mod_tab_overview_ui(id, explainer)
+mod_tab_overview_ui(id, explainer, ...)
 }
 \arguments{
 \item{id}{module id}
 
 \item{explainer}{a \code{ClassifierExplainer} or \code{RegressionExplainer}}
+
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}; this page uses \code{cutoff} and \code{orientation}}
 }
 \value{
 a shiny tag list

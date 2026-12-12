@@ -10,7 +10,7 @@ generate_report_css()
 character string of CSS rules
 }
 \description{
-Generates the CSS rules of the HTML report.
+Generates the CSS rules of the HTML report, for wide screens and phones.
 }
 \examples{
 cat(rexplainerdashboard:::generate_report_css())

@@ -29,20 +29,24 @@ mod_classifier_summary_ui<-function(id) {
 #' @param explainer a `ClassifierExplainer`
 #' @param cutoff reactive of the probability cutoff
 #' @param pos_label reactive of the positive class, or `NULL`
+#' @param show_metrics metrics to show, in order, and metrics of your own, see
+#'   `ClassifierExplainer$compute_metrics()`; `NULL` for all
 #' @return nothing useful; the module fills `output$table`
 #' @importFrom shiny moduleServer
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="classifier")
-#' args<-list(explainer=explainer,cutoff=shiny::reactive(0.5))
+#' args<-list(explainer=explainer,cutoff=shiny::reactive(0.5),
+#'            show_metrics=c("accuracy","roc_auc"))
 #' shiny::testServer(app=mod_classifier_summary_server,args=args,expr={
 #'   # the table, as HTML
 #'   html<-output$table
 #' })
-mod_classifier_summary_server<-function(id,explainer,cutoff,pos_label=NULL) {
+mod_classifier_summary_server<-function(id,explainer,cutoff,pos_label=NULL,show_metrics=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     output$table<-render_table({
-      explainer$report_metrics(cutoff=cutoff(),pos_label=read_reactive(pos_label))
+      explainer$report_metrics(cutoff=cutoff(),pos_label=read_reactive(pos_label),
+                               show_metrics=show_metrics)
     })
   })
   return(result)
@@ -54,12 +58,13 @@ mod_classifier_summary_server<-function(id,explainer,cutoff,pos_label=NULL) {
 #' @title Build the confusion matrix UI
 #' @description Builds the UI of the confusion matrix: a plot and its options.
 #' @details Given the explainer of a multiclass model, an "All classes" checkbox switches to the
-#'   matrix of all classes.
+#'   matrix of all classes. The percentages are of all rows, of each observed class or of each
+#'   predicted class.
 #' @param id module id
 #' @param explainer a `ClassifierExplainer`, or `NULL` without the "All classes" checkbox
 #' @return a shiny tag list
 #' @importFrom plotly plotlyOutput
-#' @importFrom shiny checkboxInput NS tagList
+#' @importFrom shiny checkboxInput conditionalPanel NS selectInput tagList
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="classifier")
@@ -71,9 +76,15 @@ mod_classifier_summary_server<-function(id,explainer,cutoff,pos_label=NULL) {
 mod_confusion_matrix_ui<-function(id,explainer=NULL) {
   ns<-shiny::NS(id)
   multiclass<-!is.null(explainer)&&length(explainer$labels)>2
-  result<-shiny::tagList(shiny::checkboxInput(ns("percentage"),"Show as percentage",value=TRUE),
-                         if(multiclass) shiny::checkboxInput(ns("all_classes"),"All classes",
-                                                             value=FALSE),
+  normalize<-shiny::selectInput(ns("normalize"),"Percentage of:",
+                                choices=c("all rows"="all","each observed class"="observed",
+                                          "each predicted class"="pred"))
+  options<-shiny::tagList(shiny::checkboxInput(ns("percentage"),"Show as percentage",value=TRUE),
+                          if(multiclass) shiny::checkboxInput(ns("all_classes"),"All classes",
+                                                              value=FALSE))
+  result<-shiny::tagList(build_two_columns(NULL,options,NULL,
+                                           shiny::conditionalPanel("input.percentage",normalize,
+                                                                   ns=ns)),
                          plotly::plotlyOutput(ns("plot")))
   return(result)
 }
@@ -93,7 +104,7 @@ mod_confusion_matrix_ui<-function(id,explainer=NULL) {
 #' explainer<-build_demo_explainer(type="classifier")
 #' args<-list(explainer=explainer,cutoff=shiny::reactive(0.5))
 #' shiny::testServer(app=mod_confusion_matrix_server,args=args,expr={
-#'   session$setInputs(percentage=TRUE)
+#'   session$setInputs(percentage=TRUE,normalize="observed")
 #'   # the plot, as plotly JSON
 #'   json<-output$plot
 #' })
@@ -102,7 +113,8 @@ mod_confusion_matrix_server<-function(id,explainer,cutoff,pos_label=NULL) {
     output$plot<-render_figure({
       explainer$plot_confusion_matrix(cutoff=cutoff(),percentage=isTRUE(input$percentage),
                                       pos_label=read_reactive(pos_label),
-                                      binary=!isTRUE(input$all_classes))
+                                      binary=!isTRUE(input$all_classes),
+                                      normalize=input$normalize%||%"all")
     })
   })
   return(result)
@@ -208,23 +220,38 @@ mod_pr_auc_server<-function(id,explainer,cutoff,pos_label=NULL) {
 # MOD PRECISION UI
 ##########################################################################################
 #' @title Build the calibration UI
-#' @description Builds the UI of the calibration plot: a slider of the bin size and a plot.
+#' @description Builds the UI of the calibration plot: the bins and a plot.
+#' @details The bins have one width, or the same number of rows. Given the explainer of a
+#'   multiclass model, an "All classes" checkbox draws the share of every class.
 #' @param id module id
+#' @param explainer a `ClassifierExplainer`, or `NULL` without the "All classes" checkbox
 #' @return a shiny tag list
 #' @importFrom plotly plotlyOutput
-#' @importFrom shiny NS sliderInput tagList
+#' @importFrom shiny checkboxInput conditionalPanel NS selectInput sliderInput tagList
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="classifier")
-#' ui<-bslib::page_fluid(mod_precision_ui(id="precision"))
+#' ui<-bslib::page_fluid(mod_precision_ui(id="precision",explainer=explainer))
 #' server<-function(input,output,session) {
 #'   mod_precision_server(id="precision",explainer=explainer,cutoff=shiny::reactive(0.5))
 #' }
 #' if(interactive()) shiny::shinyApp(ui=ui,server=server)
-mod_precision_ui<-function(id) {
+mod_precision_ui<-function(id,explainer=NULL) {
   ns<-shiny::NS(id)
-  result<-shiny::tagList(shiny::sliderInput(ns("bin_size"),"Bin size:",min=0.05,max=0.5,value=0.1,
-                                            step=0.05),
+  multiclass<-!is.null(explainer)&&length(explainer$labels)>2
+  binning<-shiny::selectInput(ns("binning"),"Bins:",
+                              choices=c("same width"="bin_size","same number of rows"="quantiles"))
+  bin_size<-shiny::conditionalPanel("input.binning!='quantiles'",
+                                    shiny::sliderInput(ns("bin_size"),"Bin size:",min=0.05,max=0.5,
+                                                       value=0.1,step=0.05),
+                                    ns=ns)
+  quantiles<-shiny::conditionalPanel("input.binning=='quantiles'",
+                                     shiny::sliderInput(ns("quantiles"),"Number of bins:",min=2,
+                                                        max=20,value=10,step=1),
+                                     ns=ns)
+  result<-shiny::tagList(build_two_columns(NULL,binning,NULL,shiny::tagList(bin_size,quantiles)),
+                         if(multiclass) shiny::checkboxInput(ns("multiclass"),"All classes",
+                                                             value=FALSE),
                          plotly::plotlyOutput(ns("plot")))
   return(result)
 }
@@ -245,7 +272,7 @@ mod_precision_ui<-function(id) {
 #' explainer<-build_demo_explainer(type="classifier")
 #' args<-list(explainer=explainer,cutoff=shiny::reactive(0.5))
 #' shiny::testServer(app=mod_precision_server,args=args,expr={
-#'   session$setInputs(bin_size=0.2)
+#'   session$setInputs(binning="quantiles",bin_size=0.1,quantiles=5)
 #'   # the plot, as plotly JSON
 #'   json<-output$plot
 #' })
@@ -253,8 +280,10 @@ mod_precision_server<-function(id,explainer,cutoff,pos_label=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     output$plot<-render_figure({
       shiny::req(input$bin_size)
+      quantiles<-if(identical(input$binning,"quantiles")) input$quantiles
       explainer$plot_precision(bin_size=input$bin_size,cutoff=cutoff(),
-                               pos_label=read_reactive(pos_label))
+                               pos_label=read_reactive(pos_label),quantiles=quantiles,
+                               multiclass=isTRUE(input$multiclass))
     })
   })
   return(result)
@@ -264,11 +293,12 @@ mod_precision_server<-function(id,explainer,cutoff,pos_label=NULL) {
 # MOD LIFT CURVE UI
 ##########################################################################################
 #' @title Build the lift curve UI
-#' @description Builds the UI of the lift curve: a plot.
+#' @description Builds the UI of the lift curve: percentages or counts, the perfect model and a
+#'   plot.
 #' @param id module id
-#' @return a shiny tag
+#' @return a shiny tag list
 #' @importFrom plotly plotlyOutput
-#' @importFrom shiny NS
+#' @importFrom shiny checkboxInput NS tagList
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="classifier")
@@ -278,7 +308,11 @@ mod_precision_server<-function(id,explainer,cutoff,pos_label=NULL) {
 #' }
 #' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_lift_curve_ui<-function(id) {
-  result<-plotly::plotlyOutput(shiny::NS(id,"plot"))
+  ns<-shiny::NS(id)
+  percentage<-shiny::checkboxInput(ns("percentage"),"Show as percentage",value=TRUE)
+  wizard<-shiny::checkboxInput(ns("wizard"),"Show the perfect model",value=TRUE)
+  result<-shiny::tagList(build_two_columns(NULL,percentage,NULL,wizard),
+                         plotly::plotlyOutput(ns("plot")))
   return(result)
 }
 ##########################################################################################
@@ -296,6 +330,7 @@ mod_lift_curve_ui<-function(id) {
 #' @examples
 #' explainer<-build_demo_explainer(type="classifier")
 #' shiny::testServer(app=mod_lift_curve_server,args=list(explainer=explainer),expr={
+#'   session$setInputs(percentage=FALSE,wizard=TRUE)
 #'   # the plot, as plotly JSON
 #'   json<-output$plot
 #' })
@@ -303,7 +338,9 @@ mod_lift_curve_server<-function(id,explainer,cutoff=NULL,pos_label=NULL) {
   result<-shiny::moduleServer(id,function(input,output,session) {
     output$plot<-render_figure({
       explainer$plot_lift_curve(cutoff=read_reactive(cutoff)%||%0.5,
-                                pos_label=read_reactive(pos_label))
+                                pos_label=read_reactive(pos_label),
+                                percentage=!isFALSE(input$percentage),
+                                add_wizard=!isFALSE(input$wizard))
     })
   })
   return(result)
@@ -415,11 +452,11 @@ mod_classification_server<-function(id,explainer,cutoff,pos_label=NULL) {
 # MOD CLASSIFIER PREDICTION SUMMARY UI
 ##########################################################################################
 #' @title Build the predicted probability UI
-#' @description Builds the UI of the predicted probability of one row: one large number and a
-#'   table.
+#' @description Builds the UI of the predicted probability of one row: one large number, a table
+#'   and the percentile of the prediction.
 #' @param id module id
 #' @return a shiny tag list
-#' @importFrom shiny NS tableOutput tagList uiOutput
+#' @importFrom shiny checkboxInput NS tableOutput tagList uiOutput
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="classifier")
@@ -431,7 +468,8 @@ mod_classification_server<-function(id,explainer,cutoff,pos_label=NULL) {
 #' if(interactive()) shiny::shinyApp(ui=ui,server=server)
 mod_classifier_prediction_summary_ui<-function(id) {
   ns<-shiny::NS(id)
-  result<-shiny::tagList(shiny::uiOutput(ns("hero")),shiny::tableOutput(ns("table")))
+  result<-shiny::tagList(shiny::uiOutput(ns("hero")),shiny::tableOutput(ns("table")),
+                         shiny::checkboxInput(ns("percentile"),"Show percentile",value=TRUE))
   return(result)
 }
 ##########################################################################################
@@ -439,7 +477,7 @@ mod_classifier_prediction_summary_ui<-function(id) {
 ##########################################################################################
 #' @title Run the predicted probability server
 #' @description Runs the predicted probability of one row: the probability of the positive class,
-#'   large, and a table of all classes.
+#'   large, a table of all classes and, if asked, the percentile of the probability among all rows.
 #' @param id module id
 #' @param explainer a `ClassifierExplainer`
 #' @param index reactive of a row name; or give `X_row`
@@ -452,7 +490,9 @@ mod_classifier_prediction_summary_ui<-function(id) {
 #' explainer<-build_demo_explainer(type="classifier")
 #' args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
 #' shiny::testServer(app=mod_classifier_prediction_summary_server,args=args,expr={
-#'   # the table, as HTML
+#'   session$setInputs(percentile=TRUE)
+#'   # the large number and the table, as HTML
+#'   hero<-output$hero
 #'   html<-output$table
 #' })
 mod_classifier_prediction_summary_server<-function(id,explainer,index=NULL,X_row=NULL,
@@ -467,8 +507,14 @@ mod_classifier_prediction_summary_server<-function(id,explainer,index=NULL,X_row
     output$hero<-shiny::renderUI({
       df<-prediction()
       pl<-resolve_pos_label(explainer,read_reactive(pos_label))
+      note<-NULL
+      if(!isFALSE(input$percentile)) {
+        pct<-explainer$get_prediction_percentile(index=read_reactive(index),
+                                                 X_row=read_reactive(X_row),pos_label=pl)
+        note<-paste0("percentile among all predictions: ",round(100*pct),"%")
+      }
       build_hero_number(paste0(round(100*df$Probability[pl]),"%"),
-                        paste("predicted probability of",df$Label[pl]))
+                        paste("predicted probability of",df$Label[pl]),note=note)
     })
     output$table<-render_table(prediction())
   })

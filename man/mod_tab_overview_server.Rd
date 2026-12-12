@@ -13,10 +13,10 @@ mod_tab_overview_server(id, explainer, pos_label = NULL, ...)
 
 \item{pos_label}{reactive of the positive class (classifiers), or \code{NULL}}
 
-\item{...}{not used; every tab server takes the same arguments}
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}; this page uses \code{feature_filters}}
 }
 \value{
-nothing useful; the modules of the page fill its outputs
+reactive of the selections of the page, for the report of the Download menu
 }
 \description{
 Runs the page with the main views of \code{run_app(simple=TRUE)}.

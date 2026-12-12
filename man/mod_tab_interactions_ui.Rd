@@ -4,19 +4,22 @@
 \alias{mod_tab_interactions_ui}
 \title{Build the interactions tab UI}
 \usage{
-mod_tab_interactions_ui(id, explainer)
+mod_tab_interactions_ui(id, explainer, ...)
 }
 \arguments{
 \item{id}{module id}
 
-\item{explainer}{an explainer of an xgboost, ranger or randomForest model}
+\item{explainer}{an explainer of an xgboost, ranger or randomForest model, or with interaction
+values from \code{set_shap_interaction_values()}}
+
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}}
 }
 \value{
 a shiny tag
 }
 \description{
 Builds the UI of the interactions tab: the SHAP interaction summary and the
-interaction dependence plot.
+interaction dependence plots.
 }
 \examples{
 \dontshow{if (requireNamespace("xgboost",quietly=TRUE)) withAutoprint(\{ # examplesIf}

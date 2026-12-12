@@ -117,14 +117,17 @@ build_control_bar<-function(...) {
 #' @description Builds one large number with what it is under it.
 #' @param value the number, as text
 #' @param label what the number is
+#' @param note one more line under the label; `NULL` for none
 #' @return a `shiny::div()`
 #' @importFrom shiny div
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::build_hero_number(value="72%",label="predicted probability of Survived")
-build_hero_number<-function(value,label) {
+#' rexplainerdashboard:::build_hero_number(value="72%",label="predicted probability of Survived",
+#'                                         note="percentile among all predictions: 85%")
+build_hero_number<-function(value,label,note=NULL) {
   result<-shiny::div(class="ed-hero",shiny::div(class="ed-hero-value",value),
-                     shiny::div(class="ed-hero-label",label))
+                     shiny::div(class="ed-hero-label",label),
+                     if(!is.null(note)) shiny::div(class="ed-hero-label",note))
   return(result)
 }
 

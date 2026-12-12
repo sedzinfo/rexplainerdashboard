@@ -13,10 +13,10 @@ mod_tab_dependence_server(id, explainer, pos_label = NULL, ...)
 
 \item{pos_label}{reactive of the positive class (classifiers), or \code{NULL}}
 
-\item{...}{not used; every tab server takes the same arguments}
+\item{...}{options of the tabs, see \code{\link[=run_app]{run_app()}}}
 }
 \value{
-nothing useful; the modules of the tab fill its outputs
+reactive of the selections of the tab, for the report of the Download menu
 }
 \description{
 Runs the dependence tab: a click in the SHAP summary shows that feature in the

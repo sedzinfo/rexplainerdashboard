@@ -221,25 +221,39 @@ plot_importances<-function(importance_df,descriptions=NULL,units="",source="A",
 ##########################################################################################
 #' @title Plot a confusion matrix
 #' @description Plots a confusion matrix as a heatmap of counts or percentages.
+#' @details The colors follow the percentages of `normalize`: of all rows, of each observed class
+#'   (each column adds up to 100) or of each predicted class (each row adds up to 100).
 #' @param cm square matrix with the predicted classes in rows and the observed classes in columns,
 #'   as from `ClassifierExplainer$compute_confusion_matrix()`
-#' @param percentage percentages of all rows instead of counts
+#' @param percentage show percentages instead of counts
 #' @param labels names of the classes
+#' @param normalize percentages of "all" rows, of each "observed" class or of each "pred"(icted)
+#'   class
 #' @return plotly figure
 #' @importFrom plotly %>% layout plot_ly
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="classifier")
 #' cm<-explainer$compute_confusion_matrix(cutoff=0.5)
-#' fig<-plot_confusion_matrix(cm=cm,percentage=TRUE,labels=rownames(cm))
+#' fig<-plot_confusion_matrix(cm=cm,percentage=TRUE,labels=rownames(cm),normalize="observed")
 #' if(interactive()) fig
-plot_confusion_matrix<-function(cm,percentage=TRUE,labels=c("neg","pos")) {
-  z<-if(percentage) round(100*cm/sum(cm),1) else cm
-  txt<-if(percentage) paste0(z,"%") else as.character(cm)
-  result<-plotly::plot_ly(x=labels,y=labels,z=unclass(z),type="heatmap",
+plot_confusion_matrix<-function(cm,percentage=TRUE,labels=c("neg","pos"),
+                                normalize=c("all","observed","pred")) {
+  normalize<-match.arg(normalize)
+  cm<-unclass(cm)
+  total<-switch(normalize,"all"=sum(cm),
+                "observed"=matrix(colSums(cm),nrow(cm),ncol(cm),byrow=TRUE),
+                "pred"=matrix(rowSums(cm),nrow(cm),ncol(cm)))
+  pct<-round(100*cm/total,1)
+  pct[!is.finite(pct)]<-0
+  txt<-if(percentage) paste0(pct,"%") else as.character(cm)
+  hover<-paste0("Actual: ",rep(labels,each=nrow(cm)),"<br>Predicted: ",rep(labels,ncol(cm)),
+                "<br>",cm," (",pct,"%)")
+  result<-plotly::plot_ly(x=labels,y=labels,z=pct,type="heatmap",
                           colorscale=generate_ramp_scale(.count_ramp),showscale=FALSE,xgap=2,ygap=2,
                           textfont=list(color=.ink),text=matrix(txt,nrow=nrow(cm)),
-                          texttemplate="%{text}",hoverinfo="x+y+z") %>%
+                          texttemplate="%{text}",hovertext=matrix(hover,nrow=nrow(cm)),
+                          hoverinfo="text") %>%
     plotly::layout(title="Confusion Matrix",
                    xaxis=list(title="Actual",side="bottom",type="category"),
                    yaxis=list(title="Predicted",autorange="reversed",type="category"))
@@ -336,8 +350,14 @@ plot_pr_auc<-function(pr,cutoff=NULL) {
 ##########################################################################################
 #' @title Plot the calibration
 #' @description Plots the observed share of positives against the predicted probability, per bin.
+#' @details When `precision_df` has a column `precision_<k>` per class (the `multiclass` table),
+#'   every class gets a line, the positive class a thick one: the share of each class among the
+#'   rows of a bin.
 #' @param precision_df data frame from `ClassifierExplainer$get_precision_df()`
 #' @param cutoff probability cutoff, drawn as a vertical line; `NULL` for none
+#' @param labels names of the classes, for the lines of the `multiclass` table
+#' @param pos_label number of the positive class, for the lines of the `multiclass` table; `NULL`
+#'   for the last
 #' @return plotly figure
 #' @importFrom plotly %>% add_trace layout plot_ly
 #' @export
@@ -345,18 +365,41 @@ plot_pr_auc<-function(pr,cutoff=NULL) {
 #' explainer<-build_demo_explainer(type="classifier")
 #' fig<-plot_precision(precision_df=explainer$get_precision_df(bin_size=0.1),cutoff=0.5)
 #' if(interactive()) fig
-plot_precision<-function(precision_df,cutoff=NULL) {
-  result<-plotly::plot_ly(precision_df,x=~p_avg,y=~precision,type="scatter",mode="lines+markers",
-                          marker=list(size=~pmin(22,8+count/max(count)*14),
-                                      line=list(color="#ffffff",width=2)),
-                          name="observed precision",line=list(color=.main_color),
-                          text=~paste0("bin ",round(p_min,2),"-",round(p_max,2),": ",count," rows"),
-                          hoverinfo="text+y") %>%
+plot_precision<-function(precision_df,cutoff=NULL,labels=NULL,pos_label=NULL) {
+  df<-precision_df
+  hover<-paste0("bin ",round(df$p_min,2),"-",round(df$p_max,2),": ",df$count," rows")
+  size<-pmin(22,8+df$count/max(df$count)*14)
+  class_cols<-grep("^precision_[0-9]+$",names(df),value=TRUE)
+  p<-plotly::plot_ly()
+  if(length(class_cols)==0) {
+    p<-p %>%
+      plotly::add_trace(x=df$p_avg,y=df$precision,type="scatter",mode="lines+markers",
+                        marker=list(size=size,color=.main_color,line=list(color="#ffffff",width=2)),
+                        name="observed precision",line=list(color=.main_color),text=hover,
+                        hoverinfo="text+y")
+  } else {
+    k<-length(class_cols)
+    labels<-labels%||%paste("class",seq_len(k))
+    pl<-pos_label%||%k
+    # the positive class first and thick; every class keeps its own color of the palette
+    for (i in c(pl,setdiff(seq_len(k),pl))) {
+      color<-.series[(i-1)%%length(.series)+1]
+      p<-p %>%
+        plotly::add_trace(x=df$p_avg,y=df[[paste0("precision_",i)]],type="scatter",
+                          mode="lines+markers",
+                          name=if(i==pl) paste(labels[i],"(positive class)") else labels[i],
+                          line=list(color=color,width=if(i==pl) 4 else 2),
+                          marker=list(size=if(i==pl) size else 6,color=color,
+                                      line=list(color="#ffffff",width=1)),
+                          text=hover,hoverinfo="text+y+name")
+    }
+  }
+  y_title<-if(length(class_cols)==0) "Observed share positive" else "Observed share of each class"
+  result<-p %>%
     plotly::add_trace(x=c(0,1),y=c(0,1),type="scatter",mode="lines",
-                      line=list(color=.ref_color,width=1),name="perfectly calibrated",
-                      inherit=FALSE) %>%
+                      line=list(color=.ref_color,width=1),name="perfectly calibrated") %>%
     plotly::layout(title="Precision plot",xaxis=list(title="Predicted probability",range=c(0,1)),
-                   yaxis=list(title="Observed share positive",range=c(0,1)),
+                   yaxis=list(title=y_title,range=c(0,1)),
                    shapes=if(!is.null(cutoff)) list(generate_vline(cutoff)) else list())
   return(style_plot(result))
 }
@@ -388,6 +431,7 @@ generate_vline<-function(x) {
 #' @param lift_df data frame from `ClassifierExplainer$get_liftcurve_df()`
 #' @param percentile share of rows above the cutoff, drawn as a vertical line; `NULL` for none
 #' @param add_wizard also draw the perfect model
+#' @param percentage percentages of the rows and of the positives instead of counts
 #' @return plotly figure
 #' @importFrom plotly %>% add_trace layout plot_ly
 #' @export
@@ -395,24 +439,39 @@ generate_vline<-function(x) {
 #' explainer<-build_demo_explainer(type="classifier")
 #' fig<-plot_lift_curve(lift_df=explainer$get_liftcurve_df(),percentile=0.3)
 #' if(interactive()) fig
-plot_lift_curve<-function(lift_df,percentile=NULL,add_wizard=TRUE) {
-  x<-100*c(0,lift_df$percentage)
-  y<-100*c(0,lift_df$cumulative_percentage_pos)
-  base_rate<-mean(lift_df$y)
+plot_lift_curve<-function(lift_df,percentile=NULL,add_wizard=TRUE,percentage=TRUE) {
+  n<-nrow(lift_df)
+  n_pos<-sum(lift_df$y)
+  if(percentage) {
+    x<-100*c(0,lift_df$percentage)
+    y<-100*c(0,lift_df$cumulative_percentage_pos)
+    x_end<-100
+    y_end<-100
+    x_title<-"% of rows, highest predicted first"
+    y_title<-"% of positives found"
+  } else {
+    x<-c(0,seq_len(n))
+    y<-c(0,cumsum(lift_df$y))
+    x_end<-n
+    y_end<-n_pos
+    x_title<-"Number of rows, highest predicted first"
+    y_title<-"Number of positives found"
+  }
   p<-plotly::plot_ly() %>%
     plotly::add_trace(x=x,y=y,type="scatter",mode="lines",name="model",
                       line=list(color=.main_color)) %>%
-    plotly::add_trace(x=c(0,100),y=c(0,100),type="scatter",mode="lines",
+    plotly::add_trace(x=c(0,x_end),y=c(0,y_end),type="scatter",mode="lines",
                       line=list(color=.ref_color,width=1),name="random")
   if(add_wizard) {
+    # the perfect model finds all positives first
     p<-p %>%
-      plotly::add_trace(x=c(0,100*base_rate,100),y=c(0,100,100),type="scatter",mode="lines",
+      plotly::add_trace(x=c(0,x_end*n_pos/n,x_end),y=c(0,y_end,y_end),type="scatter",mode="lines",
                         line=list(color=.ref_dark,width=1),name="perfect model")
   }
+  cutoff_line<-if(!is.null(percentile)) list(generate_vline(x_end*percentile)) else list()
   result<-p %>%
-    plotly::layout(title="Lift Curve",xaxis=list(title="% of rows, highest predicted first"),
-                   yaxis=list(title="% of positives found"),
-                   shapes=if(!is.null(percentile)) list(generate_vline(100*percentile)) else list())
+    plotly::layout(title="Lift Curve",xaxis=list(title=x_title),yaxis=list(title=y_title),
+                   shapes=cutoff_line)
   return(style_plot(result))
 }
 
@@ -474,27 +533,42 @@ plot_classification<-function(classification_df,percentage=FALSE) {
 ##########################################################################################
 #' @title Plot predicted against observed values
 #' @description Plots the predicted against the observed values of a regression model.
+#' @details On a log axis the values of 0 or less are left out.
 #' @param y observed values
 #' @param preds predicted values
 #' @param target name of the outcome
 #' @param units units of the outcome
+#' @param log_x log scale for the observed values
+#' @param log_y log scale for the predicted values
 #' @return plotly figure
 #' @importFrom plotly %>% add_trace layout plot_ly
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="regression")
-#' fig<-plot_predicted_vs_actual(y=explainer$y,preds=explainer$preds,target="Fare",units="$")
+#' fig<-plot_predicted_vs_actual(y=explainer$y,preds=explainer$preds,target="Fare",units="$",
+#'                               log_x=TRUE,log_y=TRUE)
 #' if(interactive()) fig
-plot_predicted_vs_actual<-function(y,preds,target="",units="") {
-  rng<-range(c(y,preds),na.rm=TRUE)
+plot_predicted_vs_actual<-function(y,preds,target="",units="",log_x=FALSE,log_y=FALSE) {
+  ok<-!is.na(y)&!is.na(preds)
+  if(log_x)
+    ok<-ok&y>0
+  if(log_y)
+    ok<-ok&preds>0
+  y<-y[ok]
+  preds<-preds[ok]
+  rng<-range(c(y,preds))
+  if(log_x||log_y)
+    rng<-range(c(y,preds)[c(y,preds)>0])
   result<-plotly::plot_ly(x=y,y=preds,type="scatter",mode="markers",
                           marker=list(color=.main_color,opacity=0.6,size=8,
                                       line=list(color="#ffffff",width=1))) %>%
     plotly::add_trace(x=rng,y=rng,type="scatter",mode="lines",line=list(color=.ref_color,width=1),
                       inherit=FALSE) %>%
     plotly::layout(title="Predicted vs Actual",showlegend=FALSE,
-                   xaxis=list(title=trimws(paste("Actual",target,units))),
-                   yaxis=list(title=trimws(paste("Predicted",target,units))))
+                   xaxis=list(title=trimws(paste("Actual",target,units)),
+                              type=if(log_x) "log" else "linear"),
+                   yaxis=list(title=trimws(paste("Predicted",target,units)),
+                              type=if(log_y) "log" else "linear"))
   return(style_plot(result))
 }
 
@@ -564,39 +638,51 @@ plot_residuals<-function(y,preds,vs_actual=FALSE,residuals=c("difference","ratio
 #' @title Plot values against a feature
 #' @description Plots observed, predicted or residual values against the values of one feature.
 #' @details A categorical feature gets a box plot per level, a numeric one a scatter plot; the
-#'   `na_fill` value is left out.
+#'   `na_fill` value is left out. With `winsor` the y axis shows the values between the
+#'   `winsor` and the `100 - winsor` percentile, so a few extreme values do not squeeze the rest.
 #' @param x feature values
 #' @param y values to plot
 #' @param col_name feature name
 #' @param y_name name of `y`
-#' @param points show the points (box plots: all points; numbers: markers instead of lines)
+#' @param points show every point on the box plots of a categorical `x`
 #' @param is_cat `x` is categorical: a box plot per level
 #' @param na_fill value that stands for a missing feature value
+#' @param winsor percentage of the lowest and of the highest values of `y` left off the y axis,
+#'   from 0 to 49
+#' @param cats_order levels of a categorical `x` to show, in order; `NULL` for all
 #' @return plotly figure
 #' @importFrom plotly %>% layout plot_ly
+#' @importFrom stats quantile
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="regression")
 #' fig<-plot_y_vs_feature(x=explainer$X_cats$Sex,y=explainer$y,col_name="Sex",y_name="Fare",
-#'                        is_cat=TRUE)
+#'                        is_cat=TRUE,winsor=2)
 #' if(interactive()) fig
-plot_y_vs_feature<-function(x,y,col_name="",y_name="y",points=TRUE,is_cat=FALSE,na_fill=NULL) {
+plot_y_vs_feature<-function(x,y,col_name="",y_name="y",points=TRUE,is_cat=FALSE,na_fill=NULL,
+                            winsor=0,cats_order=NULL) {
   ok<-is.finite(y)
   if(!is_cat&&is.numeric(x)&&!is.null(na_fill))
     ok<-ok&!is.na(x)&x!=na_fill
+  if(is_cat&&!is.null(cats_order))
+    ok<-ok&as.character(x)%in%cats_order
   x<-x[ok]
   y<-y[ok]
+  if(is_cat&&!is.null(cats_order))
+    x<-factor(as.character(x),levels=cats_order)
   p<-if(is_cat) {
     plotly::plot_ly(x=x,y=y,type="box",boxpoints=if(points) "all" else FALSE,
                     marker=list(color=.main_color))
   } else {
-    plotly::plot_ly(x=x,y=y,type="scatter",mode=if(points) "markers" else "lines",
+    plotly::plot_ly(x=x,y=y,type="scatter",mode="markers",
                     marker=list(color=.main_color,opacity=0.6,size=8,
                                 line=list(color="#ffffff",width=1)))
   }
+  y_axis<-list(title=y_name)
+  if(winsor>0&&length(y)>0)
+    y_axis$range<-stats::quantile(y,c(winsor,100-winsor)/100,names=FALSE)
   result<-p %>%
-    plotly::layout(title=paste(y_name,"vs",col_name),xaxis=list(title=col_name),
-                   yaxis=list(title=y_name))
+    plotly::layout(title=paste(y_name,"vs",col_name),xaxis=list(title=col_name),yaxis=y_axis)
   return(style_plot(result))
 }
 
@@ -685,7 +771,8 @@ plot_shap_summary<-function(X_cats,shap_df,topx=NULL,highlight_index=NULL,source
 #' @title Plot SHAP dependence
 #' @description Plots the SHAP values of one feature against its values.
 #' @details A second feature can color the dots. Rows where a numeric feature has the `na_fill`
-#'   value are left out.
+#'   value are left out. For a categorical feature, `cats_order` picks the levels shown and their
+#'   order.
 #' @param x feature values
 #' @param shap_values SHAP values of the feature
 #' @param feature_name feature name
@@ -697,6 +784,7 @@ plot_shap_summary<-function(X_cats,shap_df,topx=NULL,highlight_index=NULL,source
 #' @param na_fill value that stands for a missing feature value
 #' @param model_output scale of the SHAP values, for the axis title
 #' @param y_title title of the y axis; `NULL` for one from `model_output`
+#' @param cats_order levels of a categorical `x` to show, in order; `NULL` for all
 #' @return plotly figure
 #' @importFrom plotly %>% add_trace layout plot_ly
 #' @export
@@ -709,12 +797,16 @@ plot_shap_summary<-function(X_cats,shap_df,topx=NULL,highlight_index=NULL,source
 #' if(interactive()) fig
 plot_dependence<-function(x,shap_values,feature_name="",color_values=NULL,color_name=NULL,
                           is_cat=FALSE,highlight_index=NULL,index=NULL,na_fill=NULL,
-                          model_output="raw",y_title=NULL) {
+                          model_output="raw",y_title=NULL,cats_order=NULL) {
   index<-index%||%as.character(seq_along(x))
   keep<-!is.na(shap_values)&!is.na(x)
   if(!is_cat&&is.numeric(x)&&!is.null(na_fill))
     keep<-keep&x!=na_fill
+  if(is_cat&&!is.null(cats_order))
+    keep<-keep&as.character(x)%in%cats_order
   x<-x[keep]
+  if(is_cat&&!is.null(cats_order))
+    x<-factor(as.character(x),levels=cats_order)
   shap_values<-shap_values[keep]
   index<-index[keep]
   hover<-paste0(index,"<br>",feature_name,": ",format_value_text(x,na_fill))
@@ -784,15 +876,18 @@ plot_dependence<-function(x,shap_values,feature_name="",color_values=NULL,color_
 #' @param target name of the outcome, for the title
 #' @param higher_is_better positive contributions in red (`TRUE`) or in blue (`FALSE`)
 #' @param round number of decimals of the labels
+#' @param orientation "horizontal" bars from top to bottom, or "vertical" bars from left to right
 #' @return plotly figure
 #' @importFrom plotly %>% add_trace layout plot_ly
 #' @export
 #' @examples
 #' explainer<-build_demo_explainer(type="classifier")
 #' contrib<-explainer$get_contrib_df(index=explainer$get_index(idx=1),topx=4)
-#' fig<-plot_contributions(contrib_df=contrib,target="Survival")
+#' fig<-plot_contributions(contrib_df=contrib,target="Survival",orientation="vertical")
 #' if(interactive()) fig
-plot_contributions<-function(contrib_df,target="",higher_is_better=TRUE,round=3) {
+plot_contributions<-function(contrib_df,target="",higher_is_better=TRUE,round=3,
+                             orientation=c("horizontal","vertical")) {
+  orientation<-match.arg(orientation)
   base<-attr(contrib_df,"base_value")%||%0
   n_rest<-attr(contrib_df,"n_rest")%||%0
   contrib<-contrib_df$Contribution
@@ -811,13 +906,24 @@ plot_contributions<-function(contrib_df,target="",higher_is_better=TRUE,round=3)
   # only the two totals carry a label: every contribution is in the hover text and the table
   label<-c(shown[1],rep("",length(contrib)),shown[length(shown)])
   colors<-c(.total_color,ifelse(contrib>=0,up,down),.total_color)
-  result<-plotly::plot_ly() %>%
-    plotly::add_trace(y=factor(y,levels=rev(y)),x=c(base,contrib,pred),base=c(0,start,0),type="bar",
-                      orientation="h",marker=list(color=colors),text=label,textposition="outside",
-                      cliponaxis=FALSE,hovertext=paste0(y,": ",shown),hoverinfo="text") %>%
-    plotly::layout(title=paste("Contributions to prediction",target),showlegend=FALSE,
-                   yaxis=list(title=""),
-                   xaxis=list(title=get_shap_axis_title(attr(contrib_df,"model_output"))))
+  value_axis<-list(title=get_shap_axis_title(attr(contrib_df,"model_output")))
+  if(orientation=="horizontal") {
+    p<-plotly::plot_ly() %>%
+      plotly::add_trace(y=factor(y,levels=rev(y)),x=c(base,contrib,pred),base=c(0,start,0),
+                        type="bar",orientation="h",marker=list(color=colors),text=label,
+                        textposition="outside",cliponaxis=FALSE,
+                        hovertext=paste0(y,": ",shown),hoverinfo="text") %>%
+      plotly::layout(yaxis=list(title=""),xaxis=value_axis)
+  } else {
+    p<-plotly::plot_ly() %>%
+      plotly::add_trace(x=factor(y,levels=y),y=c(base,contrib,pred),base=c(0,start,0),
+                        type="bar",orientation="v",marker=list(color=colors),text=label,
+                        textposition="outside",cliponaxis=FALSE,
+                        hovertext=paste0(y,": ",shown),hoverinfo="text") %>%
+      plotly::layout(xaxis=list(title=""),yaxis=value_axis)
+  }
+  result<-p %>%
+    plotly::layout(title=paste("Contributions to prediction",target),showlegend=FALSE)
   return(style_plot(result))
 }
 

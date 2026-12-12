@@ -45,6 +45,63 @@ compute_threshold_counts<-function(p,y) {
 }
 
 ##########################################################################################
+# COMPUTE AVERAGE PRECISION
+##########################################################################################
+#' @title Compute the average precision
+#' @description Computes the area under the precision-recall curve as the average precision.
+#' @details It is the precision at each threshold weighted by the rise in recall there.
+#' @param y observed classes, 0 or 1
+#' @param p predicted probabilities of class 1
+#' @return number from 0 to 1, or `NA` without positives
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::compute_average_precision(y=c(0,0,1,1),p=c(0.1,0.6,0.4,0.9))
+compute_average_precision<-function(y,p) {
+  cc<-compute_threshold_counts(p,y)
+  n_pos<-sum(y==1)
+  precision<-c(1,cc$tp/(cc$tp+cc$fp))
+  recall<-c(0,if(n_pos>0) cc$tp/n_pos else NA_real_)
+  result<-sum(diff(recall)*precision[-1])
+  return(result)
+}
+
+##########################################################################################
+# COMPUTE CLASSIFIER METRICS
+##########################################################################################
+#' @title Compute the metrics of a classifier
+#' @description Computes the accuracy, precision, recall, F1, ROC AUC, PR AUC and log loss of the
+#'   predicted probabilities of one class.
+#' @details A row is predicted positive when its probability is at least `cutoff`. Precision,
+#'   recall and F1 are `NA` when they divide by zero.
+#' @param y observed classes, 0 or 1
+#' @param p predicted probabilities of class 1
+#' @param cutoff probability cutoff for a positive prediction
+#' @return named list: accuracy, precision, recall, f1, roc_auc, pr_auc and log_loss
+#' @keywords internal
+#' @examples
+#' rexplainerdashboard:::compute_classifier_metrics(y=c(0,0,1,1),p=c(0.1,0.6,0.4,0.9),cutoff=0.5)
+compute_classifier_metrics<-function(y,p,cutoff=0.5) {
+  pred<-as.numeric(p>=cutoff)
+  tp<-sum(pred==1&y==1)
+  fp<-sum(pred==1&y==0)
+  fn<-sum(pred==0&y==1)
+  tn<-sum(pred==0&y==0)
+  precision<-if(tp+fp>0) tp/(tp+fp) else NA_real_
+  recall<-if(tp+fn>0) tp/(tp+fn) else NA_real_
+  f1<-if(!is.na(precision)&&!is.na(recall)&&(precision+recall)>0) {
+    2*precision*recall/(precision+recall)
+  } else {
+    NA_real_
+  }
+  eps<-1e-15
+  pc<-pmin(pmax(p,eps),1-eps)
+  result<-list(accuracy=(tp+tn)/length(y),precision=precision,recall=recall,f1=f1,
+               roc_auc=compute_auc(y,p),pr_auc=compute_average_precision(y,p),
+               log_loss=-mean(y*log(pc)+(1-y)*log(1-pc)))
+  return(result)
+}
+
+##########################################################################################
 # CLASSIFIER EXPLAINER
 ##########################################################################################
 #' @title Explain a classifier
@@ -247,52 +304,54 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
       return(result)
     },
     #' @description Computes the performance metrics at a probability cutoff.
+    #' @details A metric of your own in `show_metrics` is a `function(y,p)`: `y` is 0/1 for
+    #'   `pos_label` and `p` is 0/1 for "probability of at least `cutoff`". It gets the
+    #'   probabilities instead when it has an argument `cutoff`, which then gets the cutoff. When it
+    #'   has an argument `pos_label`, `y` is the observed classes, `p` the matrix of the
+    #'   probabilities of all classes and `pos_label` the class number. With `cv` every metric is
+    #'   the mean over the held-out rows of the folds.
     #' @param cutoff probability cutoff for a positive prediction
     #' @param pos_label class, a label or a number
-    #' @return named list: accuracy, precision, recall, f1, roc_auc, pr_auc and log_loss
+    #' @param show_metrics the metrics to compute, in order: names such as `c("accuracy","f1")`, or
+    #'   a list that may hold functions of your own and new names, such as
+    #'   `list("f1",AUC="roc_auc",my_metric=function(y,p) mean(y==p))`; `NULL` for all
+    #' @return named list: accuracy, precision, recall, f1, roc_auc, pr_auc and log_loss, or the
+    #'   metrics of `show_metrics`
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$compute_metrics(cutoff=0.5)
-    compute_metrics=function(cutoff=0.5,pos_label=NULL) {
-      p<-self$get_pred_probas(pos_label)
-      y<-self$get_y_binary(pos_label)
-      pred<-as.numeric(p>=cutoff)
-      tp<-sum(pred==1&y==1)
-      fp<-sum(pred==1&y==0)
-      fn<-sum(pred==0&y==1)
-      tn<-sum(pred==0&y==0)
-      precision<-if(tp+fp>0) tp/(tp+fp) else NA_real_
-      recall<-if(tp+fn>0) tp/(tp+fn) else NA_real_
-      f1<-if(!is.na(precision)&&!is.na(recall)&&(precision+recall)>0) {
-        2*precision*recall/(precision+recall)
+    #' explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) mean(y!=p)))
+    compute_metrics=function(cutoff=0.5,pos_label=NULL,show_metrics=NULL) {
+      private$check_y()
+      pl<-resolve_pos_label(self,pos_label)
+      sm<-normalize_show_metrics(show_metrics,private$metric_names)
+      parts<-if(is.null(self$cv)) {
+        list(list(y=self$y,P=self$pred_probas_raw))
       } else {
-        NA_real_
+        lapply(private$get_cv_folds(),function(f) list(y=self$y[f$test],P=f$pred))
       }
-      eps<-1e-15
-      pc<-pmin(pmax(p,eps),1-eps)
-      result<-list(accuracy=(tp+tn)/length(y),precision=precision,recall=recall,f1=f1,
-                   roc_auc=compute_auc(y,p),pr_auc=self$compute_pr_auc_curve(pos_label)$score,
-                   log_loss=-mean(y*log(pc)+(1-y)*log(1-pc)))
+      metrics<-lapply(parts,function(pt) private$compute_part_metrics(pt$y,pt$P,cutoff,pl,sm))
+      result<-compute_mean_metrics(metrics)
       return(result)
     },
     #' @description Reports the metrics as a table with a description of each.
     #' @param cutoff probability cutoff for a positive prediction
     #' @param round number of decimals
     #' @param pos_label class, a label or a number
+    #' @param show_metrics the metrics to show, see `compute_metrics()`; `NULL` for all
     #' @return data frame with `Metric`, `Value` and `Description`
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$report_metrics(cutoff=0.5)
-    report_metrics=function(cutoff=0.5,round=3,pos_label=NULL) {
-      m<-self$compute_metrics(cutoff,pos_label)
+    report_metrics=function(cutoff=0.5,round=3,pos_label=NULL,show_metrics=NULL) {
+      m<-self$compute_metrics(cutoff,pos_label,show_metrics)
       desc<-list(accuracy="Fraction of predictions that were correct",
                  precision="Of the predicted positives, the fraction actually positive",
                  recall="Of the actual positives, the fraction correctly predicted",
                  f1="Harmonic mean of precision and recall",roc_auc="Area under the ROC curve",
                  pr_auc="Area under the Precision-Recall curve",
                  log_loss="Negative log-likelihood of the predicted probabilities")
-      result<-data.frame(Metric=names(m),Value=round(unlist(m),round),
-                         Description=unlist(desc[names(m)]),row.names=NULL,stringsAsFactors=FALSE)
+      result<-build_metrics_table(m,desc,normalize_show_metrics(show_metrics,names(desc)),round)
       return(result)
     },
     #' @description Computes the ROC curve: the false and true positive rates at every threshold.
@@ -333,15 +392,18 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
       return(result)
     },
     #' @description Gets the observed share of positives per bin of predicted probability.
+    #' @details With `multiclass=TRUE` the rows are still binned by the probability of `pos_label`,
+    #'   and the table gets the share of every class in each bin as well.
     #' @param bin_size width of the bins
     #' @param quantiles number of equally filled bins instead of bins of one width; `NULL` for one
     #'   width
     #' @param pos_label class, a label or a number
+    #' @param multiclass add a column `precision_<k>` per class `k` (the numbers of `labels`)
     #' @return data frame with `p_min`, `p_max`, `p_avg`, `precision` and `count` per bin
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
-    #' explainer$get_precision_df(bin_size=0.2)
-    get_precision_df=function(bin_size=0.1,quantiles=NULL,pos_label=NULL) {
+    #' explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
+    get_precision_df=function(bin_size=0.1,quantiles=NULL,pos_label=NULL,multiclass=FALSE) {
       p<-self$get_pred_probas(pos_label)
       y<-self$get_y_binary(pos_label)
       if(!is.null(quantiles)) {
@@ -357,6 +419,13 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
       at<-match(agg$bin,levels(bin))
       result<-data.frame(p_min=lo[at],p_max=hi[at],p_avg=((lo+hi)/2)[at],precision=agg$observed,
                          count=cnt$count,stringsAsFactors=FALSE)
+      if(multiclass) {
+        cls<-match(as.character(self$y),as.character(self$y_values))
+        for (k in seq_along(self$labels)) {
+          share<-stats::aggregate(list(share=as.numeric(cls==k)),by=list(bin=bin),FUN=mean)
+          result[[paste0("precision_",k)]]<-share$share
+        }
+      }
       return(result)
     },
     #' @description Gets the rows sorted by predicted probability with cumulative counts: the data
@@ -459,42 +528,55 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
     #' @param percentage percentages instead of counts
     #' @param pos_label class, a label or a number
     #' @param binary 2 x 2 (`TRUE`) or all classes (`FALSE`)
+    #' @param normalize percentages of "all" rows, of each "observed" class or of each "pred"(icted)
+    #'   class
     #' @return plotly figure
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_confusion_matrix(cutoff=0.5,percentage=FALSE)
+    #' fig<-explainer$plot_confusion_matrix(cutoff=0.5,normalize="observed")
     #' if(interactive()) fig
-    plot_confusion_matrix=function(cutoff=0.5,percentage=TRUE,pos_label=NULL,binary=TRUE) {
+    plot_confusion_matrix=function(cutoff=0.5,percentage=TRUE,pos_label=NULL,binary=TRUE,
+                                   normalize=c("all","observed","pred")) {
       cm<-self$compute_confusion_matrix(cutoff=cutoff,pos_label=pos_label,binary=binary)
-      result<-plot_confusion_matrix(cm,percentage=percentage,labels=rownames(cm))
+      result<-plot_confusion_matrix(cm,percentage=percentage,labels=rownames(cm),
+                                    normalize=match.arg(normalize))
       return(result)
     },
     #' @description Plots the observed share of positives per bin of predicted probability.
     #' @param bin_size width of the bins
     #' @param cutoff probability cutoff
     #' @param pos_label class, a label or a number
+    #' @param quantiles number of equally filled bins instead of bins of one width; `NULL` for one
+    #'   width
+    #' @param multiclass a line per class: the share of each class in the bins of `pos_label`
     #' @return plotly figure
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_precision(bin_size=0.2,cutoff=0.5)
+    #' fig<-explainer$plot_precision(cutoff=0.5,quantiles=8,multiclass=TRUE)
     #' if(interactive()) fig
-    plot_precision=function(bin_size=0.1,cutoff=0.5,pos_label=NULL) {
-      result<-plot_precision(self$get_precision_df(bin_size=bin_size,pos_label=pos_label),
-                             cutoff=cutoff)
+    plot_precision=function(bin_size=0.1,cutoff=0.5,pos_label=NULL,quantiles=NULL,
+                            multiclass=FALSE) {
+      df<-self$get_precision_df(bin_size=bin_size,quantiles=quantiles,pos_label=pos_label,
+                                multiclass=multiclass)
+      result<-plot_precision(df,cutoff=cutoff,labels=self$labels,
+                             pos_label=resolve_pos_label(self,pos_label))
       return(result)
     },
     #' @description Plots the lift curve: the share of the positives found as the highest
     #'   predictions are taken first.
     #' @param cutoff probability cutoff, drawn as a vertical line
     #' @param pos_label class, a label or a number
+    #' @param percentage percentages of the rows and of the positives instead of counts
+    #' @param add_wizard also draw the perfect model
     #' @return plotly figure
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
-    #' fig<-explainer$plot_lift_curve(cutoff=0.5)
+    #' fig<-explainer$plot_lift_curve(cutoff=0.5,percentage=FALSE)
     #' if(interactive()) fig
-    plot_lift_curve=function(cutoff=0.5,pos_label=NULL) {
+    plot_lift_curve=function(cutoff=0.5,pos_label=NULL,percentage=TRUE,add_wizard=TRUE) {
       result<-plot_lift_curve(self$get_liftcurve_df(pos_label),
-                              percentile=self$compute_percentile_from_cutoff(cutoff,pos_label))
+                              percentile=self$compute_percentile_from_cutoff(cutoff,pos_label),
+                              add_wizard=add_wizard,percentage=percentage)
       return(result)
     },
     #' @description Plots the cumulative precision of the rows with the highest predictions.
@@ -555,11 +637,55 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
   private=list(
     .pos_label=NULL,
     .pred_probas_raw=NULL,
+    metric_names=c("accuracy","precision","recall","f1","roc_auc","pr_auc","log_loss"),
+    # Computes the metrics of one set of rows: all rows, or the held-out rows of one fold.
+    # y: observed classes
+    # P: matrix of the probabilities of every class
+    # cutoff: probability cutoff
+    # pl: class number
+    # sm: metrics to show, from normalize_show_metrics(); NULL for all
+    # return: named list of metrics
+    compute_part_metrics=function(y,P,cutoff,pl,sm) {
+      y_bin<-as.numeric(y==self$y_values[pl])
+      p<-P[,pl]
+      m<-compute_classifier_metrics(y_bin,p,cutoff)
+      if(is.null(sm))
+        return(m)
+      out<-list()
+      for (nm in names(sm)) {
+        f<-sm[[nm]]
+        if(!is.function(f)) {
+          out[[nm]]<-m[[f]]
+          next
+        }
+        args<-names(formals(f))
+        extra<-list()
+        if("pos_label"%in%args) {
+          yt<-y
+          yp<-P
+          extra$pos_label<-pl
+        } else {
+          yt<-y_bin
+          yp<-p
+        }
+        if("cutoff"%in%args) {
+          extra$cutoff<-cutoff
+        } else {
+          yp<-(yp>=cutoff)*1
+        }
+        out[[nm]]<-tryCatch(do.call(f,c(list(yt,yp),extra)),error=function(e) {
+          stop("Metric ",nm," failed: ",conditionMessage(e),
+               ". It must take y and p, and optionally cutoff and pos_label",call.=FALSE)
+        })
+      }
+      return(out)
+    },
     # Predicts the probability of every class for `X`.
     # X: data frame of encoded features
+    # model: the fitted model; NULL for the model of the explainer
     # return: matrix with one column per class, named by the labels
-    predict_proba_matrix=function(X) {
-      p<-self$predict_fn(self$model,X)
+    predict_proba_matrix=function(X,model=NULL) {
+      p<-self$predict_fn(model%||%self$model,X)
       if(is.matrix(p)) {
         if(ncol(p)!=length(self$labels))
           stop("The model predicts ",ncol(p)," classes but there are ",length(self$labels),
@@ -576,9 +702,53 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
     # Predicts the probability of one class for `X`.
     # X: data frame of encoded features
     # pos_label: class, a label or a number
+    # model: the fitted model; NULL for the model of the explainer
     # return: numeric vector with one value per row
-    predict_numeric=function(X,pos_label=NULL) {
-      result<-private$predict_proba_matrix(X)[,resolve_pos_label(self,pos_label)]
+    predict_numeric=function(X,pos_label=NULL,model=NULL) {
+      result<-private$predict_proba_matrix(X,model)[,resolve_pos_label(self,pos_label)]
+      return(result)
+    },
+    # Gets the stored probabilities of pos_label for all rows.
+    # pos_label: class, a label or a number
+    # return: numeric vector with one value per row of X
+    get_stored_preds=function(pos_label=NULL) {
+      result<-self$get_pred_probas(pos_label)
+      return(result)
+    },
+    # Builds a shapviz object, or one per class, from SHAP values computed elsewhere.
+    # base_value: one base value per class (binary: also one, of the second class)
+    # shap_values: list of one matrix per class (binary: also one matrix, of the second class)
+    # return: mshapviz object with one shapviz per class, or one shapviz
+    build_shap=function(base_value,shap_values) {
+      k<-length(self$labels)
+      if(!is.list(shap_values)||is.data.frame(shap_values)) {
+        if(k!=2)
+          stop("A multiclass model needs a list of SHAP values, one matrix per class",call.=FALSE)
+        return(super$build_shap(base_value,shap_values))
+      }
+      if(length(shap_values)!=k||length(base_value)!=k)
+        stop("Give SHAP values and a base value for each of the ",k," classes",call.=FALSE)
+      svs<-lapply(seq_len(k),function(i) super$build_shap(base_value[[i]],shap_values[[i]]))
+      names(svs)<-self$labels
+      result<-shapviz::mshapviz(svs)
+      return(result)
+    },
+    # Builds a shapviz object, or one per class, that holds SHAP interaction values computed
+    # elsewhere.
+    # A: list of one array per class (binary: also one array, of the second class)
+    # return: mshapviz object with one shapviz per class, or one shapviz
+    build_shap_interactions=function(A) {
+      k<-length(self$labels)
+      if(!is.list(A)) {
+        if(k!=2)
+          stop("A multiclass model needs a list of interaction arrays, one per class",call.=FALSE)
+        return(super$build_shap_interactions(A))
+      }
+      if(length(A)!=k)
+        stop("Give an array of interaction values for each of the ",k," classes",call.=FALSE)
+      svs<-lapply(A,function(a) super$build_shap_interactions(a))
+      names(svs)<-self$labels
+      result<-shapviz::mshapviz(svs)
       return(result)
     },
     # Gets the cache key of the results that depend on the class: the class number.
@@ -645,12 +815,16 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
       result<-if(pl==1)-A else A
       return(result)
     },
-    # Computes the ROC AUC of the predictions, the score of permutation importance.
+    # Computes the score of permutation importance: permutation_metric, else the ROC AUC.
     # p: predicted probabilities of pos_label
+    # rows: row numbers of y that p belongs to
     # pos_label: class, a label or a number
     # return: one number
-    compute_permutation_score=function(p,pos_label) {
-      result<-compute_auc(self$get_y_binary(pos_label),p)
+    compute_permutation_score=function(p,rows,pos_label) {
+      y<-self$get_y_binary(pos_label)[rows]
+      if(!is.null(self$permutation_metric))
+        return(as.numeric(self$permutation_metric(y,p))[1])
+      result<-compute_auc(y,p)
       return(result)
     }
   )

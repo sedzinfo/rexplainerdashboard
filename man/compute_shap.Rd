@@ -11,7 +11,8 @@ compute_shap(
   method = "guess",
   pred_wrapper = NULL,
   interactions = FALSE,
-  unified = NULL
+  unified = NULL,
+  shap_kwargs = NULL
 )
 }
 \arguments{
@@ -33,6 +34,11 @@ a matrix with one column per class; \code{NULL} for \code{\link[=predict_model]{
 
 \item{unified}{ranger or randomForest: the model unified by \code{treeshap::ranger.unify()} or
 \code{treeshap::randomForest.unify()} on \code{X_background}, so it is not unified again}
+
+\item{shap_kwargs}{named list of extra arguments: of \code{kernelshap::kernelshap()} for kernel SHAP,
+such as \code{list(exact=FALSE)}, or of the \code{predict()} of xgboost and lightgbm, such as
+\code{list(approxcontrib=TRUE)} for quicker approximate xgboost values; not used by the other
+methods}
 }
 \value{
 a \code{shapviz} object, or an \code{mshapviz} object with one \code{shapviz} per class for multiclass

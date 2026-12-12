@@ -22,9 +22,9 @@ Each tab of the dashboard is a Shiny module:
 - 🔗 **Interactions**: SHAP interaction values (xgboost, ranger and randomForest models)
 - 🌳 **Trees**: the prediction of each tree, the decision path and the tree diagram (tree models)
 
-`run_app(simple=TRUE)` puts the main views on one page, `save_dashboard_html()` writes
-them to one HTML file, and every view is also an `explainer$plot_*()` method for the console,
-RStudio or Quarto.
+`run_app(simple=TRUE)` puts the main views on one page. The Download menu of the dashboard, and
+`save_dashboard_html()`, write the tabs to one HTML file that opens without R. Every view is also
+an `explainer$plot_*()` method for the console, RStudio or Quarto.
 
 ## Installation
 
@@ -121,6 +121,30 @@ shiny::runApp(appDir=system.file("examples","regression",package="rexplainerdash
 
 A step-by-step walk through one model: `vignette(topic="rexplainerdashboard")`.
 
+The options of the tabs go to `run_app()` by name: the cutoff to start with, the metrics to show,
+the what-if inputs and more (see `?run_app`). `logins` asks for a username and a password first;
+serve such a dashboard over HTTPS.
+
+```r
+run_app(explainer=explainer,cutoff=0.4,show_metrics=c("accuracy","f1"),hide_features="Deck",
+        logins=list(c("ann","a-long-password")))
+```
+
+A tab of your own sits next to the built-in tabs:
+
+```r
+roc_ui<-function(id,explainer) {
+  plotly::plotlyOutput(outputId=shiny::NS(namespace=id,id="plot"))
+}
+roc_server<-function(id,explainer,pos_label) {
+  shiny::moduleServer(id=id,module=function(input,output,session) {
+    output$plot<-plotly::renderPlotly(expr=explainer$plot_roc_auc(pos_label=pos_label()))
+  })
+}
+roc_tab<-build_tab(title="ROC curve",ui=roc_ui,server=roc_server)
+run_app(explainer=explainer,tabs=list("importances",roc_tab))
+```
+
 The views are Shiny modules, so a dashboard with only the parts you need is a few lines. Pass the
 same `pos_label` to every module that should follow the class selector:
 
@@ -174,7 +198,9 @@ know. The plot axes say which scale the SHAP values are on.
 - The positive class is passed to every view, never stored in the explainer, so one app can serve
   several users at once.
 - The tree diagram is an interactive network (visNetwork); there is no R version of dtreeviz.
-- Not ported: ExplainerHub and the command-line tool with its YAML configuration.
+- A misspelled option of `run_app()` stops with an error; Python ignores it.
+- Not ported: ExplainerHub, the command-line tool with its YAML configuration, and
+  InlineExplainer (the `explainer$plot_*()` methods do its job).
 
 ## Acknowledgments
 
