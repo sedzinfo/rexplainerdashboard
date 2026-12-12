@@ -46,7 +46,8 @@
 <span>  method <span class="op">=</span> <span class="st">"guess"</span>,</span>
 <span>  pred_wrapper <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  interactions <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  unified <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  unified <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  shap_kwargs <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -85,6 +86,13 @@ a matrix with one column per class; <code>NULL</code> for <code><a href="predict
 <dt id="arg-unified">unified<a class="anchor" aria-label="anchor" href="#arg-unified"></a></dt>
 <dd><p>ranger or randomForest: the model unified by <code><a href="https://modeloriented.github.io/treeshap/reference/ranger.unify.html" class="external-link">treeshap::ranger.unify()</a></code> or
 <code><a href="https://modeloriented.github.io/treeshap/reference/randomForest.unify.html" class="external-link">treeshap::randomForest.unify()</a></code> on <code>X_background</code>, so it is not unified again</p></dd>
+
+
+<dt id="arg-shap-kwargs">shap_kwargs<a class="anchor" aria-label="anchor" href="#arg-shap-kwargs"></a></dt>
+<dd><p>named list of extra arguments: of <code><a href="https://rdrr.io/pkg/kernelshap/man/kernelshap.html" class="external-link">kernelshap::kernelshap()</a></code> for kernel SHAP,
+such as <code>list(exact=FALSE)</code>, or of the <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> of xgboost and lightgbm, such as
+<code>list(approxcontrib=TRUE)</code> for quicker approximate xgboost values; not used by the other
+methods</p></dd>
 
 </dl></div>
     <div class="section level2">

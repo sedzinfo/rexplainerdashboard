@@ -39,7 +39,13 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">mod_classifier_summary_server</span><span class="op">(</span><span class="va">id</span>, <span class="va">explainer</span>, <span class="va">cutoff</span>, pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">mod_classifier_summary_server</span><span class="op">(</span></span>
+<span>  <span class="va">id</span>,</span>
+<span>  <span class="va">explainer</span>,</span>
+<span>  <span class="va">cutoff</span>,</span>
+<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  show_metrics <span class="op">=</span> <span class="cn">NULL</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -61,6 +67,11 @@
 <dt id="arg-pos-label">pos_label<a class="anchor" aria-label="anchor" href="#arg-pos-label"></a></dt>
 <dd><p>reactive of the positive class, or <code>NULL</code></p></dd>
 
+
+<dt id="arg-show-metrics">show_metrics<a class="anchor" aria-label="anchor" href="#arg-show-metrics"></a></dt>
+<dd><p>metrics to show, in order, and metrics of your own, see
+<code>ClassifierExplainer$compute_metrics()</code>; <code>NULL</code> for all</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -70,7 +81,8 @@
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">args</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,cutoff<span class="op">=</span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/reactive.html" class="external-link">reactive</a></span><span class="op">(</span><span class="fl">0.5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">args</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,cutoff<span class="op">=</span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/reactive.html" class="external-link">reactive</a></span><span class="op">(</span><span class="fl">0.5</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>           show_metrics<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"accuracy"</span>,<span class="st">"roc_auc"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/testServer.html" class="external-link">testServer</a></span><span class="op">(</span>app<span class="op">=</span><span class="va">mod_classifier_summary_server</span>,args<span class="op">=</span><span class="va">args</span>,expr<span class="op">=</span><span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="co"># the table, as HTML</span></span></span>
 <span class="r-in"><span>  <span class="va">html</span><span class="op">&lt;-</span><span class="va">output</span><span class="op">$</span><span class="va">table</span></span></span>

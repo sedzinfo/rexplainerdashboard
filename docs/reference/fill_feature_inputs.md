@@ -26,6 +26,10 @@ fill_feature_inputs(session, explainer, index)
 
 `NULL`, invisibly
 
+## Details
+
+A missing category selects "NA".
+
 ## Examples
 
 ``` r

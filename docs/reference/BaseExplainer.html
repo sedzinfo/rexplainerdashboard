@@ -121,6 +121,29 @@ so that one explainer can serve several dashboard sessions at once.</p>
 spaced rows</p></dd>
 
 
+    <dt><code>cats_notencoded</code></dt>
+<dd><p>named list: one-hot group -&gt; the level of the rows that have none of its
+columns set; a group that is not in it gives such rows <code>NA</code></p></dd>
+
+
+    <dt><code>shap_kwargs</code></dt>
+<dd><p>named list of extra arguments of the SHAP backend, see <code><a href="compute_shap.html">compute_shap()</a></code></p></dd>
+
+
+    <dt><code>permutation_metric</code></dt>
+<dd><p><code>function(y,p)</code> that scores the predictions for the permutation
+importances, higher is better; <code>NULL</code> for the ROC AUC (classifiers) or R-squared (regression)</p></dd>
+
+
+    <dt><code>cv</code></dt>
+<dd><p>number of cross-validation folds of the metrics and permutation importances; <code>NULL</code>
+for none</p></dd>
+
+
+    <dt><code>fit_fn</code></dt>
+<dd><p><code>function(X,y)</code> that fits the model again on the rows of one fold (with <code>cv</code>)</p></dd>
+
+
 </dl><p></p></div>
     </div>
     <div class="section level2">
@@ -159,9 +182,17 @@ spaced rows</p></dd>
 <li><p><a href="#method-BaseExplainer-get_index"><code>BaseExplainer$get_index()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-check_index"><code>BaseExplainer$check_index()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-get_index_list"><code>BaseExplainer$get_index_list()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-reset_index_list"><code>BaseExplainer$reset_index_list()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-set_index_list_func"><code>BaseExplainer$set_index_list_func()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-set_index_exists_func"><code>BaseExplainer$set_index_exists_func()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-set_X_row_func"><code>BaseExplainer$set_X_row_func()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-set_y_func"><code>BaseExplainer$set_y_func()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-get_X_row"><code>BaseExplainer$get_X_row()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-get_X_cats_row"><code>BaseExplainer$get_X_cats_row()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-get_y"><code>BaseExplainer$get_y()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-get_prediction"><code>BaseExplainer$get_prediction()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-get_pred_percentiles"><code>BaseExplainer$get_pred_percentiles()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-get_prediction_percentile"><code>BaseExplainer$get_prediction_percentile()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-get_col"><code>BaseExplainer$get_col()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-get_description"><code>BaseExplainer$get_description()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-get_description_list"><code>BaseExplainer$get_description_list()</code></a></p></li>
@@ -193,6 +224,9 @@ spaced rows</p></dd>
 <li><p><a href="#method-BaseExplainer-plot_pdp"><code>BaseExplainer$plot_pdp()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-plot_interactions"><code>BaseExplainer$plot_interactions()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-plot_interaction_dependence"><code>BaseExplainer$plot_interaction_dependence()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-set_shap_values"><code>BaseExplainer$set_shap_values()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-set_shap_interaction_values"><code>BaseExplainer$set_shap_interaction_values()</code></a></p></li>
+<li><p><a href="#method-BaseExplainer-compute_memory_usage"><code>BaseExplainer$compute_memory_usage()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-dump"><code>BaseExplainer$dump()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-print"><code>BaseExplainer$print()</code></a></p></li>
 <li><p><a href="#method-BaseExplainer-clone"><code>BaseExplainer$clone()</code></a></p></li>
@@ -212,7 +246,12 @@ spaced rows</p></dd>
 <span>  target <span class="op">=</span> <span class="st">"target"</span>,</span>
 <span>  units <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  na_fill <span class="op">=</span> <span class="op">-</span><span class="fl">999</span>,</span>
-<span>  predict_fn <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  predict_fn <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cats_notencoded <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  shap_kwargs <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  permutation_metric <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cv <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  fit_fn <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
@@ -253,6 +292,25 @@ prefixes such as <code>c("Sex","Deck")</code> (every column that starts with <co
       <dt><code>predict_fn</code></dt>
 <dd><p><code>function(model,X)</code> that gives the predictions; <code>NULL</code> for
 <code><a href="predict_model.html">predict_model()</a></code></p></dd>
+
+      <dt><code>cats_notencoded</code></dt>
+<dd><p>named list: one-hot group -&gt; the level shown for the rows that have
+none of its columns set, such as <code>list(Deck="Unknown")</code>; other groups show <code>NA</code></p></dd>
+
+      <dt><code>shap_kwargs</code></dt>
+<dd><p>named list of extra arguments of the SHAP backend, see <code><a href="compute_shap.html">compute_shap()</a></code></p></dd>
+
+      <dt><code>permutation_metric</code></dt>
+<dd><p><code>function(y,p)</code> that scores the predictions for the permutation
+importances, higher is better: <code>y</code> is 0/1 for the class (classifiers) or the observed
+values, <code>p</code> the probabilities or predictions; <code>NULL</code> for the ROC AUC or R-squared</p></dd>
+
+      <dt><code>cv</code></dt>
+<dd><p>number of cross-validation folds: the metrics and permutation importances are then
+averaged over models fitted again by <code>fit_fn</code>; pass the training data as <code>X</code> and <code>y</code></p></dd>
+
+      <dt><code>fit_fn</code></dt>
+<dd><p><code>function(X,y)</code> that returns the model fitted on <code>X</code> and <code>y</code>, needed with <code>cv</code></p></dd>
 
 
 </dl><p></p></div>
@@ -338,19 +396,20 @@ importances.</p><div class="section">
 
 <p></p><hr><a id="method-BaseExplainer-check_index"></a><div class="section">
 <h3 id="baseexplainer-check-index-"><code>BaseExplainer$check_index()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-check-index-"></a></h3>
-<p>Checks whether <code>index</code> is a row name of <code>X</code>.</p><div class="section">
+<p>Checks whether <code>index</code> names a row: a row of <code>X</code>, a row of the list of
+<code>set_index_list_func()</code>, or a row that the function of <code>set_index_exists_func()</code> accepts.</p><div class="section">
 <h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">check_index</span><span class="op">(</span><span class="va">index</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>index</code></dt>
-<dd><p>a row name</p></dd>
+<dd><p>row names</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
 <h4 id="returns-4">Returns<a class="anchor" aria-label="anchor" href="#returns-4"></a></h4>
-<p><code>TRUE</code> or <code>FALSE</code></p>
+<p><code>TRUE</code> or <code>FALSE</code> for each row name</p>
 </div><p></p><div class="section">
 <h4 id="examples-4">Examples<a class="anchor" aria-label="anchor" href="#examples-4"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
@@ -361,9 +420,13 @@ importances.</p><div class="section">
 
 <p></p><hr><a id="method-BaseExplainer-get_index_list"></a><div class="section">
 <h3 id="baseexplainer-get-index-list-"><code>BaseExplainer$get_index_list()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-index-list-"></a></h3>
-<p>Gets all row names of <code>X</code>.</p><div class="section">
+<p>Gets the row names that the dashboard offers: the row names of <code>X</code>, or the list
+of the function set by <code>set_index_list_func()</code>.</p><div class="section">
 <h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_index_list</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="details-2">Details<a class="anchor" aria-label="anchor" href="#details-2"></a></h4>
+<p>The list of the function is read once and kept; <code>reset_index_list()</code> reads it again.</p>
 </div><p></p><div class="section">
 <h4 id="returns-5">Returns<a class="anchor" aria-label="anchor" href="#returns-5"></a></h4>
 <p>character vector of row names</p>
@@ -375,13 +438,144 @@ importances.</p><div class="section">
 
 </div>
 
+<p></p><hr><a id="method-BaseExplainer-reset_index_list"></a><div class="section">
+<h3 id="baseexplainer-reset-index-list-"><code>BaseExplainer$reset_index_list()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-reset-index-list-"></a></h3>
+<p>Reads the list of row names of <code>set_index_list_func()</code> again.</p><div class="section">
+<h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">reset_index_list</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="returns-6">Returns<a class="anchor" aria-label="anchor" href="#returns-6"></a></h4>
+<p>the explainer, invisibly</p>
+</div><p></p><div class="section">
+<h4 id="examples-6">Examples<a class="anchor" aria-label="anchor" href="#examples-6"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>,<span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">reset_index_list</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-BaseExplainer-set_index_list_func"></a><div class="section">
+<h3 id="baseexplainer-set-index-list-func-"><code>BaseExplainer$set_index_list_func()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-set-index-list-func-"></a></h3>
+<p>Sets a function that lists the row names the dashboard offers, such as the keys
+of a database table.</p><div class="section">
+<h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span><span class="va">func</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>func</code></dt>
+<dd><p><code>function()</code> that returns the row names</p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="details-3">Details<a class="anchor" aria-label="anchor" href="#details-3"></a></h4>
+<p>Rows that are not in <code>X</code> need <code>set_X_row_func()</code> too. The list is read once, on
+first use; <code>reset_index_list()</code> reads it again.</p>
+</div><p></p><div class="section">
+<h4 id="returns-7">Returns<a class="anchor" aria-label="anchor" href="#returns-7"></a></h4>
+<p>the explainer, invisibly</p>
+</div><p></p><div class="section">
+<h4 id="examples-7">Examples<a class="anchor" aria-label="anchor" href="#examples-7"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>,<span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index_list</span><span class="op">(</span><span class="op">)</span>,<span class="fl">2</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-BaseExplainer-set_index_exists_func"></a><div class="section">
+<h3 id="baseexplainer-set-index-exists-func-"><code>BaseExplainer$set_index_exists_func()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-set-index-exists-func-"></a></h3>
+<p>Sets a function that checks whether a row name that <code>X</code> does not have exists in
+another source.</p><div class="section">
+<h4 id="usage-8">Usage<a class="anchor" aria-label="anchor" href="#usage-8"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span><span class="va">func</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>func</code></dt>
+<dd><p><code>function(index)</code> that returns <code>TRUE</code> or <code>FALSE</code></p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="details-4">Details<a class="anchor" aria-label="anchor" href="#details-4"></a></h4>
+<p>The dashboard then lets you type any row name in its row selectors, and
+<code>check_index()</code> asks this function about the names it does not know.</p>
+</div><p></p><div class="section">
+<h4 id="returns-8">Returns<a class="anchor" aria-label="anchor" href="#returns-8"></a></h4>
+<p>the explainer, invisibly</p>
+</div><p></p><div class="section">
+<h4 id="examples-8">Examples<a class="anchor" aria-label="anchor" href="#examples-8"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/startsWith.html" class="external-link">startsWith</a></span><span class="op">(</span><span class="va">index</span>,<span class="st">"new"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">check_index</span><span class="op">(</span>index<span class="op">=</span><span class="st">"new passenger"</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-BaseExplainer-set_X_row_func"></a><div class="section">
+<h3 id="baseexplainer-set-x-row-func-"><code>BaseExplainer$set_X_row_func()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-set-x-row-func-"></a></h3>
+<p>Sets a function that gets a row of encoded features that <code>X</code> does not have, for
+instance from a database.</p><div class="section">
+<h4 id="usage-9">Usage<a class="anchor" aria-label="anchor" href="#usage-9"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">set_X_row_func</span><span class="op">(</span><span class="va">func</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-6">Arguments<a class="anchor" aria-label="anchor" href="#arguments-6"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>func</code></dt>
+<dd><p><code>function(index)</code> that returns a data frame with one row and the columns of <code>X</code></p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="details-5">Details<a class="anchor" aria-label="anchor" href="#details-5"></a></h4>
+<p>The row must be known to <code>check_index()</code>: set <code>set_index_list_func()</code> or
+<code>set_index_exists_func()</code> too. Its SHAP values are computed when they are asked for, as for
+a what-if row.</p>
+</div><p></p><div class="section">
+<h4 id="returns-9">Returns<a class="anchor" aria-label="anchor" href="#returns-9"></a></h4>
+<p>the explainer, invisibly</p>
+</div><p></p><div class="section">
+<h4 id="examples-9">Examples<a class="anchor" aria-label="anchor" href="#examples-9"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>,<span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_X_row_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">[</span><span class="fl">1</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_X_row</span><span class="op">(</span>index<span class="op">=</span><span class="st">"new passenger"</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-BaseExplainer-set_y_func"></a><div class="section">
+<h3 id="baseexplainer-set-y-func-"><code>BaseExplainer$set_y_func()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-set-y-func-"></a></h3>
+<p>Sets a function that gets the observed outcome of a row that <code>X</code> does not have.</p><div class="section">
+<h4 id="usage-10">Usage<a class="anchor" aria-label="anchor" href="#usage-10"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">set_y_func</span><span class="op">(</span><span class="va">func</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-7">Arguments<a class="anchor" aria-label="anchor" href="#arguments-7"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>func</code></dt>
+<dd><p><code>function(index)</code> that returns one observed value</p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="returns-10">Returns<a class="anchor" aria-label="anchor" href="#returns-10"></a></h4>
+<p>the explainer, invisibly</p>
+</div><p></p><div class="section">
+<h4 id="examples-10">Examples<a class="anchor" aria-label="anchor" href="#examples-10"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>,<span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_y_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_y</span><span class="op">(</span>index<span class="op">=</span><span class="st">"new passenger"</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
 <p></p><hr><a id="method-BaseExplainer-get_X_row"></a><div class="section">
 <h3 id="baseexplainer-get-x-row-"><code>BaseExplainer$get_X_row()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-x-row-"></a></h3>
 <p>Gets one row of <code>X</code>, the encoded features.</p><div class="section">
-<h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
+<h4 id="usage-11">Usage<a class="anchor" aria-label="anchor" href="#usage-11"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_X_row</span><span class="op">(</span>index <span class="op">=</span> <span class="cn">NULL</span>, X_row <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
+<h4 id="arguments-8">Arguments<a class="anchor" aria-label="anchor" href="#arguments-8"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>index</code></dt>
 <dd><p>a row name; not used when <code>X_row</code> is given</p></dd>
 
@@ -391,10 +585,13 @@ importances.</p><div class="section">
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-6">Returns<a class="anchor" aria-label="anchor" href="#returns-6"></a></h4>
+<h4 id="details-6">Details<a class="anchor" aria-label="anchor" href="#details-6"></a></h4>
+<p>A row name that <code>X</code> does not have comes from the function of <code>set_X_row_func()</code>.</p>
+</div><p></p><div class="section">
+<h4 id="returns-11">Returns<a class="anchor" aria-label="anchor" href="#returns-11"></a></h4>
 <p>data frame with one row</p>
 </div><p></p><div class="section">
-<h4 id="examples-6">Examples<a class="anchor" aria-label="anchor" href="#examples-6"></a></h4>
+<h4 id="examples-11">Examples<a class="anchor" aria-label="anchor" href="#examples-11"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_X_row</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -404,10 +601,10 @@ importances.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-get_X_cats_row"></a><div class="section">
 <h3 id="baseexplainer-get-x-cats-row-"><code>BaseExplainer$get_X_cats_row()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-x-cats-row-"></a></h3>
 <p>Gets one row of <code>X_cats</code>, with the one-hot groups merged.</p><div class="section">
-<h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
+<h4 id="usage-12">Usage<a class="anchor" aria-label="anchor" href="#usage-12"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_X_cats_row</span><span class="op">(</span>index <span class="op">=</span> <span class="cn">NULL</span>, X_row <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
+<h4 id="arguments-9">Arguments<a class="anchor" aria-label="anchor" href="#arguments-9"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>index</code></dt>
 <dd><p>a row name; not used when <code>X_row</code> is given</p></dd>
 
@@ -417,10 +614,10 @@ importances.</p><div class="section">
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-7">Returns<a class="anchor" aria-label="anchor" href="#returns-7"></a></h4>
+<h4 id="returns-12">Returns<a class="anchor" aria-label="anchor" href="#returns-12"></a></h4>
 <p>data frame with one row</p>
 </div><p></p><div class="section">
-<h4 id="examples-7">Examples<a class="anchor" aria-label="anchor" href="#examples-7"></a></h4>
+<h4 id="examples-12">Examples<a class="anchor" aria-label="anchor" href="#examples-12"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_X_cats_row</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -430,22 +627,122 @@ importances.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-get_y"></a><div class="section">
 <h3 id="baseexplainer-get-y-"><code>BaseExplainer$get_y()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-y-"></a></h3>
 <p>Gets the observed outcome of one row.</p><div class="section">
-<h4 id="usage-8">Usage<a class="anchor" aria-label="anchor" href="#usage-8"></a></h4>
+<h4 id="usage-13">Usage<a class="anchor" aria-label="anchor" href="#usage-13"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_y</span><span class="op">(</span><span class="va">index</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-6">Arguments<a class="anchor" aria-label="anchor" href="#arguments-6"></a></h4>
+<h4 id="arguments-10">Arguments<a class="anchor" aria-label="anchor" href="#arguments-10"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>index</code></dt>
 <dd><p>a row name</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-8">Returns<a class="anchor" aria-label="anchor" href="#returns-8"></a></h4>
+<h4 id="details-7">Details<a class="anchor" aria-label="anchor" href="#details-7"></a></h4>
+<p>A row name that <code>X</code> does not have gets its value from the function of
+<code>set_y_func()</code>, or <code>NA</code> without one.</p>
+</div><p></p><div class="section">
+<h4 id="returns-13">Returns<a class="anchor" aria-label="anchor" href="#returns-13"></a></h4>
 <p>the observed value, or <code>NA</code> without <code>y</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-8">Examples<a class="anchor" aria-label="anchor" href="#examples-8"></a></h4>
+<h4 id="examples-13">Examples<a class="anchor" aria-label="anchor" href="#examples-13"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_y</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-BaseExplainer-get_prediction"></a><div class="section">
+<h3 id="baseexplainer-get-prediction-"><code>BaseExplainer$get_prediction()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-prediction-"></a></h3>
+<p>Gets the prediction of one row: the probability of <code>pos_label</code> for a
+classifier, the predicted value for regression.</p><div class="section">
+<h4 id="usage-14">Usage<a class="anchor" aria-label="anchor" href="#usage-14"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_prediction</span><span class="op">(</span>index <span class="op">=</span> <span class="cn">NULL</span>, X_row <span class="op">=</span> <span class="cn">NULL</span>, pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-11">Arguments<a class="anchor" aria-label="anchor" href="#arguments-11"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>index</code></dt>
+<dd><p>a row name</p></dd>
+
+      <dt><code>X_row</code></dt>
+<dd><p>data frame with one row of encoded features (what-if)</p></dd>
+
+      <dt><code>pos_label</code></dt>
+<dd><p>class (classifiers)</p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="returns-14">Returns<a class="anchor" aria-label="anchor" href="#returns-14"></a></h4>
+<p>number</p>
+</div><p></p><div class="section">
+<h4 id="examples-14">Examples<a class="anchor" aria-label="anchor" href="#examples-14"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_prediction</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span>,pos_label<span class="op">=</span><span class="st">"Survived"</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-BaseExplainer-get_pred_percentiles"></a><div class="section">
+<h3 id="baseexplainer-get-pred-percentiles-"><code>BaseExplainer$get_pred_percentiles()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-pred-percentiles-"></a></h3>
+<p>Gets the percentile rank of every prediction: its rank among all predictions,
+the lowest first, divided by the number of rows.</p><div class="section">
+<h4 id="usage-15">Usage<a class="anchor" aria-label="anchor" href="#usage-15"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_pred_percentiles</span><span class="op">(</span>pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-12">Arguments<a class="anchor" aria-label="anchor" href="#arguments-12"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>pos_label</code></dt>
+<dd><p>class (classifiers)</p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="details-8">Details<a class="anchor" aria-label="anchor" href="#details-8"></a></h4>
+<p>Tied predictions share the lowest of their ranks, as in the Python library.</p>
+</div><p></p><div class="section">
+<h4 id="returns-15">Returns<a class="anchor" aria-label="anchor" href="#returns-15"></a></h4>
+<p>numeric vector from 0 to 1, one value per row</p>
+</div><p></p><div class="section">
+<h4 id="examples-15">Examples<a class="anchor" aria-label="anchor" href="#examples-15"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_pred_percentiles</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-BaseExplainer-get_prediction_percentile"></a><div class="section">
+<h3 id="baseexplainer-get-prediction-percentile-"><code>BaseExplainer$get_prediction_percentile()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-prediction-percentile-"></a></h3>
+<p>Gets the percentile rank of the prediction of one row among the predictions of
+all rows of <code>X</code>.</p><div class="section">
+<h4 id="usage-16">Usage<a class="anchor" aria-label="anchor" href="#usage-16"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_prediction_percentile</span><span class="op">(</span></span>
+<span>  index <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  X_row <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
+<span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-13">Arguments<a class="anchor" aria-label="anchor" href="#arguments-13"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>index</code></dt>
+<dd><p>a row name</p></dd>
+
+      <dt><code>X_row</code></dt>
+<dd><p>data frame with one row of encoded features (what-if)</p></dd>
+
+      <dt><code>pos_label</code></dt>
+<dd><p>class (classifiers)</p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="details-9">Details<a class="anchor" aria-label="anchor" href="#details-9"></a></h4>
+<p>For a row of <code>X</code> it is the value of <code>get_pred_percentiles()</code>. A row that is not in
+<code>X</code> (what-if, or loaded by <code>set_X_row_func()</code>) is ranked the same way among the rows of
+<code>X</code>, at most 1.</p>
+</div><p></p><div class="section">
+<h4 id="returns-16">Returns<a class="anchor" aria-label="anchor" href="#returns-16"></a></h4>
+<p>number from 0 to 1</p>
+</div><p></p><div class="section">
+<h4 id="examples-16">Examples<a class="anchor" aria-label="anchor" href="#examples-16"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_prediction_percentile</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
 </div>
@@ -453,20 +750,20 @@ importances.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-get_col"></a><div class="section">
 <h3 id="baseexplainer-get-col-"><code>BaseExplainer$get_col()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-col-"></a></h3>
 <p>Gets one column of <code>X_cats</code>.</p><div class="section">
-<h4 id="usage-9">Usage<a class="anchor" aria-label="anchor" href="#usage-9"></a></h4>
+<h4 id="usage-17">Usage<a class="anchor" aria-label="anchor" href="#usage-17"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_col</span><span class="op">(</span><span class="va">col</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-7">Arguments<a class="anchor" aria-label="anchor" href="#arguments-7"></a></h4>
+<h4 id="arguments-14">Arguments<a class="anchor" aria-label="anchor" href="#arguments-14"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-9">Returns<a class="anchor" aria-label="anchor" href="#returns-9"></a></h4>
+<h4 id="returns-17">Returns<a class="anchor" aria-label="anchor" href="#returns-17"></a></h4>
 <p>vector of feature values</p>
 </div><p></p><div class="section">
-<h4 id="examples-9">Examples<a class="anchor" aria-label="anchor" href="#examples-9"></a></h4>
+<h4 id="examples-17">Examples<a class="anchor" aria-label="anchor" href="#examples-17"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_col</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -476,20 +773,20 @@ importances.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-get_description"></a><div class="section">
 <h3 id="baseexplainer-get-description-"><code>BaseExplainer$get_description()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-description-"></a></h3>
 <p>Gets the description of a feature.</p><div class="section">
-<h4 id="usage-10">Usage<a class="anchor" aria-label="anchor" href="#usage-10"></a></h4>
+<h4 id="usage-18">Usage<a class="anchor" aria-label="anchor" href="#usage-18"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_description</span><span class="op">(</span><span class="va">col</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-8">Arguments<a class="anchor" aria-label="anchor" href="#arguments-8"></a></h4>
+<h4 id="arguments-15">Arguments<a class="anchor" aria-label="anchor" href="#arguments-15"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-10">Returns<a class="anchor" aria-label="anchor" href="#returns-10"></a></h4>
+<h4 id="returns-18">Returns<a class="anchor" aria-label="anchor" href="#returns-18"></a></h4>
 <p>character string; "" when there is none</p>
 </div><p></p><div class="section">
-<h4 id="examples-10">Examples<a class="anchor" aria-label="anchor" href="#examples-10"></a></h4>
+<h4 id="examples-18">Examples<a class="anchor" aria-label="anchor" href="#examples-18"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_description</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -499,20 +796,20 @@ importances.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-get_description_list"></a><div class="section">
 <h3 id="baseexplainer-get-description-list-"><code>BaseExplainer$get_description_list()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-description-list-"></a></h3>
 <p>Gets the descriptions of several features.</p><div class="section">
-<h4 id="usage-11">Usage<a class="anchor" aria-label="anchor" href="#usage-11"></a></h4>
+<h4 id="usage-19">Usage<a class="anchor" aria-label="anchor" href="#usage-19"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_description_list</span><span class="op">(</span><span class="va">cols</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-9">Arguments<a class="anchor" aria-label="anchor" href="#arguments-9"></a></h4>
+<h4 id="arguments-16">Arguments<a class="anchor" aria-label="anchor" href="#arguments-16"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>cols</code></dt>
 <dd><p>feature names</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-11">Returns<a class="anchor" aria-label="anchor" href="#returns-11"></a></h4>
+<h4 id="returns-19">Returns<a class="anchor" aria-label="anchor" href="#returns-19"></a></h4>
 <p>named character vector</p>
 </div><p></p><div class="section">
-<h4 id="examples-11">Examples<a class="anchor" aria-label="anchor" href="#examples-11"></a></h4>
+<h4 id="examples-19">Examples<a class="anchor" aria-label="anchor" href="#examples-19"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_description_list</span><span class="op">(</span>cols<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Age"</span>,<span class="st">"Sex"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -522,13 +819,13 @@ importances.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-get_descriptions_df"></a><div class="section">
 <h3 id="baseexplainer-get-descriptions-df-"><code>BaseExplainer$get_descriptions_df()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-descriptions-df-"></a></h3>
 <p>Gets a table of the features and their descriptions.</p><div class="section">
-<h4 id="usage-12">Usage<a class="anchor" aria-label="anchor" href="#usage-12"></a></h4>
+<h4 id="usage-20">Usage<a class="anchor" aria-label="anchor" href="#usage-20"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_descriptions_df</span><span class="op">(</span></span>
 <span>  sort <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"alphabet"</span>, <span class="st">"shap"</span><span class="op">)</span>,</span>
 <span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-10">Arguments<a class="anchor" aria-label="anchor" href="#arguments-10"></a></h4>
+<h4 id="arguments-17">Arguments<a class="anchor" aria-label="anchor" href="#arguments-17"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>sort</code></dt>
 <dd><p>"alphabet", or "shap" for the most important first</p></dd>
 
@@ -538,10 +835,10 @@ importances.</p><div class="section">
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-12">Returns<a class="anchor" aria-label="anchor" href="#returns-12"></a></h4>
+<h4 id="returns-20">Returns<a class="anchor" aria-label="anchor" href="#returns-20"></a></h4>
 <p>data frame with <code>Feature</code> and <code>Description</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-12">Examples<a class="anchor" aria-label="anchor" href="#examples-12"></a></h4>
+<h4 id="examples-20">Examples<a class="anchor" aria-label="anchor" href="#examples-20"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_descriptions_df</span><span class="op">(</span>sort<span class="op">=</span><span class="st">"shap"</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -551,7 +848,7 @@ importances.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-get_ordered_cats"></a><div class="section">
 <h3 id="baseexplainer-get-ordered-cats-"><code>BaseExplainer$get_ordered_cats()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-ordered-cats-"></a></h3>
 <p>Gets the levels of a categorical feature in a chosen order.</p><div class="section">
-<h4 id="usage-13">Usage<a class="anchor" aria-label="anchor" href="#usage-13"></a></h4>
+<h4 id="usage-21">Usage<a class="anchor" aria-label="anchor" href="#usage-21"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_ordered_cats</span><span class="op">(</span></span>
 <span>  <span class="va">col</span>,</span>
 <span>  topx <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -559,7 +856,7 @@ importances.</p><div class="section">
 <span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-11">Arguments<a class="anchor" aria-label="anchor" href="#arguments-11"></a></h4>
+<h4 id="arguments-18">Arguments<a class="anchor" aria-label="anchor" href="#arguments-18"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
@@ -576,10 +873,10 @@ SHAP value first)</p></dd>
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-13">Returns<a class="anchor" aria-label="anchor" href="#returns-13"></a></h4>
+<h4 id="returns-21">Returns<a class="anchor" aria-label="anchor" href="#returns-21"></a></h4>
 <p>character vector of levels</p>
 </div><p></p><div class="section">
-<h4 id="examples-13">Examples<a class="anchor" aria-label="anchor" href="#examples-13"></a></h4>
+<h4 id="examples-21">Examples<a class="anchor" aria-label="anchor" href="#examples-21"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_ordered_cats</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Sex"</span>,sort<span class="op">=</span><span class="st">"freq"</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -588,23 +885,27 @@ SHAP value first)</p></dd>
 
 <p></p><hr><a id="method-BaseExplainer-get_random_index"></a><div class="section">
 <h3 id="baseexplainer-get-random-index-"><code>BaseExplainer$get_random_index()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-random-index-"></a></h3>
-<p>Picks a random row name.</p><div class="section">
-<h4 id="usage-14">Usage<a class="anchor" aria-label="anchor" href="#usage-14"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<p>Picks a random row name, optionally among the rows with some feature values.</p><div class="section">
+<h4 id="usage-22">Usage<a class="anchor" aria-label="anchor" href="#usage-22"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>feature_filters <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-12">Arguments<a class="anchor" aria-label="anchor" href="#arguments-12"></a></h4>
-<p></p><div class="arguments"><dl><dt><code>...</code></dt>
+<h4 id="arguments-19">Arguments<a class="anchor" aria-label="anchor" href="#arguments-19"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>feature_filters</code></dt>
+<dd><p>named list: feature -&gt; <code>list(min=,max=)</code> for a range (either end may
+be left out), or the values to keep; <code>NA</code> among them keeps the missing values</p></dd>
+
+      <dt><code>...</code></dt>
 <dd><p>filters of the subclasses</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-14">Returns<a class="anchor" aria-label="anchor" href="#returns-14"></a></h4>
+<h4 id="returns-22">Returns<a class="anchor" aria-label="anchor" href="#returns-22"></a></h4>
 <p>row name</p>
 </div><p></p><div class="section">
-<h4 id="examples-14">Examples<a class="anchor" aria-label="anchor" href="#examples-14"></a></h4>
+<h4 id="examples-22">Examples<a class="anchor" aria-label="anchor" href="#examples-22"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>feature_filters<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Sex<span class="op">=</span><span class="st">"female"</span>,Age<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min<span class="op">=</span><span class="fl">30</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
 </div>
@@ -613,20 +914,20 @@ SHAP value first)</p></dd>
 <h3 id="baseexplainer-get-idx-sample-"><code>BaseExplainer$get_idx_sample()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-idx-sample-"></a></h3>
 <p>Gets the numbers of up to <code>sample_size</code> evenly spaced rows, the same rows on
 every call.</p><div class="section">
-<h4 id="usage-15">Usage<a class="anchor" aria-label="anchor" href="#usage-15"></a></h4>
+<h4 id="usage-23">Usage<a class="anchor" aria-label="anchor" href="#usage-23"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_idx_sample</span><span class="op">(</span>sample_size <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-13">Arguments<a class="anchor" aria-label="anchor" href="#arguments-13"></a></h4>
+<h4 id="arguments-20">Arguments<a class="anchor" aria-label="anchor" href="#arguments-20"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>sample_size</code></dt>
 <dd><p>number of rows; <code>NULL</code> for all rows</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-15">Returns<a class="anchor" aria-label="anchor" href="#returns-15"></a></h4>
+<h4 id="returns-23">Returns<a class="anchor" aria-label="anchor" href="#returns-23"></a></h4>
 <p>row numbers</p>
 </div><p></p><div class="section">
-<h4 id="examples-15">Examples<a class="anchor" aria-label="anchor" href="#examples-15"></a></h4>
+<h4 id="examples-23">Examples<a class="anchor" aria-label="anchor" href="#examples-23"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_idx_sample</span><span class="op">(</span>sample_size<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -636,14 +937,14 @@ every call.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-compute_permutation_importances"></a><div class="section">
 <h3 id="baseexplainer-compute-permutation-importances-"><code>BaseExplainer$compute_permutation_importances()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-compute-permutation-importances-"></a></h3>
 <p>Computes permutation importances: the drop in score when a feature is shuffled.</p><div class="section">
-<h4 id="usage-16">Usage<a class="anchor" aria-label="anchor" href="#usage-16"></a></h4>
+<h4 id="usage-24">Usage<a class="anchor" aria-label="anchor" href="#usage-24"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">compute_permutation_importances</span><span class="op">(</span></span>
 <span>  n_repeats <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-14">Arguments<a class="anchor" aria-label="anchor" href="#arguments-14"></a></h4>
+<h4 id="arguments-21">Arguments<a class="anchor" aria-label="anchor" href="#arguments-21"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>n_repeats</code></dt>
 <dd><p>number of shuffles per feature</p></dd>
 
@@ -656,15 +957,17 @@ every call.</p><div class="section">
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="details-2">Details<a class="anchor" aria-label="anchor" href="#details-2"></a></h4>
-<p>The score is the ROC AUC for classifiers and R-squared for regression, averaged over
-<code>n_repeats</code> shuffles. A one-hot group is shuffled as one feature. The results are cached
-per class, <code>n_repeats</code> and <code>seed</code>.</p>
+<h4 id="details-10">Details<a class="anchor" aria-label="anchor" href="#details-10"></a></h4>
+<p>The score is <code>permutation_metric</code>, else the ROC AUC for classifiers and R-squared
+for regression, averaged over <code>n_repeats</code> shuffles. A one-hot group is shuffled as one
+feature. With <code>cv</code> the drops are computed on the held-out rows of each fold, with the model
+fitted on the other rows, and averaged over the folds. The results are cached per class,
+<code>n_repeats</code> and <code>seed</code>.</p>
 </div><p></p><div class="section">
-<h4 id="returns-16">Returns<a class="anchor" aria-label="anchor" href="#returns-16"></a></h4>
+<h4 id="returns-24">Returns<a class="anchor" aria-label="anchor" href="#returns-24"></a></h4>
 <p>data frame with <code>Feature</code> and <code>Importance</code>, the most important first</p>
 </div><p></p><div class="section">
-<h4 id="examples-16">Examples<a class="anchor" aria-label="anchor" href="#examples-16"></a></h4>
+<h4 id="examples-24">Examples<a class="anchor" aria-label="anchor" href="#examples-24"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_permutation_importances</span><span class="op">(</span>n_repeats<span class="op">=</span><span class="fl">3</span>,seed<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -674,14 +977,14 @@ per class, <code>n_repeats</code> and <code>seed</code>.</p>
 <p></p><hr><a id="method-BaseExplainer-get_permutation_importances_df"></a><div class="section">
 <h3 id="baseexplainer-get-permutation-importances-df-"><code>BaseExplainer$get_permutation_importances_df()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-permutation-importances-df-"></a></h3>
 <p>Gets the permutation importances, optionally only the top ones.</p><div class="section">
-<h4 id="usage-17">Usage<a class="anchor" aria-label="anchor" href="#usage-17"></a></h4>
+<h4 id="usage-25">Usage<a class="anchor" aria-label="anchor" href="#usage-25"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_permutation_importances_df</span><span class="op">(</span></span>
 <span>  topx <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-15">Arguments<a class="anchor" aria-label="anchor" href="#arguments-15"></a></h4>
+<h4 id="arguments-22">Arguments<a class="anchor" aria-label="anchor" href="#arguments-22"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>topx</code></dt>
 <dd><p>keep the <code>topx</code> most important features; <code>NULL</code> for all</p></dd>
 
@@ -694,10 +997,10 @@ per class, <code>n_repeats</code> and <code>seed</code>.</p>
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-17">Returns<a class="anchor" aria-label="anchor" href="#returns-17"></a></h4>
+<h4 id="returns-25">Returns<a class="anchor" aria-label="anchor" href="#returns-25"></a></h4>
 <p>data frame with <code>Feature</code> and <code>Importance</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-17">Examples<a class="anchor" aria-label="anchor" href="#examples-17"></a></h4>
+<h4 id="examples-25">Examples<a class="anchor" aria-label="anchor" href="#examples-25"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_permutation_importances_df</span><span class="op">(</span>topx<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -707,7 +1010,7 @@ per class, <code>n_repeats</code> and <code>seed</code>.</p>
 <p></p><hr><a id="method-BaseExplainer-get_importances_df"></a><div class="section">
 <h3 id="baseexplainer-get-importances-df-"><code>BaseExplainer$get_importances_df()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-importances-df-"></a></h3>
 <p>Gets the SHAP or the permutation importances.</p><div class="section">
-<h4 id="usage-18">Usage<a class="anchor" aria-label="anchor" href="#usage-18"></a></h4>
+<h4 id="usage-26">Usage<a class="anchor" aria-label="anchor" href="#usage-26"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_importances_df</span><span class="op">(</span></span>
 <span>  kind <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"shap"</span>, <span class="st">"permutation"</span><span class="op">)</span>,</span>
 <span>  topx <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -715,7 +1018,7 @@ per class, <code>n_repeats</code> and <code>seed</code>.</p>
 <span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-16">Arguments<a class="anchor" aria-label="anchor" href="#arguments-16"></a></h4>
+<h4 id="arguments-23">Arguments<a class="anchor" aria-label="anchor" href="#arguments-23"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>kind</code></dt>
 <dd><p>"shap" (mean absolute SHAP value) or "permutation"</p></dd>
 
@@ -731,10 +1034,10 @@ per class, <code>n_repeats</code> and <code>seed</code>.</p>
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-18">Returns<a class="anchor" aria-label="anchor" href="#returns-18"></a></h4>
+<h4 id="returns-26">Returns<a class="anchor" aria-label="anchor" href="#returns-26"></a></h4>
 <p>data frame with <code>Feature</code> and <code>MeanAbsShap</code> or <code>Importance</code>, the most important first</p>
 </div><p></p><div class="section">
-<h4 id="examples-18">Examples<a class="anchor" aria-label="anchor" href="#examples-18"></a></h4>
+<h4 id="examples-26">Examples<a class="anchor" aria-label="anchor" href="#examples-26"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_importances_df</span><span class="op">(</span>kind<span class="op">=</span><span class="st">"shap"</span>,topx<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -744,20 +1047,20 @@ per class, <code>n_repeats</code> and <code>seed</code>.</p>
 <p></p><hr><a id="method-BaseExplainer-get_shap_values_df"></a><div class="section">
 <h3 id="baseexplainer-get-shap-values-df-"><code>BaseExplainer$get_shap_values_df()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-shap-values-df-"></a></h3>
 <p>Gets the SHAP values of the encoded columns.</p><div class="section">
-<h4 id="usage-19">Usage<a class="anchor" aria-label="anchor" href="#usage-19"></a></h4>
+<h4 id="usage-27">Usage<a class="anchor" aria-label="anchor" href="#usage-27"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_shap_values_df</span><span class="op">(</span>pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-17">Arguments<a class="anchor" aria-label="anchor" href="#arguments-17"></a></h4>
+<h4 id="arguments-24">Arguments<a class="anchor" aria-label="anchor" href="#arguments-24"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-19">Returns<a class="anchor" aria-label="anchor" href="#returns-19"></a></h4>
+<h4 id="returns-27">Returns<a class="anchor" aria-label="anchor" href="#returns-27"></a></h4>
 <p>data frame with a row per row and a column per column of <code>X</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-19">Examples<a class="anchor" aria-label="anchor" href="#examples-19"></a></h4>
+<h4 id="examples-27">Examples<a class="anchor" aria-label="anchor" href="#examples-27"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_values_df</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -767,20 +1070,20 @@ per class, <code>n_repeats</code> and <code>seed</code>.</p>
 <p></p><hr><a id="method-BaseExplainer-get_shap_base_value"></a><div class="section">
 <h3 id="baseexplainer-get-shap-base-value-"><code>BaseExplainer$get_shap_base_value()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-shap-base-value-"></a></h3>
 <p>Gets the SHAP base value: the average prediction on the SHAP scale.</p><div class="section">
-<h4 id="usage-20">Usage<a class="anchor" aria-label="anchor" href="#usage-20"></a></h4>
+<h4 id="usage-28">Usage<a class="anchor" aria-label="anchor" href="#usage-28"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_shap_base_value</span><span class="op">(</span>pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-18">Arguments<a class="anchor" aria-label="anchor" href="#arguments-18"></a></h4>
+<h4 id="arguments-25">Arguments<a class="anchor" aria-label="anchor" href="#arguments-25"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-20">Returns<a class="anchor" aria-label="anchor" href="#returns-20"></a></h4>
+<h4 id="returns-28">Returns<a class="anchor" aria-label="anchor" href="#returns-28"></a></h4>
 <p>number</p>
 </div><p></p><div class="section">
-<h4 id="examples-20">Examples<a class="anchor" aria-label="anchor" href="#examples-20"></a></h4>
+<h4 id="examples-28">Examples<a class="anchor" aria-label="anchor" href="#examples-28"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_base_value</span><span class="op">(</span>pos_label<span class="op">=</span><span class="st">"Survived"</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -790,20 +1093,20 @@ per class, <code>n_repeats</code> and <code>seed</code>.</p>
 <p></p><hr><a id="method-BaseExplainer-get_shap_values_df_cats"></a><div class="section">
 <h3 id="baseexplainer-get-shap-values-df-cats-"><code>BaseExplainer$get_shap_values_df_cats()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-shap-values-df-cats-"></a></h3>
 <p>Gets the SHAP values with each one-hot group added up into one column.</p><div class="section">
-<h4 id="usage-21">Usage<a class="anchor" aria-label="anchor" href="#usage-21"></a></h4>
+<h4 id="usage-29">Usage<a class="anchor" aria-label="anchor" href="#usage-29"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_shap_values_df_cats</span><span class="op">(</span>pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-19">Arguments<a class="anchor" aria-label="anchor" href="#arguments-19"></a></h4>
+<h4 id="arguments-26">Arguments<a class="anchor" aria-label="anchor" href="#arguments-26"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-21">Returns<a class="anchor" aria-label="anchor" href="#returns-21"></a></h4>
+<h4 id="returns-29">Returns<a class="anchor" aria-label="anchor" href="#returns-29"></a></h4>
 <p>data frame with a column per feature of <code>X_cats</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-21">Examples<a class="anchor" aria-label="anchor" href="#examples-21"></a></h4>
+<h4 id="examples-29">Examples<a class="anchor" aria-label="anchor" href="#examples-29"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_values_df_cats</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -813,20 +1116,20 @@ per class, <code>n_repeats</code> and <code>seed</code>.</p>
 <p></p><hr><a id="method-BaseExplainer-compute_mean_abs_shap_df"></a><div class="section">
 <h3 id="baseexplainer-compute-mean-abs-shap-df-"><code>BaseExplainer$compute_mean_abs_shap_df()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-compute-mean-abs-shap-df-"></a></h3>
 <p>Computes the mean absolute SHAP value of each feature.</p><div class="section">
-<h4 id="usage-22">Usage<a class="anchor" aria-label="anchor" href="#usage-22"></a></h4>
+<h4 id="usage-30">Usage<a class="anchor" aria-label="anchor" href="#usage-30"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">compute_mean_abs_shap_df</span><span class="op">(</span>pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-20">Arguments<a class="anchor" aria-label="anchor" href="#arguments-20"></a></h4>
+<h4 id="arguments-27">Arguments<a class="anchor" aria-label="anchor" href="#arguments-27"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-22">Returns<a class="anchor" aria-label="anchor" href="#returns-22"></a></h4>
+<h4 id="returns-30">Returns<a class="anchor" aria-label="anchor" href="#returns-30"></a></h4>
 <p>data frame with <code>Feature</code> and <code>MeanAbsShap</code>, in the order of <code>X_cats</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-22">Examples<a class="anchor" aria-label="anchor" href="#examples-22"></a></h4>
+<h4 id="examples-30">Examples<a class="anchor" aria-label="anchor" href="#examples-30"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_mean_abs_shap_df</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -836,14 +1139,14 @@ per class, <code>n_repeats</code> and <code>seed</code>.</p>
 <p></p><hr><a id="method-BaseExplainer-get_mean_abs_shap_df"></a><div class="section">
 <h3 id="baseexplainer-get-mean-abs-shap-df-"><code>BaseExplainer$get_mean_abs_shap_df()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-mean-abs-shap-df-"></a></h3>
 <p>Gets the mean absolute SHAP values, the largest first.</p><div class="section">
-<h4 id="usage-23">Usage<a class="anchor" aria-label="anchor" href="#usage-23"></a></h4>
+<h4 id="usage-31">Usage<a class="anchor" aria-label="anchor" href="#usage-31"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_mean_abs_shap_df</span><span class="op">(</span></span>
 <span>  topx <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-21">Arguments<a class="anchor" aria-label="anchor" href="#arguments-21"></a></h4>
+<h4 id="arguments-28">Arguments<a class="anchor" aria-label="anchor" href="#arguments-28"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>topx</code></dt>
 <dd><p>keep the <code>topx</code> most important features; <code>NULL</code> for all</p></dd>
 
@@ -857,10 +1160,10 @@ for all</p></dd>
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-23">Returns<a class="anchor" aria-label="anchor" href="#returns-23"></a></h4>
+<h4 id="returns-31">Returns<a class="anchor" aria-label="anchor" href="#returns-31"></a></h4>
 <p>data frame with <code>Feature</code> and <code>MeanAbsShap</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-23">Examples<a class="anchor" aria-label="anchor" href="#examples-23"></a></h4>
+<h4 id="examples-31">Examples<a class="anchor" aria-label="anchor" href="#examples-31"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_mean_abs_shap_df</span><span class="op">(</span>topx<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -870,20 +1173,20 @@ for all</p></dd>
 <p></p><hr><a id="method-BaseExplainer-get_columns_ranked_by_shap"></a><div class="section">
 <h3 id="baseexplainer-get-columns-ranked-by-shap-"><code>BaseExplainer$get_columns_ranked_by_shap()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-columns-ranked-by-shap-"></a></h3>
 <p>Gets the feature names, the most important first.</p><div class="section">
-<h4 id="usage-24">Usage<a class="anchor" aria-label="anchor" href="#usage-24"></a></h4>
+<h4 id="usage-32">Usage<a class="anchor" aria-label="anchor" href="#usage-32"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_columns_ranked_by_shap</span><span class="op">(</span>pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-22">Arguments<a class="anchor" aria-label="anchor" href="#arguments-22"></a></h4>
+<h4 id="arguments-29">Arguments<a class="anchor" aria-label="anchor" href="#arguments-29"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-24">Returns<a class="anchor" aria-label="anchor" href="#returns-24"></a></h4>
+<h4 id="returns-32">Returns<a class="anchor" aria-label="anchor" href="#returns-32"></a></h4>
 <p>character vector of feature names</p>
 </div><p></p><div class="section">
-<h4 id="examples-24">Examples<a class="anchor" aria-label="anchor" href="#examples-24"></a></h4>
+<h4 id="examples-32">Examples<a class="anchor" aria-label="anchor" href="#examples-32"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_columns_ranked_by_shap</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -893,10 +1196,10 @@ for all</p></dd>
 <p></p><hr><a id="method-BaseExplainer-get_shap_row"></a><div class="section">
 <h3 id="baseexplainer-get-shap-row-"><code>BaseExplainer$get_shap_row()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-shap-row-"></a></h3>
 <p>Gets the SHAP values of one stored row, or of a what-if row.</p><div class="section">
-<h4 id="usage-25">Usage<a class="anchor" aria-label="anchor" href="#usage-25"></a></h4>
+<h4 id="usage-33">Usage<a class="anchor" aria-label="anchor" href="#usage-33"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_shap_row</span><span class="op">(</span>index <span class="op">=</span> <span class="cn">NULL</span>, X_row <span class="op">=</span> <span class="cn">NULL</span>, pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-23">Arguments<a class="anchor" aria-label="anchor" href="#arguments-23"></a></h4>
+<h4 id="arguments-30">Arguments<a class="anchor" aria-label="anchor" href="#arguments-30"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>index</code></dt>
 <dd><p>a row name</p></dd>
 
@@ -909,14 +1212,15 @@ for all</p></dd>
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="details-3">Details<a class="anchor" aria-label="anchor" href="#details-3"></a></h4>
-<p>A what-if row is explained against the background data of the explainer.</p>
+<h4 id="details-11">Details<a class="anchor" aria-label="anchor" href="#details-11"></a></h4>
+<p>A what-if row is explained against the background data of the explainer, and so is
+a row of <code>set_X_row_func()</code>.</p>
 </div><p></p><div class="section">
-<h4 id="returns-25">Returns<a class="anchor" aria-label="anchor" href="#returns-25"></a></h4>
+<h4 id="returns-33">Returns<a class="anchor" aria-label="anchor" href="#returns-33"></a></h4>
 <p>list with <code>S</code> (a matrix with one row of SHAP values), <code>baseline</code> and <code>X</code> (the row
 with the one-hot groups merged)</p>
 </div><p></p><div class="section">
-<h4 id="examples-25">Examples<a class="anchor" aria-label="anchor" href="#examples-25"></a></h4>
+<h4 id="examples-33">Examples<a class="anchor" aria-label="anchor" href="#examples-33"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">row</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_row</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">row</span><span class="op">$</span><span class="va">S</span></span></code></pre></div><p></p></div>
@@ -928,10 +1232,10 @@ with the one-hot groups merged)</p>
 <h3 id="baseexplainer-get-top-shap-interactions-"><code>BaseExplainer$get_top_shap_interactions()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-top-shap-interactions-"></a></h3>
 <p>Ranks the other features by how much of the spread in the SHAP values of <code>col</code>
 goes with their values.</p><div class="section">
-<h4 id="usage-26">Usage<a class="anchor" aria-label="anchor" href="#usage-26"></a></h4>
+<h4 id="usage-34">Usage<a class="anchor" aria-label="anchor" href="#usage-34"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_top_shap_interactions</span><span class="op">(</span><span class="va">col</span>, topx <span class="op">=</span> <span class="cn">NULL</span>, pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-24">Arguments<a class="anchor" aria-label="anchor" href="#arguments-24"></a></h4>
+<h4 id="arguments-31">Arguments<a class="anchor" aria-label="anchor" href="#arguments-31"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
@@ -944,14 +1248,14 @@ goes with their values.</p><div class="section">
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="details-4">Details<a class="anchor" aria-label="anchor" href="#details-4"></a></h4>
+<h4 id="details-12">Details<a class="anchor" aria-label="anchor" href="#details-12"></a></h4>
 <p>The score is the absolute correlation, or eta squared for a categorical feature: a
 cheap stand-in for SHAP interaction values, used to pick the color of the dependence plot.</p>
 </div><p></p><div class="section">
-<h4 id="returns-26">Returns<a class="anchor" aria-label="anchor" href="#returns-26"></a></h4>
+<h4 id="returns-34">Returns<a class="anchor" aria-label="anchor" href="#returns-34"></a></h4>
 <p>character vector of feature names</p>
 </div><p></p><div class="section">
-<h4 id="examples-26">Examples<a class="anchor" aria-label="anchor" href="#examples-26"></a></h4>
+<h4 id="examples-34">Examples<a class="anchor" aria-label="anchor" href="#examples-34"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_top_shap_interactions</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,topx<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -961,7 +1265,7 @@ cheap stand-in for SHAP interaction values, used to pick the color of the depend
 <p></p><hr><a id="method-BaseExplainer-get_contrib_df"></a><div class="section">
 <h3 id="baseexplainer-get-contrib-df-"><code>BaseExplainer$get_contrib_df()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-contrib-df-"></a></h3>
 <p>Gets the contribution (SHAP value) of each feature to one prediction.</p><div class="section">
-<h4 id="usage-27">Usage<a class="anchor" aria-label="anchor" href="#usage-27"></a></h4>
+<h4 id="usage-35">Usage<a class="anchor" aria-label="anchor" href="#usage-35"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_contrib_df</span><span class="op">(</span></span>
 <span>  index <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  X_row <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -971,7 +1275,7 @@ cheap stand-in for SHAP interaction values, used to pick the color of the depend
 <span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-25">Arguments<a class="anchor" aria-label="anchor" href="#arguments-25"></a></h4>
+<h4 id="arguments-32">Arguments<a class="anchor" aria-label="anchor" href="#arguments-32"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>index</code></dt>
 <dd><p>a row name</p></dd>
 
@@ -994,14 +1298,14 @@ SHAP value)</p></dd>
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="details-5">Details<a class="anchor" aria-label="anchor" href="#details-5"></a></h4>
+<h4 id="details-13">Details<a class="anchor" aria-label="anchor" href="#details-13"></a></h4>
 <p>The attributes hold <code>base_value</code>, <code>rest</code> (the sum of the contributions left out by
 <code>topx</code> and <code>cutoff</code>), <code>n_rest</code>, <code>prediction</code> (on the SHAP scale) and <code>model_output</code>.</p>
 </div><p></p><div class="section">
-<h4 id="returns-27">Returns<a class="anchor" aria-label="anchor" href="#returns-27"></a></h4>
+<h4 id="returns-35">Returns<a class="anchor" aria-label="anchor" href="#returns-35"></a></h4>
 <p>data frame with <code>Feature</code>, <code>Value</code> and <code>Contribution</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-27">Examples<a class="anchor" aria-label="anchor" href="#examples-27"></a></h4>
+<h4 id="examples-35">Examples<a class="anchor" aria-label="anchor" href="#examples-35"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_contrib_df</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span>,topx<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -1012,7 +1316,7 @@ SHAP value)</p></dd>
 <h3 id="baseexplainer-get-contrib-summary-df-"><code>BaseExplainer$get_contrib_summary_df()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-contrib-summary-df-"></a></h3>
 <p>Gets the contributions as a readable table: the average prediction, a row per
 feature, the features left out, and the prediction.</p><div class="section">
-<h4 id="usage-28">Usage<a class="anchor" aria-label="anchor" href="#usage-28"></a></h4>
+<h4 id="usage-36">Usage<a class="anchor" aria-label="anchor" href="#usage-36"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_contrib_summary_df</span><span class="op">(</span></span>
 <span>  index <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  X_row <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -1021,7 +1325,7 @@ feature, the features left out, and the prediction.</p><div class="section">
 <span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-26">Arguments<a class="anchor" aria-label="anchor" href="#arguments-26"></a></h4>
+<h4 id="arguments-33">Arguments<a class="anchor" aria-label="anchor" href="#arguments-33"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>index</code></dt>
 <dd><p>a row name</p></dd>
 
@@ -1040,10 +1344,10 @@ feature, the features left out, and the prediction.</p><div class="section">
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-28">Returns<a class="anchor" aria-label="anchor" href="#returns-28"></a></h4>
+<h4 id="returns-36">Returns<a class="anchor" aria-label="anchor" href="#returns-36"></a></h4>
 <p>data frame with <code>Reason</code> and <code>Effect</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-28">Examples<a class="anchor" aria-label="anchor" href="#examples-28"></a></h4>
+<h4 id="examples-36">Examples<a class="anchor" aria-label="anchor" href="#examples-36"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_contrib_summary_df</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -1054,7 +1358,7 @@ feature, the features left out, and the prediction.</p><div class="section">
 <h3 id="baseexplainer-compute-pdp-df-"><code>BaseExplainer$compute_pdp_df()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-compute-pdp-df-"></a></h3>
 <p>Computes the partial dependence of the prediction on <code>col</code>: the average of the
 ICE lines, optionally with the line of one row.</p><div class="section">
-<h4 id="usage-29">Usage<a class="anchor" aria-label="anchor" href="#usage-29"></a></h4>
+<h4 id="usage-37">Usage<a class="anchor" aria-label="anchor" href="#usage-37"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">compute_pdp_df</span><span class="op">(</span></span>
 <span>  <span class="va">col</span>,</span>
 <span>  index <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -1062,10 +1366,11 @@ ICE lines, optionally with the line of one row.</p><div class="section">
 <span>  sample <span class="op">=</span> <span class="fl">500</span>,</span>
 <span>  n_grid_points <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  sort <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"freq"</span>, <span class="st">"alphabet"</span><span class="op">)</span>,</span>
-<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  drop_na <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-27">Arguments<a class="anchor" aria-label="anchor" href="#arguments-27"></a></h4>
+<h4 id="arguments-34">Arguments<a class="anchor" aria-label="anchor" href="#arguments-34"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
@@ -1087,14 +1392,18 @@ ICE lines, optionally with the line of one row.</p><div class="section">
       <dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
+      <dt><code>drop_na</code></dt>
+<dd><p>leave the rows whose value of <code>col</code> is <code>na_fill</code> out of the ICE lines, and
+<code>na_fill</code> out of the grid (numeric features)</p></dd>
+
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-29">Returns<a class="anchor" aria-label="anchor" href="#returns-29"></a></h4>
+<h4 id="returns-37">Returns<a class="anchor" aria-label="anchor" href="#returns-37"></a></h4>
 <p>list with <code>grid</code>, <code>ice</code> (a matrix of rows by grid values), <code>pdp</code>, <code>highlight</code> and
 <code>is_cat</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-29">Examples<a class="anchor" aria-label="anchor" href="#examples-29"></a></h4>
+<h4 id="examples-37">Examples<a class="anchor" aria-label="anchor" href="#examples-37"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">pdp</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_pdp_df</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,n_grid_points<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
 <span><span class="va">pdp</span><span class="op">$</span><span class="va">pdp</span></span></code></pre></div><p></p></div>
@@ -1105,17 +1414,17 @@ ICE lines, optionally with the line of one row.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-check_interactions_available"></a><div class="section">
 <h3 id="baseexplainer-check-interactions-available-"><code>BaseExplainer$check_interactions_available()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-check-interactions-available-"></a></h3>
 <p>Checks whether SHAP interaction values can be computed for the model.</p><div class="section">
-<h4 id="usage-30">Usage<a class="anchor" aria-label="anchor" href="#usage-30"></a></h4>
+<h4 id="usage-38">Usage<a class="anchor" aria-label="anchor" href="#usage-38"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">check_interactions_available</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="details-6">Details<a class="anchor" aria-label="anchor" href="#details-6"></a></h4>
+<h4 id="details-14">Details<a class="anchor" aria-label="anchor" href="#details-14"></a></h4>
 <p>They can for xgboost models, and for binary or regression ranger and randomForest
-models.</p>
+models; and they are there for any model after <code>set_shap_interaction_values()</code>.</p>
 </div><p></p><div class="section">
-<h4 id="returns-30">Returns<a class="anchor" aria-label="anchor" href="#returns-30"></a></h4>
+<h4 id="returns-38">Returns<a class="anchor" aria-label="anchor" href="#returns-38"></a></h4>
 <p><code>TRUE</code> or <code>FALSE</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-30">Examples<a class="anchor" aria-label="anchor" href="#examples-30"></a></h4>
+<h4 id="examples-38">Examples<a class="anchor" aria-label="anchor" href="#examples-38"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">check_interactions_available</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -1125,24 +1434,24 @@ models.</p>
 <p></p><hr><a id="method-BaseExplainer-compute_shap_interactions_cats"></a><div class="section">
 <h3 id="baseexplainer-compute-shap-interactions-cats-"><code>BaseExplainer$compute_shap_interactions_cats()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-compute-shap-interactions-cats-"></a></h3>
 <p>Computes the SHAP interaction values with the one-hot groups merged.</p><div class="section">
-<h4 id="usage-31">Usage<a class="anchor" aria-label="anchor" href="#usage-31"></a></h4>
+<h4 id="usage-39">Usage<a class="anchor" aria-label="anchor" href="#usage-39"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">compute_shap_interactions_cats</span><span class="op">(</span>pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-28">Arguments<a class="anchor" aria-label="anchor" href="#arguments-28"></a></h4>
+<h4 id="arguments-35">Arguments<a class="anchor" aria-label="anchor" href="#arguments-35"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="details-7">Details<a class="anchor" aria-label="anchor" href="#details-7"></a></h4>
+<h4 id="details-15">Details<a class="anchor" aria-label="anchor" href="#details-15"></a></h4>
 <p>They are computed on first use, which can be slow, for at most <code>interaction_rows</code>
 evenly spaced rows of <code>X</code>.</p>
 </div><p></p><div class="section">
-<h4 id="returns-31">Returns<a class="anchor" aria-label="anchor" href="#returns-31"></a></h4>
+<h4 id="returns-39">Returns<a class="anchor" aria-label="anchor" href="#returns-39"></a></h4>
 <p>array of rows by features by features</p>
 </div><p></p><div class="section">
-<h4 id="examples-31">Examples<a class="anchor" aria-label="anchor" href="#examples-31"></a></h4>
+<h4 id="examples-39">Examples<a class="anchor" aria-label="anchor" href="#examples-39"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>,quietly<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span>,model<span class="op">=</span><span class="st">"xgboost"</span><span class="op">)</span></span>
 <span>  <span class="va">A</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_shap_interactions_cats</span><span class="op">(</span><span class="op">)</span></span>
@@ -1156,10 +1465,10 @@ evenly spaced rows of <code>X</code>.</p>
 <h3 id="baseexplainer-get-interactions-df-"><code>BaseExplainer$get_interactions_df()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-get-interactions-df-"></a></h3>
 <p>Gets the mean absolute SHAP interaction value of <code>col</code> with each feature, the
 largest first.</p><div class="section">
-<h4 id="usage-32">Usage<a class="anchor" aria-label="anchor" href="#usage-32"></a></h4>
+<h4 id="usage-40">Usage<a class="anchor" aria-label="anchor" href="#usage-40"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">get_interactions_df</span><span class="op">(</span><span class="va">col</span>, topx <span class="op">=</span> <span class="cn">NULL</span>, pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-29">Arguments<a class="anchor" aria-label="anchor" href="#arguments-29"></a></h4>
+<h4 id="arguments-36">Arguments<a class="anchor" aria-label="anchor" href="#arguments-36"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
@@ -1172,13 +1481,13 @@ largest first.</p><div class="section">
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="details-8">Details<a class="anchor" aria-label="anchor" href="#details-8"></a></h4>
+<h4 id="details-16">Details<a class="anchor" aria-label="anchor" href="#details-16"></a></h4>
 <p>The value of <code>col</code> with itself is its main effect.</p>
 </div><p></p><div class="section">
-<h4 id="returns-32">Returns<a class="anchor" aria-label="anchor" href="#returns-32"></a></h4>
+<h4 id="returns-40">Returns<a class="anchor" aria-label="anchor" href="#returns-40"></a></h4>
 <p>data frame with <code>Feature</code> and <code>MeanAbsInteraction</code></p>
 </div><p></p><div class="section">
-<h4 id="examples-32">Examples<a class="anchor" aria-label="anchor" href="#examples-32"></a></h4>
+<h4 id="examples-40">Examples<a class="anchor" aria-label="anchor" href="#examples-40"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>,quietly<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span>,model<span class="op">=</span><span class="st">"xgboost"</span><span class="op">)</span></span>
 <span>  <span class="va">explainer</span><span class="op">$</span><span class="fu">get_interactions_df</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span>
@@ -1190,7 +1499,7 @@ largest first.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-plot_importances"></a><div class="section">
 <h3 id="baseexplainer-plot-importances-"><code>BaseExplainer$plot_importances()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-plot-importances-"></a></h3>
 <p>Plots the feature importances as bars.</p><div class="section">
-<h4 id="usage-33">Usage<a class="anchor" aria-label="anchor" href="#usage-33"></a></h4>
+<h4 id="usage-41">Usage<a class="anchor" aria-label="anchor" href="#usage-41"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">plot_importances</span><span class="op">(</span></span>
 <span>  kind <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"shap"</span>, <span class="st">"permutation"</span><span class="op">)</span>,</span>
 <span>  topx <span class="op">=</span> <span class="fl">10</span>,</span>
@@ -1198,7 +1507,7 @@ largest first.</p><div class="section">
 <span>  source <span class="op">=</span> <span class="st">"A"</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-30">Arguments<a class="anchor" aria-label="anchor" href="#arguments-30"></a></h4>
+<h4 id="arguments-37">Arguments<a class="anchor" aria-label="anchor" href="#arguments-37"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>kind</code></dt>
 <dd><p>"shap" or "permutation"</p></dd>
 
@@ -1214,10 +1523,10 @@ largest first.</p><div class="section">
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-33">Returns<a class="anchor" aria-label="anchor" href="#returns-33"></a></h4>
+<h4 id="returns-41">Returns<a class="anchor" aria-label="anchor" href="#returns-41"></a></h4>
 <p>plotly figure</p>
 </div><p></p><div class="section">
-<h4 id="examples-33">Examples<a class="anchor" aria-label="anchor" href="#examples-33"></a></h4>
+<h4 id="examples-41">Examples<a class="anchor" aria-label="anchor" href="#examples-41"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_importances</span><span class="op">(</span>kind<span class="op">=</span><span class="st">"permutation"</span>,topx<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
 <span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
@@ -1229,7 +1538,7 @@ largest first.</p><div class="section">
 <h3 id="baseexplainer-plot-shap-summary-"><code>BaseExplainer$plot_shap_summary()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-plot-shap-summary-"></a></h3>
 <p>Plots the SHAP summary: the mean absolute SHAP values as bars, or every row as a
 dot.</p><div class="section">
-<h4 id="usage-34">Usage<a class="anchor" aria-label="anchor" href="#usage-34"></a></h4>
+<h4 id="usage-42">Usage<a class="anchor" aria-label="anchor" href="#usage-42"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">plot_shap_summary</span><span class="op">(</span></span>
 <span>  topx <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  detailed <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -1239,7 +1548,7 @@ dot.</p><div class="section">
 <span>  source <span class="op">=</span> <span class="st">"A"</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-31">Arguments<a class="anchor" aria-label="anchor" href="#arguments-31"></a></h4>
+<h4 id="arguments-38">Arguments<a class="anchor" aria-label="anchor" href="#arguments-38"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>topx</code></dt>
 <dd><p>number of features</p></dd>
 
@@ -1261,10 +1570,10 @@ dot.</p><div class="section">
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-34">Returns<a class="anchor" aria-label="anchor" href="#returns-34"></a></h4>
+<h4 id="returns-42">Returns<a class="anchor" aria-label="anchor" href="#returns-42"></a></h4>
 <p>plotly figure</p>
 </div><p></p><div class="section">
-<h4 id="examples-34">Examples<a class="anchor" aria-label="anchor" href="#examples-34"></a></h4>
+<h4 id="examples-42">Examples<a class="anchor" aria-label="anchor" href="#examples-42"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_shap_summary</span><span class="op">(</span>topx<span class="op">=</span><span class="fl">5</span>,detailed<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
@@ -1275,16 +1584,19 @@ dot.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-plot_dependence"></a><div class="section">
 <h3 id="baseexplainer-plot-dependence-"><code>BaseExplainer$plot_dependence()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-plot-dependence-"></a></h3>
 <p>Plots the SHAP values of one feature against its values.</p><div class="section">
-<h4 id="usage-35">Usage<a class="anchor" aria-label="anchor" href="#usage-35"></a></h4>
+<h4 id="usage-43">Usage<a class="anchor" aria-label="anchor" href="#usage-43"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span></span>
 <span>  <span class="va">col</span>,</span>
 <span>  color_col <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  highlight_index <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  pos_label <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  max_points <span class="op">=</span> <span class="fl">5000</span></span>
+<span>  max_points <span class="op">=</span> <span class="fl">5000</span>,</span>
+<span>  topx <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sort <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"alphabet"</span>, <span class="st">"freq"</span>, <span class="st">"shap"</span><span class="op">)</span>,</span>
+<span>  remove_outliers <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-32">Arguments<a class="anchor" aria-label="anchor" href="#arguments-32"></a></h4>
+<h4 id="arguments-39">Arguments<a class="anchor" aria-label="anchor" href="#arguments-39"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
@@ -1300,15 +1612,25 @@ dot.</p><div class="section">
       <dt><code>max_points</code></dt>
 <dd><p>at most this many evenly spaced rows as dots</p></dd>
 
+      <dt><code>topx</code></dt>
+<dd><p>categorical <code>col</code>: number of levels shown; <code>NULL</code> for all</p></dd>
+
+      <dt><code>sort</code></dt>
+<dd><p>categorical <code>col</code>: order of the levels, "alphabet", "freq" or "shap"</p></dd>
+
+      <dt><code>remove_outliers</code></dt>
+<dd><p>leave out the rows whose numeric <code>col</code> or <code>color_col</code> lies more than
+1.5 times the interquartile range beyond the quartiles</p></dd>
+
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-35">Returns<a class="anchor" aria-label="anchor" href="#returns-35"></a></h4>
+<h4 id="returns-43">Returns<a class="anchor" aria-label="anchor" href="#returns-43"></a></h4>
 <p>plotly figure</p>
 </div><p></p><div class="section">
-<h4 id="examples-35">Examples<a class="anchor" aria-label="anchor" href="#examples-35"></a></h4>
+<h4 id="examples-43">Examples<a class="anchor" aria-label="anchor" href="#examples-43"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,color_col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span>
+<span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Fare"</span>,color_col<span class="op">=</span><span class="st">"Sex"</span>,remove_outliers<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -1317,16 +1639,17 @@ dot.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-plot_contributions"></a><div class="section">
 <h3 id="baseexplainer-plot-contributions-"><code>BaseExplainer$plot_contributions()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-plot-contributions-"></a></h3>
 <p>Plots the contributions to one prediction as a waterfall.</p><div class="section">
-<h4 id="usage-36">Usage<a class="anchor" aria-label="anchor" href="#usage-36"></a></h4>
+<h4 id="usage-44">Usage<a class="anchor" aria-label="anchor" href="#usage-44"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">plot_contributions</span><span class="op">(</span></span>
 <span>  index <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  X_row <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  topx <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  sort <span class="op">=</span> <span class="st">"abs"</span>,</span>
-<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  orientation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"horizontal"</span>, <span class="st">"vertical"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-33">Arguments<a class="anchor" aria-label="anchor" href="#arguments-33"></a></h4>
+<h4 id="arguments-40">Arguments<a class="anchor" aria-label="anchor" href="#arguments-40"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>index</code></dt>
 <dd><p>a row name</p></dd>
 
@@ -1342,13 +1665,16 @@ dot.</p><div class="section">
       <dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
+      <dt><code>orientation</code></dt>
+<dd><p>"horizontal" or "vertical" bars</p></dd>
+
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-36">Returns<a class="anchor" aria-label="anchor" href="#returns-36"></a></h4>
+<h4 id="returns-44">Returns<a class="anchor" aria-label="anchor" href="#returns-44"></a></h4>
 <p>plotly figure</p>
 </div><p></p><div class="section">
-<h4 id="examples-36">Examples<a class="anchor" aria-label="anchor" href="#examples-36"></a></h4>
+<h4 id="examples-44">Examples<a class="anchor" aria-label="anchor" href="#examples-44"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_contributions</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span>,topx<span class="op">=</span><span class="fl">4</span><span class="op">)</span></span>
 <span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
@@ -1359,17 +1685,20 @@ dot.</p><div class="section">
 <p></p><hr><a id="method-BaseExplainer-plot_pdp"></a><div class="section">
 <h3 id="baseexplainer-plot-pdp-"><code>BaseExplainer$plot_pdp()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-plot-pdp-"></a></h3>
 <p>Plots the partial dependence of the prediction on one feature.</p><div class="section">
-<h4 id="usage-37">Usage<a class="anchor" aria-label="anchor" href="#usage-37"></a></h4>
+<h4 id="usage-45">Usage<a class="anchor" aria-label="anchor" href="#usage-45"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">plot_pdp</span><span class="op">(</span></span>
 <span>  <span class="va">col</span>,</span>
 <span>  index <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  X_row <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  sample <span class="op">=</span> <span class="fl">300</span>,</span>
 <span>  n_grid_points <span class="op">=</span> <span class="fl">10</span>,</span>
-<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sort <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"freq"</span>, <span class="st">"alphabet"</span><span class="op">)</span>,</span>
+<span>  drop_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  n_ice <span class="op">=</span> <span class="fl">100</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-34">Arguments<a class="anchor" aria-label="anchor" href="#arguments-34"></a></h4>
+<h4 id="arguments-41">Arguments<a class="anchor" aria-label="anchor" href="#arguments-41"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
@@ -1388,13 +1717,22 @@ dot.</p><div class="section">
       <dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
+      <dt><code>sort</code></dt>
+<dd><p>order of the levels of a categorical feature: "freq" or "alphabet"</p></dd>
+
+      <dt><code>drop_na</code></dt>
+<dd><p>leave <code>na_fill</code> out of the grid and its rows out of the ICE lines</p></dd>
+
+      <dt><code>n_ice</code></dt>
+<dd><p>number of ICE lines drawn</p></dd>
+
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-37">Returns<a class="anchor" aria-label="anchor" href="#returns-37"></a></h4>
+<h4 id="returns-45">Returns<a class="anchor" aria-label="anchor" href="#returns-45"></a></h4>
 <p>plotly figure</p>
 </div><p></p><div class="section">
-<h4 id="examples-37">Examples<a class="anchor" aria-label="anchor" href="#examples-37"></a></h4>
+<h4 id="examples-45">Examples<a class="anchor" aria-label="anchor" href="#examples-45"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_pdp</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
@@ -1404,11 +1742,20 @@ dot.</p><div class="section">
 
 <p></p><hr><a id="method-BaseExplainer-plot_interactions"></a><div class="section">
 <h3 id="baseexplainer-plot-interactions-"><code>BaseExplainer$plot_interactions()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-plot-interactions-"></a></h3>
-<p>Plots the mean absolute SHAP interaction of <code>col</code> with each feature as bars.</p><div class="section">
-<h4 id="usage-38">Usage<a class="anchor" aria-label="anchor" href="#usage-38"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span><span class="va">col</span>, topx <span class="op">=</span> <span class="fl">10</span>, pos_label <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<p>Plots the SHAP interactions of <code>col</code> with the other features: the mean absolute
+values as bars, or every row as a dot.</p><div class="section">
+<h4 id="usage-46">Usage<a class="anchor" aria-label="anchor" href="#usage-46"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span></span>
+<span>  <span class="va">col</span>,</span>
+<span>  topx <span class="op">=</span> <span class="fl">10</span>,</span>
+<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  detailed <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  max_points <span class="op">=</span> <span class="fl">2000</span>,</span>
+<span>  highlight_index <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  source <span class="op">=</span> <span class="st">"A"</span></span>
+<span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-35">Arguments<a class="anchor" aria-label="anchor" href="#arguments-35"></a></h4>
+<h4 id="arguments-42">Arguments<a class="anchor" aria-label="anchor" href="#arguments-42"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
@@ -1418,16 +1765,28 @@ dot.</p><div class="section">
       <dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
+      <dt><code>detailed</code></dt>
+<dd><p>a dot per row instead of bars, as in the SHAP summary</p></dd>
+
+      <dt><code>max_points</code></dt>
+<dd><p>at most this many evenly spaced rows as dots</p></dd>
+
+      <dt><code>highlight_index</code></dt>
+<dd><p>row name to mark; it is always among the dots</p></dd>
+
+      <dt><code>source</code></dt>
+<dd><p>plotly source id, for click events in Shiny</p></dd>
+
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-38">Returns<a class="anchor" aria-label="anchor" href="#returns-38"></a></h4>
+<h4 id="returns-46">Returns<a class="anchor" aria-label="anchor" href="#returns-46"></a></h4>
 <p>plotly figure</p>
 </div><p></p><div class="section">
-<h4 id="examples-38">Examples<a class="anchor" aria-label="anchor" href="#examples-38"></a></h4>
+<h4 id="examples-46">Examples<a class="anchor" aria-label="anchor" href="#examples-46"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>,quietly<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span>,model<span class="op">=</span><span class="st">"xgboost"</span><span class="op">)</span></span>
-<span>  <span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span>
+<span>  <span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Sex"</span>,detailed<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -1437,15 +1796,19 @@ dot.</p><div class="section">
 <h3 id="baseexplainer-plot-interaction-dependence-"><code>BaseExplainer$plot_interaction_dependence()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-plot-interaction-dependence-"></a></h3>
 <p>Plots the SHAP interaction value of <code>col</code> and <code>interact_col</code> against the value
 of <code>col</code>, colored by <code>interact_col</code>.</p><div class="section">
-<h4 id="usage-39">Usage<a class="anchor" aria-label="anchor" href="#usage-39"></a></h4>
+<h4 id="usage-47">Usage<a class="anchor" aria-label="anchor" href="#usage-47"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">plot_interaction_dependence</span><span class="op">(</span></span>
 <span>  <span class="va">col</span>,</span>
 <span>  <span class="va">interact_col</span>,</span>
 <span>  highlight_index <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  pos_label <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  topx <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sort <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"alphabet"</span>, <span class="st">"freq"</span>, <span class="st">"shap"</span><span class="op">)</span>,</span>
+<span>  remove_outliers <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  max_points <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-36">Arguments<a class="anchor" aria-label="anchor" href="#arguments-36"></a></h4>
+<h4 id="arguments-43">Arguments<a class="anchor" aria-label="anchor" href="#arguments-43"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
@@ -1453,18 +1816,31 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 <dd><p>the other feature</p></dd>
 
       <dt><code>highlight_index</code></dt>
-<dd><p>row name to mark</p></dd>
+<dd><p>row name to mark; it is always among the dots</p></dd>
 
       <dt><code>pos_label</code></dt>
 <dd><p>class (classifiers)</p></dd>
 
+      <dt><code>topx</code></dt>
+<dd><p>categorical <code>col</code>: number of levels shown; <code>NULL</code> for all</p></dd>
+
+      <dt><code>sort</code></dt>
+<dd><p>categorical <code>col</code>: order of the levels, "alphabet", "freq" or "shap"</p></dd>
+
+      <dt><code>remove_outliers</code></dt>
+<dd><p>leave out the rows whose numeric <code>col</code> or <code>interact_col</code> lies more
+than 1.5 times the interquartile range beyond the quartiles</p></dd>
+
+      <dt><code>max_points</code></dt>
+<dd><p>at most this many evenly spaced rows as dots; <code>NULL</code> for all</p></dd>
+
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-39">Returns<a class="anchor" aria-label="anchor" href="#returns-39"></a></h4>
+<h4 id="returns-47">Returns<a class="anchor" aria-label="anchor" href="#returns-47"></a></h4>
 <p>plotly figure</p>
 </div><p></p><div class="section">
-<h4 id="examples-39">Examples<a class="anchor" aria-label="anchor" href="#examples-39"></a></h4>
+<h4 id="examples-47">Examples<a class="anchor" aria-label="anchor" href="#examples-47"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>,quietly<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span>,model<span class="op">=</span><span class="st">"xgboost"</span><span class="op">)</span></span>
 <span>  <span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interaction_dependence</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,interact_col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span>
@@ -1473,23 +1849,116 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 
 </div>
 
+<p></p><hr><a id="method-BaseExplainer-set_shap_values"></a><div class="section">
+<h3 id="baseexplainer-set-shap-values-"><code>BaseExplainer$set_shap_values()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-set-shap-values-"></a></h3>
+<p>Sets SHAP values computed elsewhere, so the explainer does not compute them.</p><div class="section">
+<h4 id="usage-48">Usage<a class="anchor" aria-label="anchor" href="#usage-48"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">set_shap_values</span><span class="op">(</span><span class="va">base_value</span>, <span class="va">shap_values</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-44">Arguments<a class="anchor" aria-label="anchor" href="#arguments-44"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>base_value</code></dt>
+<dd><p>the average prediction on the SHAP scale: one number, or one per class</p></dd>
+
+      <dt><code>shap_values</code></dt>
+<dd><p>matrix with a row per row and a column per column of <code>X</code>, or a list of
+them, one per class</p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="details-17">Details<a class="anchor" aria-label="anchor" href="#details-17"></a></h4>
+<p>Use it for large models and data, whose SHAP values you computed once on faster
+hardware. The values must be on the scale of <code>model_output</code>. A classifier takes a list
+with a matrix per class and a base value per class; a binary classifier also takes one
+matrix and one base value, of the second class.</p>
+</div><p></p><div class="section">
+<h4 id="returns-48">Returns<a class="anchor" aria-label="anchor" href="#returns-48"></a></h4>
+<p>the explainer, invisibly</p>
+</div><p></p><div class="section">
+<h4 id="examples-48">Examples<a class="anchor" aria-label="anchor" href="#examples-48"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span>
+<span><span class="va">S</span><span class="op">&lt;-</span><span class="fu">shapviz</span><span class="fu">::</span><span class="fu"><a href="https://modeloriented.github.io/shapviz/reference/extractors.html" class="external-link">get_shap_values</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">shap</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_shap_values</span><span class="op">(</span>base_value<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_base_value</span><span class="op">(</span><span class="op">)</span>,shap_values<span class="op">=</span><span class="va">S</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-BaseExplainer-set_shap_interaction_values"></a><div class="section">
+<h3 id="baseexplainer-set-shap-interaction-values-"><code>BaseExplainer$set_shap_interaction_values()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-set-shap-interaction-values-"></a></h3>
+<p>Sets SHAP interaction values computed elsewhere.</p><div class="section">
+<h4 id="usage-49">Usage<a class="anchor" aria-label="anchor" href="#usage-49"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">set_shap_interaction_values</span><span class="op">(</span><span class="va">shap_interaction_values</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-45">Arguments<a class="anchor" aria-label="anchor" href="#arguments-45"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>shap_interaction_values</code></dt>
+<dd><p>array of rows by columns by columns of <code>X</code>, or a list of them,
+one per class</p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="details-18">Details<a class="anchor" aria-label="anchor" href="#details-18"></a></h4>
+<p>The Interactions tab then works for any model. A classifier takes a list with an
+array per class; a binary classifier also takes one array, of the second class.</p>
+</div><p></p><div class="section">
+<h4 id="returns-49">Returns<a class="anchor" aria-label="anchor" href="#returns-49"></a></h4>
+<p>the explainer, invisibly</p>
+</div><p></p><div class="section">
+<h4 id="examples-49">Examples<a class="anchor" aria-label="anchor" href="#examples-49"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span>
+<span><span class="va">n</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span>
+<span><span class="va">p</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span>
+<span><span class="va">A</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/array.html" class="external-link">array</a></span><span class="op">(</span><span class="fl">0</span>,dim<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">n</span>,<span class="va">p</span>,<span class="va">p</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_shap_interaction_values</span><span class="op">(</span>shap_interaction_values<span class="op">=</span><span class="va">A</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">check_interactions_available</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-BaseExplainer-compute_memory_usage"></a><div class="section">
+<h3 id="baseexplainer-compute-memory-usage-"><code>BaseExplainer$compute_memory_usage()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-compute-memory-usage-"></a></h3>
+<p>Computes how much memory each part of the explainer takes.</p><div class="section">
+<h4 id="usage-50">Usage<a class="anchor" aria-label="anchor" href="#usage-50"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">compute_memory_usage</span><span class="op">(</span>cutoff <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-46">Arguments<a class="anchor" aria-label="anchor" href="#arguments-46"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>cutoff</code></dt>
+<dd><p>leave out the parts of at most <code>cutoff</code> bytes</p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="details-19">Details<a class="anchor" aria-label="anchor" href="#details-19"></a></h4>
+<p>It covers the fields, the stored results and the cache.</p>
+</div><p></p><div class="section">
+<h4 id="returns-50">Returns<a class="anchor" aria-label="anchor" href="#returns-50"></a></h4>
+<p>data frame with <code>property</code>, <code>type</code>, <code>bytes</code> and <code>size</code>, the largest first</p>
+</div><p></p><div class="section">
+<h4 id="examples-50">Examples<a class="anchor" aria-label="anchor" href="#examples-50"></a></h4>
+<p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">preds</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_memory_usage</span><span class="op">(</span>cutoff<span class="op">=</span><span class="fl">1000</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div>
+
+</div>
+
 <p></p><hr><a id="method-BaseExplainer-dump"></a><div class="section">
 <h3 id="baseexplainer-dump-"><code>BaseExplainer$dump()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-dump-"></a></h3>
 <p>Saves the explainer to a file with <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code>; <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">readRDS()</a></code> reads it back.</p><div class="section">
-<h4 id="usage-40">Usage<a class="anchor" aria-label="anchor" href="#usage-40"></a></h4>
+<h4 id="usage-51">Usage<a class="anchor" aria-label="anchor" href="#usage-51"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">dump</span><span class="op">(</span><span class="va">path</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-37">Arguments<a class="anchor" aria-label="anchor" href="#arguments-37"></a></h4>
+<h4 id="arguments-47">Arguments<a class="anchor" aria-label="anchor" href="#arguments-47"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>path</code></dt>
 <dd><p>file name</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-40">Returns<a class="anchor" aria-label="anchor" href="#returns-40"></a></h4>
+<h4 id="returns-51">Returns<a class="anchor" aria-label="anchor" href="#returns-51"></a></h4>
 <p><code>NULL</code>, invisibly</p>
 </div><p></p><div class="section">
-<h4 id="examples-40">Examples<a class="anchor" aria-label="anchor" href="#examples-40"></a></h4>
+<h4 id="examples-51">Examples<a class="anchor" aria-label="anchor" href="#examples-51"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">file</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext<span class="op">=</span><span class="st">".rds"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">dump</span><span class="op">(</span>path<span class="op">=</span><span class="va">file</span><span class="op">)</span></span>
@@ -1501,20 +1970,20 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 <p></p><hr><a id="method-BaseExplainer-print"></a><div class="section">
 <h3 id="baseexplainer-print-"><code>BaseExplainer$print()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-print-"></a></h3>
 <p>Prints a one-line summary of the explainer.</p><div class="section">
-<h4 id="usage-41">Usage<a class="anchor" aria-label="anchor" href="#usage-41"></a></h4>
+<h4 id="usage-52">Usage<a class="anchor" aria-label="anchor" href="#usage-52"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">print</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-38">Arguments<a class="anchor" aria-label="anchor" href="#arguments-38"></a></h4>
+<h4 id="arguments-48">Arguments<a class="anchor" aria-label="anchor" href="#arguments-48"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>...</code></dt>
 <dd><p>not used</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-41">Returns<a class="anchor" aria-label="anchor" href="#returns-41"></a></h4>
+<h4 id="returns-52">Returns<a class="anchor" aria-label="anchor" href="#returns-52"></a></h4>
 <p>the explainer, invisibly</p>
 </div><p></p><div class="section">
-<h4 id="examples-41">Examples<a class="anchor" aria-label="anchor" href="#examples-41"></a></h4>
+<h4 id="examples-52">Examples<a class="anchor" aria-label="anchor" href="#examples-52"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">print</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -1524,10 +1993,10 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 <p></p><hr><a id="method-BaseExplainer-clone"></a><div class="section">
 <h3 id="baseexplainer-clone-"><code>BaseExplainer$clone()</code><a class="anchor" aria-label="anchor" href="#baseexplainer-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
-<h4 id="usage-42">Usage<a class="anchor" aria-label="anchor" href="#usage-42"></a></h4>
+<h4 id="usage-53">Usage<a class="anchor" aria-label="anchor" href="#usage-53"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">BaseExplainer</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-39">Arguments<a class="anchor" aria-label="anchor" href="#arguments-39"></a></h4>
+<h4 id="arguments-49">Arguments<a class="anchor" aria-label="anchor" href="#arguments-49"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
 
@@ -1603,6 +2072,55 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 <span class="r-out co"><span class="r-pr">#&gt;</span> [6] "Saundercock, Mr. William Henry"                     </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$reset_index_list()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>,<span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">reset_index_list</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$set_index_list_func()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>,<span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index_list</span><span class="op">(</span><span class="op">)</span>,<span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Gustafsson, Mr. Karl Gideon" "new passenger"              </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$set_index_exists_func()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/startsWith.html" class="external-link">startsWith</a></span><span class="op">(</span><span class="va">index</span>,<span class="st">"new"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">check_index</span><span class="op">(</span>index<span class="op">=</span><span class="st">"new passenger"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$set_X_row_func()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>,<span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_X_row_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">[</span><span class="fl">1</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_X_row</span><span class="op">(</span>index<span class="op">=</span><span class="st">"new passenger"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               Age PassengerClass No_of_siblings_plus_spouses_on_board</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> new passenger  38              1                                    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               Sex_female Sex_male    Fare</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> new passenger          0        0 71.2833</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$set_y_func()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>,<span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_y_func</span><span class="op">(</span>func<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_y</span><span class="op">(</span>index<span class="op">=</span><span class="st">"new passenger"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## Method `BaseExplainer$get_X_row()`</span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
@@ -1633,6 +2151,30 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 <span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_y</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$get_prediction()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_prediction</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span>,pos_label<span class="op">=</span><span class="st">"Survived"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.05024988</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$get_pred_percentiles()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_pred_percentiles</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.5375 0.9000 0.0375 0.8375 0.8500 0.3125</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$get_prediction_percentile()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_prediction_percentile</span><span class="op">(</span>index<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0375</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## Method `BaseExplainer$get_col()`</span></span></span>
@@ -1693,8 +2235,8 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Brown, Mrs. James Joseph (Margaret Tobin)"</span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>feature_filters<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Sex<span class="op">=</span><span class="st">"female"</span>,Age<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min<span class="op">=</span><span class="fl">30</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Andrews, Miss. Kornelia Theodosia"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## Method `BaseExplainer$get_idx_sample()`</span></span></span>
@@ -1880,7 +2422,7 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 <span class="r-in"><span><span class="va">pdp</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_pdp_df</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,n_grid_points<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">pdp</span><span class="op">$</span><span class="va">pdp</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         2        19        27        38        63 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.3799701 0.3800446 0.3800796 0.3801278 0.3802374 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.3661531 0.3662291 0.3662648 0.3663140 0.3664258 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## Method `BaseExplainer$check_interactions_available()`</span></span></span>
@@ -1937,7 +2479,7 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,color_col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Fare"</span>,color_col<span class="op">=</span><span class="st">"Sex"</span>,remove_outliers<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -1962,7 +2504,7 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>,quietly<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span>,model<span class="op">=</span><span class="st">"xgboost"</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Sex"</span>,detailed<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -1973,6 +2515,39 @@ of <code>col</code>, colored by <code>interact_col</code>.</p><div class="sectio
 <span class="r-in"><span>  <span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span>,model<span class="op">=</span><span class="st">"xgboost"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interaction_dependence</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,interact_col<span class="op">=</span><span class="st">"Sex"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$set_shap_values()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">S</span><span class="op">&lt;-</span><span class="fu">shapviz</span><span class="fu">::</span><span class="fu"><a href="https://modeloriented.github.io/shapviz/reference/extractors.html" class="external-link">get_shap_values</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">shap</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_shap_values</span><span class="op">(</span>base_value<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_base_value</span><span class="op">(</span><span class="op">)</span>,shap_values<span class="op">=</span><span class="va">S</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$set_shap_interaction_values()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">n</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">p</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">A</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/array.html" class="external-link">array</a></span><span class="op">(</span><span class="fl">0</span>,dim<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">n</span>,<span class="va">p</span>,<span class="va">p</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_shap_interaction_values</span><span class="op">(</span>shap_interaction_values<span class="op">=</span><span class="va">A</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">check_interactions_available</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span><span class="co">## Method `BaseExplainer$compute_memory_usage()`</span></span></span>
+<span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">preds</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_memory_usage</span><span class="op">(</span>cutoff<span class="op">=</span><span class="fl">1000</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   property       type  bytes      size</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                    model        glm 894360 873.4 KiB</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                        X data.frame  11336  11.1 KiB</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3             descriptions       list   2640   2.6 KiB</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 private$.pred_probas_raw     matrix   1864   1.8 KiB</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## Method `BaseExplainer$dump()`</span></span></span>

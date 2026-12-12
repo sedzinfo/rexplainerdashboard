@@ -42,7 +42,12 @@ are taken first.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">plot_lift_curve</span><span class="op">(</span><span class="va">lift_df</span>, percentile <span class="op">=</span> <span class="cn">NULL</span>, add_wizard <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">plot_lift_curve</span><span class="op">(</span></span>
+<span>  <span class="va">lift_df</span>,</span>
+<span>  percentile <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  add_wizard <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  percentage <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -59,6 +64,10 @@ are taken first.</p>
 
 <dt id="arg-add-wizard">add_wizard<a class="anchor" aria-label="anchor" href="#arg-add-wizard"></a></dt>
 <dd><p>also draw the perfect model</p></dd>
+
+
+<dt id="arg-percentage">percentage<a class="anchor" aria-label="anchor" href="#arg-percentage"></a></dt>
+<dd><p>percentages of the rows and of the positives instead of counts</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -1,12 +1,11 @@
 # Build a section of the report
 
-Builds a section of the HTML report: a heading, an optional note and
-table, and a grid of figures.
+Builds a section of the HTML report: a heading and a grid of cards.
 
 ## Usage
 
 ``` r
-build_report_section(heading, figures, table = NULL, note = NULL)
+build_report_section(heading, content)
 ```
 
 ## Arguments
@@ -15,17 +14,11 @@ build_report_section(heading, figures, table = NULL, note = NULL)
 
   heading of the section
 
-- figures:
+- content:
 
-  list of plotly figures
-
-- table:
-
-  data frame to show above the figures; `NULL` for none
-
-- note:
-
-  text under the heading; `NULL` for none
+  what a report function returns: plotly figures, data frames,
+  htmlwidgets or htmltools tags, alone or in a list; the names of the
+  list are the titles of the cards
 
 ## Value
 
@@ -35,7 +28,7 @@ an htmltools tag
 
 ``` r
 explainer<-build_demo_explainer(type="classifier")
-figures<-list(explainer$plot_importances(kind="shap"))
+content<-list("SHAP importances"=explainer$plot_importances(kind="shap"))
 section<-rexplainerdashboard:::build_report_section(heading="Feature importances",
-                                                    figures=figures)
+                                                    content=content)
 ```

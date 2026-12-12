@@ -38,6 +38,52 @@
   `interaction_rows` rows.
 - Vignette:
   [`vignette("rexplainerdashboard")`](../articles/rexplainerdashboard.md).
+- [`run_app()`](../reference/run_app.md) takes the options of the tabs
+  by name, as the `**kwargs` of Python: `cutoff`, `show_metrics`,
+  `no_permutations`, `orientation`, `feature_filters` and the what-if
+  inputs. A misspelled option stops with an error.
+- A Download menu in the navbar saves all tabs or one tab, with the
+  current selections, as one HTML file (`run_app(download=FALSE)` hides
+  it).
+- `run_app(logins=)`: a username and a password before the dashboard
+  opens (basic authentication).
+- Tabs of your own: [`build_tab()`](../reference/build_tab.md) makes one
+  from a `title`, a `ui` and a `server` function, and a `report`
+  function for the Download menu. Put it in `run_app(tabs=list(...))`
+  next to the built-in tabs.
+- [`save_dashboard_html()`](../reference/save_dashboard_html.md) covers
+  every tab, also what if, interactions and trees, with the feature
+  descriptions, the prediction and the contributions tables; it takes
+  `tabs` and the options of [`run_app()`](../reference/run_app.md), and
+  the page works on phones.
+- “Random” picks a row by predicted probability or percentile
+  (classifiers), by predicted or observed value and residual
+  (regression), and by feature values (`feature_filters`).
+- A slider next to the cutoff: the share of rows labeled positive.
+- What-if inputs: `input_features`, `hide_features`, `sort_features`,
+  `n_cols`, `fill_row_first`, ranges and steps from the data or
+  `feature_input_ranges`; a one-hot group with rows that have no level
+  set offers that value too.
+- More plot options:
+  - calibration: bins of equal size, and every class
+  - confusion matrix: the share of each observed or predicted class
+  - lift curve: counts, and no perfect model
+  - log axes
+  - partial dependence: without missing values, a chosen number of
+    single-row lines and an order of the categories
+  - values against a feature: a winsorized axis and chosen categories
+  - dependence: without outliers, a marked row, chosen categories and
+    the interaction both ways
+  - contributions as vertical bars, and the percentile of a prediction
+  - `plot_interactions(detailed=TRUE)` and
+    [`plot_decision_tree()`](../reference/plot_decision_tree.md)
+- Explainer: rows loaded when asked for (`set_X_row_func()`,
+  `set_y_func()`, `set_index_list_func()`, `set_index_exists_func()`),
+  SHAP values computed elsewhere (`set_shap_values()`,
+  `set_shap_interaction_values()`), `show_metrics`,
+  `permutation_metric`, cross-validated metrics (`cv` with `fit_fn`),
+  `cats_notencoded`, `shap_kwargs`, `compute_memory_usage()`,
+  `get_prediction()` and `get_prediction_percentile()`.
 
 ### Fixed
 
@@ -63,6 +109,11 @@
 - The `na_fill` value (-999) is no longer plotted as data.
 - “Random” with an empty filter no longer raises an error.
 - ROC and PR curves are computed in one pass.
+- The self-contained HTML report drew no plots on Windows: reading
+  plotly.js as text stopped each line at the byte 0x1A in one of its
+  strings. The scripts are now read and written as bytes.
+- The classification plot was 700 pixels wide in the HTML report, wider
+  than a phone: `width=0.3` went to the figure instead of the bars.
 
 ### Package
 

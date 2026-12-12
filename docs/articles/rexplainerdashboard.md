@@ -55,7 +55,7 @@ class. Compare the prediction and the contributions with those above.
 Partial dependence: the average prediction when every passenger gets the
 same age.
 
-`pdp``<-``explainer``$``compute_pdp_df``(``col``=``"Age"``,n_grid_points``=``6``)`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``Age``=``pdp``$``grid``,average``=`[`round`](https://rdrr.io/r/base/Round.html)`(``x``=`[`unname`](https://rdrr.io/r/base/unname.html)`(``pdp``$``pdp``)``,digits``=``3``)``)`` ``#> Age average`` ``#> 1 0.42 0.418`` ``#> 2 18.00 0.352`` ``#> 3 24.00 0.347`` ``#> 4 32.00 0.386`` ``#> 5 41.00 0.252`` ``#> 6 63.00 0.235`
+`pdp``<-``explainer``$``compute_pdp_df``(``col``=``"Age"``,n_grid_points``=``6``)`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``Age``=``pdp``$``grid``,average``=`[`round`](https://rdrr.io/r/base/Round.html)`(``x``=`[`unname`](https://rdrr.io/r/base/unname.html)`(``pdp``$``pdp``)``,digits``=``3``)``)`` ``#> Age average`` ``#> 1 0.42 0.448`` ``#> 2 18.00 0.372`` ``#> 3 24.00 0.365`` ``#> 4 32.00 0.416`` ``#> 5 41.00 0.277`` ``#> 6 63.00 0.258`
 
 ## Inside the trees
 
@@ -64,6 +64,15 @@ same age.
 ## The dashboard and a report
 
 [`run_app`](../reference/run_app.md)`(``explainer``=``explainer``,title``=``"Titanic survival"``)`` `[`run_app`](../reference/run_app.md)`(``explainer``=``explainer``,simple``=``TRUE``)`` `[`save_dashboard_html`](../reference/save_dashboard_html.md)`(``explainer``=``explainer``,file``=``"titanic-report.html"``)`
+
+The Download menu of the dashboard saves the tabs, with the current
+selections, as one HTML file;
+[`save_dashboard_html()`](../reference/save_dashboard_html.md) writes
+the same report from R. The options of the tabs go to
+[`run_app()`](../reference/run_app.md) by name, and `logins` asks for a
+username and a password first:
+
+[`run_app`](../reference/run_app.md)`(``explainer``=``explainer``,cutoff``=``0.4``,hide_features``=``"Deck"``,`` `` logins``=`[`list`](https://rdrr.io/r/base/list.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"ann"``,``"a-long-password"``)``)``)`
 
 A regression model works the same way, with `type = "regression"`; see
 [`get_titanic_fare()`](../reference/get_titanic_fare.md) and

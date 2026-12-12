@@ -39,7 +39,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">mod_tab_regression_performance_server</span><span class="op">(</span><span class="va">id</span>, <span class="va">explainer</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">mod_tab_regression_performance_server</span><span class="op">(</span><span class="va">id</span>, <span class="va">explainer</span>, pos_label <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -54,13 +54,17 @@
 <dd><p>a <code>RegressionExplainer</code></p></dd>
 
 
-<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dt id="arg-pos-label">pos_label<a class="anchor" aria-label="anchor" href="#arg-pos-label"></a></dt>
 <dd><p>not used; every tab server takes the same arguments</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>options of the tabs, see <code><a href="run_app.html">run_app()</a></code>; this tab uses <code>show_metrics</code></p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>nothing useful; the modules of the tab fill its outputs</p>
+    <p>reactive of the selections of the tab, for the report of the Download menu</p>
     </div>
 
     <div class="section level2">

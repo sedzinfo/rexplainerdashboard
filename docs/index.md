@@ -29,10 +29,11 @@ Each tab of the dashboard is a Shiny module:
 - 🌳 **Trees**: the prediction of each tree, the decision path and the
   tree diagram (tree models)
 
-`run_app(simple=TRUE)` puts the main views on one page,
-[`save_dashboard_html()`](reference/save_dashboard_html.md) writes them
-to one HTML file, and every view is also an `explainer$plot_*()` method
-for the console, RStudio or Quarto.
+`run_app(simple=TRUE)` puts the main views on one page. The Download
+menu of the dashboard, and
+[`save_dashboard_html()`](reference/save_dashboard_html.md), write the
+tabs to one HTML file that opens without R. Every view is also an
+`explainer$plot_*()` method for the console, RStudio or Quarto.
 
 ## Installation
 
@@ -109,6 +110,17 @@ Other ways to use the same explainer:
 A step-by-step walk through one model:
 [`vignette(topic="rexplainerdashboard")`](articles/rexplainerdashboard.md).
 
+The options of the tabs go to [`run_app()`](reference/run_app.md) by
+name: the cutoff to start with, the metrics to show, the what-if inputs
+and more (see [`?run_app`](reference/run_app.md)). `logins` asks for a
+username and a password first; serve such a dashboard over HTTPS.
+
+[`run_app`](reference/run_app.md)`(``explainer``=``explainer``,cutoff``=``0.4``,show_metrics``=`[`c`](https://rdrr.io/r/base/c.html)`(``"accuracy"``,``"f1"``)``,hide_features``=``"Deck"``,`` `` logins``=`[`list`](https://rdrr.io/r/base/list.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"ann"``,``"a-long-password"``)``)``)`
+
+A tab of your own sits next to the built-in tabs:
+
+`roc_ui``<-``function``(``id``,``explainer``)`` ``{`` `` ``plotly``::`[`plotlyOutput`](https://rdrr.io/pkg/plotly/man/plotly-shiny.html)`(``outputId``=``shiny``::`[`NS`](https://rdrr.io/pkg/shiny/man/NS.html)`(``namespace``=``id``,id``=``"plot"``)``)`` ``}`` ``roc_server``<-``function``(``id``,``explainer``,``pos_label``)`` ``{`` `` ``shiny``::`[`moduleServer`](https://rdrr.io/pkg/shiny/man/moduleServer.html)`(``id``=``id``,module``=``function``(``input``,``output``,``session``)`` ``{`` `` ``output``$``plot``<-``plotly``::`[`renderPlotly`](https://rdrr.io/pkg/plotly/man/plotly-shiny.html)`(``expr``=``explainer``$``plot_roc_auc``(``pos_label``=``pos_label``(``)``)``)`` `` ``}``)`` ``}`` ``roc_tab``<-`[`build_tab`](reference/build_tab.md)`(``title``=``"ROC curve"``,ui``=``roc_ui``,server``=``roc_server``)`` `[`run_app`](reference/run_app.md)`(``explainer``=``explainer``,tabs``=`[`list`](https://rdrr.io/r/base/list.html)`(``"importances"``,``roc_tab``)``)`
+
 The views are Shiny modules, so a dashboard with only the parts you need
 is a few lines. Pass the same `pos_label` to every module that should
 follow the class selector:
@@ -156,8 +168,11 @@ axes say which scale the SHAP values are on.
   explainer, so one app can serve several users at once.
 - The tree diagram is an interactive network (visNetwork); there is no R
   version of dtreeviz.
-- Not ported: ExplainerHub and the command-line tool with its YAML
-  configuration.
+- A misspelled option of [`run_app()`](reference/run_app.md) stops with
+  an error; Python ignores it.
+- Not ported: ExplainerHub, the command-line tool with its YAML
+  configuration, and InlineExplainer (the `explainer$plot_*()` methods
+  do its job).
 
 ## Acknowledgments
 

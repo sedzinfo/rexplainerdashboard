@@ -90,6 +90,32 @@ serve several dashboard sessions at once.
   SHAP interaction values are computed for at most this many evenly
   spaced rows
 
+- `cats_notencoded`:
+
+  named list: one-hot group -\> the level of the rows that have none of
+  its columns set; a group that is not in it gives such rows `NA`
+
+- `shap_kwargs`:
+
+  named list of extra arguments of the SHAP backend, see
+  [`compute_shap()`](compute_shap.md)
+
+- `permutation_metric`:
+
+  `function(y,p)` that scores the predictions for the permutation
+  importances, higher is better; `NULL` for the ROC AUC (classifiers) or
+  R-squared (regression)
+
+- `cv`:
+
+  number of cross-validation folds of the metrics and permutation
+  importances; `NULL` for none
+
+- `fit_fn`:
+
+  `function(X,y)` that fits the model again on the rows of one fold
+  (with `cv`)
+
 ## Active bindings
 
 - `X_cats`:
@@ -129,11 +155,27 @@ serve several dashboard sessions at once.
 
 - [`BaseExplainer$get_index_list()`](#method-BaseExplainer-get_index_list)
 
+- [`BaseExplainer$reset_index_list()`](#method-BaseExplainer-reset_index_list)
+
+- [`BaseExplainer$set_index_list_func()`](#method-BaseExplainer-set_index_list_func)
+
+- [`BaseExplainer$set_index_exists_func()`](#method-BaseExplainer-set_index_exists_func)
+
+- [`BaseExplainer$set_X_row_func()`](#method-BaseExplainer-set_X_row_func)
+
+- [`BaseExplainer$set_y_func()`](#method-BaseExplainer-set_y_func)
+
 - [`BaseExplainer$get_X_row()`](#method-BaseExplainer-get_X_row)
 
 - [`BaseExplainer$get_X_cats_row()`](#method-BaseExplainer-get_X_cats_row)
 
 - [`BaseExplainer$get_y()`](#method-BaseExplainer-get_y)
+
+- [`BaseExplainer$get_prediction()`](#method-BaseExplainer-get_prediction)
+
+- [`BaseExplainer$get_pred_percentiles()`](#method-BaseExplainer-get_pred_percentiles)
+
+- [`BaseExplainer$get_prediction_percentile()`](#method-BaseExplainer-get_prediction_percentile)
 
 - [`BaseExplainer$get_col()`](#method-BaseExplainer-get_col)
 
@@ -197,6 +239,12 @@ serve several dashboard sessions at once.
 
 - [`BaseExplainer$plot_interaction_dependence()`](#method-BaseExplainer-plot_interaction_dependence)
 
+- [`BaseExplainer$set_shap_values()`](#method-BaseExplainer-set_shap_values)
+
+- [`BaseExplainer$set_shap_interaction_values()`](#method-BaseExplainer-set_shap_interaction_values)
+
+- [`BaseExplainer$compute_memory_usage()`](#method-BaseExplainer-compute_memory_usage)
+
 - [`BaseExplainer$dump()`](#method-BaseExplainer-dump)
 
 - [`BaseExplainer$print()`](#method-BaseExplainer-print)
@@ -224,7 +272,12 @@ usual way.
       target = "target",
       units = "",
       na_fill = -999,
-      predict_fn = NULL
+      predict_fn = NULL,
+      cats_notencoded = NULL,
+      shap_kwargs = NULL,
+      permutation_metric = NULL,
+      cv = NULL,
+      fit_fn = NULL
     )
 
 #### Arguments
@@ -279,6 +332,35 @@ usual way.
 
   `function(model,X)` that gives the predictions; `NULL` for
   [`predict_model()`](predict_model.md)
+
+- `cats_notencoded`:
+
+  named list: one-hot group -\> the level shown for the rows that have
+  none of its columns set, such as `list(Deck="Unknown")`; other groups
+  show `NA`
+
+- `shap_kwargs`:
+
+  named list of extra arguments of the SHAP backend, see
+  [`compute_shap()`](compute_shap.md)
+
+- `permutation_metric`:
+
+  `function(y,p)` that scores the predictions for the permutation
+  importances, higher is better: `y` is 0/1 for the class (classifiers)
+  or the observed values, `p` the probabilities or predictions; `NULL`
+  for the ROC AUC or R-squared
+
+- `cv`:
+
+  number of cross-validation folds: the metrics and permutation
+  importances are then averaged over models fitted again by `fit_fn`;
+  pass the training data as `X` and `y`
+
+- `fit_fn`:
+
+  `function(X,y)` that returns the model fitted on `X` and `y`, needed
+  with `cv`
 
 #### Returns
 
@@ -370,7 +452,9 @@ row name
 
 ### `BaseExplainer$check_index()`
 
-Checks whether `index` is a row name of `X`.
+Checks whether `index` names a row: a row of `X`, a row of the list of
+`set_index_list_func()`, or a row that the function of
+`set_index_exists_func()` accepts.
 
 #### Usage
 
@@ -380,11 +464,11 @@ Checks whether `index` is a row name of `X`.
 
 - `index`:
 
-  a row name
+  row names
 
 #### Returns
 
-`TRUE` or `FALSE`
+`TRUE` or `FALSE` for each row name
 
 #### Examples
 
@@ -395,11 +479,17 @@ Checks whether `index` is a row name of `X`.
 
 ### `BaseExplainer$get_index_list()`
 
-Gets all row names of `X`.
+Gets the row names that the dashboard offers: the row names of `X`, or
+the list of the function set by `set_index_list_func()`.
 
 #### Usage
 
     BaseExplainer$get_index_list()
+
+#### Details
+
+The list of the function is read once and kept; `reset_index_list()`
+reads it again.
 
 #### Returns
 
@@ -409,6 +499,153 @@ character vector of row names
 
     explainer<-build_demo_explainer(type="classifier")
     head(explainer$get_index_list())
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$reset_index_list()`
+
+Reads the list of row names of `set_index_list_func()` again.
+
+#### Usage
+
+    BaseExplainer$reset_index_list()
+
+#### Returns
+
+the explainer, invisibly
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
+    explainer$reset_index_list()
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$set_index_list_func()`
+
+Sets a function that lists the row names the dashboard offers, such as
+the keys of a database table.
+
+#### Usage
+
+    BaseExplainer$set_index_list_func(func)
+
+#### Arguments
+
+- `func`:
+
+  `function()` that returns the row names
+
+#### Details
+
+Rows that are not in `X` need `set_X_row_func()` too. The list is read
+once, on first use; `reset_index_list()` reads it again.
+
+#### Returns
+
+the explainer, invisibly
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
+    tail(explainer$get_index_list(),2)
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$set_index_exists_func()`
+
+Sets a function that checks whether a row name that `X` does not have
+exists in another source.
+
+#### Usage
+
+    BaseExplainer$set_index_exists_func(func)
+
+#### Arguments
+
+- `func`:
+
+  `function(index)` that returns `TRUE` or `FALSE`
+
+#### Details
+
+The dashboard then lets you type any row name in its row selectors, and
+`check_index()` asks this function about the names it does not know.
+
+#### Returns
+
+the explainer, invisibly
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$set_index_exists_func(func=function(index) startsWith(index,"new"))
+    explainer$check_index(index="new passenger")
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$set_X_row_func()`
+
+Sets a function that gets a row of encoded features that `X` does not
+have, for instance from a database.
+
+#### Usage
+
+    BaseExplainer$set_X_row_func(func)
+
+#### Arguments
+
+- `func`:
+
+  `function(index)` that returns a data frame with one row and the
+  columns of `X`
+
+#### Details
+
+The row must be known to `check_index()`: set `set_index_list_func()` or
+`set_index_exists_func()` too. Its SHAP values are computed when they
+are asked for, as for a what-if row.
+
+#### Returns
+
+the explainer, invisibly
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
+    explainer$set_X_row_func(func=function(index) explainer$X[1,,drop=FALSE])
+    explainer$get_X_row(index="new passenger")
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$set_y_func()`
+
+Sets a function that gets the observed outcome of a row that `X` does
+not have.
+
+#### Usage
+
+    BaseExplainer$set_y_func(func)
+
+#### Arguments
+
+- `func`:
+
+  `function(index)` that returns one observed value
+
+#### Returns
+
+the explainer, invisibly
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
+    explainer$set_y_func(func=function(index) 1)
+    explainer$get_y(index="new passenger")
 
 ------------------------------------------------------------------------
 
@@ -429,6 +666,11 @@ Gets one row of `X`, the encoded features.
 - `X_row`:
 
   data frame with one row, returned as it is
+
+#### Details
+
+A row name that `X` does not have comes from the function of
+`set_X_row_func()`.
 
 #### Returns
 
@@ -484,6 +726,11 @@ Gets the observed outcome of one row.
 
   a row name
 
+#### Details
+
+A row name that `X` does not have gets its value from the function of
+`set_y_func()`, or `NA` without one.
+
 #### Returns
 
 the observed value, or `NA` without `y`
@@ -492,6 +739,115 @@ the observed value, or `NA` without `y`
 
     explainer<-build_demo_explainer(type="classifier")
     explainer$get_y(index=explainer$get_index(idx=3))
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$get_prediction()`
+
+Gets the prediction of one row: the probability of `pos_label` for a
+classifier, the predicted value for regression.
+
+#### Usage
+
+    BaseExplainer$get_prediction(index = NULL, X_row = NULL, pos_label = NULL)
+
+#### Arguments
+
+- `index`:
+
+  a row name
+
+- `X_row`:
+
+  data frame with one row of encoded features (what-if)
+
+- `pos_label`:
+
+  class (classifiers)
+
+#### Returns
+
+number
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_prediction(index=explainer$get_index(idx=3),pos_label="Survived")
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$get_pred_percentiles()`
+
+Gets the percentile rank of every prediction: its rank among all
+predictions, the lowest first, divided by the number of rows.
+
+#### Usage
+
+    BaseExplainer$get_pred_percentiles(pos_label = NULL)
+
+#### Arguments
+
+- `pos_label`:
+
+  class (classifiers)
+
+#### Details
+
+Tied predictions share the lowest of their ranks, as in the Python
+library.
+
+#### Returns
+
+numeric vector from 0 to 1, one value per row
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    head(explainer$get_pred_percentiles())
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$get_prediction_percentile()`
+
+Gets the percentile rank of the prediction of one row among the
+predictions of all rows of `X`.
+
+#### Usage
+
+    BaseExplainer$get_prediction_percentile(
+      index = NULL,
+      X_row = NULL,
+      pos_label = NULL
+    )
+
+#### Arguments
+
+- `index`:
+
+  a row name
+
+- `X_row`:
+
+  data frame with one row of encoded features (what-if)
+
+- `pos_label`:
+
+  class (classifiers)
+
+#### Details
+
+For a row of `X` it is the value of `get_pred_percentiles()`. A row that
+is not in `X` (what-if, or loaded by `set_X_row_func()`) is ranked the
+same way among the rows of `X`, at most 1.
+
+#### Returns
+
+number from 0 to 1
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    explainer$get_prediction_percentile(index=explainer$get_index(idx=3))
 
 ------------------------------------------------------------------------
 
@@ -647,13 +1003,20 @@ character vector of levels
 
 ### `BaseExplainer$get_random_index()`
 
-Picks a random row name.
+Picks a random row name, optionally among the rows with some feature
+values.
 
 #### Usage
 
-    BaseExplainer$get_random_index(...)
+    BaseExplainer$get_random_index(feature_filters = NULL, ...)
 
 #### Arguments
+
+- `feature_filters`:
+
+  named list: feature -\> `list(min=,max=)` for a range (either end may
+  be left out), or the values to keep; `NA` among them keeps the missing
+  values
 
 - `...`:
 
@@ -666,7 +1029,7 @@ row name
 #### Examples
 
     explainer<-build_demo_explainer(type="classifier")
-    explainer$get_random_index()
+    explainer$get_random_index(feature_filters=list(Sex="female",Age=list(min=30)))
 
 ------------------------------------------------------------------------
 
@@ -726,9 +1089,12 @@ shuffled.
 
 #### Details
 
-The score is the ROC AUC for classifiers and R-squared for regression,
-averaged over `n_repeats` shuffles. A one-hot group is shuffled as one
-feature. The results are cached per class, `n_repeats` and `seed`.
+The score is `permutation_metric`, else the ROC AUC for classifiers and
+R-squared for regression, averaged over `n_repeats` shuffles. A one-hot
+group is shuffled as one feature. With `cv` the drops are computed on
+the held-out rows of each fold, with the model fitted on the other rows,
+and averaged over the folds. The results are cached per class,
+`n_repeats` and `seed`.
 
 #### Returns
 
@@ -1010,7 +1376,8 @@ Gets the SHAP values of one stored row, or of a what-if row.
 
 #### Details
 
-A what-if row is explained against the background data of the explainer.
+A what-if row is explained against the background data of the explainer,
+and so is a row of `set_X_row_func()`.
 
 #### Returns
 
@@ -1187,7 +1554,8 @@ of the ICE lines, optionally with the line of one row.
       sample = 500,
       n_grid_points = 10,
       sort = c("freq", "alphabet"),
-      pos_label = NULL
+      pos_label = NULL,
+      drop_na = TRUE
     )
 
 #### Arguments
@@ -1220,6 +1588,11 @@ of the ICE lines, optionally with the line of one row.
 
   class (classifiers)
 
+- `drop_na`:
+
+  leave the rows whose value of `col` is `na_fill` out of the ICE lines,
+  and `na_fill` out of the grid (numeric features)
+
 #### Returns
 
 list with `grid`, `ice` (a matrix of rows by grid values), `pdp`,
@@ -1244,7 +1617,8 @@ Checks whether SHAP interaction values can be computed for the model.
 #### Details
 
 They can for xgboost models, and for binary or regression ranger and
-randomForest models.
+randomForest models; and they are there for any model after
+`set_shap_interaction_values()`.
 
 #### Returns
 
@@ -1438,7 +1812,10 @@ Plots the SHAP values of one feature against its values.
       color_col = NULL,
       highlight_index = NULL,
       pos_label = NULL,
-      max_points = 5000
+      max_points = 5000,
+      topx = NULL,
+      sort = c("alphabet", "freq", "shap"),
+      remove_outliers = FALSE
     )
 
 #### Arguments
@@ -1463,6 +1840,19 @@ Plots the SHAP values of one feature against its values.
 
   at most this many evenly spaced rows as dots
 
+- `topx`:
+
+  categorical `col`: number of levels shown; `NULL` for all
+
+- `sort`:
+
+  categorical `col`: order of the levels, "alphabet", "freq" or "shap"
+
+- `remove_outliers`:
+
+  leave out the rows whose numeric `col` or `color_col` lies more than
+  1.5 times the interquartile range beyond the quartiles
+
 #### Returns
 
 plotly figure
@@ -1470,7 +1860,7 @@ plotly figure
 #### Examples
 
     explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_dependence(col="Age",color_col="Sex")
+    fig<-explainer$plot_dependence(col="Fare",color_col="Sex",remove_outliers=TRUE)
     if(interactive()) fig
 
 ------------------------------------------------------------------------
@@ -1486,7 +1876,8 @@ Plots the contributions to one prediction as a waterfall.
       X_row = NULL,
       topx = 10,
       sort = "abs",
-      pos_label = NULL
+      pos_label = NULL,
+      orientation = c("horizontal", "vertical")
     )
 
 #### Arguments
@@ -1510,6 +1901,10 @@ Plots the contributions to one prediction as a waterfall.
 - `pos_label`:
 
   class (classifiers)
+
+- `orientation`:
+
+  "horizontal" or "vertical" bars
 
 #### Returns
 
@@ -1535,7 +1930,10 @@ Plots the partial dependence of the prediction on one feature.
       X_row = NULL,
       sample = 300,
       n_grid_points = 10,
-      pos_label = NULL
+      pos_label = NULL,
+      sort = c("freq", "alphabet"),
+      drop_na = TRUE,
+      n_ice = 100
     )
 
 #### Arguments
@@ -1564,6 +1962,18 @@ Plots the partial dependence of the prediction on one feature.
 
   class (classifiers)
 
+- `sort`:
+
+  order of the levels of a categorical feature: "freq" or "alphabet"
+
+- `drop_na`:
+
+  leave `na_fill` out of the grid and its rows out of the ICE lines
+
+- `n_ice`:
+
+  number of ICE lines drawn
+
 #### Returns
 
 plotly figure
@@ -1578,12 +1988,20 @@ plotly figure
 
 ### `BaseExplainer$plot_interactions()`
 
-Plots the mean absolute SHAP interaction of `col` with each feature as
-bars.
+Plots the SHAP interactions of `col` with the other features: the mean
+absolute values as bars, or every row as a dot.
 
 #### Usage
 
-    BaseExplainer$plot_interactions(col, topx = 10, pos_label = NULL)
+    BaseExplainer$plot_interactions(
+      col,
+      topx = 10,
+      pos_label = NULL,
+      detailed = FALSE,
+      max_points = 2000,
+      highlight_index = NULL,
+      source = "A"
+    )
 
 #### Arguments
 
@@ -1599,6 +2017,22 @@ bars.
 
   class (classifiers)
 
+- `detailed`:
+
+  a dot per row instead of bars, as in the SHAP summary
+
+- `max_points`:
+
+  at most this many evenly spaced rows as dots
+
+- `highlight_index`:
+
+  row name to mark; it is always among the dots
+
+- `source`:
+
+  plotly source id, for click events in Shiny
+
 #### Returns
 
 plotly figure
@@ -1607,7 +2041,7 @@ plotly figure
 
     if(requireNamespace("xgboost",quietly=TRUE)) {
       explainer<-build_demo_explainer(type="classifier",model="xgboost")
-      fig<-explainer$plot_interactions(col="Sex")
+      fig<-explainer$plot_interactions(col="Sex",detailed=TRUE)
     }
 
 ------------------------------------------------------------------------
@@ -1623,7 +2057,11 @@ value of `col`, colored by `interact_col`.
       col,
       interact_col,
       highlight_index = NULL,
-      pos_label = NULL
+      pos_label = NULL,
+      topx = NULL,
+      sort = c("alphabet", "freq", "shap"),
+      remove_outliers = FALSE,
+      max_points = NULL
     )
 
 #### Arguments
@@ -1638,11 +2076,28 @@ value of `col`, colored by `interact_col`.
 
 - `highlight_index`:
 
-  row name to mark
+  row name to mark; it is always among the dots
 
 - `pos_label`:
 
   class (classifiers)
+
+- `topx`:
+
+  categorical `col`: number of levels shown; `NULL` for all
+
+- `sort`:
+
+  categorical `col`: order of the levels, "alphabet", "freq" or "shap"
+
+- `remove_outliers`:
+
+  leave out the rows whose numeric `col` or `interact_col` lies more
+  than 1.5 times the interquartile range beyond the quartiles
+
+- `max_points`:
+
+  at most this many evenly spaced rows as dots; `NULL` for all
 
 #### Returns
 
@@ -1654,6 +2109,113 @@ plotly figure
       explainer<-build_demo_explainer(type="classifier",model="xgboost")
       fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
     }
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$set_shap_values()`
+
+Sets SHAP values computed elsewhere, so the explainer does not compute
+them.
+
+#### Usage
+
+    BaseExplainer$set_shap_values(base_value, shap_values)
+
+#### Arguments
+
+- `base_value`:
+
+  the average prediction on the SHAP scale: one number, or one per class
+
+- `shap_values`:
+
+  matrix with a row per row and a column per column of `X`, or a list of
+  them, one per class
+
+#### Details
+
+Use it for large models and data, whose SHAP values you computed once on
+faster hardware. The values must be on the scale of `model_output`. A
+classifier takes a list with a matrix per class and a base value per
+class; a binary classifier also takes one matrix and one base value, of
+the second class.
+
+#### Returns
+
+the explainer, invisibly
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="regression")
+    S<-shapviz::get_shap_values(explainer$shap)
+    explainer$set_shap_values(base_value=explainer$get_shap_base_value(),shap_values=S)
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$set_shap_interaction_values()`
+
+Sets SHAP interaction values computed elsewhere.
+
+#### Usage
+
+    BaseExplainer$set_shap_interaction_values(shap_interaction_values)
+
+#### Arguments
+
+- `shap_interaction_values`:
+
+  array of rows by columns by columns of `X`, or a list of them, one per
+  class
+
+#### Details
+
+The Interactions tab then works for any model. A classifier takes a list
+with an array per class; a binary classifier also takes one array, of
+the second class.
+
+#### Returns
+
+the explainer, invisibly
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="regression")
+    n<-nrow(explainer$X)
+    p<-ncol(explainer$X)
+    A<-array(0,dim=c(n,p,p))
+    explainer$set_shap_interaction_values(shap_interaction_values=A)
+    explainer$check_interactions_available()
+
+------------------------------------------------------------------------
+
+### `BaseExplainer$compute_memory_usage()`
+
+Computes how much memory each part of the explainer takes.
+
+#### Usage
+
+    BaseExplainer$compute_memory_usage(cutoff = 0)
+
+#### Arguments
+
+- `cutoff`:
+
+  leave out the parts of at most `cutoff` bytes
+
+#### Details
+
+It covers the fields, the stored results and the cache.
+
+#### Returns
+
+data frame with `property`, `type`, `bytes` and `size`, the largest
+first
+
+#### Examples
+
+    explainer<-build_demo_explainer(type="classifier")
+    invisible(explainer$preds)
+    explainer$compute_memory_usage(cutoff=1000)
 
 ------------------------------------------------------------------------
 
@@ -1789,6 +2351,55 @@ head(explainer$get_index_list())
 #> [6] "Saundercock, Mr. William Henry"                     
 
 ## ------------------------------------------------
+## Method `BaseExplainer$reset_index_list()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
+explainer$reset_index_list()
+
+## ------------------------------------------------
+## Method `BaseExplainer$set_index_list_func()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$set_index_list_func(func=function() c(rownames(explainer$X),"new passenger"))
+tail(explainer$get_index_list(),2)
+#> [1] "Gustafsson, Mr. Karl Gideon" "new passenger"              
+
+## ------------------------------------------------
+## Method `BaseExplainer$set_index_exists_func()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$set_index_exists_func(func=function(index) startsWith(index,"new"))
+explainer$check_index(index="new passenger")
+#> [1] TRUE
+
+## ------------------------------------------------
+## Method `BaseExplainer$set_X_row_func()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
+explainer$set_X_row_func(func=function(index) explainer$X[1,,drop=FALSE])
+explainer$get_X_row(index="new passenger")
+#>               Age PassengerClass No_of_siblings_plus_spouses_on_board
+#> new passenger  38              1                                    1
+#>               Sex_female Sex_male    Fare
+#> new passenger          0        0 71.2833
+
+## ------------------------------------------------
+## Method `BaseExplainer$set_y_func()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$set_index_exists_func(func=function(index) identical(index,"new passenger"))
+explainer$set_y_func(func=function(index) 1)
+explainer$get_y(index="new passenger")
+#> [1] 1
+
+## ------------------------------------------------
 ## Method `BaseExplainer$get_X_row()`
 ## ------------------------------------------------
 
@@ -1819,6 +2430,30 @@ explainer$get_X_cats_row(index=explainer$get_index(idx=3))
 explainer<-build_demo_explainer(type="classifier")
 explainer$get_y(index=explainer$get_index(idx=3))
 #> [1] 0
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_prediction()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_prediction(index=explainer$get_index(idx=3),pos_label="Survived")
+#> [1] 0.05024988
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_pred_percentiles()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+head(explainer$get_pred_percentiles())
+#> [1] 0.5375 0.9000 0.0375 0.8375 0.8500 0.3125
+
+## ------------------------------------------------
+## Method `BaseExplainer$get_prediction_percentile()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+explainer$get_prediction_percentile(index=explainer$get_index(idx=3))
+#> [1] 0.0375
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_col()`
@@ -1879,8 +2514,8 @@ explainer$get_ordered_cats(col="Sex",sort="freq")
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="classifier")
-explainer$get_random_index()
-#> [1] "Brown, Mrs. James Joseph (Margaret Tobin)"
+explainer$get_random_index(feature_filters=list(Sex="female",Age=list(min=30)))
+#> [1] "Andrews, Miss. Kornelia Theodosia"
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$get_idx_sample()`
@@ -2066,7 +2701,7 @@ explainer<-build_demo_explainer(type="classifier")
 pdp<-explainer$compute_pdp_df(col="Age",n_grid_points=5)
 pdp$pdp
 #>         2        19        27        38        63 
-#> 0.3799701 0.3800446 0.3800796 0.3801278 0.3802374 
+#> 0.3661531 0.3662291 0.3662648 0.3663140 0.3664258 
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$check_interactions_available()`
@@ -2123,7 +2758,7 @@ if(interactive()) fig
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_dependence(col="Age",color_col="Sex")
+fig<-explainer$plot_dependence(col="Fare",color_col="Sex",remove_outliers=TRUE)
 if(interactive()) fig
 
 ## ------------------------------------------------
@@ -2148,7 +2783,7 @@ if(interactive()) fig
 
 if(requireNamespace("xgboost",quietly=TRUE)) {
   explainer<-build_demo_explainer(type="classifier",model="xgboost")
-  fig<-explainer$plot_interactions(col="Sex")
+  fig<-explainer$plot_interactions(col="Sex",detailed=TRUE)
 }
 
 ## ------------------------------------------------
@@ -2159,6 +2794,39 @@ if(requireNamespace("xgboost",quietly=TRUE)) {
   explainer<-build_demo_explainer(type="classifier",model="xgboost")
   fig<-explainer$plot_interaction_dependence(col="Age",interact_col="Sex")
 }
+
+## ------------------------------------------------
+## Method `BaseExplainer$set_shap_values()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="regression")
+S<-shapviz::get_shap_values(explainer$shap)
+explainer$set_shap_values(base_value=explainer$get_shap_base_value(),shap_values=S)
+
+## ------------------------------------------------
+## Method `BaseExplainer$set_shap_interaction_values()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="regression")
+n<-nrow(explainer$X)
+p<-ncol(explainer$X)
+A<-array(0,dim=c(n,p,p))
+explainer$set_shap_interaction_values(shap_interaction_values=A)
+explainer$check_interactions_available()
+#> [1] TRUE
+
+## ------------------------------------------------
+## Method `BaseExplainer$compute_memory_usage()`
+## ------------------------------------------------
+
+explainer<-build_demo_explainer(type="classifier")
+invisible(explainer$preds)
+explainer$compute_memory_usage(cutoff=1000)
+#>                   property       type  bytes      size
+#> 1                    model        glm 894360 873.4 KiB
+#> 2                        X data.frame  11336  11.1 KiB
+#> 3             descriptions       list   2640   2.6 KiB
+#> 4 private$.pred_probas_raw     matrix   1864   1.8 KiB
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$dump()`

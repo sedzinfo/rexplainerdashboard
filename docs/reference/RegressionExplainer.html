@@ -79,6 +79,7 @@ It inherits the fields and methods of <a href="BaseExplainer.html">BaseExplainer
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="check_index"><a href="BaseExplainer.html#method-check_index"><code>BaseExplainer$check_index()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="check_interactions_available"><a href="BaseExplainer.html#method-check_interactions_available"><code>BaseExplainer$check_interactions_available()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_mean_abs_shap_df"><a href="BaseExplainer.html#method-compute_mean_abs_shap_df"><code>BaseExplainer$compute_mean_abs_shap_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_memory_usage"><a href="BaseExplainer.html#method-compute_memory_usage"><code>BaseExplainer$compute_memory_usage()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_pdp_df"><a href="BaseExplainer.html#method-compute_pdp_df"><code>BaseExplainer$compute_pdp_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_permutation_importances"><a href="BaseExplainer.html#method-compute_permutation_importances"><code>BaseExplainer$compute_permutation_importances()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="compute_shap_interactions_cats"><a href="BaseExplainer.html#method-compute_shap_interactions_cats"><code>BaseExplainer$compute_shap_interactions_cats()</code></a></span></li>
@@ -101,6 +102,9 @@ It inherits the fields and methods of <a href="BaseExplainer.html">BaseExplainer
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_mean_abs_shap_df"><a href="BaseExplainer.html#method-get_mean_abs_shap_df"><code>BaseExplainer$get_mean_abs_shap_df()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_ordered_cats"><a href="BaseExplainer.html#method-get_ordered_cats"><code>BaseExplainer$get_ordered_cats()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_permutation_importances_df"><a href="BaseExplainer.html#method-get_permutation_importances_df"><code>BaseExplainer$get_permutation_importances_df()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_pred_percentiles"><a href="BaseExplainer.html#method-get_pred_percentiles"><code>BaseExplainer$get_pred_percentiles()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_prediction"><a href="BaseExplainer.html#method-get_prediction"><code>BaseExplainer$get_prediction()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_prediction_percentile"><a href="BaseExplainer.html#method-get_prediction_percentile"><code>BaseExplainer$get_prediction_percentile()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_base_value"><a href="BaseExplainer.html#method-get_shap_base_value"><code>BaseExplainer$get_shap_base_value()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_row"><a href="BaseExplainer.html#method-get_shap_row"><code>BaseExplainer$get_shap_row()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="get_shap_values_df"><a href="BaseExplainer.html#method-get_shap_values_df"><code>BaseExplainer$get_shap_values_df()</code></a></span></li>
@@ -116,16 +120,28 @@ It inherits the fields and methods of <a href="BaseExplainer.html">BaseExplainer
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_pdp"><a href="BaseExplainer.html#method-plot_pdp"><code>BaseExplainer$plot_pdp()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="plot_shap_summary"><a href="BaseExplainer.html#method-plot_shap_summary"><code>BaseExplainer$plot_shap_summary()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="print"><a href="BaseExplainer.html#method-print"><code>BaseExplainer$print()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="reset_index_list"><a href="BaseExplainer.html#method-reset_index_list"><code>BaseExplainer$reset_index_list()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_X_row_func"><a href="BaseExplainer.html#method-set_X_row_func"><code>BaseExplainer$set_X_row_func()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_index_exists_func"><a href="BaseExplainer.html#method-set_index_exists_func"><code>BaseExplainer$set_index_exists_func()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_index_list_func"><a href="BaseExplainer.html#method-set_index_list_func"><code>BaseExplainer$set_index_list_func()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_shap_interaction_values"><a href="BaseExplainer.html#method-set_shap_interaction_values"><code>BaseExplainer$set_shap_interaction_values()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_shap_values"><a href="BaseExplainer.html#method-set_shap_values"><code>BaseExplainer$set_shap_values()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="rexplainerdashboard" data-topic="BaseExplainer" data-id="set_y_func"><a href="BaseExplainer.html#method-set_y_func"><code>BaseExplainer$set_y_func()</code></a></span></li>
 </ul></details></p><hr><a id="method-RegressionExplainer-get_random_index"></a><div class="section">
 <h3 id="regressionexplainer-get-random-index-"><code>RegressionExplainer$get_random_index()</code><a class="anchor" aria-label="anchor" href="#regressionexplainer-get-random-index-"></a></h3>
 <p>Picks a random row name, optionally within a range of observed or predicted
-values.</p><div class="section">
+values or residuals, or with some feature values.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">RegressionExplainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span></span>
 <span>  y_min <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  y_max <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  pred_min <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  pred_max <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  residuals_min <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  residuals_max <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  abs_residuals_min <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  abs_residuals_max <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  feature_filters <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
@@ -142,6 +158,22 @@ values.</p><div class="section">
       <dt><code>pred_max</code></dt>
 <dd><p>highest predicted value</p></dd>
 
+      <dt><code>residuals_min</code></dt>
+<dd><p>lowest residual (observed minus predicted)</p></dd>
+
+      <dt><code>residuals_max</code></dt>
+<dd><p>highest residual</p></dd>
+
+      <dt><code>abs_residuals_min</code></dt>
+<dd><p>lowest absolute residual</p></dd>
+
+      <dt><code>abs_residuals_max</code></dt>
+<dd><p>highest absolute residual</p></dd>
+
+      <dt><code>feature_filters</code></dt>
+<dd><p>named list: feature -&gt; <code>list(min=,max=)</code> for a range, or the values
+to keep; <code>NA</code> among them keeps the missing values</p></dd>
+
       <dt><code>...</code></dt>
 <dd><p>not used</p></dd>
 
@@ -153,7 +185,8 @@ values.</p><div class="section">
 </div><p></p><div class="section">
 <h4 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>y_min<span class="op">=</span><span class="fl">50</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>y_min<span class="op">=</span><span class="fl">50</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>abs_residuals_min<span class="op">=</span><span class="fl">20</span>,feature_filters<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>PassengerClass<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
 </div>
@@ -195,14 +228,28 @@ values.</p><div class="section">
 <h3 id="regressionexplainer-compute-metrics-"><code>RegressionExplainer$compute_metrics()</code><a class="anchor" aria-label="anchor" href="#regressionexplainer-compute-metrics-"></a></h3>
 <p>Computes the performance metrics of the predictions.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">RegressionExplainer</span><span class="op">$</span><span class="fu">compute_metrics</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">RegressionExplainer</span><span class="op">$</span><span class="fu">compute_metrics</span><span class="op">(</span>show_metrics <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>show_metrics</code></dt>
+<dd><p>the metrics to compute, in order: names such as <code>c("rmse","r2")</code>, or a
+list that may hold functions of your own and new names, such as
+<code>list("rmse",R2="r2",max_error=function(y,p) max(abs(y-p)))</code>; <code>NULL</code> for all</p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="details-1">Details<a class="anchor" aria-label="anchor" href="#details-1"></a></h4>
+<p>A metric of your own in <code>show_metrics</code> is a <code>function(y,p)</code> of the observed and the
+predicted values. With <code>cv</code> every metric is the mean over the held-out rows of the folds.</p>
 </div><p></p><div class="section">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a></h4>
-<p>named list: mse, rmse, mae, mape and r2</p>
+<p>named list: mse, rmse, mae, mape and r2, or the metrics of <code>show_metrics</code></p>
 </div><p></p><div class="section">
 <h4 id="examples-2">Examples<a class="anchor" aria-label="anchor" href="#examples-2"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_metrics</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_metrics</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_metrics</span><span class="op">(</span>show_metrics<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"rmse"</span>,max_error<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">y</span>,<span class="va">p</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">y</span><span class="op">-</span><span class="va">p</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
 </div>
@@ -211,11 +258,14 @@ values.</p><div class="section">
 <h3 id="regressionexplainer-report-metrics-"><code>RegressionExplainer$report_metrics()</code><a class="anchor" aria-label="anchor" href="#regressionexplainer-report-metrics-"></a></h3>
 <p>Reports the metrics as a table with a description of each.</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">RegressionExplainer</span><span class="op">$</span><span class="fu">report_metrics</span><span class="op">(</span>round <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">RegressionExplainer</span><span class="op">$</span><span class="fu">report_metrics</span><span class="op">(</span>round <span class="op">=</span> <span class="fl">3</span>, show_metrics <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
+<h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>round</code></dt>
 <dd><p>number of decimals</p></dd>
+
+      <dt><code>show_metrics</code></dt>
+<dd><p>the metrics to show, see <code>compute_metrics()</code>; <code>NULL</code> for all</p></dd>
 
 
 </dl><p></p></div>
@@ -234,14 +284,24 @@ values.</p><div class="section">
 <h3 id="regressionexplainer-plot-predicted-vs-actual-"><code>RegressionExplainer$plot_predicted_vs_actual()</code><a class="anchor" aria-label="anchor" href="#regressionexplainer-plot-predicted-vs-actual-"></a></h3>
 <p>Plots the predicted against the observed values.</p><div class="section">
 <h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">RegressionExplainer</span><span class="op">$</span><span class="fu">plot_predicted_vs_actual</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">RegressionExplainer</span><span class="op">$</span><span class="fu">plot_predicted_vs_actual</span><span class="op">(</span>log_x <span class="op">=</span> <span class="cn">FALSE</span>, log_y <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>log_x</code></dt>
+<dd><p>log scale for the observed values</p></dd>
+
+      <dt><code>log_y</code></dt>
+<dd><p>log scale for the predicted values</p></dd>
+
+
+</dl><p></p></div>
 </div><p></p><div class="section">
 <h4 id="returns-4">Returns<a class="anchor" aria-label="anchor" href="#returns-4"></a></h4>
 <p>plotly figure</p>
 </div><p></p><div class="section">
 <h4 id="examples-4">Examples<a class="anchor" aria-label="anchor" href="#examples-4"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span>
-<span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_predicted_vs_actual</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_predicted_vs_actual</span><span class="op">(</span>log_x<span class="op">=</span><span class="cn">TRUE</span>,log_y<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -256,7 +316,7 @@ values.</p><div class="section">
 <span>  residuals <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"difference"</span>, <span class="st">"ratio"</span>, <span class="st">"log-ratio"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
+<h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>vs_actual</code></dt>
 <dd><p>against the observed instead of the predicted values</p></dd>
 
@@ -283,15 +343,32 @@ values.</p><div class="section">
 <h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">RegressionExplainer</span><span class="op">$</span><span class="fu">plot_y_vs_feature</span><span class="op">(</span></span>
 <span>  <span class="va">col</span>,</span>
-<span>  display <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"observed"</span>, <span class="st">"predicted"</span>, <span class="st">"difference"</span>, <span class="st">"ratio"</span>, <span class="st">"log-ratio"</span><span class="op">)</span></span>
+<span>  display <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"observed"</span>, <span class="st">"predicted"</span>, <span class="st">"difference"</span>, <span class="st">"ratio"</span>, <span class="st">"log-ratio"</span><span class="op">)</span>,</span>
+<span>  points <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  winsor <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  topx <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sort <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"alphabet"</span>, <span class="st">"freq"</span>, <span class="st">"shap"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
+<h4 id="arguments-6">Arguments<a class="anchor" aria-label="anchor" href="#arguments-6"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>col</code></dt>
 <dd><p>feature name</p></dd>
 
       <dt><code>display</code></dt>
 <dd><p>"observed", "predicted", "difference", "ratio" or "log-ratio"</p></dd>
+
+      <dt><code>points</code></dt>
+<dd><p>show every point on the box plots of a categorical <code>col</code></p></dd>
+
+      <dt><code>winsor</code></dt>
+<dd><p>percentage of the lowest and of the highest values left off the y axis, from 0
+to 49</p></dd>
+
+      <dt><code>topx</code></dt>
+<dd><p>categorical <code>col</code>: number of levels shown; <code>NULL</code> for all</p></dd>
+
+      <dt><code>sort</code></dt>
+<dd><p>categorical <code>col</code>: order of the levels, "alphabet", "freq" or "shap"</p></dd>
 
 
 </dl><p></p></div>
@@ -301,7 +378,7 @@ values.</p><div class="section">
 </div><p></p><div class="section">
 <h4 id="examples-6">Examples<a class="anchor" aria-label="anchor" href="#examples-6"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span>
-<span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_y_vs_feature</span><span class="op">(</span>col<span class="op">=</span><span class="st">"PassengerClass"</span>,display<span class="op">=</span><span class="st">"observed"</span><span class="op">)</span></span>
+<span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_y_vs_feature</span><span class="op">(</span>col<span class="op">=</span><span class="st">"PassengerClass"</span>,display<span class="op">=</span><span class="st">"observed"</span>,winsor<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span>
 <span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -313,7 +390,7 @@ values.</p><div class="section">
 <h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">RegressionExplainer</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
+<h4 id="arguments-7">Arguments<a class="anchor" aria-label="anchor" href="#arguments-7"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
 
@@ -349,7 +426,9 @@ values.</p><div class="section">
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>y_min<span class="op">=</span><span class="fl">50</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Cumings, Mrs. John Bradley (Florence Briggs Thayer)"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Bishop, Mrs. Dickinson H (Helen Walton)"</span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>abs_residuals_min<span class="op">=</span><span class="fl">20</span>,feature_filters<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>PassengerClass<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Lewy, Mr. Ervin G"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## Method `RegressionExplainer$get_prediction_result_df()`</span></span></span>
@@ -381,6 +460,13 @@ values.</p><div class="section">
 <span class="r-out co"><span class="r-pr">#&gt;</span> $r2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.5564848</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_metrics</span><span class="op">(</span>show_metrics<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"rmse"</span>,max_error<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">y</span>,<span class="va">p</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">y</span><span class="op">-</span><span class="va">p</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rmse</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 23.63356</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $max_error</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 121.5851</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## Method `RegressionExplainer$report_metrics()`</span></span></span>
@@ -406,7 +492,7 @@ values.</p><div class="section">
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_predicted_vs_actual</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_predicted_vs_actual</span><span class="op">(</span>log_x<span class="op">=</span><span class="cn">TRUE</span>,log_y<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -422,7 +508,7 @@ values.</p><div class="section">
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"regression"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_y_vs_feature</span><span class="op">(</span>col<span class="op">=</span><span class="st">"PassengerClass"</span>,display<span class="op">=</span><span class="st">"observed"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fig</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">plot_y_vs_feature</span><span class="op">(</span>col<span class="op">=</span><span class="st">"PassengerClass"</span>,display<span class="op">=</span><span class="st">"observed"</span>,winsor<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></span>
 </code></pre></div>
     </div>

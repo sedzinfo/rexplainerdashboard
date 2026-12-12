@@ -12,7 +12,8 @@ compute_shap(
   method = "guess",
   pred_wrapper = NULL,
   interactions = FALSE,
-  unified = NULL
+  unified = NULL,
+  shap_kwargs = NULL
 )
 ```
 
@@ -57,6 +58,15 @@ compute_shap(
   or
   [`treeshap::randomForest.unify()`](https://modeloriented.github.io/treeshap/reference/randomForest.unify.html)
   on `X_background`, so it is not unified again
+
+- shap_kwargs:
+
+  named list of extra arguments: of
+  [`kernelshap::kernelshap()`](https://rdrr.io/pkg/kernelshap/man/kernelshap.html)
+  for kernel SHAP, such as `list(exact=FALSE)`, or of the
+  [`predict()`](https://rdrr.io/r/stats/predict.html) of xgboost and
+  lightgbm, such as `list(approxcontrib=TRUE)` for quicker approximate
+  xgboost values; not used by the other methods
 
 ## Value
 

@@ -50,7 +50,8 @@
 <span>  index <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  na_fill <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  model_output <span class="op">=</span> <span class="st">"raw"</span>,</span>
-<span>  y_title <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  y_title <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cats_order <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -101,6 +102,10 @@
 <dt id="arg-y-title">y_title<a class="anchor" aria-label="anchor" href="#arg-y-title"></a></dt>
 <dd><p>title of the y axis; <code>NULL</code> for one from <code>model_output</code></p></dd>
 
+
+<dt id="arg-cats-order">cats_order<a class="anchor" aria-label="anchor" href="#arg-cats-order"></a></dt>
+<dd><p>levels of a categorical <code>x</code> to show, in order; <code>NULL</code> for all</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -109,7 +114,8 @@
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>A second feature can color the dots. Rows where a numeric feature has the <code>na_fill</code>
-value are left out.</p>
+value are left out. For a categorical feature, <code>cats_order</code> picks the levels shown and their
+order.</p>
     </div>
 
     <div class="section level2">

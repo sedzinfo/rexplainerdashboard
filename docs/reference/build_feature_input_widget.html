@@ -42,7 +42,14 @@ dropdown of the levels of a category.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">build_feature_input_widget</span><span class="op">(</span><span class="va">input_id</span>, <span class="va">col</span>, <span class="va">v</span>, na_fill <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">build_feature_input_widget</span><span class="op">(</span></span>
+<span>  <span class="va">input_id</span>,</span>
+<span>  <span class="va">col</span>,</span>
+<span>  <span class="va">v</span>,</span>
+<span>  na_fill <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  range <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  round <span class="op">=</span> <span class="fl">2</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -64,6 +71,14 @@ dropdown of the levels of a category.</p>
 <dt id="arg-na-fill">na_fill<a class="anchor" aria-label="anchor" href="#arg-na-fill"></a></dt>
 <dd><p>value that stands for a missing value</p></dd>
 
+
+<dt id="arg-range">range<a class="anchor" aria-label="anchor" href="#arg-range"></a></dt>
+<dd><p>lowest and highest value of a number; <code>NULL</code> for those of the data</p></dd>
+
+
+<dt id="arg-round">round<a class="anchor" aria-label="anchor" href="#arg-round"></a></dt>
+<dd><p>number of decimals of the range and of the step</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -71,7 +86,9 @@ dropdown of the levels of a category.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The median leaves out the <code>na_fill</code> value.</p>
+    <p>The median and the range leave out the <code>na_fill</code> value. The range goes under the
+number. A category with missing values, such as a one-hot group with rows that have none of
+its columns set, also offers "NA".</p>
     </div>
 
     <div class="section level2">
@@ -81,7 +98,8 @@ dropdown of the levels of a category.</p>
 <span class="r-in"><span>                                                 v<span class="op">=</span><span class="va">explainer</span><span class="op">$</span><span class="va">X_cats</span><span class="op">$</span><span class="va">Age</span>,na_fill<span class="op">=</span><span class="op">-</span><span class="fl">999</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div class="form-group shiny-input-container"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;label class="control-label" id="feat_Age-label" for="feat_Age"&gt;Age&lt;/label&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;input id="feat_Age" type="number" class="shiny-input-number form-control" value="27" data-update-on="change"/&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;input id="feat_Age" type="number" class="shiny-input-number form-control" value="27" data-update-on="change" min="2" max="63" step="0.01"/&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;div class="form-text"&gt;Range: 2 to 63&lt;/div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>
 </code></pre></div>
     </div>

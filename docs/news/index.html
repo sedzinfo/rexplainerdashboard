@@ -54,6 +54,31 @@
 <li>Multiclass models: a k x k confusion matrix (<code>compute_confusion_matrix(binary = FALSE)</code>, an “All classes” checkbox in the dashboard).</li>
 <li>Large data: scatter plots draw at most 2 000/5 000 evenly spaced rows (keeping a highlighted row), SHAP interactions use at most <code>interaction_rows</code> rows.</li>
 <li>Vignette: <code><a href="../articles/rexplainerdashboard.html">vignette("rexplainerdashboard")</a></code>.</li>
+<li>
+<code><a href="../reference/run_app.html">run_app()</a></code> takes the options of the tabs by name, as the <code>**kwargs</code> of Python: <code>cutoff</code>, <code>show_metrics</code>, <code>no_permutations</code>, <code>orientation</code>, <code>feature_filters</code> and the what-if inputs. A misspelled option stops with an error.</li>
+<li>A Download menu in the navbar saves all tabs or one tab, with the current selections, as one HTML file (<code>run_app(download=FALSE)</code> hides it).</li>
+<li>
+<code>run_app(logins=)</code>: a username and a password before the dashboard opens (basic authentication).</li>
+<li>Tabs of your own: <code><a href="../reference/build_tab.html">build_tab()</a></code> makes one from a <code>title</code>, a <code>ui</code> and a <code>server</code> function, and a <code>report</code> function for the Download menu. Put it in <code>run_app(tabs=list(...))</code> next to the built-in tabs.</li>
+<li>
+<code><a href="../reference/save_dashboard_html.html">save_dashboard_html()</a></code> covers every tab, also what if, interactions and trees, with the feature descriptions, the prediction and the contributions tables; it takes <code>tabs</code> and the options of <code><a href="../reference/run_app.html">run_app()</a></code>, and the page works on phones.</li>
+<li>“Random” picks a row by predicted probability or percentile (classifiers), by predicted or observed value and residual (regression), and by feature values (<code>feature_filters</code>).</li>
+<li>A slider next to the cutoff: the share of rows labeled positive.</li>
+<li>What-if inputs: <code>input_features</code>, <code>hide_features</code>, <code>sort_features</code>, <code>n_cols</code>, <code>fill_row_first</code>, ranges and steps from the data or <code>feature_input_ranges</code>; a one-hot group with rows that have no level set offers that value too.</li>
+<li>More plot options:
+<ul><li>calibration: bins of equal size, and every class</li>
+<li>confusion matrix: the share of each observed or predicted class</li>
+<li>lift curve: counts, and no perfect model</li>
+<li>log axes</li>
+<li>partial dependence: without missing values, a chosen number of single-row lines and an order of the categories</li>
+<li>values against a feature: a winsorized axis and chosen categories</li>
+<li>dependence: without outliers, a marked row, chosen categories and the interaction both ways</li>
+<li>contributions as vertical bars, and the percentile of a prediction</li>
+<li>
+<code>plot_interactions(detailed=TRUE)</code> and <code><a href="../reference/plot_decision_tree.html">plot_decision_tree()</a></code>
+</li>
+</ul></li>
+<li>Explainer: rows loaded when asked for (<code>set_X_row_func()</code>, <code>set_y_func()</code>, <code>set_index_list_func()</code>, <code>set_index_exists_func()</code>), SHAP values computed elsewhere (<code>set_shap_values()</code>, <code>set_shap_interaction_values()</code>), <code>show_metrics</code>, <code>permutation_metric</code>, cross-validated metrics (<code>cv</code> with <code>fit_fn</code>), <code>cats_notencoded</code>, <code>shap_kwargs</code>, <code>compute_memory_usage()</code>, <code>get_prediction()</code> and <code>get_prediction_percentile()</code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="fixed-0-1-0">Fixed<a class="anchor" aria-label="anchor" href="#fixed-0-1-0"></a></h3>
@@ -68,6 +93,8 @@
 <li>The <code>na_fill</code> value (-999) is no longer plotted as data.</li>
 <li>“Random” with an empty filter no longer raises an error.</li>
 <li>ROC and PR curves are computed in one pass.</li>
+<li>The self-contained HTML report drew no plots on Windows: reading plotly.js as text stopped each line at the byte 0x1A in one of its strings. The scripts are now read and written as bytes.</li>
+<li>The classification plot was 700 pixels wide in the HTML report, wider than a phone: <code>width=0.3</code> went to the figure instead of the bars.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="package-0-1-0">Package<a class="anchor" aria-label="anchor" href="#package-0-1-0"></a></h3>

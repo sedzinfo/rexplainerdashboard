@@ -39,7 +39,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">merge_categoricals</span><span class="op">(</span><span class="va">X</span>, <span class="va">cats</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">merge_categoricals</span><span class="op">(</span><span class="va">X</span>, <span class="va">cats</span>, notencoded <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -53,6 +53,10 @@
 <dt id="arg-cats">cats<a class="anchor" aria-label="anchor" href="#arg-cats"></a></dt>
 <dd><p>named list of one-hot groups</p></dd>
 
+
+<dt id="arg-notencoded">notencoded<a class="anchor" aria-label="anchor" href="#arg-notencoded"></a></dt>
+<dd><p>named list: group -&gt; level of the rows with none of its columns set</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -60,7 +64,8 @@
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>A row with none of the columns of a group set gets <code>NA</code>.</p>
+    <p>A row with none of the columns of a group set gets the level of the group in
+<code>notencoded</code>, or <code>NA</code>.</p>
     </div>
 
     <div class="section level2">

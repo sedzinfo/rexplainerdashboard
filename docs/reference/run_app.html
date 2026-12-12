@@ -47,7 +47,10 @@ and one class selector for every tab.</p>
 <span>  tabs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  title <span class="op">=</span> <span class="st">"Model Explainer"</span>,</span>
 <span>  bootstrap <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  simple <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  simple <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  download <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  logins <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -60,10 +63,11 @@ and one class selector for every tab.</p>
 
 
 <dt id="arg-tabs">tabs<a class="anchor" aria-label="anchor" href="#arg-tabs"></a></dt>
-<dd><p>tabs to show, in order: "importances", "model_summary", "contributions", "whatif",
-"shap_dependence", "interactions" and "decision_trees"; <code>NULL</code> for the tabs that fit the
-explainer: "model_summary" needs <code>y</code>, "interactions" an xgboost, ranger or randomForest model,
-and "decision_trees" a tree model</p></dd>
+<dd><p>tabs to show, in order: the names "importances", "model_summary", "contributions",
+"whatif", "shap_dependence", "interactions" and "decision_trees", and tabs of your own from
+<code><a href="build_tab.html">build_tab()</a></code>, in a list; <code>NULL</code> for the tabs that fit the explainer: "model_summary" needs
+<code>y</code>, "interactions" an xgboost, ranger or randomForest model (or interaction values from
+<code>set_shap_interaction_values()</code>), and "decision_trees" a tree model</p></dd>
 
 
 <dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>
@@ -77,6 +81,27 @@ and "decision_trees" a tree model</p></dd>
 <dt id="arg-simple">simple<a class="anchor" aria-label="anchor" href="#arg-simple"></a></dt>
 <dd><p>one page with the main views instead of tabs, as <code>simple=True</code> in Python</p></dd>
 
+
+<dt id="arg-download">download<a class="anchor" aria-label="anchor" href="#arg-download"></a></dt>
+<dd><p><code>TRUE</code> for the Download menu in the navbar</p></dd>
+
+
+<dt id="arg-logins">logins<a class="anchor" aria-label="anchor" href="#arg-logins"></a></dt>
+<dd><p><code>NULL</code> for none, or who may open the dashboard: one pair
+<code>c("username","password")</code> or a list of pairs</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>options of the tabs, by name, as the <code>**kwargs</code> of Python:</p><ul><li><p><code>cutoff</code>: start of the cutoff of a classifier (0.5)</p></li>
+<li><p><code>show_metrics</code>: the metrics of the performance tables, in order (see <code>compute_metrics()</code>)</p></li>
+<li><p><code>no_permutations</code>: <code>TRUE</code> for SHAP importances only</p></li>
+<li><p><code>orientation</code>: "horizontal" or "vertical" bars of the contributions</p></li>
+<li><p><code>feature_filters</code>: the rows that "Random" picks from (see <code>get_random_index()</code>)</p></li>
+<li><p><code>n_cols</code>, <code>input_features</code>, <code>hide_features</code>, <code>sort_features</code>, <code>fill_row_first</code>,
+<code>feature_input_ranges</code> and <code>round</code>: the inputs of the what-if tab (see
+<code><a href="mod_feature_input_ui.html">mod_feature_input_ui()</a></code>)</p></li>
+</ul></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -87,13 +112,21 @@ and "decision_trees" a tree model</p></dd>
     <p>The R counterpart of <code>ExplainerDashboard(explainer, tabs=[...])</code> in Python. The class
 selector at the right of the navbar is passed to the methods of the explainer, never stored in
 it, so several users can open the same app at once.</p>
+<p>The Download menu saves an HTML report of all tabs or of one tab, with the current
+selections: the row, the cutoff, the features (see <code><a href="save_dashboard_html.html">save_dashboard_html()</a></code>).</p>
+<p>With <code>logins</code>, the browser asks for a username and a password before the dashboard opens
+(basic authentication, as <code>logins</code> in Python). Basic authentication sends the password as
+plain text, so serve such a dashboard over HTTPS.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">app</span><span class="op">&lt;-</span><span class="fu">run_app</span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,title<span class="op">=</span><span class="st">"Titanic survival"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">app</span><span class="op">&lt;-</span><span class="fu">run_app</span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,title<span class="op">=</span><span class="st">"Titanic survival"</span>,cutoff<span class="op">=</span><span class="fl">0.4</span>,</span></span>
+<span class="r-in"><span>             hide_features<span class="op">=</span><span class="st">"No_of_siblings_plus_spouses_on_board"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">app</span></span></span>
+<span class="r-in"><span><span class="co"># a username and a password first</span></span></span>
+<span class="r-in"><span><span class="va">app</span><span class="op">&lt;-</span><span class="fu">run_app</span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,logins<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ann"</span>,<span class="st">"secret-1"</span><span class="op">)</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bob"</span>,<span class="st">"secret-2"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -194,12 +194,12 @@ the same age.</p>
 <code class="sourceCode R"><span><span class="va">pdp</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_pdp_df</span><span class="op">(</span>col<span class="op">=</span><span class="st">"Age"</span>,n_grid_points<span class="op">=</span><span class="fl">6</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Age<span class="op">=</span><span class="va">pdp</span><span class="op">$</span><span class="va">grid</span>,average<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span>x<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">pdp</span><span class="op">$</span><span class="va">pdp</span><span class="op">)</span>,digits<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     Age average</span></span>
-<span><span class="co">#&gt; 1  0.42   0.418</span></span>
-<span><span class="co">#&gt; 2 18.00   0.352</span></span>
-<span><span class="co">#&gt; 3 24.00   0.347</span></span>
-<span><span class="co">#&gt; 4 32.00   0.386</span></span>
-<span><span class="co">#&gt; 5 41.00   0.252</span></span>
-<span><span class="co">#&gt; 6 63.00   0.235</span></span></code></pre></div>
+<span><span class="co">#&gt; 1  0.42   0.448</span></span>
+<span><span class="co">#&gt; 2 18.00   0.372</span></span>
+<span><span class="co">#&gt; 3 24.00   0.365</span></span>
+<span><span class="co">#&gt; 4 32.00   0.416</span></span>
+<span><span class="co">#&gt; 5 41.00   0.277</span></span>
+<span><span class="co">#&gt; 6 63.00   0.258</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="inside-the-trees">Inside the trees<a class="anchor" aria-label="anchor" href="#inside-the-trees"></a>
@@ -219,6 +219,14 @@ the same age.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/run_app.html">run_app</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,title<span class="op">=</span><span class="st">"Titanic survival"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/run_app.html">run_app</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,simple<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/save_dashboard_html.html">save_dashboard_html</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,file<span class="op">=</span><span class="st">"titanic-report.html"</span><span class="op">)</span></span></code></pre></div>
+<p>The Download menu of the dashboard saves the tabs, with the current
+selections, as one HTML file; <code><a href="../reference/save_dashboard_html.html">save_dashboard_html()</a></code> writes
+the same report from R. The options of the tabs go to
+<code><a href="../reference/run_app.html">run_app()</a></code> by name, and <code>logins</code> asks for a
+username and a password first:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/run_app.html">run_app</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="va">explainer</span>,cutoff<span class="op">=</span><span class="fl">0.4</span>,hide_features<span class="op">=</span><span class="st">"Deck"</span>,</span>
+<span>        logins<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ann"</span>,<span class="st">"a-long-password"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>A regression model works the same way, with
 <code>type = "regression"</code>; see <code><a href="../reference/get_titanic_fare.html">get_titanic_fare()</a></code>
 and

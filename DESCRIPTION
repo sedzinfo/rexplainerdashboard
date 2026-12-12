@@ -13,6 +13,8 @@ Description: An R/Shiny port of the Python 'explainerdashboard' library.
     what-if analysis, and decision-tree visualizations.
 License: MIT + file LICENSE
 Copyright: See file inst/COPYRIGHTS
+URL: https://sedzinfo.github.io/rexplainerdashboard/, https://github.com/sedzinfo/rexplainerdashboard
+BugReports: https://github.com/sedzinfo/rexplainerdashboard/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.1)

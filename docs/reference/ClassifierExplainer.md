@@ -100,6 +100,7 @@ Inherited methods
 - [`BaseExplainer$check_index()`](BaseExplainer.html#method-check_index)
 - [`BaseExplainer$check_interactions_available()`](BaseExplainer.html#method-check_interactions_available)
 - [`BaseExplainer$compute_mean_abs_shap_df()`](BaseExplainer.html#method-compute_mean_abs_shap_df)
+- [`BaseExplainer$compute_memory_usage()`](BaseExplainer.html#method-compute_memory_usage)
 - [`BaseExplainer$compute_pdp_df()`](BaseExplainer.html#method-compute_pdp_df)
 - [`BaseExplainer$compute_permutation_importances()`](BaseExplainer.html#method-compute_permutation_importances)
 - [`BaseExplainer$compute_shap_interactions_cats()`](BaseExplainer.html#method-compute_shap_interactions_cats)
@@ -122,6 +123,9 @@ Inherited methods
 - [`BaseExplainer$get_mean_abs_shap_df()`](BaseExplainer.html#method-get_mean_abs_shap_df)
 - [`BaseExplainer$get_ordered_cats()`](BaseExplainer.html#method-get_ordered_cats)
 - [`BaseExplainer$get_permutation_importances_df()`](BaseExplainer.html#method-get_permutation_importances_df)
+- [`BaseExplainer$get_pred_percentiles()`](BaseExplainer.html#method-get_pred_percentiles)
+- [`BaseExplainer$get_prediction()`](BaseExplainer.html#method-get_prediction)
+- [`BaseExplainer$get_prediction_percentile()`](BaseExplainer.html#method-get_prediction_percentile)
 - [`BaseExplainer$get_shap_base_value()`](BaseExplainer.html#method-get_shap_base_value)
 - [`BaseExplainer$get_shap_row()`](BaseExplainer.html#method-get_shap_row)
 - [`BaseExplainer$get_shap_values_df()`](BaseExplainer.html#method-get_shap_values_df)
@@ -136,6 +140,13 @@ Inherited methods
 - [`BaseExplainer$plot_pdp()`](BaseExplainer.html#method-plot_pdp)
 - [`BaseExplainer$plot_shap_summary()`](BaseExplainer.html#method-plot_shap_summary)
 - [`BaseExplainer$print()`](BaseExplainer.html#method-print)
+- [`BaseExplainer$reset_index_list()`](BaseExplainer.html#method-reset_index_list)
+- [`BaseExplainer$set_X_row_func()`](BaseExplainer.html#method-set_X_row_func)
+- [`BaseExplainer$set_index_exists_func()`](BaseExplainer.html#method-set_index_exists_func)
+- [`BaseExplainer$set_index_list_func()`](BaseExplainer.html#method-set_index_list_func)
+- [`BaseExplainer$set_shap_interaction_values()`](BaseExplainer.html#method-set_shap_interaction_values)
+- [`BaseExplainer$set_shap_values()`](BaseExplainer.html#method-set_shap_values)
+- [`BaseExplainer$set_y_func()`](BaseExplainer.html#method-set_y_func)
 
 ------------------------------------------------------------------------
 
@@ -160,7 +171,12 @@ Creates a classifier explainer;
       units = "",
       na_fill = -999,
       predict_fn = NULL,
-      pos_label = NULL
+      pos_label = NULL,
+      cats_notencoded = NULL,
+      shap_kwargs = NULL,
+      permutation_metric = NULL,
+      cv = NULL,
+      fit_fn = NULL
     )
 
 #### Arguments
@@ -222,6 +238,33 @@ Creates a classifier explainer;
 
   the class explained by default, a label or a number; `NULL` for the
   last class
+
+- `cats_notencoded`:
+
+  named list: one-hot group -\> the level shown for the rows that have
+  none of its columns set; other groups show `NA`
+
+- `shap_kwargs`:
+
+  named list of extra arguments of the SHAP backend, see
+  [`compute_shap()`](compute_shap.md)
+
+- `permutation_metric`:
+
+  `function(y,p)` that scores the predictions for the permutation
+  importances, higher is better: `y` is 0/1 for the class and `p` its
+  probability; `NULL` for the ROC AUC
+
+- `cv`:
+
+  number of cross-validation folds: the metrics and permutation
+  importances are then averaged over models fitted again by `fit_fn`;
+  pass the training data as `X` and `y`
+
+- `fit_fn`:
+
+  `function(X,y)` that returns the model fitted on `X` and `y`, needed
+  with `cv`
 
 #### Returns
 
@@ -290,7 +333,8 @@ numeric vector of 0 and 1
 ### `ClassifierExplainer$get_random_index()`
 
 Picks a random row name, optionally among the rows of some observed
-classes or within a range of predicted probabilities.
+classes, within a range of predicted probabilities or percentiles, or
+with some feature values.
 
 #### Usage
 
@@ -298,6 +342,9 @@ classes or within a range of predicted probabilities.
       y_values = NULL,
       pred_proba_min = NULL,
       pred_proba_max = NULL,
+      pred_percentile_min = NULL,
+      pred_percentile_max = NULL,
+      feature_filters = NULL,
       pos_label = NULL,
       ...
     )
@@ -316,6 +363,19 @@ classes or within a range of predicted probabilities.
 
   highest predicted probability of `pos_label`
 
+- `pred_percentile_min`:
+
+  lowest percentile of the predicted probability, from 0 to 1
+
+- `pred_percentile_max`:
+
+  highest percentile of the predicted probability, from 0 to 1
+
+- `feature_filters`:
+
+  named list: feature -\> `list(min=,max=)` for a range, or the values
+  to keep; `NA` among them keeps the missing values
+
 - `pos_label`:
 
   class, a label or a number
@@ -332,6 +392,7 @@ row name
 
     explainer<-build_demo_explainer(type="classifier")
     explainer$get_random_index(y_values=1,pred_proba_min=0.5)
+    explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="female"))
 
 ------------------------------------------------------------------------
 
@@ -442,7 +503,11 @@ Computes the performance metrics at a probability cutoff.
 
 #### Usage
 
-    ClassifierExplainer$compute_metrics(cutoff = 0.5, pos_label = NULL)
+    ClassifierExplainer$compute_metrics(
+      cutoff = 0.5,
+      pos_label = NULL,
+      show_metrics = NULL
+    )
 
 #### Arguments
 
@@ -454,15 +519,33 @@ Computes the performance metrics at a probability cutoff.
 
   class, a label or a number
 
+- `show_metrics`:
+
+  the metrics to compute, in order: names such as `c("accuracy","f1")`,
+  or a list that may hold functions of your own and new names, such as
+  `list("f1",AUC="roc_auc",my_metric=function(y,p) mean(y==p))`; `NULL`
+  for all
+
+#### Details
+
+A metric of your own in `show_metrics` is a `function(y,p)`: `y` is 0/1
+for `pos_label` and `p` is 0/1 for "probability of at least `cutoff`".
+It gets the probabilities instead when it has an argument `cutoff`,
+which then gets the cutoff. When it has an argument `pos_label`, `y` is
+the observed classes, `p` the matrix of the probabilities of all classes
+and `pos_label` the class number. With `cv` every metric is the mean
+over the held-out rows of the folds.
+
 #### Returns
 
 named list: accuracy, precision, recall, f1, roc_auc, pr_auc and
-log_loss
+log_loss, or the metrics of `show_metrics`
 
 #### Examples
 
     explainer<-build_demo_explainer(type="classifier")
     explainer$compute_metrics(cutoff=0.5)
+    explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) mean(y!=p)))
 
 ------------------------------------------------------------------------
 
@@ -472,7 +555,12 @@ Reports the metrics as a table with a description of each.
 
 #### Usage
 
-    ClassifierExplainer$report_metrics(cutoff = 0.5, round = 3, pos_label = NULL)
+    ClassifierExplainer$report_metrics(
+      cutoff = 0.5,
+      round = 3,
+      pos_label = NULL,
+      show_metrics = NULL
+    )
 
 #### Arguments
 
@@ -487,6 +575,10 @@ Reports the metrics as a table with a description of each.
 - `pos_label`:
 
   class, a label or a number
+
+- `show_metrics`:
+
+  the metrics to show, see `compute_metrics()`; `NULL` for all
 
 #### Returns
 
@@ -568,7 +660,8 @@ Gets the observed share of positives per bin of predicted probability.
     ClassifierExplainer$get_precision_df(
       bin_size = 0.1,
       quantiles = NULL,
-      pos_label = NULL
+      pos_label = NULL,
+      multiclass = FALSE
     )
 
 #### Arguments
@@ -586,6 +679,16 @@ Gets the observed share of positives per bin of predicted probability.
 
   class, a label or a number
 
+- `multiclass`:
+
+  add a column `precision_<k>` per class `k` (the numbers of `labels`)
+
+#### Details
+
+With `multiclass=TRUE` the rows are still binned by the probability of
+`pos_label`, and the table gets the share of every class in each bin as
+well.
+
 #### Returns
 
 data frame with `p_min`, `p_max`, `p_avg`, `precision` and `count` per
@@ -594,7 +697,7 @@ bin
 #### Examples
 
     explainer<-build_demo_explainer(type="classifier")
-    explainer$get_precision_df(bin_size=0.2)
+    explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
 
 ------------------------------------------------------------------------
 
@@ -767,7 +870,8 @@ Plots the confusion matrix as a heatmap.
       cutoff = 0.5,
       percentage = TRUE,
       pos_label = NULL,
-      binary = TRUE
+      binary = TRUE,
+      normalize = c("all", "observed", "pred")
     )
 
 #### Arguments
@@ -788,6 +892,11 @@ Plots the confusion matrix as a heatmap.
 
   2 x 2 (`TRUE`) or all classes (`FALSE`)
 
+- `normalize`:
+
+  percentages of "all" rows, of each "observed" class or of each
+  "pred"(icted) class
+
 #### Returns
 
 plotly figure
@@ -795,7 +904,7 @@ plotly figure
 #### Examples
 
     explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_confusion_matrix(cutoff=0.5,percentage=FALSE)
+    fig<-explainer$plot_confusion_matrix(cutoff=0.5,normalize="observed")
     if(interactive()) fig
 
 ------------------------------------------------------------------------
@@ -809,7 +918,9 @@ Plots the observed share of positives per bin of predicted probability.
     ClassifierExplainer$plot_precision(
       bin_size = 0.1,
       cutoff = 0.5,
-      pos_label = NULL
+      pos_label = NULL,
+      quantiles = NULL,
+      multiclass = FALSE
     )
 
 #### Arguments
@@ -826,6 +937,15 @@ Plots the observed share of positives per bin of predicted probability.
 
   class, a label or a number
 
+- `quantiles`:
+
+  number of equally filled bins instead of bins of one width; `NULL` for
+  one width
+
+- `multiclass`:
+
+  a line per class: the share of each class in the bins of `pos_label`
+
 #### Returns
 
 plotly figure
@@ -833,7 +953,7 @@ plotly figure
 #### Examples
 
     explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_precision(bin_size=0.2,cutoff=0.5)
+    fig<-explainer$plot_precision(cutoff=0.5,quantiles=8,multiclass=TRUE)
     if(interactive()) fig
 
 ------------------------------------------------------------------------
@@ -845,7 +965,12 @@ predictions are taken first.
 
 #### Usage
 
-    ClassifierExplainer$plot_lift_curve(cutoff = 0.5, pos_label = NULL)
+    ClassifierExplainer$plot_lift_curve(
+      cutoff = 0.5,
+      pos_label = NULL,
+      percentage = TRUE,
+      add_wizard = TRUE
+    )
 
 #### Arguments
 
@@ -857,6 +982,14 @@ predictions are taken first.
 
   class, a label or a number
 
+- `percentage`:
+
+  percentages of the rows and of the positives instead of counts
+
+- `add_wizard`:
+
+  also draw the perfect model
+
 #### Returns
 
 plotly figure
@@ -864,7 +997,7 @@ plotly figure
 #### Examples
 
     explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_lift_curve(cutoff=0.5)
+    fig<-explainer$plot_lift_curve(cutoff=0.5,percentage=FALSE)
     if(interactive()) fig
 
 ------------------------------------------------------------------------
@@ -999,7 +1132,9 @@ head(explainer$get_y_binary(pos_label="Survived"))
 
 explainer<-build_demo_explainer(type="classifier")
 explainer$get_random_index(y_values=1,pred_proba_min=0.5)
-#> [1] "Moran, Miss. Bertha"
+#> [1] "Healy, Miss. Hanora \"Nora\""
+explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="female"))
+#> [1] "Chibnall, Mrs. (Edith Martha Bowerman)"
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_prediction_result_df()`
@@ -1054,6 +1189,13 @@ explainer$compute_metrics(cutoff=0.5)
 #> $log_loss
 #> [1] 0.351583
 #> 
+explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) mean(y!=p)))
+#> $f1
+#> [1] 0.8148148
+#> 
+#> $error
+#> [1] 0.125
+#> 
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$report_metrics()`
@@ -1093,13 +1235,13 @@ pr$score
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="classifier")
-explainer$get_precision_df(bin_size=0.2)
-#>   p_min p_max p_avg  precision count
-#> 1   0.0   0.2   0.1 0.02857143    35
-#> 2   0.2   0.4   0.3 0.15384615    13
-#> 3   0.4   0.6   0.5 0.41666667    12
-#> 4   0.6   0.8   0.7 0.75000000     8
-#> 5   0.8   1.0   0.9 1.00000000    12
+explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
+#>   p_min p_max p_avg  precision count precision_1 precision_2
+#> 1   0.0   0.2   0.1 0.02857143    35   0.9714286  0.02857143
+#> 2   0.2   0.4   0.3 0.15384615    13   0.8461538  0.15384615
+#> 3   0.4   0.6   0.5 0.41666667    12   0.5833333  0.41666667
+#> 4   0.6   0.8   0.7 0.75000000     8   0.2500000  0.75000000
+#> 5   0.8   1.0   0.9 1.00000000    12   0.0000000  1.00000000
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_liftcurve_df()`
@@ -1159,7 +1301,7 @@ if(interactive()) fig
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_confusion_matrix(cutoff=0.5,percentage=FALSE)
+fig<-explainer$plot_confusion_matrix(cutoff=0.5,normalize="observed")
 if(interactive()) fig
 
 ## ------------------------------------------------
@@ -1167,7 +1309,7 @@ if(interactive()) fig
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_precision(bin_size=0.2,cutoff=0.5)
+fig<-explainer$plot_precision(cutoff=0.5,quantiles=8,multiclass=TRUE)
 if(interactive()) fig
 
 ## ------------------------------------------------
@@ -1175,7 +1317,7 @@ if(interactive()) fig
 ## ------------------------------------------------
 
 explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_lift_curve(cutoff=0.5)
+fig<-explainer$plot_lift_curve(cutoff=0.5,percentage=FALSE)
 if(interactive()) fig
 
 ## ------------------------------------------------

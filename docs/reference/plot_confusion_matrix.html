@@ -39,7 +39,12 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">plot_confusion_matrix</span><span class="op">(</span><span class="va">cm</span>, percentage <span class="op">=</span> <span class="cn">TRUE</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"neg"</span>, <span class="st">"pos"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">plot_confusion_matrix</span><span class="op">(</span></span>
+<span>  <span class="va">cm</span>,</span>
+<span>  percentage <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"neg"</span>, <span class="st">"pos"</span><span class="op">)</span>,</span>
+<span>  normalize <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"observed"</span>, <span class="st">"pred"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -52,23 +57,33 @@ as from <code>ClassifierExplainer$compute_confusion_matrix()</code></p></dd>
 
 
 <dt id="arg-percentage">percentage<a class="anchor" aria-label="anchor" href="#arg-percentage"></a></dt>
-<dd><p>percentages of all rows instead of counts</p></dd>
+<dd><p>show percentages instead of counts</p></dd>
 
 
 <dt id="arg-labels">labels<a class="anchor" aria-label="anchor" href="#arg-labels"></a></dt>
 <dd><p>names of the classes</p></dd>
+
+
+<dt id="arg-normalize">normalize<a class="anchor" aria-label="anchor" href="#arg-normalize"></a></dt>
+<dd><p>percentages of "all" rows, of each "observed" class or of each "pred"(icted)
+class</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>plotly figure</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>The colors follow the percentages of <code>normalize</code>: of all rows, of each observed class
+(each column adds up to 100) or of each predicted class (each row adds up to 100).</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">explainer</span><span class="op">&lt;-</span><span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cm</span><span class="op">&lt;-</span><span class="va">explainer</span><span class="op">$</span><span class="fu">compute_confusion_matrix</span><span class="op">(</span>cutoff<span class="op">=</span><span class="fl">0.5</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">fig</span><span class="op">&lt;-</span><span class="fu">plot_confusion_matrix</span><span class="op">(</span>cm<span class="op">=</span><span class="va">cm</span>,percentage<span class="op">=</span><span class="cn">TRUE</span>,labels<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">cm</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fig</span><span class="op">&lt;-</span><span class="fu">plot_confusion_matrix</span><span class="op">(</span>cm<span class="op">=</span><span class="va">cm</span>,percentage<span class="op">=</span><span class="cn">TRUE</span>,labels<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">cm</span><span class="op">)</span>,normalize<span class="op">=</span><span class="st">"observed"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></span>
 </code></pre></div>
     </div>
