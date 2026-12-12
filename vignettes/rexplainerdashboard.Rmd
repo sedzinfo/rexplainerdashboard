@@ -118,6 +118,15 @@ run_app(explainer=explainer,simple=TRUE)
 save_dashboard_html(explainer=explainer,file="titanic-report.html")
 ```
 
+The Download menu of the dashboard saves the tabs, with the current selections, as one
+HTML file; `save_dashboard_html()` writes the same report from R. The options of the
+tabs go to `run_app()` by name, and `logins` asks for a username and a password first:
+
+```{r options, eval = FALSE}
+run_app(explainer=explainer,cutoff=0.4,hide_features="Deck",
+        logins=list(c("ann","a-long-password")))
+```
+
 A regression model works the same way, with `type = "regression"`; see
 `get_titanic_fare()` and `shiny::runApp(system.file("examples", "regression",
 package = "rexplainerdashboard"))`.

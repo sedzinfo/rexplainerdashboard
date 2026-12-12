@@ -231,7 +231,7 @@ ClassifierExplainer<-R6::R6Class("ClassifierExplainer",
     #' @examples
     #' explainer<-build_demo_explainer(type="classifier")
     #' explainer$get_random_index(y_values=1,pred_proba_min=0.5)
-    #' explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="male"))
+    #' explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="female"))
     get_random_index=function(y_values=NULL,pred_proba_min=NULL,pred_proba_max=NULL,
                               pred_percentile_min=NULL,pred_percentile_max=NULL,
                               feature_filters=NULL,pos_label=NULL,...) {

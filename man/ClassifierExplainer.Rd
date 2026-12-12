@@ -46,7 +46,7 @@ head(explainer$get_y_binary(pos_label="Survived"))
 
 explainer<-build_demo_explainer(type="classifier")
 explainer$get_random_index(y_values=1,pred_proba_min=0.5)
-explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="male"))
+explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="female"))
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_prediction_result_df()`
@@ -468,7 +468,7 @@ to keep; \code{NA} among them keeps the missing values}
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer<-build_demo_explainer(type="classifier")
 explainer$get_random_index(y_values=1,pred_proba_min=0.5)
-explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="male"))
+explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="female"))
 }
     \if{html}{\out{</div>}}
   }
