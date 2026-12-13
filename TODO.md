@@ -31,7 +31,5 @@
 - [ ] The demo of `mod_feature_input_ui()` shows the first passenger in "Load values from
   observation" but default values in the inputs until Load is clicked. In the dashboard the
   values follow the chosen passenger.
-- [ ] `docs/` was built at 16:18 on 2026-12-12, before the restyle, 0.2.0, the factor-column work
-  and the new tagline, preview card, navbar and footer: rebuild it (`generate_package.R`).
 - [ ] The home pages of the other sites carry JSON-LD (`pkgdown/templates/content-home.html`,
   SoftwareSourceCode in rsnp); this site has none. Add it before going public.
