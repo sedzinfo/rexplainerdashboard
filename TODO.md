@@ -33,3 +33,11 @@
   values follow the chosen passenger.
 - [ ] The home pages of the other sites carry JSON-LD (`pkgdown/templates/content-home.html`,
   SoftwareSourceCode in rsnp); this site has none. Add it before going public.
+
+## Articles
+
+- [ ] `vignettes/rexplainerdashboard.Rmd` has no `description` in its front matter (lines 1-8),
+  so the articles index lists it with an empty description and the page has no search snippet
+  of its own.
+- [ ] `vignettes/rexplainerdashboard.Rmd` line 21: "`Sex_female`, `Sex_male`, ... ." has a stray
+  " ." after the ellipsis, which the page shows as "Sex_male, … .".
