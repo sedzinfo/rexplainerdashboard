@@ -21,8 +21,9 @@ mod_tab_predictions_ui(id, explainer, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md); this tab uses
-  `orientation`
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md);
+  this tab uses `orientation`
 
 ## Value
 
@@ -31,11 +32,11 @@ a shiny tag list
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-tab<-mod_tab_predictions_ui(id="predictions",explainer=explainer,orientation="vertical")
-ui<-bslib::page_fluid(theme=get_dashboard_theme(),tab)
-server<-function(input,output,session) {
-  mod_tab_predictions_server(id="predictions",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+tab <- mod_tab_predictions_ui(id = "predictions", explainer = explainer, orientation = "vertical")
+ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
+server <- function(input, output, session) {
+  mod_tab_predictions_server(id = "predictions", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

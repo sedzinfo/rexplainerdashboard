@@ -14,7 +14,7 @@ build_download_menu(tabs)
 - tabs:
 
   tabs with a report, from
-  [`get_dashboard_tabs()`](get_dashboard_tabs.md)
+  [`get_dashboard_tabs()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_dashboard_tabs.md)
 
 ## Value
 
@@ -23,8 +23,10 @@ a bslib nav item or nav menu
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-tabs<-rexplainerdashboard:::get_dashboard_tabs(tabs=c("importances","whatif"),
-                                               explainer=explainer)
-menu<-rexplainerdashboard:::build_download_menu(tabs=tabs)
+explainer <- build_demo_explainer(type = "classifier")
+tabs <- rexplainerdashboard:::get_dashboard_tabs(
+  tabs = c("importances", "whatif"),
+  explainer = explainer
+)
+menu <- rexplainerdashboard:::build_download_menu(tabs = tabs)
 ```

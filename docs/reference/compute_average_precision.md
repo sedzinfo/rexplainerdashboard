@@ -31,6 +31,6 @@ there.
 ## Examples
 
 ``` r
-rexplainerdashboard:::compute_average_precision(y=c(0,0,1,1),p=c(0.1,0.6,0.4,0.9))
+rexplainerdashboard:::compute_average_precision(y = c(0, 0, 1, 1), p = c(0.1, 0.6, 0.4, 0.9))
 #> [1] 0.8333333
 ```

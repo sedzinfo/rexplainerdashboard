@@ -1,6 +1,6 @@
 # Changelog
 
-## rexplainerdashboard 0.1.0
+## rexplainerdashboard 0.2.0
 
 ### New
 
@@ -10,8 +10,8 @@
   SHAP value, one-hue blue for magnitudes), a horizontal waterfall, the
   predicted probability as one large number instead of a pie chart,
   striped tables.
-  [`get_dashboard_theme()`](../reference/get_dashboard_theme.md) is the
-  default theme; pass your own
+  [`get_dashboard_theme()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_dashboard_theme.md)
+  is the default theme; pass your own
   [`bslib::bs_theme()`](https://rstudio.github.io/bslib/reference/bs_theme.html)
   as `bootstrap`.
 - `explainer$plot_*()` methods: every view of the dashboard as a plotly
@@ -19,8 +19,8 @@
 - Feature Interactions tab (SHAP interaction values; xgboost, ranger,
   randomForest), with click-linked summary and dependence plots.
 - `run_app(simple = TRUE)`: the main views on one page.
-- [`save_dashboard_html()`](../reference/save_dashboard_html.md): a
-  static, self-contained HTML report (Python’s `to_html()`).
+- [`save_dashboard_html()`](https://sedzinfo.github.io/rexplainerdashboard/reference/save_dashboard_html.md):
+  a static, self-contained HTML report (Python’s `to_html()`).
 - Decision paths and tree diagrams for ranger and lightgbm (were xgboost
   and randomForest only); multiclass boosters show the tree of the
   chosen class.
@@ -37,25 +37,28 @@
   (keeping a highlighted row), SHAP interactions use at most
   `interaction_rows` rows.
 - Vignette:
-  [`vignette("rexplainerdashboard")`](../articles/rexplainerdashboard.md).
-- [`run_app()`](../reference/run_app.md) takes the options of the tabs
-  by name, as the `**kwargs` of Python: `cutoff`, `show_metrics`,
-  `no_permutations`, `orientation`, `feature_filters` and the what-if
-  inputs. A misspelled option stops with an error.
+  [`vignette("rexplainerdashboard")`](https://sedzinfo.github.io/rexplainerdashboard/articles/rexplainerdashboard.md).
+- [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)
+  takes the options of the tabs by name, as the `**kwargs` of Python:
+  `cutoff`, `show_metrics`, `no_permutations`, `orientation`,
+  `feature_filters` and the what-if inputs. A misspelled option stops
+  with an error.
 - A Download menu in the navbar saves all tabs or one tab, with the
   current selections, as one HTML file (`run_app(download=FALSE)` hides
   it).
 - `run_app(logins=)`: a username and a password before the dashboard
   opens (basic authentication).
-- Tabs of your own: [`build_tab()`](../reference/build_tab.md) makes one
-  from a `title`, a `ui` and a `server` function, and a `report`
-  function for the Download menu. Put it in `run_app(tabs=list(...))`
-  next to the built-in tabs.
-- [`save_dashboard_html()`](../reference/save_dashboard_html.md) covers
-  every tab, also what if, interactions and trees, with the feature
-  descriptions, the prediction and the contributions tables; it takes
-  `tabs` and the options of [`run_app()`](../reference/run_app.md), and
-  the page works on phones.
+- Tabs of your own:
+  [`build_tab()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_tab.md)
+  makes one from a `title`, a `ui` and a `server` function, and a
+  `report` function for the Download menu. Put it in
+  `run_app(tabs=list(...))` next to the built-in tabs.
+- [`save_dashboard_html()`](https://sedzinfo.github.io/rexplainerdashboard/reference/save_dashboard_html.md)
+  covers every tab, also what if, interactions and trees, with the
+  feature descriptions, the prediction and the contributions tables; it
+  takes `tabs` and the options of
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md),
+  and the page works on phones.
 - “Random” picks a row by predicted probability or percentile
   (classifiers), by predicted or observed value and residual
   (regression), and by feature values (`feature_filters`).
@@ -76,7 +79,7 @@
     the interaction both ways
   - contributions as vertical bars, and the percentile of a prediction
   - `plot_interactions(detailed=TRUE)` and
-    [`plot_decision_tree()`](../reference/plot_decision_tree.md)
+    [`plot_decision_tree()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_decision_tree.md)
 - Explainer: rows loaded when asked for (`set_X_row_func()`,
   `set_y_func()`, `set_index_list_func()`, `set_index_exists_func()`),
   SHAP values computed elsewhere (`set_shap_values()`,
@@ -102,8 +105,9 @@
   ranger per-tree predictions crashed for probability forests; ranger
   classification forests without `probability = TRUE` are refused.
 - xgboost multiclass explainers failed;
-  [`get_n_trees()`](../reference/get_n_trees.md) counted trees, not
-  rounds; xgboost decision paths ignored the `Missing` branch.
+  [`get_n_trees()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_n_trees.md)
+  counted trees, not rounds; xgboost decision paths ignored the
+  `Missing` branch.
 - Permutation importance shuffles a one-hot group as one feature and is
   reproducible (seeded, the caller’s random stream is kept).
 - The `na_fill` value (-999) is no longer plotted as data.
@@ -114,20 +118,38 @@
   strings. The scripts are now read and written as bytes.
 - The classification plot was 700 pixels wide in the HTML report, wider
   than a phone: `width=0.3` went to the figure instead of the bars.
+- A model fitted on factor, character or logical columns instead of
+  one-hot columns: these columns are categorical features now
+  (`explainer$cat_cols`). Their partial dependence shows a bar per level
+  instead of stopping with an error, their dependence plots are box
+  plots, and the what-if inputs keep the levels of a factor and offer
+  only the levels that occur.
+- On phones, long feature names no longer squeeze the bar charts: their
+  labels break onto two lines. The feature descriptions table fits the
+  screen, as do the tables of the HTML report.
+- [`plot_y_vs_feature()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_y_vs_feature.md)
+  leaves out the rows with a missing feature value without a warning
+  from plotly.
 
 ### Package
 
 - Every function name starts with a verb:
-  [`run_app()`](../reference/run_app.md), `plot_*()`,
-  [`get_titanic_survival()`](../reference/get_titanic_survival.md),
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md),
+  `plot_*()`,
+  [`get_titanic_survival()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_titanic_survival.md),
   `explainer$compute_metrics()`, `explainer$report_metrics()`, …; the
   tab modules are `mod_tab_*()`.
 - Every function has a help page with examples, and `R CMD check` runs
   them all.
-- [`build_demo_explainer()`](../reference/build_demo_explainer.md): a
-  small explainer of the titanic data in one line, for examples and
+- [`build_demo_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_demo_explainer.md):
+  a small explainer of the titanic data in one line, for examples and
   tests.
 - NAMESPACE and help pages generated with roxygen2; internal helpers are
   no longer exported. `LICENSE` file added. Unused `DALEX` and `shinyjs`
   imports removed. Demo apps moved to `inst/examples/`. `R CMD check`
   passes cleanly.
+
+## rexplainerdashboard 0.1.0
+
+- The first R port of the Python library explainerdashboard, under that
+  name. Not released.

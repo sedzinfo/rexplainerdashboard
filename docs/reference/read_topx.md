@@ -22,6 +22,6 @@ whole number, or `NULL`
 ## Examples
 
 ``` r
-rexplainerdashboard:::read_topx(value=NA)
+rexplainerdashboard:::read_topx(value = NA)
 #> NULL
 ```

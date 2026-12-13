@@ -37,11 +37,13 @@ nothing useful; the module fills `output$graph`
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)),
-           tree_idx=shiny::reactive(1))
-shiny::testServer(app=mod_decisionpath_graph_server,args=args,expr={
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+args <- list(
+  explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)),
+  tree_idx = shiny::reactive(1)
+)
+shiny::testServer(app = mod_decisionpath_graph_server, args = args, expr = {
   # the diagram, as JSON
-  json<-output$graph
+  json <- output$graph
 })
 ```

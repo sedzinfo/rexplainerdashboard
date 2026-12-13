@@ -30,8 +30,8 @@ columns.
 ## Examples
 
 ``` r
-S<-data.frame(Age=c(0.1,-0.2),Sex_female=c(0.3,-0.1),Sex_male=c(0.2,-0.1))
-rexplainerdashboard:::merge_shap_columns(S=S,cats=list(Sex=c("Sex_female","Sex_male")))
+S <- data.frame(Age = c(0.1, -0.2), Sex_female = c(0.3, -0.1), Sex_male = c(0.2, -0.1))
+rexplainerdashboard:::merge_shap_columns(S = S, cats = list(Sex = c("Sex_female", "Sex_male")))
 #>    Age  Sex
 #> 1  0.1  0.5
 #> 2 -0.2 -0.2

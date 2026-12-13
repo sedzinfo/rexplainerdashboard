@@ -29,6 +29,6 @@ an htmltools tag list
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-header<-rexplainerdashboard:::build_report_header(explainer=explainer,title="Titanic survival")
+explainer <- build_demo_explainer(type = "classifier")
+header <- rexplainerdashboard:::build_report_header(explainer = explainer, title = "Titanic survival")
 ```

@@ -22,9 +22,9 @@ reactive fails
 ## Examples
 
 ``` r
-rexplainerdashboard:::read_tab_state(state=NULL)
+rexplainerdashboard:::read_tab_state(state = NULL)
 #> list()
-shiny::isolate(rexplainerdashboard:::read_tab_state(state=shiny::reactive(list(depth=5))))
+shiny::isolate(rexplainerdashboard:::read_tab_state(state = shiny::reactive(list(depth = 5))))
 #> $depth
 #> [1] 5
 #> 

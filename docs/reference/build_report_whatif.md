@@ -20,7 +20,7 @@ build_report_whatif(explainer, state = list(), pos_label = NULL, ...)
 
   selections of the tab: `X_row` (the edited row) or `index` (a stored
   row), and those of
-  [`build_report_predictions()`](build_report_predictions.md)
+  [`build_report_predictions()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_report_predictions.md)
 
 - pos_label:
 
@@ -28,8 +28,9 @@ build_report_whatif(explainer, state = list(), pos_label = NULL, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md); this tab uses
-  `orientation`
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md);
+  this tab uses `orientation`
 
 ## Value
 
@@ -38,10 +39,10 @@ named list of plotly figures and data frames, one card each
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-X_row<-explainer$get_X_row(index=explainer$get_index(idx=3))
-X_row$Age<-60
-cards<-rexplainerdashboard:::build_report_whatif(explainer=explainer,state=list(X_row=X_row))
+explainer <- build_demo_explainer(type = "classifier")
+X_row <- explainer$get_X_row(index = explainer$get_index(idx = 3))
+X_row$Age <- 60
+cards <- rexplainerdashboard:::build_report_whatif(explainer = explainer, state = list(X_row = X_row))
 cards[["Feature values"]]
 #>                                Feature  Value
 #> 1                                  Age     60

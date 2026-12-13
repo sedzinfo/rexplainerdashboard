@@ -32,8 +32,8 @@ change.
 ## Examples
 
 ``` r
-rexplainerdashboard:::run_with_seed(seed=1,code=sample(10,3))
+rexplainerdashboard:::run_with_seed(seed = 1, code = sample(10, 3))
 #> [1] 9 4 7
-rexplainerdashboard:::run_with_seed(seed=1,code=sample(10,3))
+rexplainerdashboard:::run_with_seed(seed = 1, code = sample(10, 3))
 #> [1] 9 4 7
 ```

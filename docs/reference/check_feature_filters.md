@@ -35,9 +35,11 @@ to keep; `NA` among them keeps the missing values (`NA` or `na_fill`).
 ## Examples
 
 ``` r
-X<-data.frame(Age=c(20,35,-999,50),Sex=factor(c("male","female","female","male")))
-rexplainerdashboard:::check_feature_filters(X_cats=X,
-                                            feature_filters=list(Age=list(min=30),Sex="male"),
-                                            na_fill=-999)
+X <- data.frame(Age = c(20, 35, -999, 50), Sex = factor(c("male", "female", "female", "male")))
+rexplainerdashboard:::check_feature_filters(
+  X_cats = X,
+  feature_filters = list(Age = list(min = 30), Sex = "male"),
+  na_fill = -999
+)
 #> [1] FALSE FALSE FALSE  TRUE
 ```

@@ -26,7 +26,7 @@ column number
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="ranger")
-rexplainerdashboard:::get_ranger_class_column(explainer=explainer,pl=2)
+explainer <- build_demo_explainer(type = "classifier", model = "ranger")
+rexplainerdashboard:::get_ranger_class_column(explainer = explainer, pl = 2)
 #> [1] 2
 ```

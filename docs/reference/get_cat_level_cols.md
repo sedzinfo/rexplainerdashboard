@@ -26,13 +26,14 @@ named character vector: level -\> column
 
 The level is the column name without the prefix `<group>_` (`Sex_male`
 gives `male`); a column without that prefix keeps its full name.
-[`merge_categoricals()`](merge_categoricals.md), the PDP grid and the
-what-if editor all map levels to columns with this function.
+[`merge_categoricals()`](https://sedzinfo.github.io/rexplainerdashboard/reference/merge_categoricals.md),
+the PDP grid and the what-if editor all map levels to columns with this
+function.
 
 ## Examples
 
 ``` r
-rexplainerdashboard:::get_cat_level_cols(cats=titanic_cats,group="Sex")
+rexplainerdashboard:::get_cat_level_cols(cats = titanic_cats, group = "Sex")
 #>       female         male          nan 
 #> "Sex_female"   "Sex_male"    "Sex_nan" 
 ```

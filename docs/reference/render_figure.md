@@ -32,15 +32,16 @@ a render function for
 The counterpart of
 [`plotly::renderPlotly()`](https://rdrr.io/pkg/plotly/man/plotly-shiny.html):
 the figure goes through
-[`style_dashboard_figure()`](style_dashboard_figure.md) first.
+[`style_dashboard_figure()`](https://sedzinfo.github.io/rexplainerdashboard/reference/style_dashboard_figure.md)
+first.
 
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(plotly::plotlyOutput(outputId="plot"))
-server<-function(input,output,session) {
-  output$plot<-rexplainerdashboard:::render_figure(explainer$plot_importances(kind="shap"))
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(plotly::plotlyOutput(outputId = "plot"))
+server <- function(input, output, session) {
+  output$plot <- rexplainerdashboard:::render_figure(explainer$plot_importances(kind = "shap"))
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

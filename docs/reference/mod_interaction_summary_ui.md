@@ -30,10 +30,10 @@ The detailed summary also offers a row to mark in every feature.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-ui<-bslib::page_fluid(mod_interaction_summary_ui(id="summary",explainer=explainer))
-server<-function(input,output,session) {
-  mod_interaction_summary_server(id="summary",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+ui <- bslib::page_fluid(mod_interaction_summary_ui(id = "summary", explainer = explainer))
+server <- function(input, output, session) {
+  mod_interaction_summary_server(id = "summary", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

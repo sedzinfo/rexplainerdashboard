@@ -12,7 +12,8 @@ get_shap_output_scale(method, is_classifier)
 
 - method:
 
-  SHAP method, see [`compute_shap()`](compute_shap.md)
+  SHAP method, see
+  [`compute_shap()`](https://sedzinfo.github.io/rexplainerdashboard/reference/compute_shap.md)
 
 - is_classifier:
 
@@ -30,8 +31,8 @@ methods explain the output of `predict_fn`.
 ## Examples
 
 ``` r
-rexplainerdashboard:::get_shap_output_scale(method="xgboost",is_classifier=TRUE)
+rexplainerdashboard:::get_shap_output_scale(method = "xgboost", is_classifier = TRUE)
 #> [1] "logodds"
-rexplainerdashboard:::get_shap_output_scale(method="kernel",is_classifier=TRUE)
+rexplainerdashboard:::get_shap_output_scale(method = "kernel", is_classifier = TRUE)
 #> [1] "probability"
 ```

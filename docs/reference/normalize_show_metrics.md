@@ -33,9 +33,13 @@ named by its name in the list or "custom_1", "custom_2" and so on.
 ## Examples
 
 ``` r
-rexplainerdashboard:::normalize_show_metrics(show_metrics=list("f1",AUC="roc_auc",
-                                                                function(y,p) mean(y==p)),
-                                              available=c("accuracy","f1","roc_auc"))
+rexplainerdashboard:::normalize_show_metrics(
+  show_metrics = list("f1",
+    AUC = "roc_auc",
+    function(y, p) mean(y == p)
+  ),
+  available = c("accuracy", "f1", "roc_auc")
+)
 #> $f1
 #> [1] "f1"
 #> 
@@ -45,6 +49,6 @@ rexplainerdashboard:::normalize_show_metrics(show_metrics=list("f1",AUC="roc_auc
 #> $custom_1
 #> function (y, p) 
 #> mean(y == p)
-#> <environment: 0x00000207e02111f8>
+#> <environment: 0x000002372af51af8>
 #> 
 ```

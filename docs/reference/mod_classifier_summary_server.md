@@ -44,11 +44,13 @@ nothing useful; the module fills `output$table`
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-args<-list(explainer=explainer,cutoff=shiny::reactive(0.5),
-           show_metrics=c("accuracy","roc_auc"))
-shiny::testServer(app=mod_classifier_summary_server,args=args,expr={
+explainer <- build_demo_explainer(type = "classifier")
+args <- list(
+  explainer = explainer, cutoff = shiny::reactive(0.5),
+  show_metrics = c("accuracy", "roc_auc")
+)
+shiny::testServer(app = mod_classifier_summary_server, args = args, expr = {
   # the table, as HTML
-  html<-output$table
+  html <- output$table
 })
 ```

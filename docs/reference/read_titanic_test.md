@@ -15,7 +15,7 @@ data frame of 200 passengers with the columns of the training rows
 ## Examples
 
 ``` r
-d<-rexplainerdashboard:::read_titanic_test()
+d <- rexplainerdashboard:::read_titanic_test()
 dim(d)
 #> [1] 200  23
 ```

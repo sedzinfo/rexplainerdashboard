@@ -33,11 +33,11 @@ its categories.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_pdp_ui(id="pdp",explainer=explainer))
-server<-function(input,output,session) {
-  index<-shiny::reactive(explainer$get_index(idx=3))
-  mod_pdp_server(id="pdp",explainer=explainer,index=index)
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_pdp_ui(id = "pdp", explainer = explainer))
+server <- function(input, output, session) {
+  index <- shiny::reactive(explainer$get_index(idx = 3))
+  mod_pdp_server(id = "pdp", explainer = explainer, index = index)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

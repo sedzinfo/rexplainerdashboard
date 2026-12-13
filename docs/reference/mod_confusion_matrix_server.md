@@ -33,11 +33,11 @@ nothing useful; the module fills `output$plot`
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-args<-list(explainer=explainer,cutoff=shiny::reactive(0.5))
-shiny::testServer(app=mod_confusion_matrix_server,args=args,expr={
-  session$setInputs(percentage=TRUE,normalize="observed")
+explainer <- build_demo_explainer(type = "classifier")
+args <- list(explainer = explainer, cutoff = shiny::reactive(0.5))
+shiny::testServer(app = mod_confusion_matrix_server, args = args, expr = {
+  session$setInputs(percentage = TRUE, normalize = "observed")
   # the plot, as plotly JSON
-  json<-output$plot
+  json <- output$plot
 })
 ```

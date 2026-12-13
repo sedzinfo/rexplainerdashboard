@@ -9,8 +9,8 @@ reactiveVal/reactive)
   broadcast-callback classes with plain Shiny reactives passed as
   arguments. `pos_label` is the one piece of state shared across an
   entire dashboard (not just one tab), so it is passed in from
-  [`ExplainerDashboard()`](ExplainerDashboard.md) instead of being owned
-  locally.
+  [`ExplainerDashboard()`](https://sedzinfo.github.io/rexplainerdashboard/reference/ExplainerDashboard.md)
+  instead of being owned locally.
 
 ## Usage
 

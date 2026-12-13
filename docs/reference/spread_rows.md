@@ -30,7 +30,7 @@ not used.
 ## Examples
 
 ``` r
-rexplainerdashboard:::spread_rows(X=mtcars,n=4)
+rexplainerdashboard:::spread_rows(X = mtcars, n = 4)
 #>                   mpg cyl  disp  hp drat   wt  qsec vs am gear carb
 #> Mazda RX4        21.0   6 160.0 110 3.90 2.62 16.46  0  1    4    4
 #> Merc 280C        17.8   6 167.6 123 3.92 3.44 18.90  1  0    4    4

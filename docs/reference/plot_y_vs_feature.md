@@ -65,15 +65,17 @@ plotly figure
 ## Details
 
 A categorical feature gets a box plot per level, a numeric one a scatter
-plot; the `na_fill` value is left out. With `winsor` the y axis shows
-the values between the `winsor` and the `100 - winsor` percentile, so a
-few extreme values do not squeeze the rest.
+plot; missing values and the `na_fill` value are left out. With `winsor`
+the y axis shows the values between the `winsor` and the `100 - winsor`
+percentile, so a few extreme values do not squeeze the rest.
 
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="regression")
-fig<-plot_y_vs_feature(x=explainer$X_cats$Sex,y=explainer$y,col_name="Sex",y_name="Fare",
-                       is_cat=TRUE,winsor=2)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "regression")
+fig <- plot_y_vs_feature(
+  x = explainer$X_cats$Sex, y = explainer$y, col_name = "Sex", y_name = "Fare",
+  is_cat = TRUE, winsor = 2
+)
+if (interactive()) fig
 ```

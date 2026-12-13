@@ -30,9 +30,11 @@ a `model_unified` object of treeshap
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="regression",model="ranger")
-unified<-rexplainerdashboard:::unify_forest(model=explainer$model,ref=explainer$X,
-                                            method="ranger")
+explainer <- build_demo_explainer(type = "regression", model = "ranger")
+unified <- rexplainerdashboard:::unify_forest(
+  model = explainer$model, ref = explainer$X,
+  method = "ranger"
+)
 class(unified)
 #> [1] "model_unified"
 ```

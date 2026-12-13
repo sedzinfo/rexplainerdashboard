@@ -27,7 +27,7 @@ SHAP, and any other model kernel SHAP, which is slower.
 ## Examples
 
 ``` r
-model<-stats::lm(mpg~wt,data=mtcars)
-rexplainerdashboard:::guess_shap_method(model=model)
+model <- stats::lm(mpg ~ wt, data = mtcars)
+rexplainerdashboard:::guess_shap_method(model = model)
 #> [1] "linear"
 ```

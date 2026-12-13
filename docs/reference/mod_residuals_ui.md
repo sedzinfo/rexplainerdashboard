@@ -21,10 +21,10 @@ a shiny tag list
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="regression")
-ui<-bslib::page_fluid(mod_residuals_ui(id="residuals"))
-server<-function(input,output,session) {
-  mod_residuals_server(id="residuals",explainer=explainer)
+explainer <- build_demo_explainer(type = "regression")
+ui <- bslib::page_fluid(mod_residuals_ui(id = "residuals"))
+server <- function(input, output, session) {
+  mod_residuals_server(id = "residuals", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

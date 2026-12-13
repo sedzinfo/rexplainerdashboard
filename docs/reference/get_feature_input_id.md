@@ -21,6 +21,6 @@ character string
 ## Examples
 
 ``` r
-rexplainerdashboard:::get_feature_input_id(col="No_of_siblings_plus_spouses_on_board")
+rexplainerdashboard:::get_feature_input_id(col = "No_of_siblings_plus_spouses_on_board")
 #> [1] "feat_No_of_siblings_plus_spouses_on_board"
 ```

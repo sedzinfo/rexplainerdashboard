@@ -53,7 +53,7 @@ The diagram of the trees tab and of the HTML report.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-graph<-plot_decision_tree(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
-if(interactive()) graph
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+graph <- plot_decision_tree(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
+if (interactive()) graph
 ```

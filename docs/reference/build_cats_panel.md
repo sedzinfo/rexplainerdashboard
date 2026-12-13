@@ -39,9 +39,11 @@ The browser shows or hides the panel at once, without asking the server.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::build_cats_panel(ns=shiny::NS("dependence"),explainer=explainer,
-                                       inputs="col",shiny::p("Sex is chosen"))
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::build_cats_panel(
+  ns = shiny::NS("dependence"), explainer = explainer,
+  inputs = "col", shiny::p("Sex is chosen")
+)
 #> <div class="shiny-panel-conditional" data-display-if="[&quot;Sex&quot;].indexOf(input.col)&gt;=0" data-ns-prefix="dependence-">
 #>   <p>Sex is chosen</p>
 #> </div>

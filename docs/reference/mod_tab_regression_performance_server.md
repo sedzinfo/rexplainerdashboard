@@ -24,8 +24,9 @@ mod_tab_regression_performance_server(id, explainer, pos_label = NULL, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md); this tab uses
-  `show_metrics`
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md);
+  this tab uses `show_metrics`
 
 ## Value
 
@@ -35,11 +36,13 @@ menu
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="regression")
-shiny::testServer(app=mod_tab_regression_performance_server,args=list(explainer=explainer),
-                  expr={
-                    session$setInputs("residuals-vs"="actual","residuals-kind"="difference")
-                    # the residuals plot, as plotly JSON
-                    json<-output[["residuals-plot"]]
-                  })
+explainer <- build_demo_explainer(type = "regression")
+shiny::testServer(
+  app = mod_tab_regression_performance_server, args = list(explainer = explainer),
+  expr = {
+    session$setInputs("residuals-vs" = "actual", "residuals-kind" = "difference")
+    # the residuals plot, as plotly JSON
+    json <- output[["residuals-plot"]]
+  }
+)
 ```

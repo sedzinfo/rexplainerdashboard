@@ -30,8 +30,8 @@ and later.
 ## Examples
 
 ``` r
-rexplainerdashboard:::`%||%`(a=NULL,b="default")
+rexplainerdashboard:::`%||%`(a = NULL, b = "default")
 #> [1] "default"
-rexplainerdashboard:::`%||%`(a="given",b="default")
+rexplainerdashboard:::`%||%`(a = "given", b = "default")
 #> [1] "given"
 ```

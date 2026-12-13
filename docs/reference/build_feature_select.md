@@ -43,8 +43,8 @@ a shiny tag
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::build_feature_select(input_id="col",explainer=explainer,none=TRUE)
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::build_feature_select(input_id = "col", explainer = explainer, none = TRUE)
 #> <div class="form-group shiny-input-container">
 #>   <label class="control-label" id="col-label" for="col">Feature:</label>
 #>   <div>

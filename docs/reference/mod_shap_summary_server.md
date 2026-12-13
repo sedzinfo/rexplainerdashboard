@@ -32,16 +32,16 @@ for a bar
 
 It replaces the `ShapSummaryDependenceConnector` of the Python library:
 a click on a bar or a dot tells
-[`mod_shap_dependence_server()`](mod_shap_dependence_server.md) which
-feature and row to show.
+[`mod_shap_dependence_server()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_shap_dependence_server.md)
+which feature and row to show.
 
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-shiny::testServer(app=mod_shap_summary_server,args=list(explainer=explainer),expr={
-  session$setInputs(summary_type="detailed",depth=5,index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+shiny::testServer(app = mod_shap_summary_server, args = list(explainer = explainer), expr = {
+  session$setInputs(summary_type = "detailed", depth = 5, index = explainer$get_index(idx = 3))
   # the plot, as plotly JSON
-  json<-output$plot
+  json <- output$plot
 })
 ```

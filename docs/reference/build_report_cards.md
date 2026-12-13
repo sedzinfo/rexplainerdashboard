@@ -23,5 +23,5 @@ list of htmltools tags
 ## Examples
 
 ``` r
-cards<-rexplainerdashboard:::build_report_cards(content=list(Cars=head(mtcars[,1:3],n=3)))
+cards <- rexplainerdashboard:::build_report_cards(content = list(Cars = head(mtcars[, 1:3], n = 3)))
 ```

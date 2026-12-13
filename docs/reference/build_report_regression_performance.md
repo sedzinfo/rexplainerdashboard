@@ -33,8 +33,9 @@ build_report_regression_performance(
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md); this tab uses
-  `show_metrics`
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md);
+  this tab uses `show_metrics`
 
 ## Value
 
@@ -43,10 +44,11 @@ named list of plotly figures and data frames, one card each
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="regression")
-cards<-rexplainerdashboard:::build_report_regression_performance(explainer=explainer,
-                                                                 state=list(col="Age"))
+explainer <- build_demo_explainer(type = "regression")
+cards <- rexplainerdashboard:::build_report_regression_performance(
+  explainer = explainer,
+  state = list(col = "Age")
+)
 names(cards)
-#> [1] "Performance"                "Predicted against observed"
-#> [3] "Residuals"                  "Against Age"               
+#> [1] "Performance"                "Predicted against observed" "Residuals"                  "Against Age"               
 ```

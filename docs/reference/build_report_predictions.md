@@ -28,8 +28,9 @@ build_report_predictions(explainer, state = list(), pos_label = NULL, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md); this tab uses
-  `orientation`
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md);
+  this tab uses `orientation`
 
 ## Value
 
@@ -38,12 +39,10 @@ named list of plotly figures and data frames, one card each
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-state<-list(index=explainer$get_index(idx=3),depth=5)
-cards<-rexplainerdashboard:::build_report_predictions(explainer=explainer,state=state)
+explainer <- build_demo_explainer(type = "classifier")
+state <- list(index = explainer$get_index(idx = 3), depth = 5)
+cards <- rexplainerdashboard:::build_report_predictions(explainer = explainer, state = state)
 names(cards)
-#> [1] "Prediction (row Palsson, Master. Gosta Leonard)"               
-#> [2] "Contributions (row Palsson, Master. Gosta Leonard)"            
-#> [3] "Partial dependence of Sex (row Palsson, Master. Gosta Leonard)"
+#> [1] "Prediction (row Palsson, Master. Gosta Leonard)"                "Contributions (row Palsson, Master. Gosta Leonard)"             "Partial dependence of Sex (row Palsson, Master. Gosta Leonard)"
 #> [4] "Contributions table (row Palsson, Master. Gosta Leonard)"      
 ```

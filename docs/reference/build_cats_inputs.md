@@ -30,7 +30,7 @@ a [`shiny::fluidRow()`](https://rdrr.io/pkg/shiny/man/fluidPage.html)
 ## Examples
 
 ``` r
-rexplainerdashboard:::build_cats_inputs(ns=shiny::NS("dependence"),topx=10,sort="freq")
+rexplainerdashboard:::build_cats_inputs(ns = shiny::NS("dependence"), topx = 10, sort = "freq")
 #> <div class="row">
 #>   <div class="col-sm-6">
 #>     <div class="form-group shiny-input-container">

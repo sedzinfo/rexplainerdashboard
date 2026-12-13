@@ -44,7 +44,7 @@ compute_shap(
 
   `function(model,newdata)` that gives the predictions to explain, a
   vector or a matrix with one column per class; `NULL` for
-  [`predict_model()`](predict_model.md)
+  [`predict_model()`](https://sedzinfo.github.io/rexplainerdashboard/reference/predict_model.md)
 
 - interactions:
 
@@ -76,10 +76,10 @@ for multiclass models
 ## Examples
 
 ``` r
-d<-get_titanic_fare()
-cols<-c("Age","PassengerClass")
-model<-stats::lm(y~.,data=cbind(d$X_train[,cols],y=d$y_train))
-sv<-compute_shap(model=model,X=d$X_test[1:20,cols],method="linear")
+d <- get_titanic_fare()
+cols <- c("Age", "PassengerClass")
+model <- stats::lm(y ~ ., data = cbind(d$X_train[, cols], y = d$y_train))
+sv <- compute_shap(model = model, X = d$X_test[1:20, cols], method = "linear")
 head(shapviz::get_shap_values(sv))
 #>                                                            Age PassengerClass
 #> Cumings, Mrs. John Bradley (Florence Briggs Thayer) 0.02061317       47.72836

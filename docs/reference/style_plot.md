@@ -26,6 +26,6 @@ legend above the plot, and room between bars.
 ## Examples
 
 ``` r
-fig<-plotly::plot_ly(x=1:3,y=c(2,1,3),type="bar")
-fig<-rexplainerdashboard:::style_plot(fig=fig)
+fig <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "bar")
+fig <- rexplainerdashboard:::style_plot(fig = fig)
 ```

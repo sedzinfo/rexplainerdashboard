@@ -26,6 +26,6 @@ a shiny tag list
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="regression")
-ui<-rexplainerdashboard:::mod_prediction_summary_ui(id="prediction",explainer=explainer)
+explainer <- build_demo_explainer(type = "regression")
+ui <- rexplainerdashboard:::mod_prediction_summary_ui(id = "prediction", explainer = explainer)
 ```

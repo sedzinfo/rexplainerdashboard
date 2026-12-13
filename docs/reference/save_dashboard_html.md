@@ -37,8 +37,9 @@ save_dashboard_html(
 
 - tabs:
 
-  tabs to save, as the `tabs` of [`run_app()`](run_app.md); `NULL` for
-  the tabs that fit the explainer
+  tabs to save, as the `tabs` of
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md);
+  `NULL` for the tabs that fit the explainer
 
 - index:
 
@@ -69,8 +70,9 @@ save_dashboard_html(
 
 - ...:
 
-  options of the tabs, as in [`run_app()`](run_app.md), such as
-  `show_metrics` or `no_permutations`
+  options of the tabs, as in
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md),
+  such as `show_metrics` or `no_permutations`
 
 ## Value
 
@@ -79,23 +81,27 @@ the path of the file, invisibly
 ## Details
 
 The R counterpart of `to_html()` and `save_html()` in Python, and the
-page that the Download menu of [`run_app()`](run_app.md) saves. Zoom and
-hover work; without a server there are no dropdowns or click links. Each
-tab is a section: the importances and the feature descriptions; the
-performance; the predictions of the rows of `index`; what if, for the
-first of them; the SHAP summary and the dependence of the `n_dependence`
-most important features; the interactions of the most important feature;
-the trees, for the first row of `index` and the first tree. A tab of
-your own from [`build_tab()`](build_tab.md) gets an empty list as its
-selections.
+page that the Download menu of
+[`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)
+saves. Zoom and hover work; without a server there are no dropdowns or
+click links. Each tab is a section: the importances and the feature
+descriptions; the performance; the predictions of the rows of `index`;
+what if, for the first of them; the SHAP summary and the dependence of
+the `n_dependence` most important features; the interactions of the most
+important feature; the trees, for the first row of `index` and the first
+tree. A tab of your own from
+[`build_tab()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_tab.md)
+gets an empty list as its selections.
 
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-file<-tempfile(fileext=".html")
-save_dashboard_html(explainer=explainer,file=file,title="Titanic survival",
-                    tabs=c("importances","model_summary"),selfcontained=FALSE)
+explainer <- build_demo_explainer(type = "classifier")
+file <- tempfile(fileext = ".html")
+save_dashboard_html(
+  explainer = explainer, file = file, title = "Titanic survival",
+  tabs = c("importances", "model_summary"), selfcontained = FALSE
+)
 file.exists(file)
 #> [1] TRUE
 ```

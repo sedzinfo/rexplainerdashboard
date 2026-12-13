@@ -18,7 +18,8 @@ plot_tree_predictions(
 
 - tree_df:
 
-  data frame from [`get_tree_predictions()`](get_tree_predictions.md)
+  data frame from
+  [`get_tree_predictions()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_tree_predictions.md)
 
 - final_prediction:
 
@@ -43,9 +44,11 @@ plotly figure
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="ranger")
-tree_df<-get_tree_predictions(explainer=explainer,index=explainer$get_index(idx=1))
-fig<-plot_tree_predictions(tree_df=tree_df,final_prediction=explainer$get_pred_probas()[1],
-                           highlight_tree=3)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier", model = "ranger")
+tree_df <- get_tree_predictions(explainer = explainer, index = explainer$get_index(idx = 1))
+fig <- plot_tree_predictions(
+  tree_df = tree_df, final_prediction = explainer$get_pred_probas()[1],
+  highlight_tree = 3
+)
+if (interactive()) fig
 ```

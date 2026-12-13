@@ -18,7 +18,8 @@ plotly_tree_predictions(
 
 - tree_df:
 
-  output of [`get_tree_predictions()`](get_tree_predictions.md)
+  output of
+  [`get_tree_predictions()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_tree_predictions.md)
 
 - final_prediction:
 

@@ -37,11 +37,13 @@ nothing useful; the module fills `output$table`
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)),
-           tree_idx=shiny::reactive(1))
-shiny::testServer(app=mod_decisionpath_table_server,args=args,expr={
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+args <- list(
+  explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)),
+  tree_idx = shiny::reactive(1)
+)
+shiny::testServer(app = mod_decisionpath_table_server, args = args, expr = {
   # the table, as HTML
-  html<-output$table
+  html <- output$table
 })
 ```

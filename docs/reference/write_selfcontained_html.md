@@ -31,10 +31,10 @@ data of the plots, so the dependencies are inlined here.
 ## Examples
 
 ``` r
-fig<-plotly::plot_ly(x=1:3,y=c(2,1,3),type="bar")
-page<-htmltools::tagList(htmltools::tags$h1("A plot"),fig)
-file<-tempfile(fileext=".html")
-rexplainerdashboard:::write_selfcontained_html(page=page,file=file)
+fig <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "bar")
+page <- htmltools::tagList(htmltools::tags$h1("A plot"), fig)
+file <- tempfile(fileext = ".html")
+rexplainerdashboard:::write_selfcontained_html(page = page, file = file)
 file.exists(file)
 #> [1] TRUE
 ```

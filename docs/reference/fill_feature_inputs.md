@@ -33,10 +33,12 @@ A missing category selects "NA".
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-shiny::testServer(app=mod_feature_input_server,args=list(explainer=explainer),expr={
-  rexplainerdashboard:::fill_feature_inputs(session=session,explainer=explainer,
-                                            index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+shiny::testServer(app = mod_feature_input_server, args = list(explainer = explainer), expr = {
+  rexplainerdashboard:::fill_feature_inputs(
+    session = session, explainer = explainer,
+    index = explainer$get_index(idx = 3)
+  )
 })
 #> Loading required package: shiny
 ```

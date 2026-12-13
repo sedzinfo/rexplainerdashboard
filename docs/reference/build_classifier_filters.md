@@ -26,8 +26,8 @@ a shiny tag list
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::build_classifier_filters(ns=shiny::NS("index"),explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::build_classifier_filters(ns = shiny::NS("index"), explainer = explainer)
 #> <div class="form-group shiny-input-container">
 #>   <label class="control-label" id="index-filter_labels-label" for="index-filter_labels">Restrict to observed label:</label>
 #>   <div>

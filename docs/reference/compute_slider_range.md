@@ -23,6 +23,6 @@ two numbers
 ## Examples
 
 ``` r
-rexplainerdashboard:::compute_slider_range(x=c(3.14159,512.3291,NA))
+rexplainerdashboard:::compute_slider_range(x = c(3.14159, 512.3291, NA))
 #> [1]   3.14 512.33
 ```

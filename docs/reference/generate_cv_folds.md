@@ -37,6 +37,6 @@ folds again.
 
 ``` r
 set.seed(1)
-rexplainerdashboard:::generate_cv_folds(y=c(0,0,0,0,1,1,1,1),k=2,stratify=TRUE)
+rexplainerdashboard:::generate_cv_folds(y = c(0, 0, 0, 0, 1, 1, 1, 1), k = 2, stratify = TRUE)
 #> [1] 1 2 1 2 1 1 2 2
 ```

@@ -16,7 +16,7 @@ on board and the one-hot sex, deck and port columns
 ## Examples
 
 ``` r
-d<-rexplainerdashboard:::read_titanic_train()
+d <- rexplainerdashboard:::read_titanic_train()
 dim(d)
 #> [1] 691  23
 ```

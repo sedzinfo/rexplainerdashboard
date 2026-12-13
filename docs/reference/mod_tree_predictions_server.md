@@ -34,11 +34,11 @@ reactive of the picked tree, from 1
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-args<-list(explainer=explainer,index=shiny::reactive(explainer$get_index(idx=3)))
-shiny::testServer(app=mod_tree_predictions_server,args=args,expr={
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+shiny::testServer(app = mod_tree_predictions_server, args = args, expr = {
   # the plot, as plotly JSON
-  json<-output$plot
+  json <- output$plot
   session$returned()
 })
 ```

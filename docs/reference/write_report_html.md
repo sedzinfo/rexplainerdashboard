@@ -21,7 +21,7 @@ write_report_html(
 - sections:
 
   list of sections, from
-  [`build_report_sections()`](build_report_sections.md)
+  [`build_report_sections()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_report_sections.md)
 
 - file:
 
@@ -51,10 +51,14 @@ the path of the file, invisibly
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-sections<-list(rexplainerdashboard:::build_report_section(heading="ROC",
-                                                          content=explainer$plot_roc_auc()))
-file<-tempfile(fileext=".html")
-rexplainerdashboard:::write_report_html(sections=sections,file=file,title="Titanic",
-                                        explainer=explainer,selfcontained=FALSE)
+explainer <- build_demo_explainer(type = "classifier")
+sections <- list(rexplainerdashboard:::build_report_section(
+  heading = "ROC",
+  content = explainer$plot_roc_auc()
+))
+file <- tempfile(fileext = ".html")
+rexplainerdashboard:::write_report_html(
+  sections = sections, file = file, title = "Titanic",
+  explainer = explainer, selfcontained = FALSE
+)
 ```

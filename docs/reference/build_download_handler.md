@@ -21,7 +21,8 @@ build_download_handler(
 
 - tabs:
 
-  tabs to write, from [`get_dashboard_tabs()`](get_dashboard_tabs.md)
+  tabs to write, from
+  [`get_dashboard_tabs()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_dashboard_tabs.md)
 
 - states:
 
@@ -38,7 +39,7 @@ build_download_handler(
 - options:
 
   named list of the options of the tabs, from
-  [`get_tab_options()`](get_tab_options.md)
+  [`get_tab_options()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_tab_options.md)
 
 - title:
 
@@ -55,10 +56,12 @@ a shiny download handler
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-tabs<-rexplainerdashboard:::get_dashboard_tabs(tabs="importances",explainer=explainer)
-handler<-rexplainerdashboard:::build_download_handler(tabs=tabs,states=list(),
-                                                      explainer=explainer,pos_label=NULL,
-                                                      options=list(),title="Titanic",
-                                                      filename="importances.html")
+explainer <- build_demo_explainer(type = "classifier")
+tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+handler <- rexplainerdashboard:::build_download_handler(
+  tabs = tabs, states = list(),
+  explainer = explainer, pos_label = NULL,
+  options = list(), title = "Titanic",
+  filename = "importances.html"
+)
 ```

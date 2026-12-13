@@ -32,7 +32,7 @@ mod_interaction_dependence_server(
 - selection:
 
   reactive of `list(col=,feature=,index=)` from
-  [`mod_interaction_summary_server()`](mod_interaction_summary_server.md),
+  [`mod_interaction_summary_server()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_interaction_summary_server.md),
   or `NULL`
 
 ## Value
@@ -42,11 +42,11 @@ nothing useful; the module fills `output$plot` and `output$plot_reverse`
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-shiny::testServer(app=mod_interaction_dependence_server,args=list(explainer=explainer),expr={
-  session$setInputs(col="Age",interact_col="Sex",remove_outliers=TRUE)
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+shiny::testServer(app = mod_interaction_dependence_server, args = list(explainer = explainer), expr = {
+  session$setInputs(col = "Age", interact_col = "Sex", remove_outliers = TRUE)
   # the plots, as plotly JSON
-  json<-output$plot
-  json_reverse<-output$plot_reverse
+  json <- output$plot
+  json_reverse <- output$plot_reverse
 })
 ```

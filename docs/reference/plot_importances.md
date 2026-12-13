@@ -44,9 +44,11 @@ plotly figure
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-importances<-explainer$get_importances_df(kind="shap")
-fig<-plot_importances(importance_df=importances,descriptions=unlist(feature_descriptions),
-                      title="Mean absolute SHAP value")
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+importances <- explainer$get_importances_df(kind = "shap")
+fig <- plot_importances(
+  importance_df = importances, descriptions = unlist(feature_descriptions),
+  title = "Mean absolute SHAP value"
+)
+if (interactive()) fig
 ```

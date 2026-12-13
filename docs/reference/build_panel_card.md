@@ -38,6 +38,8 @@ The card can be opened full screen.
 ## Examples
 
 ``` r
-card<-rexplainerdashboard:::build_panel_card(title="Feature importances",shiny::p("A plot"),
-                                             note="How much each feature moves the predictions")
+card <- rexplainerdashboard:::build_panel_card(
+  title = "Feature importances", shiny::p("A plot"),
+  note = "How much each feature moves the predictions"
+)
 ```

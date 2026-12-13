@@ -21,6 +21,6 @@ negate_op(op)
 ## Examples
 
 ``` r
-rexplainerdashboard:::negate_op(op="<=")
+rexplainerdashboard:::negate_op(op = "<=")
 #> [1] ">"
 ```

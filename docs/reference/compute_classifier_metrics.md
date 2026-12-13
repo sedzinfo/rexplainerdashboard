@@ -36,7 +36,7 @@ Precision, recall and F1 are `NA` when they divide by zero.
 ## Examples
 
 ``` r
-rexplainerdashboard:::compute_classifier_metrics(y=c(0,0,1,1),p=c(0.1,0.6,0.4,0.9),cutoff=0.5)
+rexplainerdashboard:::compute_classifier_metrics(y = c(0, 0, 1, 1), p = c(0.1, 0.6, 0.4, 0.9), cutoff = 0.5)
 #> $accuracy
 #> [1] 0.5
 #> 

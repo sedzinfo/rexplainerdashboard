@@ -40,7 +40,7 @@ mod_pdp_server(id, explainer, index = NULL, X_row = NULL, pos_label = NULL)
 - X_row:
 
   reactive() of a 1-row encoded data.frame, e.g. from
-  [`mod_feature_input_server()`](mod_feature_input.md)
+  [`mod_feature_input_server()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_feature_input.md)
 
 ## Functions
 

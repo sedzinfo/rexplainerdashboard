@@ -49,8 +49,8 @@ data frame with `Step` and `Description`
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-get_decisionpath_summary_df(explainer=explainer,tree_idx=1,index=explainer$get_index(idx=1))
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+get_decisionpath_summary_df(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
 #>   Step                                  Description
 #> 1    1                           Sex_female = 0 < 1
 #> 2    2                      Fare = 71.28 >= 15.2458

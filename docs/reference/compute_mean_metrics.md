@@ -26,7 +26,7 @@ mean.
 ## Examples
 
 ``` r
-rexplainerdashboard:::compute_mean_metrics(metrics=list(list(r2=0.5,mae=2),list(r2=0.7,mae=NA)))
+rexplainerdashboard:::compute_mean_metrics(metrics = list(list(r2 = 0.5, mae = 2), list(r2 = 0.7, mae = NA)))
 #> $r2
 #> [1] 0.6
 #> 

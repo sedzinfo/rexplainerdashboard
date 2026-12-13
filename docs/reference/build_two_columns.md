@@ -38,8 +38,10 @@ a [`shiny::fluidRow()`](https://rdrr.io/pkg/shiny/man/fluidPage.html)
 ## Examples
 
 ``` r
-rexplainerdashboard:::build_two_columns(left_title="Left",left=shiny::p("one"),
-                                        right_title=NULL,right=shiny::p("two"))
+rexplainerdashboard:::build_two_columns(
+  left_title = "Left", left = shiny::p("one"),
+  right_title = NULL, right = shiny::p("two")
+)
 #> <div class="row">
 #>   <div class="col-sm-6">
 #>     <h5>Left</h5>

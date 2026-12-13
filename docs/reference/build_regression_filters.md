@@ -26,8 +26,8 @@ a shiny tag list
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="regression")
-rexplainerdashboard:::build_regression_filters(ns=shiny::NS("index"),explainer=explainer)
+explainer <- build_demo_explainer(type = "regression")
+rexplainerdashboard:::build_regression_filters(ns = shiny::NS("index"), explainer = explainer)
 #> <div class="form-group shiny-input-container">
 #>   <label class="control-label" id="index-filter_on-label" for="index-filter_on">Restrict by:</label>
 #>   <div>

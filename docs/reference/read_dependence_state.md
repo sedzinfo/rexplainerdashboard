@@ -22,7 +22,7 @@ named list
 ## Examples
 
 ``` r
-rexplainerdashboard:::read_dependence_state(input=list("dependence-remove_outliers"=TRUE))
+rexplainerdashboard:::read_dependence_state(input = list("dependence-remove_outliers" = TRUE))
 #> $index
 #> NULL
 #> 

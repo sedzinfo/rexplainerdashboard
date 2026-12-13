@@ -21,8 +21,9 @@ mod_tab_overview_ui(id, explainer, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md); this page uses
-  `cutoff` and `orientation`
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md);
+  this page uses `cutoff` and `orientation`
 
 ## Value
 
@@ -35,11 +36,11 @@ This is the page of `run_app(simple=TRUE)`.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-page<-mod_tab_overview_ui(id="overview",explainer=explainer)
-ui<-bslib::page_fluid(theme=get_dashboard_theme(),page)
-server<-function(input,output,session) {
-  mod_tab_overview_server(id="overview",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+page <- mod_tab_overview_ui(id = "overview", explainer = explainer)
+ui <- bslib::page_fluid(theme = get_dashboard_theme(), page)
+server <- function(input, output, session) {
+  mod_tab_overview_server(id = "overview", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

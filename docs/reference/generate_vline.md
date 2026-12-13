@@ -21,7 +21,7 @@ list that describes the line
 ## Examples
 
 ``` r
-line<-rexplainerdashboard:::generate_vline(x=2)
-fig<-plotly::plot_ly(x=1:3,y=c(2,1,3),type="scatter",mode="lines")
-fig<-plotly::layout(p=fig,shapes=list(line))
+line <- rexplainerdashboard:::generate_vline(x = 2)
+fig <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
+fig <- plotly::layout(p = fig, shapes = list(line))
 ```

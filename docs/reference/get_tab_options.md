@@ -1,7 +1,8 @@
 # Get the options of the tabs
 
 Gets the options of the tabs from the named arguments of
-[`run_app()`](run_app.md), with the defaults for those not given.
+[`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md),
+with the defaults for those not given.
 
 ## Usage
 
@@ -13,7 +14,8 @@ get_tab_options(...)
 
 - ...:
 
-  options by name; see [`run_app()`](run_app.md)
+  options by name; see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)
 
 ## Value
 
@@ -22,7 +24,7 @@ named list of every option
 ## Examples
 
 ``` r
-str(rexplainerdashboard:::get_tab_options(cutoff=0.3,orientation="vertical"))
+str(rexplainerdashboard:::get_tab_options(cutoff = 0.3, orientation = "vertical"))
 #> List of 12
 #>  $ cutoff              : num 0.3
 #>  $ show_metrics        : NULL

@@ -21,6 +21,6 @@ character string
 ## Examples
 
 ``` r
-rexplainerdashboard:::get_value_title(value_col="MeanAbsShap")
+rexplainerdashboard:::get_value_title(value_col = "MeanAbsShap")
 #> [1] "mean |SHAP value|"
 ```

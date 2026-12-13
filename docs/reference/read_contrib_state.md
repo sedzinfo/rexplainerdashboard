@@ -22,7 +22,7 @@ named list
 ## Examples
 
 ``` r
-rexplainerdashboard:::read_contrib_state(input=list("contrib_graph-depth"=5))
+rexplainerdashboard:::read_contrib_state(input = list("contrib_graph-depth" = 5))
 #> $depth
 #> [1] 5
 #> 

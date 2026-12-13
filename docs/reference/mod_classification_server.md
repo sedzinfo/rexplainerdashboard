@@ -34,11 +34,11 @@ nothing useful; the module fills `output$plot`
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-args<-list(explainer=explainer,cutoff=shiny::reactive(0.5))
-shiny::testServer(app=mod_classification_server,args=args,expr={
-  session$setInputs(percentage=TRUE)
+explainer <- build_demo_explainer(type = "classifier")
+args <- list(explainer = explainer, cutoff = shiny::reactive(0.5))
+shiny::testServer(app = mod_classification_server, args = args, expr = {
+  session$setInputs(percentage = TRUE)
   # the plot, as plotly JSON
-  json<-output$plot
+  json <- output$plot
 })
 ```

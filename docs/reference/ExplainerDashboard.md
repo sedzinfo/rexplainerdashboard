@@ -25,7 +25,7 @@ ExplainerDashboard(
 - explainer:
 
   a ClassifierExplainer/RegressionExplainer from
-  [`build_explainer()`](build_explainer.md)
+  [`build_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_explainer.md)
 
 - tabs:
 
@@ -44,7 +44,8 @@ ExplainerDashboard(
 
   a
   [`bslib::bs_theme()`](https://rstudio.github.io/bslib/reference/bs_theme.html)
-  object; `NULL` for [`dashboard_theme()`](dashboard_theme.md)
+  object; `NULL` for
+  [`dashboard_theme()`](https://sedzinfo.github.io/rexplainerdashboard/reference/dashboard_theme.md)
 
 - simple:
 

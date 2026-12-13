@@ -31,7 +31,7 @@ data.
 ## Examples
 
 ``` r
-rexplainerdashboard:::compute_threshold_counts(p=c(0.1,0.6,0.4,0.9),y=c(0,0,1,1))
+rexplainerdashboard:::compute_threshold_counts(p = c(0.1, 0.6, 0.4, 0.9), y = c(0, 0, 1, 1))
 #> $thresholds
 #> [1] 0.9 0.6 0.4 0.1
 #> 

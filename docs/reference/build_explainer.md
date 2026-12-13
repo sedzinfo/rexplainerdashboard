@@ -63,21 +63,27 @@ a `ClassifierExplainer` or `RegressionExplainer`
 ## Details
 
 The R counterpart of the Python
-[`ClassifierExplainer()`](ClassifierExplainer.md) and
-[`RegressionExplainer()`](RegressionExplainer.md): the class comes from
-`type`, and the SHAP method from the class of the model.
+[`ClassifierExplainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/ClassifierExplainer.md)
+and
+[`RegressionExplainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/RegressionExplainer.md):
+the class comes from `type`, and the SHAP method from the class of the
+model.
 
 ## Examples
 
 ``` r
-d<-get_titanic_survival()
-cols<-c("Age","Fare","PassengerClass","Sex_female","Sex_male")
-model<-stats::glm(y~Age+Fare+PassengerClass+Sex_female,data=cbind(d$X_train[,cols],y=d$y_train),
-                  family=stats::binomial())
-explainer<-build_explainer(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
-                           type="classifier",labels=c("Not survived","Survived"),cats=c("Sex"),
-                           target="Survival")
-explainer$get_contrib_df(index=explainer$get_index(idx=1))
+d <- get_titanic_survival()
+cols <- c("Age", "Fare", "PassengerClass", "Sex_female", "Sex_male")
+model <- stats::glm(y ~ Age + Fare + PassengerClass + Sex_female,
+  data = cbind(d$X_train[, cols], y = d$y_train),
+  family = stats::binomial()
+)
+explainer <- build_explainer(
+  model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
+  type = "classifier", labels = c("Not survived", "Survived"), cats = c("Sex"),
+  target = "Survival"
+)
+explainer$get_contrib_df(index = explainer$get_index(idx = 1))
 #>          Feature   Value Contribution
 #> 1 PassengerClass       1  0.205471358
 #> 2            Sex    <NA> -0.155489356

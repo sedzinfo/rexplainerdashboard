@@ -26,7 +26,8 @@ mod_tab_interactions_server(id, explainer, pos_label = NULL, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md)
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)
 
 ## Value
 
@@ -36,11 +37,13 @@ menu
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-shiny::testServer(app=mod_tab_interactions_server,args=list(explainer=explainer),expr={
-  session$setInputs("summary-col"="Sex","summary-summary_type"="aggregate","summary-depth"=4,
-                    "dependence-col"="Sex","dependence-interact_col"="Age")
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+shiny::testServer(app = mod_tab_interactions_server, args = list(explainer = explainer), expr = {
+  session$setInputs(
+    "summary-col" = "Sex", "summary-summary_type" = "aggregate", "summary-depth" = 4,
+    "dependence-col" = "Sex", "dependence-interact_col" = "Age"
+  )
   # the dependence plot, as plotly JSON
-  json<-output[["dependence-plot"]]
+  json <- output[["dependence-plot"]]
 })
 ```

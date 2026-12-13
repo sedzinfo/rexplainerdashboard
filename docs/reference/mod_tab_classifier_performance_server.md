@@ -25,8 +25,9 @@ mod_tab_classifier_performance_server(id, explainer, pos_label = NULL, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md); this tab uses
-  `show_metrics`
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md);
+  this tab uses `show_metrics`
 
 ## Value
 
@@ -36,12 +37,14 @@ menu
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-args<-list(explainer=explainer,pos_label=shiny::reactive("Survived"),
-           show_metrics=c("accuracy","roc_auc"))
-shiny::testServer(app=mod_tab_classifier_performance_server,args=args,expr={
-  session$setInputs("cutoff-cutoff"=0.4,"precision-bin_size"=0.1)
+explainer <- build_demo_explainer(type = "classifier")
+args <- list(
+  explainer = explainer, pos_label = shiny::reactive("Survived"),
+  show_metrics = c("accuracy", "roc_auc")
+)
+shiny::testServer(app = mod_tab_classifier_performance_server, args = args, expr = {
+  session$setInputs("cutoff-cutoff" = 0.4, "precision-bin_size" = 0.1)
   # the ROC curve, as plotly JSON
-  json<-output[["roc-plot"]]
+  json <- output[["roc-plot"]]
 })
 ```

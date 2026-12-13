@@ -10,9 +10,14 @@
 
 ## Citation
 
+Source:
+[`DESCRIPTION`](https://github.com/sedzinfo/rexplainerdashboard/blob/HEAD/DESCRIPTION)
+
 Zacharatos D (2026). *rexplainerdashboard: Interactive Model Explanation
-Dashboards*. R package version 0.1.0.
+Dashboards*. R package version 0.2.0,
+<https://sedzinfo.github.io/rexplainerdashboard/>.
 
 @Manual{, title = {rexplainerdashboard: Interactive Model Explanation
 Dashboards}, author = {Dimitrios Zacharatos}, year = {2026}, note = {R
-package version 0.1.0}, }
+package version 0.2.0}, url =
+{https://sedzinfo.github.io/rexplainerdashboard/}, }

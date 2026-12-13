@@ -29,7 +29,7 @@ a shiny tag
 ## Examples
 
 ``` r
-rexplainerdashboard:::build_cats_sort_input(input_id="cats_sort",selected="alphabet")
+rexplainerdashboard:::build_cats_sort_input(input_id = "cats_sort", selected = "alphabet")
 #> <div class="form-group shiny-input-container">
 #>   <label class="control-label" id="cats_sort-label" for="cats_sort">Sort categories:</label>
 #>   <div>

@@ -26,7 +26,7 @@ build_report_prediction(
 - state:
 
   selections of the tab, see
-  [`build_report_predictions()`](build_report_predictions.md)
+  [`build_report_predictions()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_report_predictions.md)
 
 - pos_label:
 
@@ -35,7 +35,7 @@ build_report_prediction(
 - options:
 
   named list of the options of the tabs, from
-  [`get_tab_options()`](get_tab_options.md)
+  [`get_tab_options()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_tab_options.md)
 
 - index:
 
@@ -57,13 +57,12 @@ named list of plotly figures and data frames, one card each
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="regression")
-cards<-rexplainerdashboard:::build_report_prediction(explainer=explainer,state=list(),
-                                                     pos_label=NULL,options=list(),
-                                                     index=explainer$get_index(idx=2))
+explainer <- build_demo_explainer(type = "regression")
+cards <- rexplainerdashboard:::build_report_prediction(
+  explainer = explainer, state = list(),
+  pos_label = NULL, options = list(),
+  index = explainer$get_index(idx = 2)
+)
 names(cards)
-#> [1] "Prediction"                          
-#> [2] "Contributions"                       
-#> [3] "Partial dependence of PassengerClass"
-#> [4] "Contributions table"                 
+#> [1] "Prediction"                           "Contributions"                        "Partial dependence of PassengerClass" "Contributions table"                 
 ```

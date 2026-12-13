@@ -22,7 +22,7 @@ number of trees or rounds
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-get_n_trees(model=explainer$model)
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+get_n_trees(model = explainer$model)
 #> [1] 20
 ```

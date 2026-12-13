@@ -1,8 +1,8 @@
 # Get the selections of a saved report
 
 Gets the selections of every built-in tab for
-[`save_dashboard_html()`](save_dashboard_html.md): the rows, the number
-of features and the dependence plots.
+[`save_dashboard_html()`](https://sedzinfo.github.io/rexplainerdashboard/reference/save_dashboard_html.md):
+the rows, the number of features and the dependence plots.
 
 ## Usage
 
@@ -45,9 +45,9 @@ named list with the selections of each tab, by tab id
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-index<-rexplainerdashboard:::get_report_rows(explainer=explainer)
-str(rexplainerdashboard:::get_report_states(explainer=explainer,index=index))
+explainer <- build_demo_explainer(type = "classifier")
+index <- rexplainerdashboard:::get_report_rows(explainer = explainer)
+str(rexplainerdashboard:::get_report_states(explainer = explainer, index = index))
 #> List of 8
 #>  $ importances    :List of 1
 #>   ..$ depth: num 10

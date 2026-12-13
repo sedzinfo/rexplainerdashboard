@@ -35,6 +35,6 @@ warning.
 ## Examples
 
 ``` r
-rexplainerdashboard:::compute_residuals(y=c(10,20,0),preds=c(12,15,3),kind="log-ratio")
+rexplainerdashboard:::compute_residuals(y = c(10, 20, 0), preds = c(12, 15, 3), kind = "log-ratio")
 #> [1]  0.1823216 -0.2876821         NA
 ```

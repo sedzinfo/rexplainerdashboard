@@ -22,7 +22,7 @@ named list
 ## Examples
 
 ``` r
-rexplainerdashboard:::read_summary_state(input=list("summary-summary_type"="detailed"))
+rexplainerdashboard:::read_summary_state(input = list("summary-summary_type" = "detailed"))
 #> $summary_type
 #> [1] "detailed"
 #> 

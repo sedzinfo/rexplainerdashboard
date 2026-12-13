@@ -34,8 +34,9 @@ build_report_classifier_performance(
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md); this tab uses
-  `cutoff` and `show_metrics`
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md);
+  this tab uses `cutoff` and `show_metrics`
 
 ## Value
 
@@ -44,12 +45,12 @@ named list of plotly figures and data frames, one card each
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-cards<-rexplainerdashboard:::build_report_classifier_performance(explainer=explainer,
-                                                                 state=list(cutoff=0.4))
+explainer <- build_demo_explainer(type = "classifier")
+cards <- rexplainerdashboard:::build_report_classifier_performance(
+  explainer = explainer,
+  state = list(cutoff = 0.4)
+)
 names(cards)
-#> [1] "Performance at cutoff 0.4" "Confusion matrix"         
-#> [3] "ROC curve"                 "Precision-recall curve"   
-#> [5] "Calibration"               "Classification"           
-#> [7] "Lift curve"                "Cumulative precision"     
+#> [1] "Performance at cutoff 0.4" "Confusion matrix"          "ROC curve"                 "Precision-recall curve"    "Calibration"               "Classification"            "Lift curve"               
+#> [8] "Cumulative precision"     
 ```

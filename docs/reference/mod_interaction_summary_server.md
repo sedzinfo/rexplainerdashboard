@@ -31,10 +31,10 @@ feature and row of the last click
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-shiny::testServer(app=mod_interaction_summary_server,args=list(explainer=explainer),expr={
-  session$setInputs(col="Sex",summary_type="detailed",depth=4,index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+shiny::testServer(app = mod_interaction_summary_server, args = list(explainer = explainer), expr = {
+  session$setInputs(col = "Sex", summary_type = "detailed", depth = 4, index = explainer$get_index(idx = 3))
   # the plot, as plotly JSON
-  json<-output$plot
+  json <- output$plot
 })
 ```

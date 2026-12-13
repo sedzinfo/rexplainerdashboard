@@ -25,8 +25,8 @@ set_passenger_index(X, names)
 ## Examples
 
 ``` r
-X<-data.frame(Age=c(22,38,22))
-rexplainerdashboard:::set_passenger_index(X=X,names=c("Ann","Bob","Ann"))
+X <- data.frame(Age = c(22, 38, 22))
+rexplainerdashboard:::set_passenger_index(X = X, names = c("Ann", "Bob", "Ann"))
 #>       Age
 #> Ann    22
 #> Bob    38

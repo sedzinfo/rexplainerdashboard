@@ -26,10 +26,10 @@ a shiny tag, or `NULL` for a regression explainer
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_pos_label_ui(id="pos_label",explainer=explainer))
-server<-function(input,output,session) {
-  mod_pos_label_server(id="pos_label",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_pos_label_ui(id = "pos_label", explainer = explainer))
+server <- function(input, output, session) {
+  mod_pos_label_server(id = "pos_label", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

@@ -31,8 +31,10 @@ label instead of `NA`, and the what-if inputs offer it.
 ## Examples
 
 ``` r
-rexplainerdashboard:::normalize_cats_notencoded(cats_notencoded=list(Deck="Unknown"),
-                                                cats=titanic_cats)
+rexplainerdashboard:::normalize_cats_notencoded(
+  cats_notencoded = list(Deck = "Unknown"),
+  cats = titanic_cats
+)
 #> $Deck
 #> [1] "Unknown"
 #> 

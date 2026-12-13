@@ -31,6 +31,6 @@ again.
 ## Examples
 
 ``` r
-rexplainerdashboard:::spread_jitter(n=5,width=0.35)
+rexplainerdashboard:::spread_jitter(n = 5, width = 0.35)
 #> [1]  0.08262379 -0.18475242  0.24787138 -0.01950483 -0.28688104
 ```

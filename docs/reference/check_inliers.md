@@ -31,6 +31,6 @@ Those values are kept (`TRUE`): the plots show them as missing.
 ## Examples
 
 ``` r
-rexplainerdashboard:::check_inliers(x=c(1:10,100,-999),na_fill=-999)
+rexplainerdashboard:::check_inliers(x = c(1:10, 100, -999), na_fill = -999)
 #>  [1]  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE
 ```

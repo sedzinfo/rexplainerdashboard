@@ -17,15 +17,17 @@ object
 
 ## Details
 
-It is the default theme of [`run_app()`](run_app.md), as on the pkgdown
-sites. To change it, pass your own
+It is the default theme of
+[`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md),
+as on the pkgdown sites. To change it, pass your own
 [`bslib::bs_theme()`](https://rstudio.github.io/bslib/reference/bs_theme.html)
-as `bootstrap` to [`run_app()`](run_app.md).
+as `bootstrap` to
+[`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md).
 
 ## Examples
 
 ``` r
-theme<-get_dashboard_theme()
+theme <- get_dashboard_theme()
 bslib::theme_bootswatch(theme)
 #> [1] "flatly"
 ```

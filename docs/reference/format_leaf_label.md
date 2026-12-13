@@ -21,6 +21,6 @@ character vector
 ## Examples
 
 ``` r
-rexplainerdashboard:::format_leaf_label(value=0.123456)
+rexplainerdashboard:::format_leaf_label(value = 0.123456)
 #> [1] "0.1235"
 ```

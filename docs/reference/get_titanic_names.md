@@ -30,12 +30,8 @@ character vector of names, or a list with `train` and `test`
 ## Examples
 
 ``` r
-passengers<-get_titanic_names(test_only=TRUE)
+passengers <- get_titanic_names(test_only = TRUE)
 head(passengers)
-#> [1] "Cumings, Mrs. John Bradley (Florence Briggs Thayer)"
-#> [2] "Futrelle, Mrs. Jacques Heath (Lily May Peel)"       
-#> [3] "Palsson, Master. Gosta Leonard"                     
-#> [4] "Johnson, Mrs. Oscar W (Elisabeth Vilhelmina Berg)"  
-#> [5] "Nasser, Mrs. Nicholas (Adele Achem)"                
-#> [6] "Saundercock, Mr. William Henry"                     
+#> [1] "Cumings, Mrs. John Bradley (Florence Briggs Thayer)" "Futrelle, Mrs. Jacques Heath (Lily May Peel)"        "Palsson, Master. Gosta Leonard"                     
+#> [4] "Johnson, Mrs. Oscar W (Elisabeth Vilhelmina Berg)"   "Nasser, Mrs. Nicholas (Adele Achem)"                 "Saundercock, Mr. William Henry"                     
 ```

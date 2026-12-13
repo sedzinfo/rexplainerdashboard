@@ -22,8 +22,8 @@ character string
 ## Examples
 
 ``` r
-rexplainerdashboard:::generate_tab_id(title="ROC curve (test data)")
+rexplainerdashboard:::generate_tab_id(title = "ROC curve (test data)")
 #> [1] "roc_curve_test_data"
-rexplainerdashboard:::generate_tab_id(title="2024")
+rexplainerdashboard:::generate_tab_id(title = "2024")
 #> [1] "tab_2024"
 ```

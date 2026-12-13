@@ -26,10 +26,10 @@ a number
 ## Examples
 
 ``` r
-rexplainerdashboard:::read_number(value=5,default=10)
+rexplainerdashboard:::read_number(value = 5, default = 10)
 #> [1] 5
-rexplainerdashboard:::read_number(value=NA,default=10)
+rexplainerdashboard:::read_number(value = NA, default = 10)
 #> [1] 10
-rexplainerdashboard:::read_number(value=NULL,default=10)
+rexplainerdashboard:::read_number(value = NULL, default = 10)
 #> [1] 10
 ```

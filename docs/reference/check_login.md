@@ -18,7 +18,7 @@ check_login(req, auth, secret = NULL)
 - auth:
 
   accepted Authorization headers, from
-  [`check_logins()`](check_logins.md)
+  [`check_logins()`](https://sedzinfo.github.io/rexplainerdashboard/reference/check_logins.md)
 
 - secret:
 
@@ -31,10 +31,12 @@ check_login(req, auth, secret = NULL)
 ## Examples
 
 ``` r
-auth<-rexplainerdashboard:::check_logins(logins=c("ann","first-secret"))
-rexplainerdashboard:::check_login(req=list(HTTP_AUTHORIZATION=auth),auth=auth,secret=NULL)
+auth <- rexplainerdashboard:::check_logins(logins = c("ann", "first-secret"))
+rexplainerdashboard:::check_login(req = list(HTTP_AUTHORIZATION = auth), auth = auth, secret = NULL)
 #> [1] TRUE
-rexplainerdashboard:::check_login(req=list(HTTP_COOKIE="rexplainerdashboard_login=abc"),
-                                  auth=auth,secret="abc")
+rexplainerdashboard:::check_login(
+  req = list(HTTP_COOKIE = "rexplainerdashboard_login=abc"),
+  auth = auth, secret = "abc"
+)
 #> [1] TRUE
 ```

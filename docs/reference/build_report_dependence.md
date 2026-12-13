@@ -28,7 +28,8 @@ build_report_dependence(explainer, state = list(), pos_label = NULL, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md)
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)
 
 ## Value
 
@@ -37,10 +38,9 @@ named list of plotly figures, one card each
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-state<-list(summary_type="aggregate",col=c("Age","Fare"))
-cards<-rexplainerdashboard:::build_report_dependence(explainer=explainer,state=state)
+explainer <- build_demo_explainer(type = "classifier")
+state <- list(summary_type = "aggregate", col = c("Age", "Fare"))
+cards <- rexplainerdashboard:::build_report_dependence(explainer = explainer, state = state)
 names(cards)
-#> [1] "SHAP summary"            "SHAP dependence of Age" 
-#> [3] "SHAP dependence of Fare"
+#> [1] "SHAP summary"            "SHAP dependence of Age"  "SHAP dependence of Fare"
 ```

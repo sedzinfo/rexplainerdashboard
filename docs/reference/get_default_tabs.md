@@ -21,8 +21,7 @@ character vector of tab ids
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::get_default_tabs(explainer=explainer)
-#> [1] "importances"     "model_summary"   "contributions"   "whatif"         
-#> [5] "shap_dependence"
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::get_default_tabs(explainer = explainer)
+#> [1] "importances"     "model_summary"   "contributions"   "whatif"          "shap_dependence"
 ```

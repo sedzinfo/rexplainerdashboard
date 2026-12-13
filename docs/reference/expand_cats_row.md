@@ -25,16 +25,16 @@ data frame with one row and the columns of `explainer$X`
 
 ## Details
 
-An emptied number input (`NA`) becomes the `na_fill` value.
+An emptied number input (`NA`) becomes the `na_fill` value, and "NA" in
+a dropdown a missing value. A factor keeps its levels and a logical
+column stays logical.
 
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-row<-explainer$get_X_cats_row(index=explainer$get_index(idx=3))
-rexplainerdashboard:::expand_cats_row(row_cats=row,explainer=explainer)
-#>         Age PassengerClass No_of_siblings_plus_spouses_on_board Sex_female
-#> what-if   2              3                                    3          0
-#>         Sex_male   Fare
-#> what-if        1 21.075
+explainer <- build_demo_explainer(type = "classifier")
+row <- explainer$get_X_cats_row(index = explainer$get_index(idx = 3))
+rexplainerdashboard:::expand_cats_row(row_cats = row, explainer = explainer)
+#>         Age PassengerClass No_of_siblings_plus_spouses_on_board Sex_female Sex_male   Fare
+#> what-if   2              3                                    3          0        1 21.075
 ```

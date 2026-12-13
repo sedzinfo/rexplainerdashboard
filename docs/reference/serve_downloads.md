@@ -18,7 +18,7 @@ serve_downloads(output, tabs, states, explainer, pos_label, options, title)
 - tabs:
 
   tabs with a report, from
-  [`get_dashboard_tabs()`](get_dashboard_tabs.md)
+  [`get_dashboard_tabs()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_dashboard_tabs.md)
 
 - states:
 
@@ -35,7 +35,7 @@ serve_downloads(output, tabs, states, explainer, pos_label, options, title)
 - options:
 
   named list of the options of the tabs, from
-  [`get_tab_options()`](get_tab_options.md)
+  [`get_tab_options()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_tab_options.md)
 
 - title:
 
@@ -48,15 +48,17 @@ serve_downloads(output, tabs, states, explainer, pos_label, options, title)
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-tabs<-rexplainerdashboard:::get_dashboard_tabs(tabs="importances",explainer=explainer)
-server<-function(input,output,session) {
-  rexplainerdashboard:::serve_downloads(output=output,tabs=tabs,states=list(),
-                                        explainer=explainer,pos_label=NULL,
-                                        options=list(),title="Titanic")
+explainer <- build_demo_explainer(type = "classifier")
+tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+server <- function(input, output, session) {
+  rexplainerdashboard:::serve_downloads(
+    output = output, tabs = tabs, states = list(),
+    explainer = explainer, pos_label = NULL,
+    options = list(), title = "Titanic"
+  )
 }
-shiny::testServer(app=server,expr={
+shiny::testServer(app = server, expr = {
   # the path of the report
-  file<-output$download_all
+  file <- output$download_all
 })
 ```

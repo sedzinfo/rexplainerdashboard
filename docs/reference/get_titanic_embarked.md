@@ -22,7 +22,7 @@ Queenstown, 1 for Southampton, 2 for Cherbourg and 3 for unknown
 ## Examples
 
 ``` r
-d<-get_titanic_embarked()
+d <- get_titanic_embarked()
 table(d$y_train)
 #> 
 #>   0   1   2 

@@ -31,6 +31,6 @@ and the `na_fill` value get `NA`.
 ## Examples
 
 ``` r
-rexplainerdashboard:::compute_color_position(v=c(1,5,10,-999),na_fill=-999)
+rexplainerdashboard:::compute_color_position(v = c(1, 5, 10, -999), na_fill = -999)
 #> [1] 0.0000000 0.4444444 1.0000000        NA
 ```

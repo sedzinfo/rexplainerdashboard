@@ -23,17 +23,18 @@ run_app(
 - explainer:
 
   a `ClassifierExplainer` or `RegressionExplainer` from
-  [`build_explainer()`](build_explainer.md)
+  [`build_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_explainer.md)
 
 - tabs:
 
   tabs to show, in order: the names "importances", "model_summary",
   "contributions", "whatif", "shap_dependence", "interactions" and
   "decision_trees", and tabs of your own from
-  [`build_tab()`](build_tab.md), in a list; `NULL` for the tabs that fit
-  the explainer: "model_summary" needs `y`, "interactions" an xgboost,
-  ranger or randomForest model (or interaction values from
-  `set_shap_interaction_values()`), and "decision_trees" a tree model
+  [`build_tab()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_tab.md),
+  in a list; `NULL` for the tabs that fit the explainer: "model_summary"
+  needs `y`, "interactions" an xgboost, ranger or randomForest model (or
+  interaction values from `set_shap_interaction_values()`), and
+  "decision_trees" a tree model
 
 - title:
 
@@ -43,7 +44,8 @@ run_app(
 
   a
   [`bslib::bs_theme()`](https://rstudio.github.io/bslib/reference/bs_theme.html);
-  `NULL` for [`get_dashboard_theme()`](get_dashboard_theme.md)
+  `NULL` for
+  [`get_dashboard_theme()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_dashboard_theme.md)
 
 - simple:
 
@@ -78,7 +80,7 @@ run_app(
   - `n_cols`, `input_features`, `hide_features`, `sort_features`,
     `fill_row_first`, `feature_input_ranges` and `round`: the inputs of
     the what-if tab (see
-    [`mod_feature_input_ui()`](mod_feature_input_ui.md))
+    [`mod_feature_input_ui()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_feature_input_ui.md))
 
 ## Value
 
@@ -94,7 +96,7 @@ the same app at once.
 
 The Download menu saves an HTML report of all tabs or of one tab, with
 the current selections: the row, the cutoff, the features (see
-[`save_dashboard_html()`](save_dashboard_html.md)).
+[`save_dashboard_html()`](https://sedzinfo.github.io/rexplainerdashboard/reference/save_dashboard_html.md)).
 
 With `logins`, the browser asks for a username and a password before the
 dashboard opens (basic authentication, as `logins` in Python). Basic
@@ -104,10 +106,12 @@ dashboard over HTTPS.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-app<-run_app(explainer=explainer,title="Titanic survival",cutoff=0.4,
-             hide_features="No_of_siblings_plus_spouses_on_board")
-if(interactive()) app
+explainer <- build_demo_explainer(type = "classifier")
+app <- run_app(
+  explainer = explainer, title = "Titanic survival", cutoff = 0.4,
+  hide_features = "No_of_siblings_plus_spouses_on_board"
+)
+if (interactive()) app
 # a username and a password first
-app<-run_app(explainer=explainer,logins=list(c("ann","secret-1"),c("bob","secret-2")))
+app <- run_app(explainer = explainer, logins = list(c("ann", "secret-1"), c("bob", "secret-2")))
 ```

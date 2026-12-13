@@ -31,10 +31,10 @@ a shiny tag list
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(mod_importances_ui(id="importances",explainer=explainer))
-server<-function(input,output,session) {
-  mod_importances_server(id="importances",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(mod_importances_ui(id = "importances", explainer = explainer))
+server <- function(input, output, session) {
+  mod_importances_server(id = "importances", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

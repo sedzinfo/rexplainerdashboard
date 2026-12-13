@@ -25,8 +25,9 @@ build_report_importances(explainer, state = list(), pos_label = NULL, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md); this tab uses
-  `no_permutations`
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md);
+  this tab uses `no_permutations`
 
 ## Value
 
@@ -35,9 +36,8 @@ named list of plotly figures and data frames, one card each
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-cards<-rexplainerdashboard:::build_report_importances(explainer=explainer,state=list(depth=4))
+explainer <- build_demo_explainer(type = "classifier")
+cards <- rexplainerdashboard:::build_report_importances(explainer = explainer, state = list(depth = 4))
 names(cards)
-#> [1] "SHAP importances"        "Permutation importances"
-#> [3] "Feature descriptions"   
+#> [1] "SHAP importances"        "Permutation importances" "Feature descriptions"   
 ```

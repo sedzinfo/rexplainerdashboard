@@ -30,6 +30,6 @@ logical vector; `FALSE` for missing values
 ## Examples
 
 ``` r
-rexplainerdashboard:::check_in_range(x=c(1,5,NA,9),lo=2,hi=9)
+rexplainerdashboard:::check_in_range(x = c(1, 5, NA, 9), lo = 2, hi = 9)
 #> [1] FALSE  TRUE FALSE  TRUE
 ```

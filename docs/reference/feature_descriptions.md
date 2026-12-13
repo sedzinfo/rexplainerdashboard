@@ -22,7 +22,7 @@ The Python 'explainerdashboard' library by Oege Dijk (MIT license),
 ``` r
 feature_descriptions$Age
 #> [1] "Age of the passenger"
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_description(col="PassengerClass")
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_description(col = "PassengerClass")
 #> [1] "The class of the ticket: 1st, 2nd or 3rd class"
 ```

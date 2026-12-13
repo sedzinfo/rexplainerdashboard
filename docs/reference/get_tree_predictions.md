@@ -38,8 +38,8 @@ These are the data of the bar chart of the individual trees.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="ranger")
-tree_df<-get_tree_predictions(explainer=explainer,index=explainer$get_index(idx=1))
+explainer <- build_demo_explainer(type = "classifier", model = "ranger")
+tree_df <- get_tree_predictions(explainer = explainer, index = explainer$get_index(idx = 1))
 head(tree_df)
 #>   tree prediction
 #> 1    1  0.3380282

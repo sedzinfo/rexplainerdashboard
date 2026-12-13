@@ -21,7 +21,7 @@ number of classes; 1 for regression and binary models
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::get_booster_n_class(explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::get_booster_n_class(explainer = explainer)
 #> [1] 1
 ```

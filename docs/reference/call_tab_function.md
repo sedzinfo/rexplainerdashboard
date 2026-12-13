@@ -23,7 +23,7 @@ call_tab_function(f, args, options = list())
 - options:
 
   named list of the options of the tabs, from
-  [`get_tab_options()`](get_tab_options.md)
+  [`get_tab_options()`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_tab_options.md)
 
 ## Value
 
@@ -32,8 +32,10 @@ the value of `f`
 ## Examples
 
 ``` r
-f<-function(id,cutoff=0.5) paste(id,cutoff)
-rexplainerdashboard:::call_tab_function(f=f,args=list(id="roc",explainer=NULL),
-                                        options=list(cutoff=0.3,round=2))
+f <- function(id, cutoff = 0.5) paste(id, cutoff)
+rexplainerdashboard:::call_tab_function(
+  f = f, args = list(id = "roc", explainer = NULL),
+  options = list(cutoff = 0.3, round = 2)
+)
 #> [1] "roc 0.3"
 ```

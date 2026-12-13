@@ -27,7 +27,7 @@ plotly figure
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-fig<-plot_pr_auc(pr=explainer$compute_pr_auc_curve(),cutoff=0.5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- plot_pr_auc(pr = explainer$compute_pr_auc_curve(), cutoff = 0.5)
+if (interactive()) fig
 ```

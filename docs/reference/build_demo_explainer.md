@@ -42,10 +42,10 @@ model needs its package.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="linear")
+explainer <- build_demo_explainer(type = "classifier", model = "linear")
 explainer
 #> <ClassifierExplainer> n = 80, features = 5, SHAP: kernel (probability)
-explainer$get_importances_df(kind="shap")
+explainer$get_importances_df(kind = "shap")
 #>                                Feature MeanAbsShap
 #> 1                                  Sex 0.227339468
 #> 2                       PassengerClass 0.094207539

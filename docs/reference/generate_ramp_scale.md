@@ -22,7 +22,7 @@ list of position and color pairs
 ## Examples
 
 ``` r
-rexplainerdashboard:::generate_ramp_scale(colors=c("#f2f7fe","#338ced"))
+rexplainerdashboard:::generate_ramp_scale(colors = c("#f2f7fe", "#338ced"))
 #> [[1]]
 #> [[1]][[1]]
 #> [1] 0

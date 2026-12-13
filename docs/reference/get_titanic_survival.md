@@ -21,7 +21,7 @@ passenger who survived and 0 otherwise
 ## Examples
 
 ``` r
-d<-get_titanic_survival()
+d <- get_titanic_survival()
 dim(d$X_train)
 #> [1] 691  21
 table(d$y_train)

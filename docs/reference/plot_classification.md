@@ -25,8 +25,8 @@ plotly figure
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-classes<-explainer$get_classification_df(cutoff=0.5)
-fig<-plot_classification(classification_df=classes,percentage=TRUE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+classes <- explainer$get_classification_df(cutoff = 0.5)
+fig <- plot_classification(classification_df = classes, percentage = TRUE)
+if (interactive()) fig
 ```

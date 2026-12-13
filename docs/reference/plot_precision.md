@@ -41,7 +41,7 @@ one: the share of each class among the rows of a bin.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-fig<-plot_precision(precision_df=explainer$get_precision_df(bin_size=0.1),cutoff=0.5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- plot_precision(precision_df = explainer$get_precision_df(bin_size = 0.1), cutoff = 0.5)
+if (interactive()) fig
 ```

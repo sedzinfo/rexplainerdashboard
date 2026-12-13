@@ -34,10 +34,10 @@ and the order of its categories.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-ui<-bslib::page_fluid(mod_interaction_dependence_ui(id="dependence",explainer=explainer))
-server<-function(input,output,session) {
-  mod_interaction_dependence_server(id="dependence",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+ui <- bslib::page_fluid(mod_interaction_dependence_ui(id = "dependence", explainer = explainer))
+server <- function(input, output, session) {
+  mod_interaction_dependence_server(id = "dependence", explainer = explainer)
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

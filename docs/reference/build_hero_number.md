@@ -30,8 +30,10 @@ a
 ## Examples
 
 ``` r
-rexplainerdashboard:::build_hero_number(value="72%",label="predicted probability of Survived",
-                                        note="percentile among all predictions: 85%")
+rexplainerdashboard:::build_hero_number(
+  value = "72%", label = "predicted probability of Survived",
+  note = "percentile among all predictions: 85%"
+)
 #> <div class="ed-hero">
 #>   <div class="ed-hero-value">72%</div>
 #>   <div class="ed-hero-label">predicted probability of Survived</div>

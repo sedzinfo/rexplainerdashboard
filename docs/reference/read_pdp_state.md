@@ -22,7 +22,7 @@ named list
 ## Examples
 
 ``` r
-rexplainerdashboard:::read_pdp_state(input=list("pdp-col"="Age","pdp-sample"=100))
+rexplainerdashboard:::read_pdp_state(input = list("pdp-col" = "Age", "pdp-sample" = 100))
 #> $pdp_col
 #> [1] "Age"
 #> 

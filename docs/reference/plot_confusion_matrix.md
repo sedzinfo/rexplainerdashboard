@@ -47,8 +47,8 @@ observed class (each column adds up to 100) or of each predicted class
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-cm<-explainer$compute_confusion_matrix(cutoff=0.5)
-fig<-plot_confusion_matrix(cm=cm,percentage=TRUE,labels=rownames(cm),normalize="observed")
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+cm <- explainer$compute_confusion_matrix(cutoff = 0.5)
+fig <- plot_confusion_matrix(cm = cm, percentage = TRUE, labels = rownames(cm), normalize = "observed")
+if (interactive()) fig
 ```

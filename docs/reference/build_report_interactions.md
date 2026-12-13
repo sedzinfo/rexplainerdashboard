@@ -27,7 +27,8 @@ build_report_interactions(explainer, state = list(), pos_label = NULL, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md)
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)
 
 ## Value
 
@@ -36,11 +37,11 @@ named list of plotly figures, one card each
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier",model="xgboost")
-cards<-rexplainerdashboard:::build_report_interactions(explainer=explainer,
-                                                       state=list(summary_col="Sex"))
+explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+cards <- rexplainerdashboard:::build_report_interactions(
+  explainer = explainer,
+  state = list(summary_col = "Sex")
+)
 names(cards)
-#> [1] "Interactions of Sex"                   
-#> [2] "Interaction of Sex with PassengerClass"
-#> [3] "Interaction of PassengerClass with Sex"
+#> [1] "Interactions of Sex"                    "Interaction of Sex with PassengerClass" "Interaction of PassengerClass with Sex"
 ```

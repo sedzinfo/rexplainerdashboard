@@ -20,8 +20,9 @@ The Python 'explainerdashboard' library by Oege Dijk (MIT license),
 
 ## Details
 
-Passed as `cats` to [`build_explainer()`](build_explainer.md), it shows
-`Sex_female`, `Sex_male` and `Sex_nan` as one feature `Sex`.
+Passed as `cats` to
+[`build_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_explainer.md),
+it shows `Sex_female`, `Sex_male` and `Sex_nan` as one feature `Sex`.
 
 ## Examples
 

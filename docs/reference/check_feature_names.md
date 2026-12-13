@@ -30,7 +30,9 @@ check_feature_names(x, features, name)
 ## Examples
 
 ``` r
-rexplainerdashboard:::check_feature_names(x=c("Age","Fare"),features=c("Age","Fare","Sex"),
-                                          name="input_features")
+rexplainerdashboard:::check_feature_names(
+  x = c("Age", "Fare"), features = c("Age", "Fare", "Sex"),
+  name = "input_features"
+)
 #> [1] "Age"  "Fare"
 ```

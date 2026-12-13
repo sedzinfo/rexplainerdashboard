@@ -6,7 +6,7 @@ compact and as wide as its card.
 ## Usage
 
 ``` r
-render_table(expr, env = parent.frame(), quoted = FALSE)
+render_table(expr, env = parent.frame(), quoted = FALSE, html = FALSE)
 ```
 
 ## Arguments
@@ -23,6 +23,11 @@ render_table(expr, env = parent.frame(), quoted = FALSE)
 
   `expr` is already quoted
 
+- html:
+
+  `TRUE` when the cells hold HTML, escaped by the caller, so it is not
+  escaped again
+
 ## Value
 
 a render function for
@@ -31,10 +36,10 @@ a render function for
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-ui<-bslib::page_fluid(shiny::tableOutput(outputId="table"))
-server<-function(input,output,session) {
-  output$table<-rexplainerdashboard:::render_table(explainer$report_metrics(cutoff=0.5))
+explainer <- build_demo_explainer(type = "classifier")
+ui <- bslib::page_fluid(shiny::tableOutput(outputId = "table"))
+server <- function(input, output, session) {
+  output$table <- rexplainerdashboard:::render_table(expr = explainer$report_metrics(cutoff = 0.5))
 }
-if(interactive()) shiny::shinyApp(ui=ui,server=server)
+if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

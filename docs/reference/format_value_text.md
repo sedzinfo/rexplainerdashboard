@@ -26,6 +26,6 @@ character vector
 ## Examples
 
 ``` r
-rexplainerdashboard:::format_value_text(v=c(22,-999),na_fill=-999)
+rexplainerdashboard:::format_value_text(v = c(22, -999), na_fill = -999)
 #> [1] "22"      "missing"
 ```

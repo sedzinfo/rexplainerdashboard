@@ -5,15 +5,18 @@ performance and its SHAP values.
 
 ## Details
 
-Build one with [`build_explainer()`](build_explainer.md)
+Build one with
+[`build_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_explainer.md)
 (`type="classifier"`) or
-[`build_demo_explainer()`](build_demo_explainer.md). It inherits the
-fields and methods of [BaseExplainer](BaseExplainer.md), which also
-tells how `pos_label` works.
+[`build_demo_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_demo_explainer.md).
+It inherits the fields and methods of
+[BaseExplainer](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.md),
+which also tells how `pos_label` works.
 
 ## Super class
 
-[`BaseExplainer`](BaseExplainer.md) -\> `ClassifierExplainer`
+[`BaseExplainer`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.md)
+-\> `ClassifierExplainer`
 
 ## Public fields
 
@@ -96,64 +99,65 @@ tells how `pos_label` works.
 
 Inherited methods
 
-- [`BaseExplainer$calculate_properties()`](BaseExplainer.html#method-calculate_properties)
-- [`BaseExplainer$check_index()`](BaseExplainer.html#method-check_index)
-- [`BaseExplainer$check_interactions_available()`](BaseExplainer.html#method-check_interactions_available)
-- [`BaseExplainer$compute_mean_abs_shap_df()`](BaseExplainer.html#method-compute_mean_abs_shap_df)
-- [`BaseExplainer$compute_memory_usage()`](BaseExplainer.html#method-compute_memory_usage)
-- [`BaseExplainer$compute_pdp_df()`](BaseExplainer.html#method-compute_pdp_df)
-- [`BaseExplainer$compute_permutation_importances()`](BaseExplainer.html#method-compute_permutation_importances)
-- [`BaseExplainer$compute_shap_interactions_cats()`](BaseExplainer.html#method-compute_shap_interactions_cats)
-- [`BaseExplainer$dump()`](BaseExplainer.html#method-dump)
-- [`BaseExplainer$get_X_cats_row()`](BaseExplainer.html#method-get_X_cats_row)
-- [`BaseExplainer$get_X_row()`](BaseExplainer.html#method-get_X_row)
-- [`BaseExplainer$get_col()`](BaseExplainer.html#method-get_col)
-- [`BaseExplainer$get_columns_ranked_by_shap()`](BaseExplainer.html#method-get_columns_ranked_by_shap)
-- [`BaseExplainer$get_contrib_df()`](BaseExplainer.html#method-get_contrib_df)
-- [`BaseExplainer$get_contrib_summary_df()`](BaseExplainer.html#method-get_contrib_summary_df)
-- [`BaseExplainer$get_description()`](BaseExplainer.html#method-get_description)
-- [`BaseExplainer$get_description_list()`](BaseExplainer.html#method-get_description_list)
-- [`BaseExplainer$get_descriptions_df()`](BaseExplainer.html#method-get_descriptions_df)
-- [`BaseExplainer$get_idx()`](BaseExplainer.html#method-get_idx)
-- [`BaseExplainer$get_idx_sample()`](BaseExplainer.html#method-get_idx_sample)
-- [`BaseExplainer$get_importances_df()`](BaseExplainer.html#method-get_importances_df)
-- [`BaseExplainer$get_index()`](BaseExplainer.html#method-get_index)
-- [`BaseExplainer$get_index_list()`](BaseExplainer.html#method-get_index_list)
-- [`BaseExplainer$get_interactions_df()`](BaseExplainer.html#method-get_interactions_df)
-- [`BaseExplainer$get_mean_abs_shap_df()`](BaseExplainer.html#method-get_mean_abs_shap_df)
-- [`BaseExplainer$get_ordered_cats()`](BaseExplainer.html#method-get_ordered_cats)
-- [`BaseExplainer$get_permutation_importances_df()`](BaseExplainer.html#method-get_permutation_importances_df)
-- [`BaseExplainer$get_pred_percentiles()`](BaseExplainer.html#method-get_pred_percentiles)
-- [`BaseExplainer$get_prediction()`](BaseExplainer.html#method-get_prediction)
-- [`BaseExplainer$get_prediction_percentile()`](BaseExplainer.html#method-get_prediction_percentile)
-- [`BaseExplainer$get_shap_base_value()`](BaseExplainer.html#method-get_shap_base_value)
-- [`BaseExplainer$get_shap_row()`](BaseExplainer.html#method-get_shap_row)
-- [`BaseExplainer$get_shap_values_df()`](BaseExplainer.html#method-get_shap_values_df)
-- [`BaseExplainer$get_shap_values_df_cats()`](BaseExplainer.html#method-get_shap_values_df_cats)
-- [`BaseExplainer$get_top_shap_interactions()`](BaseExplainer.html#method-get_top_shap_interactions)
-- [`BaseExplainer$get_y()`](BaseExplainer.html#method-get_y)
-- [`BaseExplainer$plot_contributions()`](BaseExplainer.html#method-plot_contributions)
-- [`BaseExplainer$plot_dependence()`](BaseExplainer.html#method-plot_dependence)
-- [`BaseExplainer$plot_importances()`](BaseExplainer.html#method-plot_importances)
-- [`BaseExplainer$plot_interaction_dependence()`](BaseExplainer.html#method-plot_interaction_dependence)
-- [`BaseExplainer$plot_interactions()`](BaseExplainer.html#method-plot_interactions)
-- [`BaseExplainer$plot_pdp()`](BaseExplainer.html#method-plot_pdp)
-- [`BaseExplainer$plot_shap_summary()`](BaseExplainer.html#method-plot_shap_summary)
-- [`BaseExplainer$print()`](BaseExplainer.html#method-print)
-- [`BaseExplainer$reset_index_list()`](BaseExplainer.html#method-reset_index_list)
-- [`BaseExplainer$set_X_row_func()`](BaseExplainer.html#method-set_X_row_func)
-- [`BaseExplainer$set_index_exists_func()`](BaseExplainer.html#method-set_index_exists_func)
-- [`BaseExplainer$set_index_list_func()`](BaseExplainer.html#method-set_index_list_func)
-- [`BaseExplainer$set_shap_interaction_values()`](BaseExplainer.html#method-set_shap_interaction_values)
-- [`BaseExplainer$set_shap_values()`](BaseExplainer.html#method-set_shap_values)
-- [`BaseExplainer$set_y_func()`](BaseExplainer.html#method-set_y_func)
+- [`BaseExplainer$calculate_properties()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-calculate_properties)
+- [`BaseExplainer$check_index()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-check_index)
+- [`BaseExplainer$check_interactions_available()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-check_interactions_available)
+- [`BaseExplainer$compute_mean_abs_shap_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-compute_mean_abs_shap_df)
+- [`BaseExplainer$compute_memory_usage()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-compute_memory_usage)
+- [`BaseExplainer$compute_pdp_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-compute_pdp_df)
+- [`BaseExplainer$compute_permutation_importances()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-compute_permutation_importances)
+- [`BaseExplainer$compute_shap_interactions_cats()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-compute_shap_interactions_cats)
+- [`BaseExplainer$dump()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-dump)
+- [`BaseExplainer$get_X_cats_row()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_X_cats_row)
+- [`BaseExplainer$get_X_row()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_X_row)
+- [`BaseExplainer$get_col()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_col)
+- [`BaseExplainer$get_columns_ranked_by_shap()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_columns_ranked_by_shap)
+- [`BaseExplainer$get_contrib_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_contrib_df)
+- [`BaseExplainer$get_contrib_summary_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_contrib_summary_df)
+- [`BaseExplainer$get_description()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_description)
+- [`BaseExplainer$get_description_list()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_description_list)
+- [`BaseExplainer$get_descriptions_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_descriptions_df)
+- [`BaseExplainer$get_idx()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_idx)
+- [`BaseExplainer$get_idx_sample()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_idx_sample)
+- [`BaseExplainer$get_importances_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_importances_df)
+- [`BaseExplainer$get_index()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_index)
+- [`BaseExplainer$get_index_list()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_index_list)
+- [`BaseExplainer$get_interactions_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_interactions_df)
+- [`BaseExplainer$get_mean_abs_shap_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_mean_abs_shap_df)
+- [`BaseExplainer$get_ordered_cats()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_ordered_cats)
+- [`BaseExplainer$get_permutation_importances_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_permutation_importances_df)
+- [`BaseExplainer$get_pred_percentiles()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_pred_percentiles)
+- [`BaseExplainer$get_prediction()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_prediction)
+- [`BaseExplainer$get_prediction_percentile()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_prediction_percentile)
+- [`BaseExplainer$get_shap_base_value()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_shap_base_value)
+- [`BaseExplainer$get_shap_row()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_shap_row)
+- [`BaseExplainer$get_shap_values_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_shap_values_df)
+- [`BaseExplainer$get_shap_values_df_cats()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_shap_values_df_cats)
+- [`BaseExplainer$get_top_shap_interactions()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_top_shap_interactions)
+- [`BaseExplainer$get_y()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_y)
+- [`BaseExplainer$plot_contributions()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_contributions)
+- [`BaseExplainer$plot_dependence()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_dependence)
+- [`BaseExplainer$plot_importances()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_importances)
+- [`BaseExplainer$plot_interaction_dependence()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_interaction_dependence)
+- [`BaseExplainer$plot_interactions()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_interactions)
+- [`BaseExplainer$plot_pdp()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_pdp)
+- [`BaseExplainer$plot_shap_summary()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_shap_summary)
+- [`BaseExplainer$print()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-print)
+- [`BaseExplainer$reset_index_list()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-reset_index_list)
+- [`BaseExplainer$set_X_row_func()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_X_row_func)
+- [`BaseExplainer$set_index_exists_func()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_index_exists_func)
+- [`BaseExplainer$set_index_list_func()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_index_list_func)
+- [`BaseExplainer$set_shap_interaction_values()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_shap_interaction_values)
+- [`BaseExplainer$set_shap_values()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_shap_values)
+- [`BaseExplainer$set_y_func()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_y_func)
 
 ------------------------------------------------------------------------
 
 ### `ClassifierExplainer$new()`
 
 Creates a classifier explainer;
-[`build_explainer()`](build_explainer.md) is the usual way.
+[`build_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_explainer.md)
+is the usual way.
 
 #### Usage
 
@@ -199,7 +203,8 @@ Creates a classifier explainer;
 
 - `cats`:
 
-  one-hot groups, see [BaseExplainer](BaseExplainer.md)
+  one-hot groups, see
+  [BaseExplainer](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.md)
 
 - `X_background`:
 
@@ -232,7 +237,7 @@ Creates a classifier explainer;
 - `predict_fn`:
 
   `function(model,X)` that gives the probabilities; `NULL` for
-  [`predict_model()`](predict_model.md)
+  [`predict_model()`](https://sedzinfo.github.io/rexplainerdashboard/reference/predict_model.md)
 
 - `pos_label`:
 
@@ -247,7 +252,7 @@ Creates a classifier explainer;
 - `shap_kwargs`:
 
   named list of extra arguments of the SHAP backend, see
-  [`compute_shap()`](compute_shap.md)
+  [`compute_shap()`](https://sedzinfo.github.io/rexplainerdashboard/reference/compute_shap.md)
 
 - `permutation_metric`:
 
@@ -272,11 +277,17 @@ a new classifier explainer
 
 #### Examples
 
-    d<-get_titanic_survival()
-    cols<-c("Age","Fare","Sex_female")
-    model<-stats::glm(y~.,data=cbind(d$X_train[,cols],y=d$y_train),family=stats::binomial())
-    explainer<-ClassifierExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
-                                       labels=c("Not survived","Survived"),pos_label="Survived")
+    d <- get_titanic_survival()
+    cols <- c("Age", "Fare", "Sex_female")
+    model <- stats::glm(
+      y ~ .,
+      data = cbind(d$X_train[, cols], y = d$y_train),
+      family = stats::binomial()
+    )
+    explainer <- ClassifierExplainer$new(
+      model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
+      labels = c("Not survived", "Survived"), pos_label = "Survived"
+    )
 
 ------------------------------------------------------------------------
 
@@ -300,8 +311,8 @@ numeric vector of probabilities
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    head(explainer$get_pred_probas(pos_label="Survived"))
+    explainer <- build_demo_explainer(type = "classifier")
+    head(explainer$get_pred_probas(pos_label = "Survived"))
 
 ------------------------------------------------------------------------
 
@@ -325,8 +336,8 @@ numeric vector of 0 and 1
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    head(explainer$get_y_binary(pos_label="Survived"))
+    explainer <- build_demo_explainer(type = "classifier")
+    head(explainer$get_y_binary(pos_label = "Survived"))
 
 ------------------------------------------------------------------------
 
@@ -390,9 +401,9 @@ row name
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    explainer$get_random_index(y_values=1,pred_proba_min=0.5)
-    explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="female"))
+    explainer <- build_demo_explainer(type = "classifier")
+    explainer$get_random_index(y_values = 1, pred_proba_min = 0.5)
+    explainer$get_random_index(pred_percentile_min = 0.9, feature_filters = list(Sex = "female"))
 
 ------------------------------------------------------------------------
 
@@ -429,8 +440,8 @@ observed class)
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+    explainer <- build_demo_explainer(type = "classifier")
+    explainer$get_prediction_result_df(index = explainer$get_index(idx = 3))
 
 ------------------------------------------------------------------------
 
@@ -462,8 +473,8 @@ probability cutoff
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    explainer$compute_cutoff_from_percentile(percentile=0.25)
+    explainer <- build_demo_explainer(type = "classifier")
+    explainer$compute_cutoff_from_percentile(percentile = 0.25)
 
 ------------------------------------------------------------------------
 
@@ -492,8 +503,8 @@ share of rows, from 0 to 1
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    explainer$compute_percentile_from_cutoff(cutoff=0.5)
+    explainer <- build_demo_explainer(type = "classifier")
+    explainer$compute_percentile_from_cutoff(cutoff = 0.5)
 
 ------------------------------------------------------------------------
 
@@ -543,9 +554,12 @@ log_loss, or the metrics of `show_metrics`
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    explainer$compute_metrics(cutoff=0.5)
-    explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) mean(y!=p)))
+    explainer <- build_demo_explainer(type = "classifier")
+    explainer$compute_metrics(cutoff = 0.5)
+    explainer$compute_metrics(
+      cutoff = 0.5,
+      show_metrics = list("f1", error = function(y, p) mean(y != p))
+    )
 
 ------------------------------------------------------------------------
 
@@ -586,8 +600,8 @@ data frame with `Metric`, `Value` and `Description`
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    explainer$report_metrics(cutoff=0.5)
+    explainer <- build_demo_explainer(type = "classifier")
+    explainer$report_metrics(cutoff = 0.5)
 
 ------------------------------------------------------------------------
 
@@ -618,8 +632,8 @@ curve)
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    roc<-explainer$compute_roc_auc_curve()
+    explainer <- build_demo_explainer(type = "classifier")
+    roc <- explainer$compute_roc_auc_curve()
     roc$score
 
 ------------------------------------------------------------------------
@@ -645,8 +659,8 @@ precision)
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    pr<-explainer$compute_pr_auc_curve()
+    explainer <- build_demo_explainer(type = "classifier")
+    pr <- explainer$compute_pr_auc_curve()
     pr$score
 
 ------------------------------------------------------------------------
@@ -696,8 +710,8 @@ bin
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
+    explainer <- build_demo_explainer(type = "classifier")
+    explainer$get_precision_df(bin_size = 0.2, multiclass = TRUE)
 
 ------------------------------------------------------------------------
 
@@ -723,7 +737,7 @@ data frame with `pred_proba`, `percentage`, `cumulative_percentage_pos`,
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
+    explainer <- build_demo_explainer(type = "classifier")
     head(explainer$get_liftcurve_df())
 
 ------------------------------------------------------------------------
@@ -752,8 +766,8 @@ data frame with `group`, `label` and `count`
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    explainer$get_classification_df(cutoff=0.5)
+    explainer <- build_demo_explainer(type = "classifier")
+    explainer$get_classification_df(cutoff = 0.5)
 
 ------------------------------------------------------------------------
 
@@ -795,8 +809,8 @@ ones in columns
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    explainer$compute_confusion_matrix(cutoff=0.5)
+    explainer <- build_demo_explainer(type = "classifier")
+    explainer$compute_confusion_matrix(cutoff = 0.5)
 
 ------------------------------------------------------------------------
 
@@ -824,9 +838,9 @@ plotly figure
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_roc_auc(cutoff=0.5)
-    if(interactive()) fig
+    explainer <- build_demo_explainer(type = "classifier")
+    fig <- explainer$plot_roc_auc(cutoff = 0.5)
+    if (interactive()) fig
 
 ------------------------------------------------------------------------
 
@@ -854,9 +868,9 @@ plotly figure
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_pr_auc(cutoff=0.5)
-    if(interactive()) fig
+    explainer <- build_demo_explainer(type = "classifier")
+    fig <- explainer$plot_pr_auc(cutoff = 0.5)
+    if (interactive()) fig
 
 ------------------------------------------------------------------------
 
@@ -903,9 +917,9 @@ plotly figure
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_confusion_matrix(cutoff=0.5,normalize="observed")
-    if(interactive()) fig
+    explainer <- build_demo_explainer(type = "classifier")
+    fig <- explainer$plot_confusion_matrix(cutoff = 0.5, normalize = "observed")
+    if (interactive()) fig
 
 ------------------------------------------------------------------------
 
@@ -952,9 +966,9 @@ plotly figure
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_precision(cutoff=0.5,quantiles=8,multiclass=TRUE)
-    if(interactive()) fig
+    explainer <- build_demo_explainer(type = "classifier")
+    fig <- explainer$plot_precision(cutoff = 0.5, quantiles = 8, multiclass = TRUE)
+    if (interactive()) fig
 
 ------------------------------------------------------------------------
 
@@ -996,9 +1010,9 @@ plotly figure
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_lift_curve(cutoff=0.5,percentage=FALSE)
-    if(interactive()) fig
+    explainer <- build_demo_explainer(type = "classifier")
+    fig <- explainer$plot_lift_curve(cutoff = 0.5, percentage = FALSE)
+    if (interactive()) fig
 
 ------------------------------------------------------------------------
 
@@ -1026,9 +1040,9 @@ plotly figure
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_cumulative_precision(cutoff=0.5)
-    if(interactive()) fig
+    explainer <- build_demo_explainer(type = "classifier")
+    fig <- explainer$plot_cumulative_precision(cutoff = 0.5)
+    if (interactive()) fig
 
 ------------------------------------------------------------------------
 
@@ -1064,9 +1078,9 @@ plotly figure
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="classifier")
-    fig<-explainer$plot_classification(cutoff=0.5,percentage=TRUE)
-    if(interactive()) fig
+    explainer <- build_demo_explainer(type = "classifier")
+    fig <- explainer$plot_classification(cutoff = 0.5, percentage = TRUE)
+    if (interactive()) fig
 
 ------------------------------------------------------------------------
 
@@ -1087,10 +1101,10 @@ The objects of this class are cloneable with this method.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 explainer$labels
 #> [1] "Not survived" "Survived"    
-explainer$report_metrics(cutoff=0.5)
+explainer$report_metrics(cutoff = 0.5)
 #>      Metric Value                                                Description
 #> 1  accuracy 0.875                  Fraction of predictions that were correct
 #> 2 precision 0.786 Of the predicted positives, the fraction actually positive
@@ -1104,44 +1118,50 @@ explainer$report_metrics(cutoff=0.5)
 ## Method `ClassifierExplainer$new()`
 ## ------------------------------------------------
 
-d<-get_titanic_survival()
-cols<-c("Age","Fare","Sex_female")
-model<-stats::glm(y~.,data=cbind(d$X_train[,cols],y=d$y_train),family=stats::binomial())
-explainer<-ClassifierExplainer$new(model=model,X=d$X_test[1:50,cols],y=d$y_test[1:50],
-                                   labels=c("Not survived","Survived"),pos_label="Survived")
+d <- get_titanic_survival()
+cols <- c("Age", "Fare", "Sex_female")
+model <- stats::glm(
+  y ~ .,
+  data = cbind(d$X_train[, cols], y = d$y_train),
+  family = stats::binomial()
+)
+explainer <- ClassifierExplainer$new(
+  model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
+  labels = c("Not survived", "Survived"), pos_label = "Survived"
+)
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_pred_probas()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-head(explainer$get_pred_probas(pos_label="Survived"))
+explainer <- build_demo_explainer(type = "classifier")
+head(explainer$get_pred_probas(pos_label = "Survived"))
 #> [1] 0.35563436 0.87176045 0.05024988 0.66219890 0.75183303 0.12801090
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_y_binary()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-head(explainer$get_y_binary(pos_label="Survived"))
+explainer <- build_demo_explainer(type = "classifier")
+head(explainer$get_y_binary(pos_label = "Survived"))
 #> [1] 1 1 0 1 1 0
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_random_index()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_random_index(y_values=1,pred_proba_min=0.5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_random_index(y_values = 1, pred_proba_min = 0.5)
 #> [1] "Healy, Miss. Hanora \"Nora\""
-explainer$get_random_index(pred_percentile_min=0.9,feature_filters=list(Sex="female"))
+explainer$get_random_index(pred_percentile_min = 0.9, feature_filters = list(Sex = "female"))
 #> [1] "Chibnall, Mrs. (Edith Martha Bowerman)"
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_prediction_result_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_prediction_result_df(index = explainer$get_index(idx = 3))
 #>          Label Probability Observed
 #> 1 Not survived        0.95        *
 #> 2     Survived        0.05         
@@ -1150,24 +1170,24 @@ explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
 ## Method `ClassifierExplainer$compute_cutoff_from_percentile()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$compute_cutoff_from_percentile(percentile=0.25)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_cutoff_from_percentile(percentile = 0.25)
 #> [1] 0.6525737
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$compute_percentile_from_cutoff()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$compute_percentile_from_cutoff(cutoff=0.5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_percentile_from_cutoff(cutoff = 0.5)
 #> [1] 0.35
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$compute_metrics()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$compute_metrics(cutoff=0.5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_metrics(cutoff = 0.5)
 #> $accuracy
 #> [1] 0.875
 #> 
@@ -1189,7 +1209,10 @@ explainer$compute_metrics(cutoff=0.5)
 #> $log_loss
 #> [1] 0.351583
 #> 
-explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) mean(y!=p)))
+explainer$compute_metrics(
+  cutoff = 0.5,
+  show_metrics = list("f1", error = function(y, p) mean(y != p))
+)
 #> $f1
 #> [1] 0.8148148
 #> 
@@ -1201,8 +1224,8 @@ explainer$compute_metrics(cutoff=0.5,show_metrics=list("f1",error=function(y,p) 
 ## Method `ClassifierExplainer$report_metrics()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$report_metrics(cutoff=0.5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$report_metrics(cutoff = 0.5)
 #>      Metric Value                                                Description
 #> 1  accuracy 0.875                  Fraction of predictions that were correct
 #> 2 precision 0.786 Of the predicted positives, the fraction actually positive
@@ -1216,8 +1239,8 @@ explainer$report_metrics(cutoff=0.5)
 ## Method `ClassifierExplainer$compute_roc_auc_curve()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-roc<-explainer$compute_roc_auc_curve()
+explainer <- build_demo_explainer(type = "classifier")
+roc <- explainer$compute_roc_auc_curve()
 roc$score
 #> [1] 0.9252137
 
@@ -1225,8 +1248,8 @@ roc$score
 ## Method `ClassifierExplainer$compute_pr_auc_curve()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-pr<-explainer$compute_pr_auc_curve()
+explainer <- build_demo_explainer(type = "classifier")
+pr <- explainer$compute_pr_auc_curve()
 pr$score
 #> [1] 0.9105909
 
@@ -1234,8 +1257,8 @@ pr$score
 ## Method `ClassifierExplainer$get_precision_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_precision_df(bin_size = 0.2, multiclass = TRUE)
 #>   p_min p_max p_avg  precision count precision_1 precision_2
 #> 1   0.0   0.2   0.1 0.02857143    35   0.9714286  0.02857143
 #> 2   0.2   0.4   0.3 0.15384615    13   0.8461538  0.15384615
@@ -1247,7 +1270,7 @@ explainer$get_precision_df(bin_size=0.2,multiclass=TRUE)
 ## Method `ClassifierExplainer$get_liftcurve_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
+explainer <- build_demo_explainer(type = "classifier")
 head(explainer$get_liftcurve_df())
 #>   pred_proba percentage cumulative_percentage_pos pos_rate     lift y
 #> 1  0.9296535     0.0125                0.03846154        1 3.076923 1
@@ -1261,8 +1284,8 @@ head(explainer$get_liftcurve_df())
 ## Method `ClassifierExplainer$get_classification_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$get_classification_df(cutoff=0.5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$get_classification_df(cutoff = 0.5)
 #>          group        label count
 #> 1 below cutoff Not survived    48
 #> 2 below cutoff     Survived     4
@@ -1273,8 +1296,8 @@ explainer$get_classification_df(cutoff=0.5)
 ## Method `ClassifierExplainer$compute_confusion_matrix()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-explainer$compute_confusion_matrix(cutoff=0.5)
+explainer <- build_demo_explainer(type = "classifier")
+explainer$compute_confusion_matrix(cutoff = 0.5)
 #>               Actual
 #> Predicted      Not survived Survived
 #>   Not survived           48        4
@@ -1284,55 +1307,55 @@ explainer$compute_confusion_matrix(cutoff=0.5)
 ## Method `ClassifierExplainer$plot_roc_auc()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_roc_auc(cutoff=0.5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_roc_auc(cutoff = 0.5)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_pr_auc()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_pr_auc(cutoff=0.5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_pr_auc(cutoff = 0.5)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_confusion_matrix()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_confusion_matrix(cutoff=0.5,normalize="observed")
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_confusion_matrix(cutoff = 0.5, normalize = "observed")
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_precision()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_precision(cutoff=0.5,quantiles=8,multiclass=TRUE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_precision(cutoff = 0.5, quantiles = 8, multiclass = TRUE)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_lift_curve()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_lift_curve(cutoff=0.5,percentage=FALSE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_lift_curve(cutoff = 0.5, percentage = FALSE)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_cumulative_precision()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_cumulative_precision(cutoff=0.5)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_cumulative_precision(cutoff = 0.5)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$plot_classification()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="classifier")
-fig<-explainer$plot_classification(cutoff=0.5,percentage=TRUE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+fig <- explainer$plot_classification(cutoff = 0.5, percentage = TRUE)
+if (interactive()) fig
 ```

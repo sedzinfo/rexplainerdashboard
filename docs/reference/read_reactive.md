@@ -21,8 +21,8 @@ the value of `r`, or `NULL`
 ## Examples
 
 ``` r
-rexplainerdashboard:::read_reactive(r=NULL)
+rexplainerdashboard:::read_reactive(r = NULL)
 #> NULL
-shiny::isolate(rexplainerdashboard:::read_reactive(r=shiny::reactive(5)))
+shiny::isolate(rexplainerdashboard:::read_reactive(r = shiny::reactive(5)))
 #> [1] 5
 ```

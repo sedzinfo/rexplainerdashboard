@@ -26,7 +26,7 @@ an htmltools tag
 ## Examples
 
 ``` r
-rexplainerdashboard:::build_report_card(title="Cars",content=head(mtcars[,1:3],n=3))
+rexplainerdashboard:::build_report_card(title = "Cars", content = head(mtcars[, 1:3], n = 3))
 #> <div class="card">
 #>   <h3>Cars</h3>
 #>   <div class="table">

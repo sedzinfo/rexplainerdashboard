@@ -21,6 +21,6 @@ character string
 ## Examples
 
 ``` r
-rexplainerdashboard:::get_shap_axis_title(model_output="logodds")
+rexplainerdashboard:::get_shap_axis_title(model_output = "logodds")
 #> [1] "SHAP value (log-odds)"
 ```

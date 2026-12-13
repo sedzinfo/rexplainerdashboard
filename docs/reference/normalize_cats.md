@@ -35,13 +35,12 @@ gives a warning.
 ## Examples
 
 ``` r
-X<-get_titanic_survival()$X_test
-rexplainerdashboard:::normalize_cats(cats=c("Sex","Deck"),X=X)
+X <- get_titanic_survival()$X_test
+rexplainerdashboard:::normalize_cats(cats = c("Sex", "Deck"), X = X)
 #> $Sex
 #> [1] "Sex_female" "Sex_male"   "Sex_nan"   
 #> 
 #> $Deck
-#> [1] "Deck_A"      "Deck_B"      "Deck_C"      "Deck_D"      "Deck_E"     
-#> [6] "Deck_F"      "Deck_G"      "Deck_T"      "Deck_Unkown"
+#> [1] "Deck_A"      "Deck_B"      "Deck_C"      "Deck_D"      "Deck_E"      "Deck_F"      "Deck_G"      "Deck_T"      "Deck_Unkown"
 #> 
 ```

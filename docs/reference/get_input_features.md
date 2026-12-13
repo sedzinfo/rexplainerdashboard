@@ -39,11 +39,10 @@ character vector of features
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::get_input_features(explainer=explainer,hide_features="Fare",
-                                         sort_features="alphabet")
-#> [1] "Age"                                 
-#> [2] "No_of_siblings_plus_spouses_on_board"
-#> [3] "PassengerClass"                      
-#> [4] "Sex"                                 
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::get_input_features(
+  explainer = explainer, hide_features = "Fare",
+  sort_features = "alphabet"
+)
+#> [1] "Age"                                  "No_of_siblings_plus_spouses_on_board" "PassengerClass"                       "Sex"                                 
 ```

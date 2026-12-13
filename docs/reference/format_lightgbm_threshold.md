@@ -31,7 +31,9 @@ categories such as "1\|\|4".
 ## Examples
 
 ``` r
-rexplainerdashboard:::format_lightgbm_threshold(threshold=c("1.00000001800251e-35","1||4"),
-                                                decision_type=c("<=","=="))
+rexplainerdashboard:::format_lightgbm_threshold(
+  threshold = c("1.00000001800251e-35", "1||4"),
+  decision_type = c("<=", "==")
+)
 #> [1] "1e-35" "1||4" 
 ```

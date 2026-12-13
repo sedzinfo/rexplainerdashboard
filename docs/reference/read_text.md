@@ -27,8 +27,8 @@ no plots. A byte order mark at the start is left out.
 ## Examples
 
 ``` r
-file<-tempfile()
-writeLines(text=c("a","b"),con=file)
-rexplainerdashboard:::read_text(path=file)
+file <- tempfile()
+writeLines(text = c("a", "b"), con = file)
+rexplainerdashboard:::read_text(path = file)
 #> [1] "a\r\nb\r\n"
 ```

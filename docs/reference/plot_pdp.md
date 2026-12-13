@@ -40,8 +40,8 @@ is drawn in orange.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-pdp<-explainer$compute_pdp_df(col="Age",index=explainer$get_index(idx=1),n_grid_points=8)
-fig<-plot_pdp(pdp=pdp,feature_name="Age",y_title="Survival = Survived")
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+pdp <- explainer$compute_pdp_df(col = "Age", index = explainer$get_index(idx = 1), n_grid_points = 8)
+fig <- plot_pdp(pdp = pdp, feature_name = "Age", y_title = "Survival = Survived")
+if (interactive()) fig
 ```

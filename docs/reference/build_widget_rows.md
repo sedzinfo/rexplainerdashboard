@@ -26,10 +26,12 @@ a shiny tag list of
 ## Examples
 
 ``` r
-widgets<-list(shiny::numericInput(inputId="a",label="a",value=1),
-              shiny::numericInput(inputId="b",label="b",value=2),
-              shiny::numericInput(inputId="c",label="c",value=3))
-rexplainerdashboard:::build_widget_rows(widgets=widgets,n_cols=2)
+widgets <- list(
+  shiny::numericInput(inputId = "a", label = "a", value = 1),
+  shiny::numericInput(inputId = "b", label = "b", value = 2),
+  shiny::numericInput(inputId = "c", label = "c", value = 3)
+)
+rexplainerdashboard:::build_widget_rows(widgets = widgets, n_cols = 2)
 #> <div class="row">
 #>   <div class="col-sm-6">
 #>     <div class="form-group shiny-input-container">

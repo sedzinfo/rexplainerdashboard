@@ -52,8 +52,8 @@ form one more bar, so the bars always end at the prediction.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-contrib<-explainer$get_contrib_df(index=explainer$get_index(idx=1),topx=4)
-fig<-plot_contributions(contrib_df=contrib,target="Survival",orientation="vertical")
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "classifier")
+contrib <- explainer$get_contrib_df(index = explainer$get_index(idx = 1), topx = 4)
+fig <- plot_contributions(contrib_df = contrib, target = "Survival", orientation = "vertical")
+if (interactive()) fig
 ```

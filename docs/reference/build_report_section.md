@@ -27,8 +27,10 @@ an htmltools tag
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-content<-list("SHAP importances"=explainer$plot_importances(kind="shap"))
-section<-rexplainerdashboard:::build_report_section(heading="Feature importances",
-                                                    content=content)
+explainer <- build_demo_explainer(type = "classifier")
+content <- list("SHAP importances" = explainer$plot_importances(kind = "shap"))
+section <- rexplainerdashboard:::build_report_section(
+  heading = "Feature importances",
+  content = content
+)
 ```

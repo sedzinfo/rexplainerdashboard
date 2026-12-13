@@ -5,14 +5,17 @@ its SHAP values.
 
 ## Details
 
-Build one with [`build_explainer()`](build_explainer.md)
+Build one with
+[`build_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_explainer.md)
 (`type="regression"`) or
-[`build_demo_explainer()`](build_demo_explainer.md). It inherits the
-fields and methods of [BaseExplainer](BaseExplainer.md).
+[`build_demo_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_demo_explainer.md).
+It inherits the fields and methods of
+[BaseExplainer](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.md).
 
 ## Super class
 
-[`BaseExplainer`](BaseExplainer.md) -\> `RegressionExplainer`
+[`BaseExplainer`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.md)
+-\> `RegressionExplainer`
 
 ## Active bindings
 
@@ -46,58 +49,58 @@ fields and methods of [BaseExplainer](BaseExplainer.md).
 
 Inherited methods
 
-- [`BaseExplainer$calculate_properties()`](BaseExplainer.html#method-calculate_properties)
-- [`BaseExplainer$check_index()`](BaseExplainer.html#method-check_index)
-- [`BaseExplainer$check_interactions_available()`](BaseExplainer.html#method-check_interactions_available)
-- [`BaseExplainer$compute_mean_abs_shap_df()`](BaseExplainer.html#method-compute_mean_abs_shap_df)
-- [`BaseExplainer$compute_memory_usage()`](BaseExplainer.html#method-compute_memory_usage)
-- [`BaseExplainer$compute_pdp_df()`](BaseExplainer.html#method-compute_pdp_df)
-- [`BaseExplainer$compute_permutation_importances()`](BaseExplainer.html#method-compute_permutation_importances)
-- [`BaseExplainer$compute_shap_interactions_cats()`](BaseExplainer.html#method-compute_shap_interactions_cats)
-- [`BaseExplainer$dump()`](BaseExplainer.html#method-dump)
-- [`BaseExplainer$get_X_cats_row()`](BaseExplainer.html#method-get_X_cats_row)
-- [`BaseExplainer$get_X_row()`](BaseExplainer.html#method-get_X_row)
-- [`BaseExplainer$get_col()`](BaseExplainer.html#method-get_col)
-- [`BaseExplainer$get_columns_ranked_by_shap()`](BaseExplainer.html#method-get_columns_ranked_by_shap)
-- [`BaseExplainer$get_contrib_df()`](BaseExplainer.html#method-get_contrib_df)
-- [`BaseExplainer$get_contrib_summary_df()`](BaseExplainer.html#method-get_contrib_summary_df)
-- [`BaseExplainer$get_description()`](BaseExplainer.html#method-get_description)
-- [`BaseExplainer$get_description_list()`](BaseExplainer.html#method-get_description_list)
-- [`BaseExplainer$get_descriptions_df()`](BaseExplainer.html#method-get_descriptions_df)
-- [`BaseExplainer$get_idx()`](BaseExplainer.html#method-get_idx)
-- [`BaseExplainer$get_idx_sample()`](BaseExplainer.html#method-get_idx_sample)
-- [`BaseExplainer$get_importances_df()`](BaseExplainer.html#method-get_importances_df)
-- [`BaseExplainer$get_index()`](BaseExplainer.html#method-get_index)
-- [`BaseExplainer$get_index_list()`](BaseExplainer.html#method-get_index_list)
-- [`BaseExplainer$get_interactions_df()`](BaseExplainer.html#method-get_interactions_df)
-- [`BaseExplainer$get_mean_abs_shap_df()`](BaseExplainer.html#method-get_mean_abs_shap_df)
-- [`BaseExplainer$get_ordered_cats()`](BaseExplainer.html#method-get_ordered_cats)
-- [`BaseExplainer$get_permutation_importances_df()`](BaseExplainer.html#method-get_permutation_importances_df)
-- [`BaseExplainer$get_pred_percentiles()`](BaseExplainer.html#method-get_pred_percentiles)
-- [`BaseExplainer$get_prediction()`](BaseExplainer.html#method-get_prediction)
-- [`BaseExplainer$get_prediction_percentile()`](BaseExplainer.html#method-get_prediction_percentile)
-- [`BaseExplainer$get_shap_base_value()`](BaseExplainer.html#method-get_shap_base_value)
-- [`BaseExplainer$get_shap_row()`](BaseExplainer.html#method-get_shap_row)
-- [`BaseExplainer$get_shap_values_df()`](BaseExplainer.html#method-get_shap_values_df)
-- [`BaseExplainer$get_shap_values_df_cats()`](BaseExplainer.html#method-get_shap_values_df_cats)
-- [`BaseExplainer$get_top_shap_interactions()`](BaseExplainer.html#method-get_top_shap_interactions)
-- [`BaseExplainer$get_y()`](BaseExplainer.html#method-get_y)
-- [`BaseExplainer$initialize()`](BaseExplainer.html#method-initialize)
-- [`BaseExplainer$plot_contributions()`](BaseExplainer.html#method-plot_contributions)
-- [`BaseExplainer$plot_dependence()`](BaseExplainer.html#method-plot_dependence)
-- [`BaseExplainer$plot_importances()`](BaseExplainer.html#method-plot_importances)
-- [`BaseExplainer$plot_interaction_dependence()`](BaseExplainer.html#method-plot_interaction_dependence)
-- [`BaseExplainer$plot_interactions()`](BaseExplainer.html#method-plot_interactions)
-- [`BaseExplainer$plot_pdp()`](BaseExplainer.html#method-plot_pdp)
-- [`BaseExplainer$plot_shap_summary()`](BaseExplainer.html#method-plot_shap_summary)
-- [`BaseExplainer$print()`](BaseExplainer.html#method-print)
-- [`BaseExplainer$reset_index_list()`](BaseExplainer.html#method-reset_index_list)
-- [`BaseExplainer$set_X_row_func()`](BaseExplainer.html#method-set_X_row_func)
-- [`BaseExplainer$set_index_exists_func()`](BaseExplainer.html#method-set_index_exists_func)
-- [`BaseExplainer$set_index_list_func()`](BaseExplainer.html#method-set_index_list_func)
-- [`BaseExplainer$set_shap_interaction_values()`](BaseExplainer.html#method-set_shap_interaction_values)
-- [`BaseExplainer$set_shap_values()`](BaseExplainer.html#method-set_shap_values)
-- [`BaseExplainer$set_y_func()`](BaseExplainer.html#method-set_y_func)
+- [`BaseExplainer$calculate_properties()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-calculate_properties)
+- [`BaseExplainer$check_index()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-check_index)
+- [`BaseExplainer$check_interactions_available()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-check_interactions_available)
+- [`BaseExplainer$compute_mean_abs_shap_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-compute_mean_abs_shap_df)
+- [`BaseExplainer$compute_memory_usage()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-compute_memory_usage)
+- [`BaseExplainer$compute_pdp_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-compute_pdp_df)
+- [`BaseExplainer$compute_permutation_importances()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-compute_permutation_importances)
+- [`BaseExplainer$compute_shap_interactions_cats()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-compute_shap_interactions_cats)
+- [`BaseExplainer$dump()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-dump)
+- [`BaseExplainer$get_X_cats_row()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_X_cats_row)
+- [`BaseExplainer$get_X_row()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_X_row)
+- [`BaseExplainer$get_col()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_col)
+- [`BaseExplainer$get_columns_ranked_by_shap()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_columns_ranked_by_shap)
+- [`BaseExplainer$get_contrib_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_contrib_df)
+- [`BaseExplainer$get_contrib_summary_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_contrib_summary_df)
+- [`BaseExplainer$get_description()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_description)
+- [`BaseExplainer$get_description_list()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_description_list)
+- [`BaseExplainer$get_descriptions_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_descriptions_df)
+- [`BaseExplainer$get_idx()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_idx)
+- [`BaseExplainer$get_idx_sample()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_idx_sample)
+- [`BaseExplainer$get_importances_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_importances_df)
+- [`BaseExplainer$get_index()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_index)
+- [`BaseExplainer$get_index_list()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_index_list)
+- [`BaseExplainer$get_interactions_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_interactions_df)
+- [`BaseExplainer$get_mean_abs_shap_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_mean_abs_shap_df)
+- [`BaseExplainer$get_ordered_cats()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_ordered_cats)
+- [`BaseExplainer$get_permutation_importances_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_permutation_importances_df)
+- [`BaseExplainer$get_pred_percentiles()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_pred_percentiles)
+- [`BaseExplainer$get_prediction()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_prediction)
+- [`BaseExplainer$get_prediction_percentile()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_prediction_percentile)
+- [`BaseExplainer$get_shap_base_value()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_shap_base_value)
+- [`BaseExplainer$get_shap_row()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_shap_row)
+- [`BaseExplainer$get_shap_values_df()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_shap_values_df)
+- [`BaseExplainer$get_shap_values_df_cats()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_shap_values_df_cats)
+- [`BaseExplainer$get_top_shap_interactions()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_top_shap_interactions)
+- [`BaseExplainer$get_y()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-get_y)
+- [`BaseExplainer$initialize()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-initialize)
+- [`BaseExplainer$plot_contributions()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_contributions)
+- [`BaseExplainer$plot_dependence()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_dependence)
+- [`BaseExplainer$plot_importances()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_importances)
+- [`BaseExplainer$plot_interaction_dependence()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_interaction_dependence)
+- [`BaseExplainer$plot_interactions()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_interactions)
+- [`BaseExplainer$plot_pdp()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_pdp)
+- [`BaseExplainer$plot_shap_summary()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-plot_shap_summary)
+- [`BaseExplainer$print()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-print)
+- [`BaseExplainer$reset_index_list()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-reset_index_list)
+- [`BaseExplainer$set_X_row_func()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_X_row_func)
+- [`BaseExplainer$set_index_exists_func()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_index_exists_func)
+- [`BaseExplainer$set_index_list_func()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_index_list_func)
+- [`BaseExplainer$set_shap_interaction_values()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_shap_interaction_values)
+- [`BaseExplainer$set_shap_values()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_shap_values)
+- [`BaseExplainer$set_y_func()`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html#method-set_y_func)
 
 ------------------------------------------------------------------------
 
@@ -170,9 +173,12 @@ row name
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="regression")
-    explainer$get_random_index(y_min=50)
-    explainer$get_random_index(abs_residuals_min=20,feature_filters=list(PassengerClass=1))
+    explainer <- build_demo_explainer(type = "regression")
+    explainer$get_random_index(y_min = 50)
+    explainer$get_random_index(
+      abs_residuals_min = 20,
+      feature_filters = list(PassengerClass = 1)
+    )
 
 ------------------------------------------------------------------------
 
@@ -208,8 +214,8 @@ data frame with `target`, `Predicted` and `Observed`
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="regression")
-    explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+    explainer <- build_demo_explainer(type = "regression")
+    explainer$get_prediction_result_df(index = explainer$get_index(idx = 3))
 
 ------------------------------------------------------------------------
 
@@ -243,9 +249,11 @@ named list: mse, rmse, mae, mape and r2, or the metrics of
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="regression")
+    explainer <- build_demo_explainer(type = "regression")
     explainer$compute_metrics()
-    explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(abs(y-p))))
+    explainer$compute_metrics(
+      show_metrics = list("rmse", max_error = function(y, p) max(abs(y - p)))
+    )
 
 ------------------------------------------------------------------------
 
@@ -273,8 +281,8 @@ data frame with `Metric`, `Value` and `Description`
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="regression")
-    explainer$report_metrics(round=2)
+    explainer <- build_demo_explainer(type = "regression")
+    explainer$report_metrics(round = 2)
 
 ------------------------------------------------------------------------
 
@@ -302,9 +310,9 @@ plotly figure
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="regression")
-    fig<-explainer$plot_predicted_vs_actual(log_x=TRUE,log_y=TRUE)
-    if(interactive()) fig
+    explainer <- build_demo_explainer(type = "regression")
+    fig <- explainer$plot_predicted_vs_actual(log_x = TRUE, log_y = TRUE)
+    if (interactive()) fig
 
 ------------------------------------------------------------------------
 
@@ -335,9 +343,9 @@ plotly figure
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="regression")
-    fig<-explainer$plot_residuals(vs_actual=TRUE,residuals="ratio")
-    if(interactive()) fig
+    explainer <- build_demo_explainer(type = "regression")
+    fig <- explainer$plot_residuals(vs_actual = TRUE, residuals = "ratio")
+    if (interactive()) fig
 
 ------------------------------------------------------------------------
 
@@ -389,9 +397,9 @@ plotly figure
 
 #### Examples
 
-    explainer<-build_demo_explainer(type="regression")
-    fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed",winsor=2)
-    if(interactive()) fig
+    explainer <- build_demo_explainer(type = "regression")
+    fig <- explainer$plot_y_vs_feature(col = "PassengerClass", display = "observed", winsor = 2)
+    if (interactive()) fig
 
 ------------------------------------------------------------------------
 
@@ -412,37 +420,34 @@ The objects of this class are cloneable with this method.
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="regression")
+explainer <- build_demo_explainer(type = "regression")
 explainer$report_metrics()
-#>   Metric   Value
-#> 1    mse 558.545
-#> 2   rmse  23.634
-#> 3    mae  15.289
-#> 4   mape   0.747
-#> 5     r2   0.556
-#>                                                         Description
-#> 1                                                Mean Squared Error
-#> 2                                           Root Mean Squared Error
-#> 3                                               Mean Absolute Error
-#> 4 Mean Absolute Percentage Error (rows with an observed 0 left out)
-#> 5            R-squared: fraction of variance explained by the model
+#>   Metric   Value                                                       Description
+#> 1    mse 558.545                                                Mean Squared Error
+#> 2   rmse  23.634                                           Root Mean Squared Error
+#> 3    mae  15.289                                               Mean Absolute Error
+#> 4   mape   0.747 Mean Absolute Percentage Error (rows with an observed 0 left out)
+#> 5     r2   0.556            R-squared: fraction of variance explained by the model
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$get_random_index()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-explainer$get_random_index(y_min=50)
+explainer <- build_demo_explainer(type = "regression")
+explainer$get_random_index(y_min = 50)
 #> [1] "Bishop, Mrs. Dickinson H (Helen Walton)"
-explainer$get_random_index(abs_residuals_min=20,feature_filters=list(PassengerClass=1))
+explainer$get_random_index(
+  abs_residuals_min = 20,
+  feature_filters = list(PassengerClass = 1)
+)
 #> [1] "Lewy, Mr. Ervin G"
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$get_prediction_result_df()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
+explainer <- build_demo_explainer(type = "regression")
+explainer$get_prediction_result_df(index = explainer$get_index(idx = 3))
 #>   target Predicted Observed
 #> 1   Fare    28.578   21.075
 
@@ -450,7 +455,7 @@ explainer$get_prediction_result_df(index=explainer$get_index(idx=3))
 ## Method `RegressionExplainer$compute_metrics()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
+explainer <- build_demo_explainer(type = "regression")
 explainer$compute_metrics()
 #> $mse
 #> [1] 558.5453
@@ -467,7 +472,9 @@ explainer$compute_metrics()
 #> $r2
 #> [1] 0.5564848
 #> 
-explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(abs(y-p))))
+explainer$compute_metrics(
+  show_metrics = list("rmse", max_error = function(y, p) max(abs(y - p)))
+)
 #> $rmse
 #> [1] 23.63356
 #> 
@@ -479,42 +486,36 @@ explainer$compute_metrics(show_metrics=list("rmse",max_error=function(y,p) max(a
 ## Method `RegressionExplainer$report_metrics()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-explainer$report_metrics(round=2)
-#>   Metric  Value
-#> 1    mse 558.55
-#> 2   rmse  23.63
-#> 3    mae  15.29
-#> 4   mape   0.75
-#> 5     r2   0.56
-#>                                                         Description
-#> 1                                                Mean Squared Error
-#> 2                                           Root Mean Squared Error
-#> 3                                               Mean Absolute Error
-#> 4 Mean Absolute Percentage Error (rows with an observed 0 left out)
-#> 5            R-squared: fraction of variance explained by the model
+explainer <- build_demo_explainer(type = "regression")
+explainer$report_metrics(round = 2)
+#>   Metric  Value                                                       Description
+#> 1    mse 558.55                                                Mean Squared Error
+#> 2   rmse  23.63                                           Root Mean Squared Error
+#> 3    mae  15.29                                               Mean Absolute Error
+#> 4   mape   0.75 Mean Absolute Percentage Error (rows with an observed 0 left out)
+#> 5     r2   0.56            R-squared: fraction of variance explained by the model
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$plot_predicted_vs_actual()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_predicted_vs_actual(log_x=TRUE,log_y=TRUE)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "regression")
+fig <- explainer$plot_predicted_vs_actual(log_x = TRUE, log_y = TRUE)
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$plot_residuals()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_residuals(vs_actual=TRUE,residuals="ratio")
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "regression")
+fig <- explainer$plot_residuals(vs_actual = TRUE, residuals = "ratio")
+if (interactive()) fig
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$plot_y_vs_feature()`
 ## ------------------------------------------------
 
-explainer<-build_demo_explainer(type="regression")
-fig<-explainer$plot_y_vs_feature(col="PassengerClass",display="observed",winsor=2)
-if(interactive()) fig
+explainer <- build_demo_explainer(type = "regression")
+fig <- explainer$plot_y_vs_feature(col = "PassengerClass", display = "observed", winsor = 2)
+if (interactive()) fig
 ```

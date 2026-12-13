@@ -18,10 +18,15 @@ generate_html_table(df)
 
 an htmltools tag
 
+## Details
+
+A cell may break after each "\_", so a long feature name does not make
+the table wider than a phone.
+
 ## Examples
 
 ``` r
-rexplainerdashboard:::generate_html_table(df=head(mtcars[,1:3],n=3))
+rexplainerdashboard:::generate_html_table(df = head(mtcars[, 1:3], n = 3))
 #> <table>
 #>   <thead>
 #>     <tr>

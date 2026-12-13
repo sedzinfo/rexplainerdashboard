@@ -21,7 +21,7 @@ get_tree_backend(model)
 ## Examples
 
 ``` r
-model<-stats::lm(mpg~wt,data=mtcars)
-rexplainerdashboard:::get_tree_backend(model=model)
+model <- stats::lm(mpg ~ wt, data = mtcars)
+rexplainerdashboard:::get_tree_backend(model = model)
 #> [1] NA
 ```

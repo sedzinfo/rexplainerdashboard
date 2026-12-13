@@ -31,6 +31,6 @@ or above the cutoff.
 ## Examples
 
 ``` r
-rexplainerdashboard:::get_cutoff_point(thresholds=c(Inf,0.9,0.6,0.4,0.1),cutoff=0.5)
+rexplainerdashboard:::get_cutoff_point(thresholds = c(Inf, 0.9, 0.6, 0.4, 0.1), cutoff = 0.5)
 #> [1] 3
 ```

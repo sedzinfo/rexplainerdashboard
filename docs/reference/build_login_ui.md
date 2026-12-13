@@ -18,12 +18,12 @@ build_login_ui(page, auth, secret, realm)
 - auth:
 
   accepted Authorization headers, from
-  [`check_logins()`](check_logins.md)
+  [`check_logins()`](https://sedzinfo.github.io/rexplainerdashboard/reference/check_logins.md)
 
 - secret:
 
   value of the cookie, from
-  [`generate_login_secret()`](generate_login_secret.md)
+  [`generate_login_secret()`](https://sedzinfo.github.io/rexplainerdashboard/reference/generate_login_secret.md)
 
 - realm:
 
@@ -42,11 +42,13 @@ Safari does not send the login with the WebSocket of the app.
 ## Examples
 
 ``` r
-auth<-rexplainerdashboard:::check_logins(logins=c("ann","first-secret"))
-ui<-rexplainerdashboard:::build_login_ui(page=shiny::p("The dashboard"),auth=auth,secret="abc",
-                                         realm="Titanic")
-ui(req=list())$status
+auth <- rexplainerdashboard:::check_logins(logins = c("ann", "first-secret"))
+ui <- rexplainerdashboard:::build_login_ui(
+  page = shiny::p("The dashboard"), auth = auth, secret = "abc",
+  realm = "Titanic"
+)
+ui(req = list())$status
 #> [1] 401
-ui(req=list(HTTP_AUTHORIZATION=auth))
+ui(req = list(HTTP_AUTHORIZATION = auth))
 #> <p>The dashboard</p>
 ```

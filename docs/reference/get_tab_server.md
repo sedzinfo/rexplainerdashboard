@@ -26,7 +26,7 @@ module server function
 ## Examples
 
 ``` r
-server<-rexplainerdashboard:::get_tab_server(tab_id="importances",is_clf=TRUE)
-identical(server,mod_tab_importances_server)
+server <- rexplainerdashboard:::get_tab_server(tab_id = "importances", is_clf = TRUE)
+identical(server, mod_tab_importances_server)
 #> [1] TRUE
 ```

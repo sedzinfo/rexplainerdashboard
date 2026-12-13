@@ -25,7 +25,8 @@ mod_tab_importances_server(id, explainer, pos_label = NULL, ...)
 
 - ...:
 
-  options of the tabs, see [`run_app()`](run_app.md)
+  options of the tabs, see
+  [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)
 
 ## Value
 
@@ -35,10 +36,10 @@ menu
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-shiny::testServer(app=mod_tab_importances_server,args=list(explainer=explainer),expr={
-  session$setInputs("importances-kind"="shap","importances-depth"=5,"descriptions-sort"="shap")
+explainer <- build_demo_explainer(type = "classifier")
+shiny::testServer(app = mod_tab_importances_server, args = list(explainer = explainer), expr = {
+  session$setInputs("importances-kind" = "shap", "importances-depth" = 5, "descriptions-sort" = "shap")
   # the plot, as plotly JSON
-  json<-output[["importances-plot"]]
+  json <- output[["importances-plot"]]
 })
 ```

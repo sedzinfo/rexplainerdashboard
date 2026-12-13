@@ -21,6 +21,6 @@ row name, or `NULL`
 ## Examples
 
 ``` r
-rexplainerdashboard:::read_mark_row(value="")
+rexplainerdashboard:::read_mark_row(value = "")
 #> NULL
 ```

@@ -26,8 +26,8 @@ character string
 ## Examples
 
 ``` r
-rexplainerdashboard:::format_value(v=3.14159265,na_fill=-999)
+rexplainerdashboard:::format_value(v = 3.14159265, na_fill = -999)
 #> [1] "3.14159"
-rexplainerdashboard:::format_value(v=-999,na_fill=-999)
+rexplainerdashboard:::format_value(v = -999, na_fill = -999)
 #> [1] "missing"
 ```

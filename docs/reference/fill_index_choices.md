@@ -34,8 +34,8 @@ fill_index_choices(session, input_id, explainer, selected = NULL)
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-server<-function(input,output,session) {
-  rexplainerdashboard:::fill_index_choices(session=session,input_id="index",explainer=explainer)
+explainer <- build_demo_explainer(type = "classifier")
+server <- function(input, output, session) {
+  rexplainerdashboard:::fill_index_choices(session = session, input_id = "index", explainer = explainer)
 }
 ```

@@ -26,7 +26,9 @@ check_feature_input_ranges(explainer, feature_input_ranges)
 ## Examples
 
 ``` r
-explainer<-build_demo_explainer(type="classifier")
-rexplainerdashboard:::check_feature_input_ranges(explainer=explainer,
-                                                 feature_input_ranges=list(Age=c(0,100)))
+explainer <- build_demo_explainer(type = "classifier")
+rexplainerdashboard:::check_feature_input_ranges(
+  explainer = explainer,
+  feature_input_ranges = list(Age = c(0, 100))
+)
 ```
