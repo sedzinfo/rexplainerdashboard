@@ -19,7 +19,9 @@
   (`d<-get_titanic_survival()`), not in `styler::tidyverse_style()`.
 - [ ] After going public: the README line of links (Help pages), installing from R-universe
   and from the release tarball (`pak::pak("url::...")`, now that `build-tarball.yml` makes
-  one), GitHub Pages for `docs/`, and the R-universe registry entry.
+  one), GitHub Pages for `docs/`, and the R-universe registry entry. Then deploy the titanic
+  demo next to the golem apps and add it to the CV and to the list of apps in the profile
+  README (`sedzinfo/README.md`).
 - [ ] DESCRIPTION gives `dimitrios.zacharatos@evalion.gr`; the other packages give the
   yahoo.com address. The email becomes public with the repository: the user decides.
 - [ ] No `R-CMD-check.yaml` workflow (Ubuntu and Windows, as the other packages have):
@@ -33,6 +35,23 @@
   values follow the chosen passenger.
 - [ ] The home pages of the other sites carry JSON-LD (`pkgdown/templates/content-home.html`,
   SoftwareSourceCode in rsnp); this site has none. Add it before going public.
+- [ ] 138 functions are internal (`@keywords internal`), 118 exported. Since 2026-12-14
+  AGENTS.md asks to export every function, so users can run every documented function once they
+  load the package (its `@noRd` exception is gone). Most internal ones are in `R/export.R` (22),
+  `R/explainer_dashboard.R` (15), `R/utils.R` and `R/mod_shared.R` (14 each). Before going
+  public is the cheap moment, as it was for the rename. `%||%` is better left internal: base R
+  has its own since 4.4, and exporting it would mask that one.
+- [ ] License is MIT (`MIT + file LICENSE`); AGENTS.md says "I publish under GPL-3", and the
+  other packages give `License: GPL-3`. Oege Dijk's MIT notice stays in `inst/COPYRIGHTS`, as
+  AGENTS.md asks for MIT code and data. `LICENSE` holds the MIT template (YEAR, COPYRIGHT
+  HOLDER), which GPL-3 does not use: the user decides whether to delete it.
+- [ ] The reference page of the site lists all exported functions in one alphabetical list:
+  `_pkgdown.yml` has no `reference:` section. Groups would help: explainers, dashboard, charts,
+  tab modules, modules and demo data. Exporting the 138 internal functions (above) would double
+  the list.
+- [ ] No help page has a formula, and AGENTS.md asks for them in `@details` (rwf has 117 lines
+  of `\eqn{}` and `\deqn{}`). Start with the SHAP values, the permutation importances, the
+  partial dependence and the performance metrics.
 
 ## Articles
 
@@ -41,3 +60,13 @@
   of its own.
 - [ ] `vignettes/rexplainerdashboard.Rmd` line 21: "`Sex_female`, `Sex_male`, ... ." has a stray
   " ." after the ellipsis, which the page shows as "Sex_male, … .".
+
+## Ideas
+
+- [ ] Models from tidymodels, caret and mlr3 need a hand-written `predict_fn` today. Ready-made
+  adapters would widen who can use the package; the factor-column work of 2026-12-12 was the
+  groundwork.
+- [ ] Dark mode: AGENTS.md gives every app link colors for dark mode, but the dashboard has no
+  dark mode. `bslib::input_dark_mode()` adds the switch. The shared stylesheet (`shared_css()`)
+  suits the deployed demo, not the package: dashboards that others run on their own models
+  should not load a stylesheet from your site.
