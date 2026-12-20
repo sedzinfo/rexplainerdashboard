@@ -1,62 +1,95 @@
 # rexplainerdashboard: what remains to be done
 
-Deleted on 2026-11-29 although AGENTS.md says to list such code instead:
-the unused helpers `preds_to_margin()`, `noncat_cols()`, `is_cat_col()`,
-`hideable()`, `winsorize()`, `round_df_numeric()` and `.safe_names()`.
-They are in the backup tarball
-`/mnt/WD4/Dropbox/Documents/workspace/code/explainerdashboard-before-2026-11-29.tar.gz`
-(on the Linux disk only, not on the Windows PC); restore them if you
-want them back. The `winsor` option of
-[`plot_y_vs_feature()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_y_vs_feature.md)
-now does what `winsorize()` did.
+- Deleted on 2026-11-29 although AGENTS.md says to list such code
+  instead: the unused helpers `preds_to_margin()`, `noncat_cols()`,
+  `is_cat_col()`, `hideable()`, `winsorize()`, `round_df_numeric()` and
+  `.safe_names()`. They are in the backup tarball
+  `/mnt/WD4/Dropbox/Documents/workspace/code/explainerdashboard-before-2026-11-29.tar.gz`
+  (on the Linux disk only, not on the Windows PC); restore them if you
+  want them back. The `winsor` option of
+  [`plot_y_vs_feature()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_y_vs_feature.md)
+  now does what `winsorize()` did.
+- README line of links (live app, Help pages) and the R-universe,
+  Workflow Status and R-CMD-check badges: none of these exists yet (the
+  repository is private, so it has no GitHub Pages site and no
+  R-universe build).
+- `R CMD check --as-cran` (2026-12-12, commit 7ee0447): 1 NOTE, “Rd line
+  widths”: 21 help pages have example lines wider than 100 characters
+  (styler does not break long lines), for example
+  [`build_report_header()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_report_header.md)
+  and
+  [`build_report_importances()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_report_importances.md).
+  Break those lines in the roxygen examples. Without `--as-cran` the
+  check gives Status OK.
+- Before going public: README says “While the repository is private,
+  this needs a GitHub token”: remove that paragraph. The README code is
+  still in the old compact style (`d<-get_titanic_survival()`), not in
+  [`styler::tidyverse_style()`](https://styler.r-lib.org/reference/tidyverse_style.html).
+- After going public: the README line of links (Help pages), installing
+  from R-universe and from the release tarball (`pak::pak("url::...")`,
+  now that `build-tarball.yml` makes one), GitHub Pages for `docs/`, and
+  the R-universe registry entry. Then deploy the titanic demo next to
+  the golem apps and add it to the CV and to the list of apps in the
+  profile README (`sedzinfo/README.md`).
+- DESCRIPTION gives `dimitrios.zacharatos@evalion.gr`; the other
+  packages give the yahoo.com address. The email becomes public with the
+  repository: the user decides.
+- No `R-CMD-check.yaml` workflow (Ubuntu and Windows, as the other
+  packages have): private repositories use up Actions minutes, so add
+  it, with its badge, when the repository goes public (the user’s
+  choice, 2026-12-12). `build-tarball.yml` is there.
+- The help pages show the code of 48 figures but not the figures: their
+  examples end with `if (interactive()) fig` (18 function pages and 30
+  R6 method examples), which pkgdown does not run. Showing them makes
+  the reference pages heavier (plotly). The user’s call.
+- The demo of
+  [`mod_feature_input_ui()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_feature_input_ui.md)
+  shows the first passenger in “Load values from observation” but
+  default values in the inputs until Load is clicked. In the dashboard
+  the values follow the chosen passenger.
+- The home pages of the other sites carry JSON-LD
+  (`pkgdown/templates/content-home.html`, SoftwareSourceCode in rsnp);
+  this site has none. Add it before going public.
+- 138 functions are internal (`@keywords internal`), 118 exported. Since
+  2026-12-14 AGENTS.md asks to export every function, so users can run
+  every documented function once they load the package (its `@noRd`
+  exception is gone). Most internal ones are in `R/export.R` (22),
+  `R/explainer_dashboard.R` (15), `R/utils.R` and `R/mod_shared.R` (14
+  each). Before going public is the cheap moment, as it was for the
+  rename. `%||%` is better left internal: base R has its own since 4.4,
+  and exporting it would mask that one.
+- License is MIT (`MIT + file LICENSE`); AGENTS.md says “I publish under
+  GPL-3”, and the other packages give `License: GPL-3`. Oege Dijk’s MIT
+  notice stays in `inst/COPYRIGHTS`, as AGENTS.md asks for MIT code and
+  data. `LICENSE` holds the MIT template (YEAR, COPYRIGHT HOLDER), which
+  GPL-3 does not use: the user decides whether to delete it.
+- The reference page of the site lists all exported functions in one
+  alphabetical list: `_pkgdown.yml` has no `reference:` section. Groups
+  would help: explainers, dashboard, charts, tab modules, modules and
+  demo data. Exporting the 138 internal functions (above) would double
+  the list.
+- No help page has a formula, and AGENTS.md asks for them in `@details`
+  (rwf has 117 lines of `\eqn{}` and `\deqn{}`). Start with the SHAP
+  values, the permutation importances, the partial dependence and the
+  performance metrics.
 
-README line of links (live app, Help pages) and the R-universe, Workflow
-Status and R-CMD-check badges: none of these exists yet (the repository
-is private, so it has no GitHub Pages site and no R-universe build).
+## Articles
 
-`R CMD check --as-cran` (2026-12-12, commit 7ee0447): 1 NOTE, “Rd line
-widths”: 21 help pages have example lines wider than 100 characters
-(styler does not break long lines), for example
-[`build_report_header()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_report_header.md)
-and
-[`build_report_importances()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_report_importances.md).
-Break those lines in the roxygen examples. Without `--as-cran` the check
-gives Status OK.
+- `vignettes/rexplainerdashboard.Rmd` has no `description` in its front
+  matter (lines 1-8), so the articles index lists it with an empty
+  description and the page has no search snippet of its own.
+- `vignettes/rexplainerdashboard.Rmd` line 21: “`Sex_female`,
+  `Sex_male`, … .” has a stray ” .” after the ellipsis, which the page
+  shows as “Sex_male, … .”.
 
-Before going public: README says “While the repository is private, this
-needs a GitHub token”: remove that paragraph. The README code is still
-in the old compact style (`d<-get_titanic_survival()`), not in
-[`styler::tidyverse_style()`](https://styler.r-lib.org/reference/tidyverse_style.html).
+## Ideas
 
-After going public: the README line of links (Help pages), installing
-from R-universe and from the release tarball (`pak::pak("url::...")`,
-now that `build-tarball.yml` makes one), GitHub Pages for `docs/`, and
-the R-universe registry entry.
-
-DESCRIPTION gives `dimitrios.zacharatos@evalion.gr`; the other packages
-give the yahoo.com address. The email becomes public with the
-repository: the user decides.
-
-No `R-CMD-check.yaml` workflow (Ubuntu and Windows, as the other
-packages have): private repositories use up Actions minutes, so add it,
-with its badge, when the repository goes public (the user’s choice,
-2026-12-12). `build-tarball.yml` is there.
-
-The help pages show the code of 48 figures but not the figures: their
-examples end with `if (interactive()) fig` (18 function pages and 30 R6
-method examples), which pkgdown does not run. Showing them makes the
-reference pages heavier (plotly). The user’s call.
-
-The demo of
-[`mod_feature_input_ui()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_feature_input_ui.md)
-shows the first passenger in “Load values from observation” but default
-values in the inputs until Load is clicked. In the dashboard the values
-follow the chosen passenger.
-
-`docs/` was built at 16:18 on 2026-12-12, before the restyle, 0.2.0, the
-factor-column work and the new tagline, preview card, navbar and footer:
-rebuild it (`generate_package.R`).
-
-The home pages of the other sites carry JSON-LD
-(`pkgdown/templates/content-home.html`, SoftwareSourceCode in rsnp);
-this site has none. Add it before going public.
+- Models from tidymodels, caret and mlr3 need a hand-written
+  `predict_fn` today. Ready-made adapters would widen who can use the
+  package; the factor-column work of 2026-12-12 was the groundwork.
+- Dark mode: AGENTS.md gives every app link colors for dark mode, but
+  the dashboard has no dark mode.
+  [`bslib::input_dark_mode()`](https://rstudio.github.io/bslib/reference/input_dark_mode.html)
+  adds the switch. The shared stylesheet (`shared_css()`) suits the
+  deployed demo, not the package: dashboards that others run on their
+  own models should not load a stylesheet from your site.

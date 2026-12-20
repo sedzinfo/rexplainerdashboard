@@ -435,12 +435,12 @@ explainer$report_metrics()
 
 explainer <- build_demo_explainer(type = "regression")
 explainer$get_random_index(y_min = 50)
-#> [1] "Bishop, Mrs. Dickinson H (Helen Walton)"
+#> [1] "Rood, Mr. Hugh Roscoe"
 explainer$get_random_index(
   abs_residuals_min = 20,
   feature_filters = list(PassengerClass = 1)
 )
-#> [1] "Lewy, Mr. Ervin G"
+#> [1] "Brown, Mrs. James Joseph (Margaret Tobin)"
 
 ## ------------------------------------------------
 ## Method `RegressionExplainer$get_prediction_result_df()`

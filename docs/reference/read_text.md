@@ -30,5 +30,5 @@ no plots. A byte order mark at the start is left out.
 file <- tempfile()
 writeLines(text = c("a", "b"), con = file)
 rexplainerdashboard:::read_text(path = file)
-#> [1] "a\r\nb\r\n"
+#> [1] "a\nb\n"
 ```

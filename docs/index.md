@@ -60,7 +60,10 @@ ranger or randomForest.
 
 #### From GitHub
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/rexplainerdashboard"``)`
+``` r
+install.packages("pak")   # once
+pak::pak("sedzinfo/rexplainerdashboard")
+```
 
 While the repository is private, this needs a GitHub token with access
 to it: run
@@ -81,13 +84,29 @@ git clone https://github.com/sedzinfo/rexplainerdashboard.git
 
 **3. Install the package from the clone:**
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``root``=``"path/to/rexplainerdashboard"``)`
+``` r
+install.packages("pak")   # once
+pak::local_install(root="path/to/rexplainerdashboard")
+```
 
 To update it later, run `git pull` in the clone, and install again.
 
 ## Usage
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`rexplainerdashboard`](https://sedzinfo.github.io/rexplainerdashboard/)`)`` `[`library`](https://rdrr.io/r/base/library.html)`(`[`xgboost`](https://github.com/dmlc/xgboost)`)`` `` ``d``<-`[`get_titanic_survival`](https://sedzinfo.github.io/rexplainerdashboard/reference/get_titanic_survival.md)`(``)`` ``model``<-`[`xgb.train`](https://rdrr.io/pkg/xgboost/man/xgb.train.html)`(``params``=`[`list`](https://rdrr.io/r/base/list.html)`(``objective``=``"binary:logistic"``,max_depth``=``3``,eta``=``0.3``)``,`` `` data``=`[`xgb.DMatrix`](https://rdrr.io/pkg/xgboost/man/xgb.DMatrix.html)`(``data``=`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``d``$``X_train``)``,label``=``d``$``y_train``)``,nrounds``=``50``)`` ``explainer``<-`[`build_explainer`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_explainer.md)`(``model``=``model``,X``=``d``$``X_test``,y``=``d``$``y_test``,type``=``"classifier"``,`` `` labels``=`[`c`](https://rdrr.io/r/base/c.html)`(``"Not survived"``,``"Survived"``)``,cats``=`[`c`](https://rdrr.io/r/base/c.html)`(``"Sex"``,``"Deck"``,``"Embarked"``)``,`` `` descriptions``=``feature_descriptions``,target``=``"Survival"``,`` `` index_name``=``"Passenger"``)`` ``explainer``$``calculate_properties``(``)`` `[`run_app`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)`(``explainer``=``explainer``,title``=``"Titanic Survival Classifier"``)`
+``` r
+library(rexplainerdashboard)
+library(xgboost)
+
+d<-get_titanic_survival()
+model<-xgb.train(params=list(objective="binary:logistic",max_depth=3,eta=0.3),
+                 data=xgb.DMatrix(data=as.matrix(d$X_train),label=d$y_train),nrounds=50)
+explainer<-build_explainer(model=model,X=d$X_test,y=d$y_test,type="classifier",
+                           labels=c("Not survived","Survived"),cats=c("Sex","Deck","Embarked"),
+                           descriptions=feature_descriptions,target="Survival",
+                           index_name="Passenger")
+explainer$calculate_properties()
+run_app(explainer=explainer,title="Titanic Survival Classifier")
+```
 
 `cats` turns one-hot columns (`Sex_female`, `Sex_male`, …) back into one
 feature each. `y` is optional: without it the dashboard leaves out the
@@ -95,7 +114,9 @@ Performance tab.
 
 To try the dashboard without a model of your own:
 
-[`run_app`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)`(``explainer``=`[`build_demo_explainer`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_demo_explainer.md)`(``type``=``"classifier"``,model``=``"xgboost"``)``)`
+``` r
+run_app(explainer=build_demo_explainer(type="classifier",model="xgboost"))
+```
 
 Every function has a help page with examples, such as
 [`?run_app`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)
@@ -106,7 +127,18 @@ lists them all.
 
 Other ways to use the same explainer:
 
-`# the main views on one page`` `[`run_app`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)`(``explainer``=``explainer``,simple``=``TRUE``)`` ``# the main views in one HTML file, which opens without R`` `[`save_dashboard_html`](https://sedzinfo.github.io/rexplainerdashboard/reference/save_dashboard_html.md)`(``explainer``=``explainer``,file``=``"titanic-report.html"``)`` ``# any view in the console, RStudio or Quarto`` ``explainer``$``plot_dependence``(``col``=``"Age"``,color_col``=``"Sex"``)`` ``explainer``$``plot_contributions``(``index``=``"Palsson, Master. Gosta Leonard"``,pos_label``=``"Not survived"``)`` ``# the demo apps`` ``shiny``::`[`runApp`](https://rdrr.io/pkg/shiny/man/runApp.html)`(``appDir``=`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"examples"``,``"classifier"``,package``=``"rexplainerdashboard"``)``)`` ``shiny``::`[`runApp`](https://rdrr.io/pkg/shiny/man/runApp.html)`(``appDir``=`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"examples"``,``"regression"``,package``=``"rexplainerdashboard"``)``)`
+``` r
+# the main views on one page
+run_app(explainer=explainer,simple=TRUE)
+# the main views in one HTML file, which opens without R
+save_dashboard_html(explainer=explainer,file="titanic-report.html")
+# any view in the console, RStudio or Quarto
+explainer$plot_dependence(col="Age",color_col="Sex")
+explainer$plot_contributions(index="Palsson, Master. Gosta Leonard",pos_label="Not survived")
+# the demo apps
+shiny::runApp(appDir=system.file("examples","classifier",package="rexplainerdashboard"))
+shiny::runApp(appDir=system.file("examples","regression",package="rexplainerdashboard"))
+```
 
 A step-by-step walk through one model:
 [`vignette(topic="rexplainerdashboard")`](https://sedzinfo.github.io/rexplainerdashboard/articles/rexplainerdashboard.md).
@@ -119,17 +151,44 @@ inputs and more (see
 `logins` asks for a username and a password first; serve such a
 dashboard over HTTPS.
 
-[`run_app`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)`(``explainer``=``explainer``,cutoff``=``0.4``,show_metrics``=`[`c`](https://rdrr.io/r/base/c.html)`(``"accuracy"``,``"f1"``)``,hide_features``=``"Deck"``,`` `` logins``=`[`list`](https://rdrr.io/r/base/list.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"ann"``,``"a-long-password"``)``)``)`
+``` r
+run_app(explainer=explainer,cutoff=0.4,show_metrics=c("accuracy","f1"),hide_features="Deck",
+        logins=list(c("ann","a-long-password")))
+```
 
 A tab of your own sits next to the built-in tabs:
 
-`roc_ui``<-``function``(``id``,``explainer``)`` ``{`` `` ``plotly``::`[`plotlyOutput`](https://rdrr.io/pkg/plotly/man/plotly-shiny.html)`(``outputId``=``shiny``::`[`NS`](https://rdrr.io/pkg/shiny/man/NS.html)`(``namespace``=``id``,id``=``"plot"``)``)`` ``}`` ``roc_server``<-``function``(``id``,``explainer``,``pos_label``)`` ``{`` `` ``shiny``::`[`moduleServer`](https://rdrr.io/pkg/shiny/man/moduleServer.html)`(``id``=``id``,module``=``function``(``input``,``output``,``session``)`` ``{`` `` ``output``$``plot``<-``plotly``::`[`renderPlotly`](https://rdrr.io/pkg/plotly/man/plotly-shiny.html)`(``expr``=``explainer``$``plot_roc_auc``(``pos_label``=``pos_label``(``)``)``)`` `` ``}``)`` ``}`` ``roc_tab``<-`[`build_tab`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_tab.md)`(``title``=``"ROC curve"``,ui``=``roc_ui``,server``=``roc_server``)`` `[`run_app`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)`(``explainer``=``explainer``,tabs``=`[`list`](https://rdrr.io/r/base/list.html)`(``"importances"``,``roc_tab``)``)`
+``` r
+roc_ui<-function(id,explainer) {
+  plotly::plotlyOutput(outputId=shiny::NS(namespace=id,id="plot"))
+}
+roc_server<-function(id,explainer,pos_label) {
+  shiny::moduleServer(id=id,module=function(input,output,session) {
+    output$plot<-plotly::renderPlotly(expr=explainer$plot_roc_auc(pos_label=pos_label()))
+  })
+}
+roc_tab<-build_tab(title="ROC curve",ui=roc_ui,server=roc_server)
+run_app(explainer=explainer,tabs=list("importances",roc_tab))
+```
 
 The views are Shiny modules, so a dashboard with only the parts you need
 is a few lines. Pass the same `pos_label` to every module that should
 follow the class selector:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`shiny`](https://shiny.posit.co/)`)`` ``ui``<-`[`fluidPage`](https://rdrr.io/pkg/shiny/man/fluidPage.html)`(`[`titlePanel`](https://rdrr.io/pkg/shiny/man/titlePanel.html)`(``title``=``"Titanic: what drives survival?"``)``,`` `` `[`mod_pos_label_ui`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_pos_label_ui.md)`(``id``=``"pos"``,explainer``=``explainer``)``,`` `` `[`fluidRow`](https://rdrr.io/pkg/shiny/man/fluidPage.html)`(`[`column`](https://rdrr.io/pkg/shiny/man/column.html)`(``width``=``6``,`[`mod_importances_ui`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_importances_ui.md)`(``id``=``"imp"``,explainer``=``explainer``)``)``,`` `` `[`column`](https://rdrr.io/pkg/shiny/man/column.html)`(``width``=``6``,`[`mod_shap_dependence_ui`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_shap_dependence_ui.md)`(``id``=``"dep"``,explainer``=``explainer``)``)``)``)`` ``server``<-``function``(``input``,``output``,``session``)`` ``{`` `` ``pos_label``<-`[`mod_pos_label_server`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_pos_label_server.md)`(``id``=``"pos"``,explainer``=``explainer``)`` `` `[`mod_importances_server`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_importances_server.md)`(``id``=``"imp"``,explainer``=``explainer``,pos_label``=``pos_label``)`` `` ``result``<-`[`mod_shap_dependence_server`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_shap_dependence_server.md)`(``id``=``"dep"``,explainer``=``explainer``,pos_label``=``pos_label``)`` `` `[`return`](https://rdrr.io/r/base/function.html)`(``result``)`` ``}`` `[`shinyApp`](https://rdrr.io/pkg/shiny/man/shinyApp.html)`(``ui``=``ui``,server``=``server``)`
+``` r
+library(shiny)
+ui<-fluidPage(titlePanel(title="Titanic: what drives survival?"),
+              mod_pos_label_ui(id="pos",explainer=explainer),
+              fluidRow(column(width=6,mod_importances_ui(id="imp",explainer=explainer)),
+                       column(width=6,mod_shap_dependence_ui(id="dep",explainer=explainer))))
+server<-function(input,output,session) {
+  pos_label<-mod_pos_label_server(id="pos",explainer=explainer)
+  mod_importances_server(id="imp",explainer=explainer,pos_label=pos_label)
+  result<-mod_shap_dependence_server(id="dep",explainer=explainer,pos_label=pos_label)
+  return(result)
+}
+shinyApp(ui=ui,server=server)
+```
 
 ## Screenshots
 
@@ -145,14 +204,14 @@ overview](reference/figures/rexplainerdashboard8.png)
 
 ## Supported models
 
-| Model | SHAP values | SHAP scale (classifiers) | Trees tab | Interactions tab |
-|----|----|----|----|----|
-| `xgboost` (binary, multiclass, regression) | native | log-odds | yes | yes |
-| `lightgbm` | native | log-odds | yes | no |
-| `ranger` (`probability=TRUE` for classifiers) | `treeshap` | probability | yes | yes (binary, regression) |
-| `randomForest` | `treeshap` | probability | yes | yes (binary, regression) |
-| `lm`, gaussian `glm` | exact linear SHAP | \- | no | no |
-| any other model (`glm` binomial, …) | `kernelshap` (slower) | probability | no | no |
+| Model                                         | SHAP values           | SHAP scale (classifiers) | Trees tab | Interactions tab         |
+|-----------------------------------------------|-----------------------|--------------------------|-----------|--------------------------|
+| `xgboost` (binary, multiclass, regression)    | native                | log-odds                 | yes       | yes                      |
+| `lightgbm`                                    | native                | log-odds                 | yes       | no                       |
+| `ranger` (`probability=TRUE` for classifiers) | `treeshap`            | probability              | yes       | yes (binary, regression) |
+| `randomForest`                                | `treeshap`            | probability              | yes       | yes (binary, regression) |
+| `lm`, gaussian `glm`                          | exact linear SHAP     | \-                       | no        | no                       |
+| any other model (`glm` binomial, …)           | `kernelshap` (slower) | probability              | no        | no                       |
 
 Multiclass forests use kernel SHAP. `shap="kernel"` gives
 probability-scale SHAP values for a booster too, and

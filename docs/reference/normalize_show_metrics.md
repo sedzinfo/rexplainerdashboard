@@ -49,6 +49,6 @@ rexplainerdashboard:::normalize_show_metrics(
 #> $custom_1
 #> function (y, p) 
 #> mean(y == p)
-#> <environment: 0x000002372af51af8>
+#> <environment: 0x574c4e052a08>
 #> 
 ```

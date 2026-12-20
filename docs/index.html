@@ -197,7 +197,7 @@
 <col width="20%">
 <col width="20%">
 </colgroup>
-<thead><tr>
+<thead><tr class="header">
 <th>Model</th>
 <th>SHAP values</th>
 <th>SHAP scale (classifiers)</th>
@@ -205,7 +205,7 @@
 <th>Interactions tab</th>
 </tr></thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>
 <code>xgboost</code> (binary, multiclass, regression)</td>
 <td>native</td>
@@ -213,14 +213,14 @@
 <td>yes</td>
 <td>yes</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>lightgbm</code></td>
 <td>native</td>
 <td>log-odds</td>
 <td>yes</td>
 <td>no</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>
 <code>ranger</code> (<code>probability=TRUE</code> for classifiers)</td>
 <td><code>treeshap</code></td>
@@ -228,14 +228,14 @@
 <td>yes</td>
 <td>yes (binary, regression)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>randomForest</code></td>
 <td><code>treeshap</code></td>
 <td>probability</td>
 <td>yes</td>
 <td>yes (binary, regression)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>
 <code>lm</code>, gaussian <code>glm</code>
 </td>
@@ -244,7 +244,7 @@
 <td>no</td>
 <td>no</td>
 </tr>
-<tr>
+<tr class="even">
 <td>any other model (<code>glm</code> binomial, …)</td>
 <td>
 <code>kernelshap</code> (slower)</td>
