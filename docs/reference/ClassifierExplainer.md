@@ -1152,9 +1152,9 @@ head(explainer$get_y_binary(pos_label = "Survived"))
 
 explainer <- build_demo_explainer(type = "classifier")
 explainer$get_random_index(y_values = 1, pred_proba_min = 0.5)
-#> [1] "Asplund, Mrs. Carl Oscar (Selma Augusta Emilia Johansson)"
+#> [1] "Healy, Miss. Hanora \"Nora\""
 explainer$get_random_index(pred_percentile_min = 0.9, feature_filters = list(Sex = "female"))
-#> [1] "Bishop, Mrs. Dickinson H (Helen Walton)"
+#> [1] "Chibnall, Mrs. (Edith Martha Bowerman)"
 
 ## ------------------------------------------------
 ## Method `ClassifierExplainer$get_prediction_result_df()`
