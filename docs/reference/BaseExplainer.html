@@ -2282,12 +2282,12 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_values_df</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Age PassengerClass No_of_siblings_plus_spouses_on_board Sex_female      Sex_male         Fare</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.0016929619     0.16292032                          -0.04421036 -0.1655501  3.320369e-18  0.030343789</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.0013873553     0.16397426                          -0.03044848  0.3498615 -1.084202e-16  0.016548010</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.0009531391    -0.06443257                          -0.10679229 -0.1465467  7.546047e-17 -0.003369507</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.0016727566    -0.07636564                           0.02388964  0.3519793 -1.279359e-17 -0.009414951</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 0.0015034538     0.05030411                          -0.03579932  0.3619387 -8.196568e-17  0.003448349</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 0.0012392351    -0.07844196                           0.01327627 -0.1681143  5.030698e-17 -0.010386064</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.0016929619     0.16292032                          -0.04421036 -0.1655501 -2.463172e-18  0.030343789</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.0013873553     0.16397426                          -0.03044848  0.3498615 -6.635317e-17  0.016548010</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.0009531391    -0.06443257                          -0.10679229 -0.1465467  1.275022e-16 -0.003369507</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.0016727566    -0.07636564                           0.02388964  0.3519793 -6.700369e-17 -0.009414951</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 0.0015034538     0.05030411                          -0.03579932  0.3619387  4.119968e-17  0.003448349</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 0.0012392351    -0.07844196                           0.01327627 -0.1681143  1.279359e-17 -0.010386064</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## Method `BaseExplainer$get_shap_base_value()`</span></span></span>
@@ -2351,7 +2351,7 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="va">row</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_row</span><span class="op">(</span>index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">row</span><span class="op">$</span><span class="va">S</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               Age PassengerClass No_of_siblings_plus_spouses_on_board Sex_female     Sex_male         Fare</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 0.0009531391    -0.06443257                           -0.1067923 -0.1465467 7.546047e-17 -0.003369507</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 0.0009531391    -0.06443257                           -0.1067923 -0.1465467 1.275022e-16 -0.003369507</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## Method `BaseExplainer$get_top_shap_interactions()`</span></span></span>
