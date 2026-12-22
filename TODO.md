@@ -8,25 +8,31 @@
   (on the Linux disk only, not on the Windows PC); restore them if you want them back.
   The `winsor` option of `plot_y_vs_feature()` now does what `winsorize()` did.
 - [ ] README line of links (live app, Help pages) and the R-universe, Workflow
-  Status and R-CMD-check badges: none of these exists yet (the repository is
-  private, so it has no GitHub Pages site and no R-universe build).
+  Status and R-CMD-check badges: none of these exists yet. The repository has been
+  public since 2026-12-08, but it has no GitHub Pages site and no R-universe build.
 - [ ] `R CMD check --as-cran` (2026-12-12, commit 7ee0447): 1 NOTE, "Rd line widths": 21 help
   pages have example lines wider than 100 characters (styler does not break long lines), for
   example `build_report_header()` and `build_report_importances()`. Break those lines in the
   roxygen examples. Without `--as-cran` the check gives Status OK.
-- [ ] Before going public: README says "While the repository is private, this needs a GitHub
-  token": remove that paragraph. The README code is still in the old compact style
-  (`d<-get_titanic_survival()`), not in `styler::tidyverse_style()`.
-- [ ] After going public: the README line of links (Help pages), installing from R-universe
-  and from the release tarball (`pak::pak("url::...")`, now that `build-tarball.yml` makes
-  one), GitHub Pages for `docs/`, and the R-universe registry entry. Then deploy the titanic
-  demo next to the golem apps and add it to the CV and to the list of apps in the profile
-  README (`sedzinfo/README.md`).
+- [ ] The repository has been public since 2026-12-08, but the README still says "While the
+  repository is private, this needs a GitHub token": remove that paragraph. The README code is
+  still in the old compact style (`d<-get_titanic_survival()`), not in `styler::tidyverse_style()`.
+- [ ] Due now that the repository is public: the README line of links (Help pages), installing
+  from R-universe and from the release tarball (`pak::pak("url::...")`, now that
+  `build-tarball.yml` makes one), GitHub Pages for `docs/`, and the R-universe registry entry.
+  Then deploy the titanic demo next to the golem apps and add it to the CV and to the list of
+  apps in the profile README (`sedzinfo/README.md`). GitHub Pages is off (checked 2026-12-22):
+  the repository has no deployments, and the site URL in DESCRIPTION and `_pkgdown.yml` gives
+  404. `docs/` is committed, so Pages from `main`, `/docs` would publish it, as in rwf and
+  golemworldbank. That would also publish `docs/TODO.html`, a copy of this file with the Evalion
+  address in it (sedzinfo/TODO.md, "pkgdown builds").
 - [ ] DESCRIPTION gives `dimitrios.zacharatos@evalion.gr`; the other packages give the
-  yahoo.com address. The email becomes public with the repository: the user decides.
+  Hotmail address. The repository, and so the email, has been public since 2026-12-08: the user
+  decides whether this is their own repository or Evalion's (sedzinfo/TODO.md).
 - [ ] No `R-CMD-check.yaml` workflow (Ubuntu and Windows, as the other packages have):
   private repositories use up Actions minutes, so add it, with its badge, when the
-  repository goes public (the user's choice, 2026-12-12). `build-tarball.yml` is there.
+  repository goes public (the user's choice, 2026-12-12). It has been public since
+  2026-12-08, so this is due. `build-tarball.yml` is there.
 - [ ] The help pages show the code of 48 figures but not the figures: their examples end with
   `if (interactive()) fig` (18 function pages and 30 R6 method examples), which pkgdown does not
   run. Showing them makes the reference pages heavier (plotly). The user's call.
