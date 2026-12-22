@@ -4,10 +4,6 @@
 
 - [`BaseExplainer`](https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.md)
   : Explain a fitted model
-- [`ClassifierExplainer`](https://sedzinfo.github.io/rexplainerdashboard/reference/ClassifierExplainer.md)
-  : Explain a classifier
-- [`RegressionExplainer`](https://sedzinfo.github.io/rexplainerdashboard/reference/RegressionExplainer.md)
-  : Explain a regression model
 - [`build_demo_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_demo_explainer.md)
   : Build a demo explainer
 - [`build_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_explainer.md)
@@ -16,6 +12,8 @@
   : Build a tab of your own
 - [`build_tree_network()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_tree_network.md)
   : Build a tree diagram
+- [`ClassifierExplainer`](https://sedzinfo.github.io/rexplainerdashboard/reference/ClassifierExplainer.md)
+  : Explain a classifier
 - [`compute_shap()`](https://sedzinfo.github.io/rexplainerdashboard/reference/compute_shap.md)
   : Compute SHAP values
 - [`feature_descriptions`](https://sedzinfo.github.io/rexplainerdashboard/reference/feature_descriptions.md)
@@ -112,10 +110,6 @@
   : Run the class selector server
 - [`mod_pos_label_ui()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_pos_label_ui.md)
   : Build the class selector UI
-- [`mod_pr_auc_server()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_pr_auc_server.md)
-  : Run the precision-recall curve server
-- [`mod_pr_auc_ui()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_pr_auc_ui.md)
-  : Build the precision-recall curve UI
 - [`mod_precision_server()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_precision_server.md)
   : Run the calibration server
 - [`mod_precision_ui()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_precision_ui.md)
@@ -124,6 +118,10 @@
   : Run the predicted against observed server
 - [`mod_predicted_vs_actual_ui()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_predicted_vs_actual_ui.md)
   : Build the predicted against observed UI
+- [`mod_pr_auc_server()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_pr_auc_server.md)
+  : Run the precision-recall curve server
+- [`mod_pr_auc_ui()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_pr_auc_ui.md)
+  : Build the precision-recall curve UI
 - [`mod_random_index_server()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_random_index_server.md)
   : Run the row selector server
 - [`mod_random_index_ui()`](https://sedzinfo.github.io/rexplainerdashboard/reference/mod_random_index_ui.md)
@@ -214,12 +212,12 @@
   : Plot a lift curve
 - [`plot_pdp()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_pdp.md)
   : Plot partial dependence
-- [`plot_pr_auc()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_pr_auc.md)
-  : Plot a precision-recall curve
 - [`plot_precision()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_precision.md)
   : Plot the calibration
 - [`plot_predicted_vs_actual()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_predicted_vs_actual.md)
   : Plot predicted against observed values
+- [`plot_pr_auc()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_pr_auc.md)
+  : Plot a precision-recall curve
 - [`plot_residuals()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_residuals.md)
   : Plot residuals
 - [`plot_roc_auc()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_roc_auc.md)
@@ -232,6 +230,8 @@
   : Plot values against a feature
 - [`predict_model()`](https://sedzinfo.github.io/rexplainerdashboard/reference/predict_model.md)
   : Predict with a fitted model
+- [`RegressionExplainer`](https://sedzinfo.github.io/rexplainerdashboard/reference/RegressionExplainer.md)
+  : Explain a regression model
 - [`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)
   : Run the explainer dashboard
 - [`save_dashboard_html()`](https://sedzinfo.github.io/rexplainerdashboard/reference/save_dashboard_html.md)
