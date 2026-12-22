@@ -136,7 +136,7 @@
 <p>To try the dashboard without a model of your own:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/run_app.html">run_app</a></span><span class="op">(</span>explainer<span class="op">=</span><span class="fu"><a href="reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type<span class="op">=</span><span class="st">"classifier"</span>,model<span class="op">=</span><span class="st">"xgboost"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>Every function has a help page with examples, such as <code><a href="reference/run_app.html">?run_app</a></code> and <code><a href="reference/plot_dependence.html">?plot_dependence</a></code>; <code><a href="https://rdrr.io/pkg/rexplainerdashboard/man" class="external-link">help(package="rexplainerdashboard")</a></code> lists them all.</p>
+<p>Every function has a help page with examples, such as <code><a href="reference/run_app.html">?run_app</a></code> and <code><a href="reference/plot_dependence.html">?plot_dependence</a></code>; <code><a href="https://sedzinfo.github.io/rexplainerdashboard/reference">help(package="rexplainerdashboard")</a></code> lists them all.</p>
 <p>Other ways to use the same explainer:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># the main views on one page</span></span>
@@ -197,7 +197,7 @@
 <col width="20%">
 <col width="20%">
 </colgroup>
-<thead><tr class="header">
+<thead><tr>
 <th>Model</th>
 <th>SHAP values</th>
 <th>SHAP scale (classifiers)</th>
@@ -205,7 +205,7 @@
 <th>Interactions tab</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>
 <code>xgboost</code> (binary, multiclass, regression)</td>
 <td>native</td>
@@ -213,14 +213,14 @@
 <td>yes</td>
 <td>yes</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>lightgbm</code></td>
 <td>native</td>
 <td>log-odds</td>
 <td>yes</td>
 <td>no</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>
 <code>ranger</code> (<code>probability=TRUE</code> for classifiers)</td>
 <td><code>treeshap</code></td>
@@ -228,14 +228,14 @@
 <td>yes</td>
 <td>yes (binary, regression)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>randomForest</code></td>
 <td><code>treeshap</code></td>
 <td>probability</td>
 <td>yes</td>
 <td>yes (binary, regression)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>
 <code>lm</code>, gaussian <code>glm</code>
 </td>
@@ -244,7 +244,7 @@
 <td>no</td>
 <td>no</td>
 </tr>
-<tr class="even">
+<tr>
 <td>any other model (<code>glm</code> binomial, …)</td>
 <td>
 <code>kernelshap</code> (slower)</td>
