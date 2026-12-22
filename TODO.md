@@ -7,9 +7,10 @@
   `/mnt/WD4/Dropbox/Documents/workspace/code/explainerdashboard-before-2026-11-29.tar.gz`
   (on the Linux disk only, not on the Windows PC); restore them if you want them back.
   The `winsor` option of `plot_y_vs_feature()` now does what `winsorize()` did.
-- [ ] README line of links (live app, Help pages) and the R-universe, Workflow
-  Status and R-CMD-check badges: none of these exists yet. The repository has been
-  public since 2026-12-08, but it has no GitHub Pages site and no R-universe build.
+- [ ] README line of links (live app, Help pages) and the R-universe badge: neither exists yet.
+  The repository has been public since 2026-12-08, but it has no GitHub Pages site and no
+  R-universe build. The README title is `# rexplainerdashboard`, without the ": what it is"
+  that AGENTS.md's README layout asks for.
 - [ ] `R CMD check --as-cran` (2026-12-12, commit 7ee0447): 1 NOTE, "Rd line widths": 21 help
   pages have example lines wider than 100 characters (styler does not break long lines), for
   example `build_report_header()` and `build_report_importances()`. Break those lines in the

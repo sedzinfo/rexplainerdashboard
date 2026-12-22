@@ -210,8 +210,7 @@ the MIT license (see `inst/COPYRIGHTS`).
 
 ---
 
-<!-- add the R-universe badge first, and the Workflow Status and R-CMD-check badges last, when the
-package is on R-universe and the repository has those workflows -->
+<!-- add the R-universe badge first, when the package is on R-universe -->
 ![Stars](https://img.shields.io/github/stars/sedzinfo/rexplainerdashboard)
 ![Watchers](https://img.shields.io/github/watchers/sedzinfo/rexplainerdashboard)
 ![Repo Size](https://img.shields.io/github/repo-size/sedzinfo/rexplainerdashboard)
@@ -220,3 +219,5 @@ package is on R-universe and the repository has those workflows -->
 ![Last Commit](https://img.shields.io/github/last-commit/sedzinfo/rexplainerdashboard)
 ![Contributors](https://img.shields.io/github/contributors/sedzinfo/rexplainerdashboard)
 ![License](https://img.shields.io/github/license/sedzinfo/rexplainerdashboard)
+![Workflow Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rexplainerdashboard/build-tarball.yml)
+![R-CMD-check](https://github.com/sedzinfo/rexplainerdashboard/actions/workflows/R-CMD-check.yaml/badge.svg)

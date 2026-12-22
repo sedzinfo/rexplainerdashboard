@@ -250,4 +250,5 @@ Oege Dijk, released under the MIT license (see `inst/COPYRIGHTS`).
 ![Stars](https://img.shields.io/github/stars/sedzinfo/rexplainerdashboard)![Watchers](https://img.shields.io/github/watchers/sedzinfo/rexplainerdashboard)![Repo
 Size](https://img.shields.io/github/repo-size/sedzinfo/rexplainerdashboard)![Open
 Issues](https://img.shields.io/github/issues/sedzinfo/rexplainerdashboard)![Forks](https://img.shields.io/github/forks/sedzinfo/rexplainerdashboard)![Last
-Commit](https://img.shields.io/github/last-commit/sedzinfo/rexplainerdashboard)![Contributors](https://img.shields.io/github/contributors/sedzinfo/rexplainerdashboard)![License](https://img.shields.io/github/license/sedzinfo/rexplainerdashboard)
+Commit](https://img.shields.io/github/last-commit/sedzinfo/rexplainerdashboard)![Contributors](https://img.shields.io/github/contributors/sedzinfo/rexplainerdashboard)![License](https://img.shields.io/github/license/sedzinfo/rexplainerdashboard)![Workflow
+Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/rexplainerdashboard/build-tarball.yml)![R-CMD-check](https://github.com/sedzinfo/rexplainerdashboard/actions/workflows/R-CMD-check.yaml/badge.svg)
