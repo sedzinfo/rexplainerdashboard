@@ -11,10 +11,12 @@
   The repository has been public since 2026-12-08, but it has no GitHub Pages site and no
   R-universe build. The README title is `# rexplainerdashboard`, without the ": what it is"
   that AGENTS.md's README layout asks for.
-- [ ] `R CMD check --as-cran` (2026-12-12, commit 7ee0447): 1 NOTE, "Rd line widths": 21 help
-  pages have example lines wider than 100 characters (styler does not break long lines), for
-  example `build_report_header()` and `build_report_importances()`. Break those lines in the
-  roxygen examples. Without `--as-cran` the check gives Status OK.
+- [ ] `R CMD check --as-cran` (2026-12-22, as the R-CMD-check workflow runs it): 2 NOTEs, which
+  do not fail the workflow. "Rd line widths": 21 help pages have example lines wider than 100
+  characters (styler does not break long lines), for example `build_report_header()` and
+  `build_report_importances()`. Break those lines in the roxygen examples. "CRAN incoming
+  feasibility": the site URL in DESCRIPTION gives 404 while GitHub Pages is off, and two README
+  links redirect (sedzinfo/TODO.md). Without `--as-cran` the check gives Status OK.
 - [ ] The repository has been public since 2026-12-08, but the README still says "While the
   repository is private, this needs a GitHub token": remove that paragraph. The README code is
   still in the old compact style (`d<-get_titanic_survival()`), not in `styler::tidyverse_style()`.
@@ -30,10 +32,6 @@
 - [ ] DESCRIPTION gives `dimitrios.zacharatos@evalion.gr`; the other packages give the
   Hotmail address. The repository, and so the email, has been public since 2026-12-08: the user
   decides whether this is their own repository or Evalion's (sedzinfo/TODO.md).
-- [ ] No `R-CMD-check.yaml` workflow (Ubuntu and Windows, as the other packages have):
-  private repositories use up Actions minutes, so add it, with its badge, when the
-  repository goes public (the user's choice, 2026-12-12). It has been public since
-  2026-12-08, so this is due. `build-tarball.yml` is there.
 - [ ] The help pages show the code of 48 figures but not the figures: their examples end with
   `if (interactive()) fig` (18 function pages and 30 R6 method examples), which pkgdown does not
   run. Showing them makes the reference pages heavier (plotly). The user's call.
