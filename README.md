@@ -204,7 +204,7 @@ know. The plot axes say which scale the SHAP values are on.
 
 ## Acknowledgments
 
-The design, the titanic demo data and the feature descriptions come from the Python
+The design and code, the titanic demo data and the feature descriptions come from the Python
 [explainerdashboard](https://github.com/oegedijk/explainerdashboard) by Oege Dijk, released under
 the MIT license (see `inst/COPYRIGHTS`).
 

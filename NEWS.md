@@ -111,6 +111,9 @@
 * NAMESPACE and help pages generated with roxygen2; internal helpers are no
   longer exported. `LICENSE` file added. Unused `DALEX` and `shinyjs` imports
   removed. Demo apps moved to `inst/examples/`. `R CMD check` passes cleanly.
+* License changed from MIT to GPL-3. The MIT notice of the Python explainerdashboard,
+  whose titanic data and feature descriptions come with the package, stays in
+  `inst/COPYRIGHTS`.
 
 # rexplainerdashboard 0.1.0
 

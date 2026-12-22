@@ -11,7 +11,7 @@ Description: An R/Shiny port of the Python 'explainerdashboard' library.
     auto-builds an interactive Shiny dashboard of feature importances, SHAP
     contributions and dependence, performance metrics, individual predictions,
     what-if analysis, and decision-tree visualizations.
-License: MIT + file LICENSE
+License: GPL-3
 Copyright: See file inst/COPYRIGHTS
 URL: https://sedzinfo.github.io/rexplainerdashboard/, https://github.com/sedzinfo/rexplainerdashboard
 BugReports: https://github.com/sedzinfo/rexplainerdashboard/issues
