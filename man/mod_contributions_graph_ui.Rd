@@ -32,7 +32,11 @@ ui <- bslib::page_fluid(mod_contributions_graph_ui(
 ))
 server <- function(input, output, session) {
   index <- shiny::reactive(explainer$get_index(idx = 3))
-  mod_contributions_graph_server(id = "contrib", explainer = explainer, index = index)
+  mod_contributions_graph_server(
+    id = "contrib",
+    explainer = explainer,
+    index = index
+  )
 }
 if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

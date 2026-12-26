@@ -21,6 +21,9 @@ Builds the title and the key facts of the model for the HTML report.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-header <- rexplainerdashboard:::build_report_header(explainer = explainer, title = "Titanic survival")
+header <- rexplainerdashboard:::build_report_header(
+  explainer = explainer,
+  title = "Titanic survival"
+)
 }
 \keyword{internal}

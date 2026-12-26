@@ -68,7 +68,10 @@ save_dashboard_html <- function(explainer, file, title = "Model Explainer", tabs
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
 #' index <- rexplainerdashboard:::get_report_rows(explainer = explainer)
-#' str(rexplainerdashboard:::get_report_states(explainer = explainer, index = index))
+#' str(rexplainerdashboard:::get_report_states(
+#'   explainer = explainer,
+#'   index = index
+#' ))
 get_report_states <- function(explainer, index, topx = 10, n_dependence = 4, pos_label = NULL) {
   cols <- utils::head(explainer$get_columns_ranked_by_shap(pos_label), n_dependence)
   row <- index[1]
@@ -98,7 +101,10 @@ get_report_states <- function(explainer, index, topx = 10, n_dependence = 4, pos
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+#' tabs <- rexplainerdashboard:::get_dashboard_tabs(
+#'   tabs = "importances",
+#'   explainer = explainer
+#' )
 #' sections <- rexplainerdashboard:::build_report_sections(
 #'   tabs = tabs, states = list(),
 #'   explainer = explainer
@@ -172,7 +178,10 @@ write_report_html <- function(sections, file, title, explainer, pos_label = NULL
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' cards <- rexplainerdashboard:::build_report_importances(explainer = explainer, state = list(depth = 4))
+#' cards <- rexplainerdashboard:::build_report_importances(
+#'   explainer = explainer,
+#'   state = list(depth = 4)
+#' )
 #' names(cards)
 build_report_importances <- function(explainer, state = list(), pos_label = NULL, ...) {
   opts <- get_tab_options(...)
@@ -310,7 +319,10 @@ build_report_regression_performance <- function(explainer, state = list(), pos_l
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
 #' state <- list(index = explainer$get_index(idx = 3), depth = 5)
-#' cards <- rexplainerdashboard:::build_report_predictions(explainer = explainer, state = state)
+#' cards <- rexplainerdashboard:::build_report_predictions(
+#'   explainer = explainer,
+#'   state = state
+#' )
 #' names(cards)
 build_report_predictions <- function(explainer, state = list(), pos_label = NULL, ...) {
   opts <- get_tab_options(...)
@@ -390,7 +402,10 @@ build_report_prediction <- function(explainer, state, pos_label, options, index 
 #' explainer <- build_demo_explainer(type = "classifier")
 #' X_row <- explainer$get_X_row(index = explainer$get_index(idx = 3))
 #' X_row$Age <- 60
-#' cards <- rexplainerdashboard:::build_report_whatif(explainer = explainer, state = list(X_row = X_row))
+#' cards <- rexplainerdashboard:::build_report_whatif(
+#'   explainer = explainer,
+#'   state = list(X_row = X_row)
+#' )
 #' cards[["Feature values"]]
 build_report_whatif <- function(explainer, state = list(), pos_label = NULL, ...) {
   opts <- get_tab_options(...)
@@ -423,7 +438,10 @@ build_report_whatif <- function(explainer, state = list(), pos_label = NULL, ...
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
 #' state <- list(summary_type = "aggregate", col = c("Age", "Fare"))
-#' cards <- rexplainerdashboard:::build_report_dependence(explainer = explainer, state = state)
+#' cards <- rexplainerdashboard:::build_report_dependence(
+#'   explainer = explainer,
+#'   state = state
+#' )
 #' names(cards)
 build_report_dependence <- function(explainer, state = list(), pos_label = NULL, ...) {
   get_tab_options(...)
@@ -522,7 +540,10 @@ build_report_interactions <- function(explainer, state = list(), pos_label = NUL
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
 #' state <- list(index = explainer$get_index(idx = 3), tree = 2)
-#' cards <- rexplainerdashboard:::build_report_trees(explainer = explainer, state = state)
+#' cards <- rexplainerdashboard:::build_report_trees(
+#'   explainer = explainer,
+#'   state = state
+#' )
 #' names(cards)
 build_report_trees <- function(explainer, state = list(), pos_label = NULL, ...) {
   get_tab_options(...)
@@ -614,7 +635,9 @@ build_report_overview <- function(explainer, state = list(), pos_label = NULL, .
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' content <- list("SHAP importances" = explainer$plot_importances(kind = "shap"))
+#' content <- list(
+#'   "SHAP importances" = explainer$plot_importances(kind = "shap")
+#' )
 #' section <- rexplainerdashboard:::build_report_section(
 #'   heading = "Feature importances",
 #'   content = content
@@ -638,7 +661,9 @@ build_report_section <- function(heading, content) {
 #' @return list of htmltools tags
 #' @keywords internal
 #' @examples
-#' cards <- rexplainerdashboard:::build_report_cards(content = list(Cars = head(mtcars[, 1:3], n = 3)))
+#' cards <- rexplainerdashboard:::build_report_cards(
+#'   content = list(Cars = head(mtcars[, 1:3], n = 3))
+#' )
 build_report_cards <- function(content) {
   if (is.null(content)) {
     return(list())
@@ -664,7 +689,10 @@ build_report_cards <- function(content) {
 #' @importFrom plotly plotly_build
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::build_report_card(title = "Cars", content = head(mtcars[, 1:3], n = 3))
+#' rexplainerdashboard:::build_report_card(
+#'   title = "Cars",
+#'   content = head(mtcars[, 1:3], n = 3)
+#' )
 build_report_card <- function(title, content) {
   if (inherits(content, "plotly")) {
     content <- plotly::plotly_build(content)
@@ -810,7 +838,10 @@ get_report_rows <- function(explainer, pos_label = NULL) {
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' header <- rexplainerdashboard:::build_report_header(explainer = explainer, title = "Titanic survival")
+#' header <- rexplainerdashboard:::build_report_header(
+#'   explainer = explainer,
+#'   title = "Titanic survival"
+#' )
 build_report_header <- function(explainer, title, pos_label = NULL) {
   facts <- c(
     Model = paste(class(explainer$model), collapse = "/"), Rows = nrow(explainer$X),

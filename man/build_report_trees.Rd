@@ -26,7 +26,10 @@ for one row, and the decision path and the diagram of one tree.
 \dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
 state <- list(index = explainer$get_index(idx = 3), tree = 2)
-cards <- rexplainerdashboard:::build_report_trees(explainer = explainer, state = state)
+cards <- rexplainerdashboard:::build_report_trees(
+  explainer = explainer,
+  state = state
+)
 names(cards)
 \dontshow{\}) # examplesIf}
 }

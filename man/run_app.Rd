@@ -74,5 +74,8 @@ app <- run_app(
 )
 if (interactive()) app
 # a username and a password first
-app <- run_app(explainer = explainer, logins = list(c("ann", "secret-1"), c("bob", "secret-2")))
+app <- run_app(
+  explainer = explainer,
+  logins = list(c("ann", "secret-1"), c("bob", "secret-2"))
+)
 }

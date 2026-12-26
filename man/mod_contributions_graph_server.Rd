@@ -31,7 +31,10 @@ Runs the waterfall of the contributions of the features to one prediction.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+args <- list(
+  explainer = explainer,
+  index = shiny::reactive(explainer$get_index(idx = 3))
+)
 shiny::testServer(app = mod_contributions_graph_server, args = args, expr = {
   session$setInputs(depth = 4, sort = "abs", orientation = "vertical")
   # the plot, as plotly JSON

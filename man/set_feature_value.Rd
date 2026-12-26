@@ -33,6 +33,11 @@ rexplainerdashboard:::set_feature_value(
   cats = list(Sex = c("Sex_female", "Sex_male"))
 )
 X <- data.frame(Sex = factor(c("female", "male")), Alone = c(TRUE, FALSE))
-str(rexplainerdashboard:::set_feature_value(X = X, col = "Sex", values = "male", cats = list()))
+str(rexplainerdashboard:::set_feature_value(
+  X = X,
+  col = "Sex",
+  values = "male",
+  cats = list()
+))
 }
 \keyword{internal}

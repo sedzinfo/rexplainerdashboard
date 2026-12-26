@@ -23,9 +23,17 @@ Runs the importances tab: the feature importances and the feature descriptions.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-shiny::testServer(app = mod_tab_importances_server, args = list(explainer = explainer), expr = {
-  session$setInputs("importances-kind" = "shap", "importances-depth" = 5, "descriptions-sort" = "shap")
-  # the plot, as plotly JSON
-  json <- output[["importances-plot"]]
-})
+shiny::testServer(
+  app = mod_tab_importances_server,
+  args = list(explainer = explainer),
+  expr = {
+    session$setInputs(
+      "importances-kind" = "shap",
+      "importances-depth" = 5,
+      "descriptions-sort" = "shap"
+    )
+    # the plot, as plotly JSON
+    json <- output[["importances-plot"]]
+  }
+)
 }

@@ -24,10 +24,17 @@ been opened.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-shiny::testServer(app = mod_shap_summary_server, args = list(explainer = explainer), expr = {
-  session$setInputs(summary_type = "aggregate", depth = 5)
-  json <- output$plot
-  rexplainerdashboard:::get_plot_click(source = session$ns("plot"), session = session)
-})
+shiny::testServer(
+  app = mod_shap_summary_server,
+  args = list(explainer = explainer),
+  expr = {
+    session$setInputs(summary_type = "aggregate", depth = 5)
+    json <- output$plot
+    rexplainerdashboard:::get_plot_click(
+      source = session$ns("plot"),
+      session = session
+    )
+  }
+)
 }
 \keyword{internal}

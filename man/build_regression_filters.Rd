@@ -20,6 +20,9 @@ value, and of the residual or the absolute residual.
 }
 \examples{
 explainer <- build_demo_explainer(type = "regression")
-rexplainerdashboard:::build_regression_filters(ns = shiny::NS("index"), explainer = explainer)
+rexplainerdashboard:::build_regression_filters(
+  ns = shiny::NS("index"),
+  explainer = explainer
+)
 }
 \keyword{internal}

@@ -31,7 +31,10 @@ Runs the table of the contributions of the features to one prediction.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+args <- list(
+  explainer = explainer,
+  index = shiny::reactive(explainer$get_index(idx = 3))
+)
 shiny::testServer(app = mod_contributions_table_server, args = args, expr = {
   # the table, as HTML
   html <- output$table

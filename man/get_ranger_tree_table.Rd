@@ -22,7 +22,10 @@ Gets one tree of a ranger model in the form of \code{\link[=get_tree_table]{get_
 \examples{
 \dontshow{if (requireNamespace("ranger", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 explainer <- build_demo_explainer(type = "classifier", model = "ranger")
-rexplainerdashboard:::get_ranger_tree_table(explainer = explainer, tree_idx = 1)
+rexplainerdashboard:::get_ranger_tree_table(
+  explainer = explainer,
+  tree_idx = 1
+)
 \dontshow{\}) # examplesIf}
 }
 \keyword{internal}

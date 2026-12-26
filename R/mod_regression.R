@@ -83,11 +83,15 @@ mod_predicted_vs_actual_ui <- function(id) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' shiny::testServer(app = mod_predicted_vs_actual_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(log_x = TRUE, log_y = FALSE)
-#'   # the plot, as plotly JSON
-#'   json <- output$plot
-#' })
+#' shiny::testServer(
+#'   app = mod_predicted_vs_actual_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(log_x = TRUE, log_y = FALSE)
+#'     # the plot, as plotly JSON
+#'     json <- output$plot
+#'   }
+#' )
 mod_predicted_vs_actual_server <- function(id, explainer) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     output$plot <- render_figure({
@@ -138,11 +142,15 @@ mod_residuals_ui <- function(id) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' shiny::testServer(app = mod_residuals_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(vs = "actual", kind = "ratio")
-#'   # the plot, as plotly JSON
-#'   json <- output$plot
-#' })
+#' shiny::testServer(
+#'   app = mod_residuals_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(vs = "actual", kind = "ratio")
+#'     # the plot, as plotly JSON
+#'     json <- output$plot
+#'   }
+#' )
 mod_residuals_server <- function(id, explainer) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     output$plot <- render_figure({
@@ -169,7 +177,9 @@ mod_residuals_server <- function(id, explainer) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' ui <- bslib::page_fluid(mod_regression_vs_col_ui(id = "vscol", explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_regression_vs_col_ui(id = "vscol", explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
 #'   mod_regression_vs_col_server(id = "vscol", explainer = explainer)
 #' }
@@ -212,11 +222,21 @@ mod_regression_vs_col_ui <- function(id, explainer) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' shiny::testServer(app = mod_regression_vs_col_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(col = "Sex", display = "observed", winsor = 2, cats_topx = 2, cats_sort = "freq")
-#'   # the plot, as plotly JSON
-#'   json <- output$plot
-#' })
+#' shiny::testServer(
+#'   app = mod_regression_vs_col_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       col = "Sex",
+#'       display = "observed",
+#'       winsor = 2,
+#'       cats_topx = 2,
+#'       cats_sort = "freq"
+#'     )
+#'     # the plot, as plotly JSON
+#'     json <- output$plot
+#'   }
+#' )
 mod_regression_vs_col_server <- function(id, explainer) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     output$plot <- render_figure({
@@ -245,10 +265,16 @@ mod_regression_vs_col_server <- function(id, explainer) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' ui <- bslib::page_fluid(mod_regression_prediction_summary_ui(id = "prediction"))
+#' ui <- bslib::page_fluid(
+#'   mod_regression_prediction_summary_ui(id = "prediction")
+#' )
 #' server <- function(input, output, session) {
 #'   index <- shiny::reactive(explainer$get_index(idx = 3))
-#'   mod_regression_prediction_summary_server(id = "prediction", explainer = explainer, index = index)
+#'   mod_regression_prediction_summary_server(
+#'     id = "prediction",
+#'     explainer = explainer,
+#'     index = index
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_regression_prediction_summary_ui <- function(id) {
@@ -274,13 +300,20 @@ mod_regression_prediction_summary_ui <- function(id) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
-#' shiny::testServer(app = mod_regression_prediction_summary_server, args = args, expr = {
-#'   session$setInputs(percentile = TRUE)
-#'   # the large number and the table, as HTML
-#'   hero <- output$hero
-#'   html <- output$table
-#' })
+#' args <- list(
+#'   explainer = explainer,
+#'   index = shiny::reactive(explainer$get_index(idx = 3))
+#' )
+#' shiny::testServer(
+#'   app = mod_regression_prediction_summary_server,
+#'   args = args,
+#'   expr = {
+#'     session$setInputs(percentile = TRUE)
+#'     # the large number and the table, as HTML
+#'     hero <- output$hero
+#'     html <- output$table
+#'   }
+#' )
 mod_regression_prediction_summary_server <- function(id, explainer, index = NULL, X_row = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     prediction <- shiny::reactive({

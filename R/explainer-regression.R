@@ -178,7 +178,11 @@ RegressionExplainer <- R6::R6Class("RegressionExplainer",
     #' @return plotly figure
     #' @examples
     #' explainer <- build_demo_explainer(type = "regression")
-    #' fig <- explainer$plot_y_vs_feature(col = "PassengerClass", display = "observed", winsor = 2)
+    #' fig <- explainer$plot_y_vs_feature(
+    #'   col = "PassengerClass",
+    #'   display = "observed",
+    #'   winsor = 2
+    #' )
     #' if (interactive()) fig
     plot_y_vs_feature = function(col,
                                  display = c("observed", "predicted", "difference", "ratio", "log-ratio"),
@@ -252,7 +256,10 @@ RegressionExplainer <- R6::R6Class("RegressionExplainer",
 #' @return named list: mse, rmse, mae, mape and r2
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::compute_regression_metrics(y = c(1, 2, 3, 4), p = c(1.5, 2, 2.5, 4.5))
+#' rexplainerdashboard:::compute_regression_metrics(
+#'   y = c(1, 2, 3, 4),
+#'   p = c(1.5, 2, 2.5, 4.5)
+#' )
 compute_regression_metrics <- function(y, p) {
   res <- y - p
   result <- list(

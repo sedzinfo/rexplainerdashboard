@@ -24,7 +24,10 @@
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' ui <- rexplainerdashboard:::mod_prediction_summary_ui(id = "prediction", explainer = explainer)
+#' ui <- rexplainerdashboard:::mod_prediction_summary_ui(
+#'   id = "prediction",
+#'   explainer = explainer
+#' )
 mod_prediction_summary_ui <- function(id, explainer) {
   if (inherits(explainer, "ClassifierExplainer")) {
     return(mod_classifier_prediction_summary_ui(id))
@@ -46,11 +49,18 @@ mod_prediction_summary_ui <- function(id, explainer) {
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
-#' shiny::testServer(app = rexplainerdashboard:::mod_prediction_summary_server, args = args, expr = {
-#'   # the table, as HTML
-#'   html <- output$table
-#' })
+#' args <- list(
+#'   explainer = explainer,
+#'   index = shiny::reactive(explainer$get_index(idx = 3))
+#' )
+#' shiny::testServer(
+#'   app = rexplainerdashboard:::mod_prediction_summary_server,
+#'   args = args,
+#'   expr = {
+#'     # the table, as HTML
+#'     html <- output$table
+#'   }
+#' )
 mod_prediction_summary_server <- function(id, explainer, index = NULL, X_row = NULL, pos_label = NULL) {
   if (inherits(explainer, "ClassifierExplainer")) {
     return(mod_classifier_prediction_summary_server(id, explainer,
@@ -76,7 +86,11 @@ mod_prediction_summary_server <- function(id, explainer, index = NULL, X_row = N
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' tab <- mod_tab_importances_ui(id = "importances", explainer = explainer, no_permutations = TRUE)
+#' tab <- mod_tab_importances_ui(
+#'   id = "importances",
+#'   explainer = explainer,
+#'   no_permutations = TRUE
+#' )
 #' ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
 #' server <- function(input, output, session) {
 #'   mod_tab_importances_server(id = "importances", explainer = explainer)
@@ -115,11 +129,19 @@ mod_tab_importances_ui <- function(id, explainer, ...) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_tab_importances_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs("importances-kind" = "shap", "importances-depth" = 5, "descriptions-sort" = "shap")
-#'   # the plot, as plotly JSON
-#'   json <- output[["importances-plot"]]
-#' })
+#' shiny::testServer(
+#'   app = mod_tab_importances_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       "importances-kind" = "shap",
+#'       "importances-depth" = 5,
+#'       "descriptions-sort" = "shap"
+#'     )
+#'     # the plot, as plotly JSON
+#'     json <- output[["importances-plot"]]
+#'   }
+#' )
 mod_tab_importances_server <- function(id, explainer, pos_label = NULL, ...) {
   get_tab_options(...)
   result <- shiny::moduleServer(id, function(input, output, session) {
@@ -146,10 +168,17 @@ mod_tab_importances_server <- function(id, explainer, pos_label = NULL, ...) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' tab <- mod_tab_classifier_performance_ui(id = "performance", explainer = explainer, cutoff = 0.4)
+#' tab <- mod_tab_classifier_performance_ui(
+#'   id = "performance",
+#'   explainer = explainer,
+#'   cutoff = 0.4
+#' )
 #' ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
 #' server <- function(input, output, session) {
-#'   mod_tab_classifier_performance_server(id = "performance", explainer = explainer)
+#'   mod_tab_classifier_performance_server(
+#'     id = "performance",
+#'     explainer = explainer
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_tab_classifier_performance_ui <- function(id, explainer, ...) {
@@ -198,11 +227,15 @@ mod_tab_classifier_performance_ui <- function(id, explainer, ...) {
 #'   explainer = explainer, pos_label = shiny::reactive("Survived"),
 #'   show_metrics = c("accuracy", "roc_auc")
 #' )
-#' shiny::testServer(app = mod_tab_classifier_performance_server, args = args, expr = {
-#'   session$setInputs("cutoff-cutoff" = 0.4, "precision-bin_size" = 0.1)
-#'   # the ROC curve, as plotly JSON
-#'   json <- output[["roc-plot"]]
-#' })
+#' shiny::testServer(
+#'   app = mod_tab_classifier_performance_server,
+#'   args = args,
+#'   expr = {
+#'     session$setInputs("cutoff-cutoff" = 0.4, "precision-bin_size" = 0.1)
+#'     # the ROC curve, as plotly JSON
+#'     json <- output[["roc-plot"]]
+#'   }
+#' )
 mod_tab_classifier_performance_server <- function(id, explainer, pos_label = NULL, ...) {
   opts <- get_tab_options(...)
   result <- shiny::moduleServer(id, function(input, output, session) {
@@ -245,10 +278,16 @@ mod_tab_classifier_performance_server <- function(id, explainer, pos_label = NUL
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' tab <- mod_tab_regression_performance_ui(id = "performance", explainer = explainer)
+#' tab <- mod_tab_regression_performance_ui(
+#'   id = "performance",
+#'   explainer = explainer
+#' )
 #' ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
 #' server <- function(input, output, session) {
-#'   mod_tab_regression_performance_server(id = "performance", explainer = explainer)
+#'   mod_tab_regression_performance_server(
+#'     id = "performance",
+#'     explainer = explainer
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_tab_regression_performance_ui <- function(id, explainer, ...) {
@@ -276,9 +315,13 @@ mod_tab_regression_performance_ui <- function(id, explainer, ...) {
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
 #' shiny::testServer(
-#'   app = mod_tab_regression_performance_server, args = list(explainer = explainer),
+#'   app = mod_tab_regression_performance_server,
+#'   args = list(explainer = explainer),
 #'   expr = {
-#'     session$setInputs("residuals-vs" = "actual", "residuals-kind" = "difference")
+#'     session$setInputs(
+#'       "residuals-vs" = "actual",
+#'       "residuals-kind" = "difference"
+#'     )
 #'     # the residuals plot, as plotly JSON
 #'     json <- output[["residuals-plot"]]
 #'   }
@@ -316,7 +359,11 @@ mod_tab_regression_performance_server <- function(id, explainer, pos_label = NUL
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' tab <- mod_tab_predictions_ui(id = "predictions", explainer = explainer, orientation = "vertical")
+#' tab <- mod_tab_predictions_ui(
+#'   id = "predictions",
+#'   explainer = explainer,
+#'   orientation = "vertical"
+#' )
 #' ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
 #' server <- function(input, output, session) {
 #'   mod_tab_predictions_server(id = "predictions", explainer = explainer)
@@ -357,11 +404,18 @@ mod_tab_predictions_ui <- function(id, explainer, ...) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_tab_predictions_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs("index-index" = explainer$get_index(idx = 3), "contrib_graph-depth" = 4)
-#'   # the contributions, as plotly JSON
-#'   json <- output[["contrib_graph-plot"]]
-#' })
+#' shiny::testServer(
+#'   app = mod_tab_predictions_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       "index-index" = explainer$get_index(idx = 3),
+#'       "contrib_graph-depth" = 4
+#'     )
+#'     # the contributions, as plotly JSON
+#'     json <- output[["contrib_graph-plot"]]
+#'   }
+#' )
 mod_tab_predictions_server <- function(id, explainer, pos_label = NULL, ...) {
   opts <- get_tab_options(...)
   result <- shiny::moduleServer(id, function(input, output, session) {
@@ -397,7 +451,12 @@ mod_tab_predictions_server <- function(id, explainer, pos_label = NULL, ...) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' tab <- mod_tab_whatif_ui(id = "whatif", explainer = explainer, hide_features = "Fare", n_cols = 2)
+#' tab <- mod_tab_whatif_ui(
+#'   id = "whatif",
+#'   explainer = explainer,
+#'   hide_features = "Fare",
+#'   n_cols = 2
+#' )
 #' ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
 #' server <- function(input, output, session) {
 #'   mod_tab_whatif_server(id = "whatif", explainer = explainer)
@@ -449,15 +508,21 @@ mod_tab_whatif_ui <- function(id, explainer, ...) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_tab_whatif_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(
-#'     "features-feat_Age" = 30, "features-feat_PassengerClass" = 1,
-#'     "features-feat_Fare" = 50, "features-feat_Sex" = "female",
-#'     "features-feat_No_of_siblings_plus_spouses_on_board" = 0
-#'   )
-#'   # the prediction, as HTML
-#'   html <- output[["summary-table"]]
-#' })
+#' shiny::testServer(
+#'   app = mod_tab_whatif_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       "features-feat_Age" = 30,
+#'       "features-feat_PassengerClass" = 1,
+#'       "features-feat_Fare" = 50,
+#'       "features-feat_Sex" = "female",
+#'       "features-feat_No_of_siblings_plus_spouses_on_board" = 0
+#'     )
+#'     # the prediction, as HTML
+#'     html <- output[["summary-table"]]
+#'   }
+#' )
 mod_tab_whatif_server <- function(id, explainer, pos_label = NULL, ...) {
   opts <- get_tab_options(...)
   result <- shiny::moduleServer(id, function(input, output, session) {
@@ -491,7 +556,9 @@ mod_tab_whatif_server <- function(id, explainer, pos_label = NULL, ...) {
 #' @return named list
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::read_contrib_state(input = list("contrib_graph-depth" = 5))
+#' rexplainerdashboard:::read_contrib_state(
+#'   input = list("contrib_graph-depth" = 5)
+#' )
 read_contrib_state <- function(input) {
   result <- list(
     depth = input[["contrib_graph-depth"]], sort = input[["contrib_graph-sort"]],
@@ -508,7 +575,9 @@ read_contrib_state <- function(input) {
 #' @return named list
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::read_pdp_state(input = list("pdp-col" = "Age", "pdp-sample" = 100))
+#' rexplainerdashboard:::read_pdp_state(
+#'   input = list("pdp-col" = "Age", "pdp-sample" = 100)
+#' )
 read_pdp_state <- function(input) {
   result <- list(
     pdp_col = input[["pdp-col"]], sample = input[["pdp-sample"]],
@@ -565,14 +634,20 @@ mod_tab_dependence_ui <- function(id, explainer, ...) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_tab_dependence_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(
-#'     "summary-summary_type" = "detailed", "summary-depth" = 5, "dependence-col" = "Age",
-#'     "dependence-color_col" = "Sex"
-#'   )
-#'   # the dependence plot, as plotly JSON
-#'   json <- output[["dependence-plot"]]
-#' })
+#' shiny::testServer(
+#'   app = mod_tab_dependence_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       "summary-summary_type" = "detailed",
+#'       "summary-depth" = 5,
+#'       "dependence-col" = "Age",
+#'       "dependence-color_col" = "Sex"
+#'     )
+#'     # the dependence plot, as plotly JSON
+#'     json <- output[["dependence-plot"]]
+#'   }
+#' )
 mod_tab_dependence_server <- function(id, explainer, pos_label = NULL, ...) {
   get_tab_options(...)
   result <- shiny::moduleServer(id, function(input, output, session) {
@@ -597,7 +672,9 @@ mod_tab_dependence_server <- function(id, explainer, pos_label = NULL, ...) {
 #' @return named list
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::read_summary_state(input = list("summary-summary_type" = "detailed"))
+#' rexplainerdashboard:::read_summary_state(
+#'   input = list("summary-summary_type" = "detailed")
+#' )
 read_summary_state <- function(input) {
   result <- list(
     summary_type = input[["summary-summary_type"]], depth = input[["summary-depth"]],
@@ -615,7 +692,9 @@ read_summary_state <- function(input) {
 #' @return named list
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::read_dependence_state(input = list("dependence-remove_outliers" = TRUE))
+#' rexplainerdashboard:::read_dependence_state(
+#'   input = list("dependence-remove_outliers" = TRUE)
+#' )
 read_dependence_state <- function(input) {
   result <- list(
     index = read_mark_row(input[["dependence-index"]]),
@@ -677,14 +756,21 @@ mod_tab_interactions_ui <- function(id, explainer, ...) {
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' shiny::testServer(app = mod_tab_interactions_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(
-#'     "summary-col" = "Sex", "summary-summary_type" = "aggregate", "summary-depth" = 4,
-#'     "dependence-col" = "Sex", "dependence-interact_col" = "Age"
-#'   )
-#'   # the dependence plot, as plotly JSON
-#'   json <- output[["dependence-plot"]]
-#' })
+#' shiny::testServer(
+#'   app = mod_tab_interactions_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       "summary-col" = "Sex",
+#'       "summary-summary_type" = "aggregate",
+#'       "summary-depth" = 4,
+#'       "dependence-col" = "Sex",
+#'       "dependence-interact_col" = "Age"
+#'     )
+#'     # the dependence plot, as plotly JSON
+#'     json <- output[["dependence-plot"]]
+#'   }
+#' )
 mod_tab_interactions_server <- function(id, explainer, pos_label = NULL, ...) {
   get_tab_options(...)
   result <- shiny::moduleServer(id, function(input, output, session) {
@@ -758,11 +844,15 @@ mod_tab_trees_ui <- function(id, explainer, ...) {
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' shiny::testServer(app = mod_tab_trees_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs("index-index" = explainer$get_index(idx = 3))
-#'   # the decision path, as HTML
-#'   html <- output[["path_table-table"]]
-#' })
+#' shiny::testServer(
+#'   app = mod_tab_trees_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs("index-index" = explainer$get_index(idx = 3))
+#'     # the decision path, as HTML
+#'     html <- output[["path_table-table"]]
+#'   }
+#' )
 mod_tab_trees_server <- function(id, explainer, pos_label = NULL, ...) {
   opts <- get_tab_options(...)
   result <- shiny::moduleServer(id, function(input, output, session) {
@@ -861,14 +951,20 @@ mod_tab_overview_ui <- function(id, explainer, ...) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_tab_overview_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(
-#'     "summary-summary_type" = "aggregate", "summary-depth" = 5,
-#'     "index-index" = explainer$get_index(idx = 3), "contrib-depth" = 4
-#'   )
-#'   # the contributions, as plotly JSON
-#'   json <- output[["contrib-plot"]]
-#' })
+#' shiny::testServer(
+#'   app = mod_tab_overview_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       "summary-summary_type" = "aggregate",
+#'       "summary-depth" = 5,
+#'       "index-index" = explainer$get_index(idx = 3),
+#'       "contrib-depth" = 4
+#'     )
+#'     # the contributions, as plotly JSON
+#'     json <- output[["contrib-plot"]]
+#'   }
+#' )
 mod_tab_overview_server <- function(id, explainer, pos_label = NULL, ...) {
   opts <- get_tab_options(...)
   result <- shiny::moduleServer(id, function(input, output, session) {

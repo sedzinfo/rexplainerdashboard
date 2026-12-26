@@ -21,7 +21,10 @@ and report.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-tab <- rexplainerdashboard:::get_builtin_tab(tab_id = "importances", explainer = explainer)
+tab <- rexplainerdashboard:::get_builtin_tab(
+  tab_id = "importances",
+  explainer = explainer
+)
 tab$heading
 }
 \keyword{internal}

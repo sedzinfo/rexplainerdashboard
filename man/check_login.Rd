@@ -22,7 +22,11 @@ the dashboard sets after a login.
 }
 \examples{
 auth <- rexplainerdashboard:::check_logins(logins = c("ann", "first-secret"))
-rexplainerdashboard:::check_login(req = list(HTTP_AUTHORIZATION = auth), auth = auth, secret = NULL)
+rexplainerdashboard:::check_login(
+  req = list(HTTP_AUTHORIZATION = auth),
+  auth = auth,
+  secret = NULL
+)
 rexplainerdashboard:::check_login(
   req = list(HTTP_COOKIE = "rexplainerdashboard_login=abc"),
   auth = auth, secret = "abc"

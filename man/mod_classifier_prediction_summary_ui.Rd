@@ -18,10 +18,16 @@ and the percentile of the prediction.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-ui <- bslib::page_fluid(mod_classifier_prediction_summary_ui(id = "prediction"))
+ui <- bslib::page_fluid(
+  mod_classifier_prediction_summary_ui(id = "prediction")
+)
 server <- function(input, output, session) {
   index <- shiny::reactive(explainer$get_index(idx = 3))
-  mod_classifier_prediction_summary_server(id = "prediction", explainer = explainer, index = index)
+  mod_classifier_prediction_summary_server(
+    id = "prediction",
+    explainer = explainer,
+    index = index
+  )
 }
 if (interactive()) shiny::shinyApp(ui = ui, server = server)
 }

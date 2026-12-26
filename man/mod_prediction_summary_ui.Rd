@@ -20,6 +20,9 @@ regression.
 }
 \examples{
 explainer <- build_demo_explainer(type = "regression")
-ui <- rexplainerdashboard:::mod_prediction_summary_ui(id = "prediction", explainer = explainer)
+ui <- rexplainerdashboard:::mod_prediction_summary_ui(
+  id = "prediction",
+  explainer = explainer
+)
 }
 \keyword{internal}

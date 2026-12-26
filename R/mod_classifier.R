@@ -13,7 +13,11 @@
 #' explainer <- build_demo_explainer(type = "classifier")
 #' ui <- bslib::page_fluid(mod_classifier_summary_ui(id = "summary"))
 #' server <- function(input, output, session) {
-#'   mod_classifier_summary_server(id = "summary", explainer = explainer, cutoff = shiny::reactive(0.5))
+#'   mod_classifier_summary_server(
+#'     id = "summary",
+#'     explainer = explainer,
+#'     cutoff = shiny::reactive(0.5)
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_classifier_summary_ui <- function(id) {
@@ -72,9 +76,15 @@ mod_classifier_summary_server <- function(id, explainer, cutoff, pos_label = NUL
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' ui <- bslib::page_fluid(mod_confusion_matrix_ui(id = "cm", explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_confusion_matrix_ui(id = "cm", explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
-#'   mod_confusion_matrix_server(id = "cm", explainer = explainer, cutoff = shiny::reactive(0.5))
+#'   mod_confusion_matrix_server(
+#'     id = "cm",
+#'     explainer = explainer,
+#'     cutoff = shiny::reactive(0.5)
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_confusion_matrix_ui <- function(id, explainer = NULL) {
@@ -153,7 +163,11 @@ mod_confusion_matrix_server <- function(id, explainer, cutoff, pos_label = NULL)
 #' explainer <- build_demo_explainer(type = "classifier")
 #' ui <- bslib::page_fluid(mod_roc_auc_ui(id = "roc"))
 #' server <- function(input, output, session) {
-#'   mod_roc_auc_server(id = "roc", explainer = explainer, cutoff = shiny::reactive(0.5))
+#'   mod_roc_auc_server(
+#'     id = "roc",
+#'     explainer = explainer,
+#'     cutoff = shiny::reactive(0.5)
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_roc_auc_ui <- function(id) {
@@ -203,7 +217,11 @@ mod_roc_auc_server <- function(id, explainer, cutoff, pos_label = NULL) {
 #' explainer <- build_demo_explainer(type = "classifier")
 #' ui <- bslib::page_fluid(mod_pr_auc_ui(id = "pr"))
 #' server <- function(input, output, session) {
-#'   mod_pr_auc_server(id = "pr", explainer = explainer, cutoff = shiny::reactive(0.5))
+#'   mod_pr_auc_server(
+#'     id = "pr",
+#'     explainer = explainer,
+#'     cutoff = shiny::reactive(0.5)
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_pr_auc_ui <- function(id) {
@@ -254,9 +272,15 @@ mod_pr_auc_server <- function(id, explainer, cutoff, pos_label = NULL) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' ui <- bslib::page_fluid(mod_precision_ui(id = "precision", explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_precision_ui(id = "precision", explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
-#'   mod_precision_server(id = "precision", explainer = explainer, cutoff = shiny::reactive(0.5))
+#'   mod_precision_server(
+#'     id = "precision",
+#'     explainer = explainer,
+#'     cutoff = shiny::reactive(0.5)
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_precision_ui <- function(id, explainer = NULL) {
@@ -341,7 +365,11 @@ mod_precision_server <- function(id, explainer, cutoff, pos_label = NULL) {
 #' explainer <- build_demo_explainer(type = "classifier")
 #' ui <- bslib::page_fluid(mod_lift_curve_ui(id = "lift"))
 #' server <- function(input, output, session) {
-#'   mod_lift_curve_server(id = "lift", explainer = explainer, cutoff = shiny::reactive(0.5))
+#'   mod_lift_curve_server(
+#'     id = "lift",
+#'     explainer = explainer,
+#'     cutoff = shiny::reactive(0.5)
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_lift_curve_ui <- function(id) {
@@ -368,11 +396,15 @@ mod_lift_curve_ui <- function(id) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_lift_curve_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(percentage = FALSE, wizard = TRUE)
-#'   # the plot, as plotly JSON
-#'   json <- output$plot
-#' })
+#' shiny::testServer(
+#'   app = mod_lift_curve_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(percentage = FALSE, wizard = TRUE)
+#'     # the plot, as plotly JSON
+#'     json <- output$plot
+#'   }
+#' )
 mod_lift_curve_server <- function(id, explainer, cutoff = NULL, pos_label = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     output$plot <- render_figure({
@@ -401,7 +433,11 @@ mod_lift_curve_server <- function(id, explainer, cutoff = NULL, pos_label = NULL
 #' explainer <- build_demo_explainer(type = "classifier")
 #' ui <- bslib::page_fluid(mod_cumulative_precision_ui(id = "cumprec"))
 #' server <- function(input, output, session) {
-#'   mod_cumulative_precision_server(id = "cumprec", explainer = explainer, cutoff = shiny::reactive(0.5))
+#'   mod_cumulative_precision_server(
+#'     id = "cumprec",
+#'     explainer = explainer,
+#'     cutoff = shiny::reactive(0.5)
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_cumulative_precision_ui <- function(id) {
@@ -423,10 +459,14 @@ mod_cumulative_precision_ui <- function(id) {
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
 #' args <- list(explainer = explainer, cutoff = shiny::reactive(0.5))
-#' shiny::testServer(app = mod_cumulative_precision_server, args = args, expr = {
-#'   # the plot, as plotly JSON
-#'   json <- output$plot
-#' })
+#' shiny::testServer(
+#'   app = mod_cumulative_precision_server,
+#'   args = args,
+#'   expr = {
+#'     # the plot, as plotly JSON
+#'     json <- output$plot
+#'   }
+#' )
 mod_cumulative_precision_server <- function(id, explainer, cutoff, pos_label = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     output$plot <- render_figure({
@@ -450,7 +490,11 @@ mod_cumulative_precision_server <- function(id, explainer, cutoff, pos_label = N
 #' explainer <- build_demo_explainer(type = "classifier")
 #' ui <- bslib::page_fluid(mod_classification_ui(id = "classification"))
 #' server <- function(input, output, session) {
-#'   mod_classification_server(id = "classification", explainer = explainer, cutoff = shiny::reactive(0.5))
+#'   mod_classification_server(
+#'     id = "classification",
+#'     explainer = explainer,
+#'     cutoff = shiny::reactive(0.5)
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_classification_ui <- function(id) {
@@ -505,10 +549,16 @@ mod_classification_server <- function(id, explainer, cutoff, pos_label = NULL) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' ui <- bslib::page_fluid(mod_classifier_prediction_summary_ui(id = "prediction"))
+#' ui <- bslib::page_fluid(
+#'   mod_classifier_prediction_summary_ui(id = "prediction")
+#' )
 #' server <- function(input, output, session) {
 #'   index <- shiny::reactive(explainer$get_index(idx = 3))
-#'   mod_classifier_prediction_summary_server(id = "prediction", explainer = explainer, index = index)
+#'   mod_classifier_prediction_summary_server(
+#'     id = "prediction",
+#'     explainer = explainer,
+#'     index = index
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_classifier_prediction_summary_ui <- function(id) {
@@ -535,13 +585,20 @@ mod_classifier_prediction_summary_ui <- function(id) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
-#' shiny::testServer(app = mod_classifier_prediction_summary_server, args = args, expr = {
-#'   session$setInputs(percentile = TRUE)
-#'   # the large number and the table, as HTML
-#'   hero <- output$hero
-#'   html <- output$table
-#' })
+#' args <- list(
+#'   explainer = explainer,
+#'   index = shiny::reactive(explainer$get_index(idx = 3))
+#' )
+#' shiny::testServer(
+#'   app = mod_classifier_prediction_summary_server,
+#'   args = args,
+#'   expr = {
+#'     session$setInputs(percentile = TRUE)
+#'     # the large number and the table, as HTML
+#'     hero <- output$hero
+#'     html <- output$table
+#'   }
+#' )
 mod_classifier_prediction_summary_server <- function(id, explainer, index = NULL, X_row = NULL,
                                                      pos_label = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {

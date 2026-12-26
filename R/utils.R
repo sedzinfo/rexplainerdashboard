@@ -167,8 +167,15 @@ normalize_cats_notencoded <- function(cats_notencoded, cats) {
 #' @return data frame with one column per feature
 #' @keywords internal
 #' @examples
-#' S <- data.frame(Age = c(0.1, -0.2), Sex_female = c(0.3, -0.1), Sex_male = c(0.2, -0.1))
-#' rexplainerdashboard:::merge_shap_columns(S = S, cats = list(Sex = c("Sex_female", "Sex_male")))
+#' S <- data.frame(
+#'   Age = c(0.1, -0.2),
+#'   Sex_female = c(0.3, -0.1),
+#'   Sex_male = c(0.2, -0.1)
+#' )
+#' rexplainerdashboard:::merge_shap_columns(
+#'   S = S,
+#'   cats = list(Sex = c("Sex_female", "Sex_male"))
+#' )
 merge_shap_columns <- function(S, cats) {
   S <- as.data.frame(S)
   for (group in names(cats)) {
@@ -193,8 +200,14 @@ merge_shap_columns <- function(S, cats) {
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' rexplainerdashboard:::resolve_pos_label(explainer = explainer, pos_label = "Not survived")
-#' rexplainerdashboard:::resolve_pos_label(explainer = explainer, pos_label = NULL)
+#' rexplainerdashboard:::resolve_pos_label(
+#'   explainer = explainer,
+#'   pos_label = "Not survived"
+#' )
+#' rexplainerdashboard:::resolve_pos_label(
+#'   explainer = explainer,
+#'   pos_label = NULL
+#' )
 resolve_pos_label <- function(explainer, pos_label) {
   if (is.null(pos_label)) {
     return(explainer$pos_label)
@@ -226,7 +239,10 @@ resolve_pos_label <- function(explainer, pos_label) {
 #' @keywords internal
 #' @examples
 #' rexplainerdashboard:::get_class_probability(p = c(0.2, 0.9), pl = 1)
-#' rexplainerdashboard:::get_class_probability(p = matrix(c(0.8, 0.1, 0.2, 0.9), ncol = 2), pl = 2)
+#' rexplainerdashboard:::get_class_probability(
+#'   p = matrix(c(0.8, 0.1, 0.2, 0.9), ncol = 2),
+#'   pl = 2
+#' )
 get_class_probability <- function(p, pl) {
   if (is.matrix(p)) {
     return(p[, pl])

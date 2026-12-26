@@ -26,13 +26,20 @@ the dependence plots.
 \examples{
 \dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-shiny::testServer(app = mod_tab_interactions_server, args = list(explainer = explainer), expr = {
-  session$setInputs(
-    "summary-col" = "Sex", "summary-summary_type" = "aggregate", "summary-depth" = 4,
-    "dependence-col" = "Sex", "dependence-interact_col" = "Age"
-  )
-  # the dependence plot, as plotly JSON
-  json <- output[["dependence-plot"]]
-})
+shiny::testServer(
+  app = mod_tab_interactions_server,
+  args = list(explainer = explainer),
+  expr = {
+    session$setInputs(
+      "summary-col" = "Sex",
+      "summary-summary_type" = "aggregate",
+      "summary-depth" = 4,
+      "dependence-col" = "Sex",
+      "dependence-interact_col" = "Age"
+    )
+    # the dependence plot, as plotly JSON
+    json <- output[["dependence-plot"]]
+  }
+)
 \dontshow{\}) # examplesIf}
 }

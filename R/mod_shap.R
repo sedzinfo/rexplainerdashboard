@@ -22,7 +22,9 @@
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' ui <- bslib::page_fluid(mod_shap_summary_ui(id = "summary", explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_shap_summary_ui(id = "summary", explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
 #'   mod_shap_summary_server(id = "summary", explainer = explainer)
 #' }
@@ -61,11 +63,19 @@ mod_shap_summary_ui <- function(id, explainer) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_shap_summary_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(summary_type = "detailed", depth = 5, index = explainer$get_index(idx = 3))
-#'   # the plot, as plotly JSON
-#'   json <- output$plot
-#' })
+#' shiny::testServer(
+#'   app = mod_shap_summary_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       summary_type = "detailed",
+#'       depth = 5,
+#'       index = explainer$get_index(idx = 3)
+#'     )
+#'     # the plot, as plotly JSON
+#'     json <- output$plot
+#'   }
+#' )
 mod_shap_summary_server <- function(id, explainer, pos_label = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     src <- session$ns("plot")
@@ -106,11 +116,18 @@ mod_shap_summary_server <- function(id, explainer, pos_label = NULL) {
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_shap_summary_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(summary_type = "aggregate", depth = 5)
-#'   json <- output$plot
-#'   rexplainerdashboard:::get_plot_click(source = session$ns("plot"), session = session)
-#' })
+#' shiny::testServer(
+#'   app = mod_shap_summary_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(summary_type = "aggregate", depth = 5)
+#'     json <- output$plot
+#'     rexplainerdashboard:::get_plot_click(
+#'       source = session$ns("plot"),
+#'       session = session
+#'     )
+#'   }
+#' )
 get_plot_click <- function(source, session) {
   result <- plotly::event_data("plotly_click", source = source, session = session)
   return(result)
@@ -127,7 +144,9 @@ get_plot_click <- function(source, session) {
 #' @return list with `feature` and `index`; `index` is `NULL` for a bar
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::parse_click(customdata = "Age::Palsson, Master. Gosta Leonard")
+#' rexplainerdashboard:::parse_click(
+#'   customdata = "Age::Palsson, Master. Gosta Leonard"
+#' )
 #' rexplainerdashboard:::parse_click(customdata = "Age")
 parse_click <- function(customdata) {
   cd <- as.character(customdata)[1]
@@ -156,7 +175,9 @@ parse_click <- function(customdata) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' ui <- bslib::page_fluid(mod_shap_dependence_ui(id = "dependence", explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_shap_dependence_ui(id = "dependence", explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
 #'   mod_shap_dependence_server(id = "dependence", explainer = explainer)
 #' }
@@ -191,11 +212,15 @@ mod_shap_dependence_ui <- function(id, explainer) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_shap_dependence_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(col = "Age", color_col = "Sex", remove_outliers = TRUE)
-#'   # the plot, as plotly JSON
-#'   json <- output$plot
-#' })
+#' shiny::testServer(
+#'   app = mod_shap_dependence_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(col = "Age", color_col = "Sex", remove_outliers = TRUE)
+#'     # the plot, as plotly JSON
+#'     json <- output$plot
+#'   }
+#' )
 mod_shap_dependence_server <- function(id, explainer, pos_label = NULL, click = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     fill_index_choices(session, "index", explainer)
@@ -252,7 +277,11 @@ mod_shap_dependence_server <- function(id, explainer, pos_label = NULL, click = 
 #' ))
 #' server <- function(input, output, session) {
 #'   index <- shiny::reactive(explainer$get_index(idx = 3))
-#'   mod_contributions_graph_server(id = "contrib", explainer = explainer, index = index)
+#'   mod_contributions_graph_server(
+#'     id = "contrib",
+#'     explainer = explainer,
+#'     index = index
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_contributions_graph_ui <- function(id, explainer, orientation = c("horizontal", "vertical")) {
@@ -286,7 +315,10 @@ mod_contributions_graph_ui <- function(id, explainer, orientation = c("horizonta
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+#' args <- list(
+#'   explainer = explainer,
+#'   index = shiny::reactive(explainer$get_index(idx = 3))
+#' )
 #' shiny::testServer(app = mod_contributions_graph_server, args = args, expr = {
 #'   session$setInputs(depth = 4, sort = "abs", orientation = "vertical")
 #'   # the plot, as plotly JSON
@@ -322,7 +354,11 @@ mod_contributions_graph_server <- function(id, explainer, index = NULL, X_row = 
 #' ui <- bslib::page_fluid(mod_contributions_table_ui(id = "contrib"))
 #' server <- function(input, output, session) {
 #'   index <- shiny::reactive(explainer$get_index(idx = 3))
-#'   mod_contributions_table_server(id = "contrib", explainer = explainer, index = index)
+#'   mod_contributions_table_server(
+#'     id = "contrib",
+#'     explainer = explainer,
+#'     index = index
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_contributions_table_ui <- function(id) {
@@ -344,7 +380,10 @@ mod_contributions_table_ui <- function(id) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+#' args <- list(
+#'   explainer = explainer,
+#'   index = shiny::reactive(explainer$get_index(idx = 3))
+#' )
 #' shiny::testServer(app = mod_contributions_table_server, args = args, expr = {
 #'   # the table, as HTML
 #'   html <- output$table
@@ -376,7 +415,9 @@ mod_contributions_table_server <- function(id, explainer, index = NULL, X_row = 
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' ui <- bslib::page_fluid(mod_interaction_summary_ui(id = "summary", explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_interaction_summary_ui(id = "summary", explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
 #'   mod_interaction_summary_server(id = "summary", explainer = explainer)
 #' }
@@ -416,11 +457,20 @@ mod_interaction_summary_ui <- function(id, explainer) {
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' shiny::testServer(app = mod_interaction_summary_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(col = "Sex", summary_type = "detailed", depth = 4, index = explainer$get_index(idx = 3))
-#'   # the plot, as plotly JSON
-#'   json <- output$plot
-#' })
+#' shiny::testServer(
+#'   app = mod_interaction_summary_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       col = "Sex",
+#'       summary_type = "detailed",
+#'       depth = 4,
+#'       index = explainer$get_index(idx = 3)
+#'     )
+#'     # the plot, as plotly JSON
+#'     json <- output$plot
+#'   }
+#' )
 mod_interaction_summary_server <- function(id, explainer, pos_label = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     src <- session$ns("plot")
@@ -462,7 +512,9 @@ mod_interaction_summary_server <- function(id, explainer, pos_label = NULL) {
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' ui <- bslib::page_fluid(mod_interaction_dependence_ui(id = "dependence", explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_interaction_dependence_ui(id = "dependence", explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
 #'   mod_interaction_dependence_server(id = "dependence", explainer = explainer)
 #' }
@@ -504,12 +556,20 @@ mod_interaction_dependence_ui <- function(id, explainer) {
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' shiny::testServer(app = mod_interaction_dependence_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(col = "Age", interact_col = "Sex", remove_outliers = TRUE)
-#'   # the plots, as plotly JSON
-#'   json <- output$plot
-#'   json_reverse <- output$plot_reverse
-#' })
+#' shiny::testServer(
+#'   app = mod_interaction_dependence_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       col = "Age",
+#'       interact_col = "Sex",
+#'       remove_outliers = TRUE
+#'     )
+#'     # the plots, as plotly JSON
+#'     json <- output$plot
+#'     json_reverse <- output$plot_reverse
+#'   }
+#' )
 mod_interaction_dependence_server <- function(id, explainer, pos_label = NULL, selection = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     fill_index_choices(session, "index", explainer)

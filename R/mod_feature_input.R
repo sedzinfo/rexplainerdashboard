@@ -14,7 +14,9 @@
 #' @return character string
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::get_feature_input_id(col = "No_of_siblings_plus_spouses_on_board")
+#' rexplainerdashboard:::get_feature_input_id(
+#'   col = "No_of_siblings_plus_spouses_on_board"
+#' )
 get_feature_input_id <- function(col) {
   result <- paste0("feat_", make.names(col))
   return(result)
@@ -299,13 +301,20 @@ build_widget_rows <- function(widgets, n_cols) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_feature_input_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(
-#'     feat_Age = 30, feat_PassengerClass = 1, feat_Fare = 50, feat_Sex = "female",
-#'     feat_No_of_siblings_plus_spouses_on_board = 0
-#'   )
-#'   session$returned()
-#' })
+#' shiny::testServer(
+#'   app = mod_feature_input_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(
+#'       feat_Age = 30,
+#'       feat_PassengerClass = 1,
+#'       feat_Fare = 50,
+#'       feat_Sex = "female",
+#'       feat_No_of_siblings_plus_spouses_on_board = 0
+#'     )
+#'     session$returned()
+#'   }
+#' )
 mod_feature_input_server <- function(id, explainer, load_from = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     cols <- names(explainer$X_cats)
@@ -344,12 +353,17 @@ mod_feature_input_server <- function(id, explainer, load_from = NULL) {
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_feature_input_server, args = list(explainer = explainer), expr = {
-#'   rexplainerdashboard:::fill_feature_inputs(
-#'     session = session, explainer = explainer,
-#'     index = explainer$get_index(idx = 3)
-#'   )
-#' })
+#' shiny::testServer(
+#'   app = mod_feature_input_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     rexplainerdashboard:::fill_feature_inputs(
+#'       session = session,
+#'       explainer = explainer,
+#'       index = explainer$get_index(idx = 3)
+#'     )
+#'   }
+#' )
 fill_feature_inputs <- function(session, explainer, index) {
   row <- explainer$get_X_cats_row(index = index)
   for (col in names(row)) {
@@ -420,7 +434,12 @@ expand_cats_row <- function(row_cats, explainer) {
 #'   shiny::numericInput(inputId = "a", label = "a", value = 1),
 #'   shiny::numericInput(inputId = "b", label = "b", value = 2)
 #' )
-#' rexplainerdashboard:::build_widget_column(widgets = widgets, i = 1, per_col = 1, n_cols = 2)
+#' rexplainerdashboard:::build_widget_column(
+#'   widgets = widgets,
+#'   i = 1,
+#'   per_col = 1,
+#'   n_cols = 2
+#' )
 build_widget_column <- function(widgets, i, per_col, n_cols) {
   lo <- (i - 1) * per_col + 1
   hi <- min(i * per_col, length(widgets))

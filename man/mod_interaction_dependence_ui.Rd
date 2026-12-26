@@ -27,7 +27,9 @@ and the order of its categories.
 \examples{
 \dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-ui <- bslib::page_fluid(mod_interaction_dependence_ui(id = "dependence", explainer = explainer))
+ui <- bslib::page_fluid(
+  mod_interaction_dependence_ui(id = "dependence", explainer = explainer)
+)
 server <- function(input, output, session) {
   mod_interaction_dependence_server(id = "dependence", explainer = explainer)
 }

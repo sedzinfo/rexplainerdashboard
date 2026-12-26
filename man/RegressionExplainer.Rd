@@ -71,7 +71,11 @@ if (interactive()) fig
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "regression")
-fig <- explainer$plot_y_vs_feature(col = "PassengerClass", display = "observed", winsor = 2)
+fig <- explainer$plot_y_vs_feature(
+  col = "PassengerClass",
+  display = "observed",
+  winsor = 2
+)
 if (interactive()) fig
 }
 \section{Super class}{
@@ -414,7 +418,11 @@ to 49}
   \subsection{Examples}{
     \if{html}{\out{<div class="r example copy">}}
     \preformatted{explainer <- build_demo_explainer(type = "regression")
-fig <- explainer$plot_y_vs_feature(col = "PassengerClass", display = "observed", winsor = 2)
+fig <- explainer$plot_y_vs_feature(
+  col = "PassengerClass",
+  display = "observed",
+  winsor = 2
+)
 if (interactive()) fig
 }
     \if{html}{\out{</div>}}

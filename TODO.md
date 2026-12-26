@@ -11,12 +11,15 @@
   The Help pages have been live since 2026-12-22 (GitHub Pages), but there is no R-universe
   build. The README title is `# rexplainerdashboard`, without the ": what it is" that
   AGENTS.md's README layout asks for.
-- [ ] `R CMD check --as-cran` (2026-12-22, as the R-CMD-check workflow runs it): 2 NOTEs, which
-  do not fail the workflow. "Rd line widths": 21 help pages have example lines wider than 100
-  characters (styler does not break long lines), for example `build_report_header()` and
-  `build_report_importances()`. Break those lines in the roxygen examples. "CRAN incoming
-  feasibility": two README links redirect (sedzinfo/TODO.md). Without `--as-cran` the check
-  gives Status OK.
+- [ ] `R CMD check --as-cran` (2026-12-22, as the R-CMD-check workflow runs it): a NOTE, which
+  does not fail the workflow. "CRAN incoming feasibility": two README links redirect
+  (sedzinfo/TODO.md). Without `--as-cran` the check gives Status OK.
+- [ ] PDF manual (2026-12-26): 41 lines outside the examples run past the right margin, 10 of
+  them by more than an inch, because LaTeX breaks code only at a space. The worst are `pr` of
+  `plot_pr_auc()`, `show_metrics` of `ClassifierExplainer`, the details of `build_tab()`, `cats`
+  of `build_explainer()`, the tab options of `run_app()` and `roc` of `plot_roc_auc()`. Fix: put
+  spaces in the code, such as `list(Sex = c("Sex_female", "Sex_male"))`, and write "the method
+  `compute_pr_auc_curve()`" for `ClassifierExplainer$compute_pr_auc_curve()`.
 - [ ] The repository has been public since 2026-12-08, but the README still says "While the
   repository is private, this needs a GitHub token": remove that paragraph. The README code is
   still in the old compact style (`d<-get_titanic_survival()`), not in `styler::tidyverse_style()`.

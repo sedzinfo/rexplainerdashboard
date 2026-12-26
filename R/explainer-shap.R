@@ -85,8 +85,14 @@ guess_shap_method <- function(model) {
 #' @return "raw", "logodds" or "probability"
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::get_shap_output_scale(method = "xgboost", is_classifier = TRUE)
-#' rexplainerdashboard:::get_shap_output_scale(method = "kernel", is_classifier = TRUE)
+#' rexplainerdashboard:::get_shap_output_scale(
+#'   method = "xgboost",
+#'   is_classifier = TRUE
+#' )
+#' rexplainerdashboard:::get_shap_output_scale(
+#'   method = "kernel",
+#'   is_classifier = TRUE
+#' )
 get_shap_output_scale <- function(method, is_classifier) {
   if (!is_classifier) {
     return("raw")
@@ -128,7 +134,11 @@ get_shap_output_scale <- function(method, is_classifier) {
 #' d <- get_titanic_fare()
 #' cols <- c("Age", "PassengerClass")
 #' model <- stats::lm(y ~ ., data = cbind(d$X_train[, cols], y = d$y_train))
-#' sv <- compute_shap(model = model, X = d$X_test[1:20, cols], method = "linear")
+#' sv <- compute_shap(
+#'   model = model,
+#'   X = d$X_test[1:20, cols],
+#'   method = "linear"
+#' )
 #' head(shapviz::get_shap_values(sv))
 compute_shap <- function(model, X, X_background = NULL, method = "guess", pred_wrapper = NULL,
                          interactions = FALSE, unified = NULL, shap_kwargs = NULL) {

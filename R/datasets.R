@@ -101,7 +101,10 @@ read_titanic_test <- function() {
 #' @keywords internal
 #' @examples
 #' X <- data.frame(Age = c(22, 38, 22))
-#' rexplainerdashboard:::set_passenger_index(X = X, names = c("Ann", "Bob", "Ann"))
+#' rexplainerdashboard:::set_passenger_index(
+#'   X = X,
+#'   names = c("Ann", "Bob", "Ann")
+#' )
 set_passenger_index <- function(X, names) {
   rownames(X) <- make.unique(names)
   return(X)
@@ -275,7 +278,12 @@ build_demo_explainer <- function(type = c("classifier", "regression"),
 #' @examples
 #' d <- get_titanic_survival()
 #' X <- d$X_train[, c("Age", "Fare", "Sex_female", "Sex_male")]
-#' model <- rexplainerdashboard:::fit_demo_model(X = X, y = d$y_train, type = "classifier", model = "linear")
+#' model <- rexplainerdashboard:::fit_demo_model(
+#'   X = X,
+#'   y = d$y_train,
+#'   type = "classifier",
+#'   model = "linear"
+#' )
 #' stats::coef(model)
 fit_demo_model <- function(X, y, type, model) {
   is_clf <- identical(type, "classifier")

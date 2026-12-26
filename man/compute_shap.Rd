@@ -51,6 +51,10 @@ Computes the SHAP values of a fitted model with the method that fits it.
 d <- get_titanic_fare()
 cols <- c("Age", "PassengerClass")
 model <- stats::lm(y ~ ., data = cbind(d$X_train[, cols], y = d$y_train))
-sv <- compute_shap(model = model, X = d$X_test[1:20, cols], method = "linear")
+sv <- compute_shap(
+  model = model,
+  X = d$X_test[1:20, cols],
+  method = "linear"
+)
 head(shapviz::get_shap_values(sv))
 }

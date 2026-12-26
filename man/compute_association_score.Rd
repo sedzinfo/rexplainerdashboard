@@ -27,6 +27,9 @@ cheap stand-in for SHAP interaction values.
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
 sv <- explainer$get_shap_values_df_cats()$Age
-rexplainerdashboard:::compute_association_score(v = explainer$X_cats$Sex, sv = sv)
+rexplainerdashboard:::compute_association_score(
+  v = explainer$X_cats$Sex,
+  sv = sv
+)
 }
 \keyword{internal}

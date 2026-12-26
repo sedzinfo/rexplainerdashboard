@@ -17,6 +17,8 @@ Reads the selections of a tab from the reactive that its server returns.
 }
 \examples{
 rexplainerdashboard:::read_tab_state(state = NULL)
-shiny::isolate(rexplainerdashboard:::read_tab_state(state = shiny::reactive(list(depth = 5))))
+shiny::isolate(rexplainerdashboard:::read_tab_state(
+  state = shiny::reactive(list(depth = 5))
+))
 }
 \keyword{internal}

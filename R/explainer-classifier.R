@@ -10,7 +10,10 @@
 #' @return number from 0 to 1, or `NA` without both classes
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::compute_auc(y = c(0, 0, 1, 1), p = c(0.1, 0.6, 0.4, 0.9))
+#' rexplainerdashboard:::compute_auc(
+#'   y = c(0, 0, 1, 1),
+#'   p = c(0.1, 0.6, 0.4, 0.9)
+#' )
 compute_auc <- function(y, p) {
   y <- as.numeric(y)
   pos <- p[y == 1]
@@ -35,7 +38,10 @@ compute_auc <- function(y, p) {
 #' @return list with `thresholds`, `tp` and `fp`
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::compute_threshold_counts(p = c(0.1, 0.6, 0.4, 0.9), y = c(0, 0, 1, 1))
+#' rexplainerdashboard:::compute_threshold_counts(
+#'   p = c(0.1, 0.6, 0.4, 0.9),
+#'   y = c(0, 0, 1, 1)
+#' )
 compute_threshold_counts <- function(p, y) {
   ord <- order(p, decreasing = TRUE)
   p <- p[ord]
@@ -56,7 +62,10 @@ compute_threshold_counts <- function(p, y) {
 #' @return number from 0 to 1, or `NA` without positives
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::compute_average_precision(y = c(0, 0, 1, 1), p = c(0.1, 0.6, 0.4, 0.9))
+#' rexplainerdashboard:::compute_average_precision(
+#'   y = c(0, 0, 1, 1),
+#'   p = c(0.1, 0.6, 0.4, 0.9)
+#' )
 compute_average_precision <- function(y, p) {
   cc <- compute_threshold_counts(p, y)
   n_pos <- sum(y == 1)
@@ -80,7 +89,11 @@ compute_average_precision <- function(y, p) {
 #' @return named list: accuracy, precision, recall, f1, roc_auc, pr_auc and log_loss
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::compute_classifier_metrics(y = c(0, 0, 1, 1), p = c(0.1, 0.6, 0.4, 0.9), cutoff = 0.5)
+#' rexplainerdashboard:::compute_classifier_metrics(
+#'   y = c(0, 0, 1, 1),
+#'   p = c(0.1, 0.6, 0.4, 0.9),
+#'   cutoff = 0.5
+#' )
 compute_classifier_metrics <- function(y, p, cutoff = 0.5) {
   pred <- as.numeric(p >= cutoff)
   tp <- sum(pred == 1 & y == 1)
@@ -248,7 +261,10 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
     #' explainer$get_random_index(y_values = 1, pred_proba_min = 0.5)
-    #' explainer$get_random_index(pred_percentile_min = 0.9, feature_filters = list(Sex = "female"))
+    #' explainer$get_random_index(
+    #'   pred_percentile_min = 0.9,
+    #'   feature_filters = list(Sex = "female")
+    #' )
     get_random_index = function(y_values = NULL, pred_proba_min = NULL, pred_proba_max = NULL,
                                 pred_percentile_min = NULL, pred_percentile_max = NULL,
                                 feature_filters = NULL, pos_label = NULL, ...) {
@@ -580,7 +596,10 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @return plotly figure
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' fig <- explainer$plot_confusion_matrix(cutoff = 0.5, normalize = "observed")
+    #' fig <- explainer$plot_confusion_matrix(
+    #'   cutoff = 0.5,
+    #'   normalize = "observed"
+    #' )
     #' if (interactive()) fig
     plot_confusion_matrix = function(cutoff = 0.5, percentage = TRUE, pos_label = NULL, binary = TRUE,
                                      normalize = c("all", "observed", "pred")) {
@@ -601,7 +620,11 @@ ClassifierExplainer <- R6::R6Class("ClassifierExplainer",
     #' @return plotly figure
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' fig <- explainer$plot_precision(cutoff = 0.5, quantiles = 8, multiclass = TRUE)
+    #' fig <- explainer$plot_precision(
+    #'   cutoff = 0.5,
+    #'   quantiles = 8,
+    #'   multiclass = TRUE
+    #' )
     #' if (interactive()) fig
     plot_precision = function(bin_size = 0.1, cutoff = 0.5, pos_label = NULL, quantiles = NULL,
                               multiclass = FALSE) {

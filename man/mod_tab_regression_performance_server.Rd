@@ -24,9 +24,13 @@ Runs the performance tab of a regression model.
 \examples{
 explainer <- build_demo_explainer(type = "regression")
 shiny::testServer(
-  app = mod_tab_regression_performance_server, args = list(explainer = explainer),
+  app = mod_tab_regression_performance_server,
+  args = list(explainer = explainer),
   expr = {
-    session$setInputs("residuals-vs" = "actual", "residuals-kind" = "difference")
+    session$setInputs(
+      "residuals-vs" = "actual",
+      "residuals-kind" = "difference"
+    )
     # the residuals plot, as plotly JSON
     json <- output[["residuals-plot"]]
   }

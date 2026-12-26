@@ -51,8 +51,12 @@ squeeze the rest.
 \examples{
 explainer <- build_demo_explainer(type = "regression")
 fig <- plot_y_vs_feature(
-  x = explainer$X_cats$Sex, y = explainer$y, col_name = "Sex", y_name = "Fare",
-  is_cat = TRUE, winsor = 2
+  x = explainer$X_cats$Sex,
+  y = explainer$y,
+  col_name = "Sex",
+  y_name = "Fare",
+  is_cat = TRUE,
+  winsor = 2
 )
 if (interactive()) fig
 }

@@ -78,7 +78,10 @@ fold_levels <- function(x, n = 3) {
 #' @return character vector of colors, one per level
 #' @keywords internal
 #' @examples
-#' groups <- rexplainerdashboard:::fold_levels(x = c("a", "a", "b", "c", "d", NA), n = 2)
+#' groups <- rexplainerdashboard:::fold_levels(
+#'   x = c("a", "a", "b", "c", "d", NA),
+#'   n = 2
+#' )
 #' rexplainerdashboard:::get_level_colors(groups = groups)
 get_level_colors <- function(groups) {
   result <- .series[seq_len(nlevels(groups))]
@@ -129,7 +132,10 @@ style_plot <- function(fig) {
 #' @return character vector of labels
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::wrap_labels(x = c("Age", "No_of_siblings_plus_spouses_on_board"), width = 20)
+#' rexplainerdashboard:::wrap_labels(
+#'   x = c("Age", "No_of_siblings_plus_spouses_on_board"),
+#'   width = 20
+#' )
 wrap_labels <- function(x, width = 20) {
   x <- as.character(x)
   result <- x
@@ -190,7 +196,10 @@ get_shap_axis_title <- function(model_output = "raw") {
 #' @importFrom stats quantile
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::compute_color_position(v = c(1, 5, 10, -999), na_fill = -999)
+#' rexplainerdashboard:::compute_color_position(
+#'   v = c(1, 5, 10, -999),
+#'   na_fill = -999
+#' )
 compute_color_position <- function(v, na_fill = NULL) {
   if (is.numeric(v)) {
     v <- as.numeric(v)
@@ -302,7 +311,12 @@ plot_importances <- function(importance_df, descriptions = NULL, units = "", sou
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
 #' cm <- explainer$compute_confusion_matrix(cutoff = 0.5)
-#' fig <- plot_confusion_matrix(cm = cm, percentage = TRUE, labels = rownames(cm), normalize = "observed")
+#' fig <- plot_confusion_matrix(
+#'   cm = cm,
+#'   percentage = TRUE,
+#'   labels = rownames(cm),
+#'   normalize = "observed"
+#' )
 #' if (interactive()) fig
 plot_confusion_matrix <- function(cm, percentage = TRUE, labels = c("neg", "pos"),
                                   normalize = c("all", "observed", "pred")) {
@@ -347,7 +361,10 @@ plot_confusion_matrix <- function(cm, percentage = TRUE, labels = c("neg", "pos"
 #' @return position of the point
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::get_cutoff_point(thresholds = c(Inf, 0.9, 0.6, 0.4, 0.1), cutoff = 0.5)
+#' rexplainerdashboard:::get_cutoff_point(
+#'   thresholds = c(Inf, 0.9, 0.6, 0.4, 0.1),
+#'   cutoff = 0.5
+#' )
 get_cutoff_point <- function(thresholds, cutoff) {
   result <- max(which(thresholds >= cutoff))
   return(result)
@@ -452,7 +469,10 @@ plot_pr_auc <- function(pr, cutoff = NULL) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' fig <- plot_precision(precision_df = explainer$get_precision_df(bin_size = 0.1), cutoff = 0.5)
+#' fig <- plot_precision(
+#'   precision_df = explainer$get_precision_df(bin_size = 0.1),
+#'   cutoff = 0.5
+#' )
 #' if (interactive()) fig
 plot_precision <- function(precision_df, cutoff = NULL, labels = NULL, pos_label = NULL) {
   df <- precision_df
@@ -513,7 +533,12 @@ plot_precision <- function(precision_df, cutoff = NULL, labels = NULL, pos_label
 #' @keywords internal
 #' @examples
 #' line <- rexplainerdashboard:::generate_vline(x = 2)
-#' fig <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
+#' fig <- plotly::plot_ly(
+#'   x = 1:3,
+#'   y = c(2, 1, 3),
+#'   type = "scatter",
+#'   mode = "lines"
+#' )
 #' fig <- plotly::layout(p = fig, shapes = list(line))
 generate_vline <- function(x) {
   result <- list(type = "line", x0 = x, x1 = x, y0 = 0, y1 = 1, yref = "paper", line = list(color = .ink2, width = 1))
@@ -536,7 +561,10 @@ generate_vline <- function(x) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' fig <- plot_lift_curve(lift_df = explainer$get_liftcurve_df(), percentile = 0.3)
+#' fig <- plot_lift_curve(
+#'   lift_df = explainer$get_liftcurve_df(),
+#'   percentile = 0.3
+#' )
 #' if (interactive()) fig
 plot_lift_curve <- function(lift_df, percentile = NULL, add_wizard = TRUE, percentage = TRUE) {
   n <- nrow(lift_df)
@@ -594,7 +622,10 @@ plot_lift_curve <- function(lift_df, percentile = NULL, add_wizard = TRUE, perce
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' fig <- plot_cumulative_precision(lift_df = explainer$get_liftcurve_df(), percentile = 0.3)
+#' fig <- plot_cumulative_precision(
+#'   lift_df = explainer$get_liftcurve_df(),
+#'   percentile = 0.3
+#' )
 #' if (interactive()) fig
 plot_cumulative_precision <- function(lift_df, percentile = NULL) {
   result <- plotly::plot_ly(lift_df,
@@ -716,7 +747,11 @@ plot_predicted_vs_actual <- function(y, preds, target = "", units = "", log_x = 
 #' @return numeric vector of residuals
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::compute_residuals(y = c(10, 20, 0), preds = c(12, 15, 3), kind = "log-ratio")
+#' rexplainerdashboard:::compute_residuals(
+#'   y = c(10, 20, 0),
+#'   preds = c(12, 15, 3),
+#'   kind = "log-ratio"
+#' )
 compute_residuals <- function(y, preds, kind = c("difference", "ratio", "log-ratio")) {
   kind <- match.arg(kind)
   if (kind == "difference") {
@@ -747,7 +782,12 @@ compute_residuals <- function(y, preds, kind = c("difference", "ratio", "log-rat
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' fig <- plot_residuals(y = explainer$y, preds = explainer$preds, vs_actual = FALSE, residuals = "difference")
+#' fig <- plot_residuals(
+#'   y = explainer$y,
+#'   preds = explainer$preds,
+#'   vs_actual = FALSE,
+#'   residuals = "difference"
+#' )
 #' if (interactive()) fig
 plot_residuals <- function(y, preds, vs_actual = FALSE, residuals = c("difference", "ratio", "log-ratio")) {
   residuals <- match.arg(residuals)
@@ -800,8 +840,12 @@ plot_residuals <- function(y, preds, vs_actual = FALSE, residuals = c("differenc
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
 #' fig <- plot_y_vs_feature(
-#'   x = explainer$X_cats$Sex, y = explainer$y, col_name = "Sex", y_name = "Fare",
-#'   is_cat = TRUE, winsor = 2
+#'   x = explainer$X_cats$Sex,
+#'   y = explainer$y,
+#'   col_name = "Sex",
+#'   y_name = "Fare",
+#'   is_cat = TRUE,
+#'   winsor = 2
 #' )
 #' if (interactive()) fig
 plot_y_vs_feature <- function(x, y, col_name = "", y_name = "y", points = TRUE, is_cat = FALSE, na_fill = NULL,
@@ -1084,8 +1128,15 @@ plot_dependence <- function(x, shap_values, feature_name = "", color_values = NU
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' contrib <- explainer$get_contrib_df(index = explainer$get_index(idx = 1), topx = 4)
-#' fig <- plot_contributions(contrib_df = contrib, target = "Survival", orientation = "vertical")
+#' contrib <- explainer$get_contrib_df(
+#'   index = explainer$get_index(idx = 1),
+#'   topx = 4
+#' )
+#' fig <- plot_contributions(
+#'   contrib_df = contrib,
+#'   target = "Survival",
+#'   orientation = "vertical"
+#' )
 #' if (interactive()) fig
 plot_contributions <- function(contrib_df, target = "", higher_is_better = TRUE, round = 3,
                                orientation = c("horizontal", "vertical")) {
@@ -1152,8 +1203,16 @@ plot_contributions <- function(contrib_df, target = "", higher_is_better = TRUE,
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' pdp <- explainer$compute_pdp_df(col = "Age", index = explainer$get_index(idx = 1), n_grid_points = 8)
-#' fig <- plot_pdp(pdp = pdp, feature_name = "Age", y_title = "Survival = Survived")
+#' pdp <- explainer$compute_pdp_df(
+#'   col = "Age",
+#'   index = explainer$get_index(idx = 1),
+#'   n_grid_points = 8
+#' )
+#' fig <- plot_pdp(
+#'   pdp = pdp,
+#'   feature_name = "Age",
+#'   y_title = "Survival = Survived"
+#' )
 #' if (interactive()) fig
 plot_pdp <- function(pdp, feature_name = "", y_title = "Predicted", n_ice = 100) {
   if (isTRUE(pdp$is_cat)) {
@@ -1221,7 +1280,10 @@ plot_pdp <- function(pdp, feature_name = "", y_title = "Predicted", n_ice = 100)
 #' @export
 #' @examplesIf requireNamespace("ranger", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "ranger")
-#' tree_df <- get_tree_predictions(explainer = explainer, index = explainer$get_index(idx = 1))
+#' tree_df <- get_tree_predictions(
+#'   explainer = explainer,
+#'   index = explainer$get_index(idx = 1)
+#' )
 #' fig <- plot_tree_predictions(
 #'   tree_df = tree_df, final_prediction = explainer$get_pred_probas()[1],
 #'   highlight_tree = 3

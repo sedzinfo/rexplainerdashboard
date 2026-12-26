@@ -22,7 +22,11 @@ descriptions, the table of feature descriptions.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-tab <- mod_tab_importances_ui(id = "importances", explainer = explainer, no_permutations = TRUE)
+tab <- mod_tab_importances_ui(
+  id = "importances",
+  explainer = explainer,
+  no_permutations = TRUE
+)
 ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
 server <- function(input, output, session) {
   mod_tab_importances_server(id = "importances", explainer = explainer)

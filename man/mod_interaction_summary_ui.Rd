@@ -24,7 +24,9 @@ The detailed summary also offers a row to mark in every feature.
 \examples{
 \dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-ui <- bslib::page_fluid(mod_interaction_summary_ui(id = "summary", explainer = explainer))
+ui <- bslib::page_fluid(
+  mod_interaction_summary_ui(id = "summary", explainer = explainer)
+)
 server <- function(input, output, session) {
   mod_interaction_summary_server(id = "summary", explainer = explainer)
 }

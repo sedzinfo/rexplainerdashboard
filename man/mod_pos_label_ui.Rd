@@ -19,7 +19,9 @@ Builds the UI of the class selector: a dropdown of the classes of a classifier.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-ui <- bslib::page_fluid(mod_pos_label_ui(id = "pos_label", explainer = explainer))
+ui <- bslib::page_fluid(
+  mod_pos_label_ui(id = "pos_label", explainer = explainer)
+)
 server <- function(input, output, session) {
   mod_pos_label_server(id = "pos_label", explainer = explainer)
 }

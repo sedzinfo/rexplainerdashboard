@@ -15,7 +15,11 @@
 #' ui <- bslib::page_fluid(mod_tree_predictions_ui(id = "trees"))
 #' server <- function(input, output, session) {
 #'   index <- shiny::reactive(explainer$get_index(idx = 3))
-#'   mod_tree_predictions_server(id = "trees", explainer = explainer, index = index)
+#'   mod_tree_predictions_server(
+#'     id = "trees",
+#'     explainer = explainer,
+#'     index = index
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 mod_tree_predictions_ui <- function(id) {
@@ -37,7 +41,10 @@ mod_tree_predictions_ui <- function(id) {
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+#' args <- list(
+#'   explainer = explainer,
+#'   index = shiny::reactive(explainer$get_index(idx = 3))
+#' )
 #' shiny::testServer(app = mod_tree_predictions_server, args = args, expr = {
 #'   # the plot, as plotly JSON
 #'   json <- output$plot
@@ -109,7 +116,8 @@ mod_decisionpath_table_ui <- function(id) {
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
 #' args <- list(
-#'   explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)),
+#'   explainer = explainer,
+#'   index = shiny::reactive(explainer$get_index(idx = 3)),
 #'   tree_idx = shiny::reactive(1)
 #' )
 #' shiny::testServer(app = mod_decisionpath_table_server, args = args, expr = {
@@ -172,7 +180,8 @@ mod_decisionpath_graph_ui <- function(id) {
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
 #' args <- list(
-#'   explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)),
+#'   explainer = explainer,
+#'   index = shiny::reactive(explainer$get_index(idx = 3)),
 #'   tree_idx = shiny::reactive(1)
 #' )
 #' shiny::testServer(app = mod_decisionpath_graph_server, args = args, expr = {

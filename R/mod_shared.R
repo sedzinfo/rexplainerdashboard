@@ -20,7 +20,9 @@
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' ui <- bslib::page_fluid(mod_pos_label_ui(id = "pos_label", explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_pos_label_ui(id = "pos_label", explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
 #'   mod_pos_label_server(id = "pos_label", explainer = explainer)
 #' }
@@ -49,10 +51,14 @@ mod_pos_label_ui <- function(id, explainer) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_pos_label_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(pos_label = "Not survived")
-#'   session$returned()
-#' })
+#' shiny::testServer(
+#'   app = mod_pos_label_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(pos_label = "Not survived")
+#'     session$returned()
+#'   }
+#' )
 mod_pos_label_server <- function(id, explainer) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     if (!inherits(explainer, "ClassifierExplainer")) {
@@ -81,7 +87,9 @@ mod_pos_label_server <- function(id, explainer) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' ui <- bslib::page_fluid(mod_random_index_ui(id = "index", explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_random_index_ui(id = "index", explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
 #'   mod_random_index_server(id = "index", explainer = explainer)
 #' }
@@ -117,7 +125,10 @@ mod_random_index_ui <- function(id, explainer, label = NULL) {
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' rexplainerdashboard:::build_classifier_filters(ns = shiny::NS("index"), explainer = explainer)
+#' rexplainerdashboard:::build_classifier_filters(
+#'   ns = shiny::NS("index"),
+#'   explainer = explainer
+#' )
 build_classifier_filters <- function(ns, explainer) {
   labels <- NULL
   if (!is.null(explainer$y)) {
@@ -158,7 +169,10 @@ build_classifier_filters <- function(ns, explainer) {
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "regression")
-#' rexplainerdashboard:::build_regression_filters(ns = shiny::NS("index"), explainer = explainer)
+#' rexplainerdashboard:::build_regression_filters(
+#'   ns = shiny::NS("index"),
+#'   explainer = explainer
+#' )
 build_regression_filters <- function(ns, explainer) {
   has_y <- !is.null(explainer$y)
   choices <- c("predicted value" = "preds")
@@ -320,7 +334,10 @@ mod_random_index_server <- function(id, explainer, pos_label = NULL, feature_fil
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
 #' filters <- list(labels = "Survived", on = "proba", proba = c(0.5, 1))
-#' rexplainerdashboard:::pick_random_index(explainer = explainer, filters = filters)
+#' rexplainerdashboard:::pick_random_index(
+#'   explainer = explainer,
+#'   filters = filters
+#' )
 pick_random_index <- function(explainer, filters = list(), pos_label = NULL, feature_filters = NULL) {
   if (inherits(explainer, "ClassifierExplainer")) {
     y_vals <- NULL
@@ -373,7 +390,9 @@ pick_random_index <- function(explainer, filters = list(), pos_label = NULL, fea
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' ui <- bslib::page_fluid(mod_cutoff_ui(id = "cutoff", value = 0.5, explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_cutoff_ui(id = "cutoff", value = 0.5, explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
 #'   mod_cutoff_server(id = "cutoff", explainer = explainer)
 #' }
@@ -409,11 +428,15 @@ mod_cutoff_ui <- function(id, value = 0.5, explainer = NULL) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_cutoff_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(cutoff = 0.5, percentile = 50)
-#'   session$setInputs(percentile = 20)
-#'   session$returned()
-#' })
+#' shiny::testServer(
+#'   app = mod_cutoff_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(cutoff = 0.5, percentile = 50)
+#'     session$setInputs(percentile = 20)
+#'     session$returned()
+#'   }
+#' )
 mod_cutoff_server <- function(id, explainer = NULL, pos_label = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     if (!is.null(explainer)) {
@@ -476,7 +499,10 @@ mod_cutoff_server <- function(id, explainer = NULL, pos_label = NULL) {
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' rexplainerdashboard:::build_features_input(input_id = "depth", explainer = explainer)
+#' rexplainerdashboard:::build_features_input(
+#'   input_id = "depth",
+#'   explainer = explainer
+#' )
 build_features_input <- function(input_id, explainer, label = "Number of features:") {
   result <- shiny::numericInput(input_id, label,
     value = min(10, explainer$n_features), min = 1,
@@ -499,7 +525,11 @@ build_features_input <- function(input_id, explainer, label = "Number of feature
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' rexplainerdashboard:::build_feature_select(input_id = "col", explainer = explainer, none = TRUE)
+#' rexplainerdashboard:::build_feature_select(
+#'   input_id = "col",
+#'   explainer = explainer,
+#'   none = TRUE
+#' )
 build_feature_select <- function(input_id, explainer, label = "Feature:", none = FALSE, selected = NULL) {
   cols <- explainer$get_columns_ranked_by_shap()
   if (none) {
@@ -547,7 +577,11 @@ build_cats_panel <- function(ns, explainer, inputs, ...) {
 #' @importFrom shiny numericInput
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::build_cats_inputs(ns = shiny::NS("dependence"), topx = 10, sort = "freq")
+#' rexplainerdashboard:::build_cats_inputs(
+#'   ns = shiny::NS("dependence"),
+#'   topx = 10,
+#'   sort = "freq"
+#' )
 build_cats_inputs <- function(ns, topx = 10, sort = "freq") {
   topx_input <- shiny::numericInput(ns("cats_topx"), "Categories:", value = topx, min = 1)
   result <- build_two_columns(NULL, topx_input, NULL, build_cats_sort_input(ns("cats_sort"), sort))
@@ -565,7 +599,10 @@ build_cats_inputs <- function(ns, topx = 10, sort = "freq") {
 #' @importFrom shiny selectInput
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::build_cats_sort_input(input_id = "cats_sort", selected = "alphabet")
+#' rexplainerdashboard:::build_cats_sort_input(
+#'   input_id = "cats_sort",
+#'   selected = "alphabet"
+#' )
 build_cats_sort_input <- function(input_id, selected = "freq", shap = TRUE) {
   choices <- c(
     "most frequent first" = "freq", "alphabetical" = "alphabet",
@@ -613,7 +650,11 @@ build_mark_row_input <- function(input_id, label = "Mark a row:") {
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
 #' server <- function(input, output, session) {
-#'   rexplainerdashboard:::fill_index_choices(session = session, input_id = "index", explainer = explainer)
+#'   rexplainerdashboard:::fill_index_choices(
+#'     session = session,
+#'     input_id = "index",
+#'     explainer = explainer
+#'   )
 #' }
 fill_index_choices <- function(session, input_id, explainer, selected = NULL) {
   shiny::updateSelectizeInput(session, input_id,

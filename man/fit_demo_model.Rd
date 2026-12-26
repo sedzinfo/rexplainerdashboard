@@ -24,7 +24,12 @@ Fits a small model of one of the supported kinds to the titanic training rows.
 \examples{
 d <- get_titanic_survival()
 X <- d$X_train[, c("Age", "Fare", "Sex_female", "Sex_male")]
-model <- rexplainerdashboard:::fit_demo_model(X = X, y = d$y_train, type = "classifier", model = "linear")
+model <- rexplainerdashboard:::fit_demo_model(
+  X = X,
+  y = d$y_train,
+  type = "classifier",
+  model = "linear"
+)
 stats::coef(model)
 }
 \keyword{internal}

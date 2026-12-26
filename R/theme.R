@@ -93,8 +93,14 @@ build_panel_card <- function(title, ..., note = NULL, full_screen = TRUE) {
 #' @importFrom bslib breakpoints layout_columns
 #' @keywords internal
 #' @examples
-#' left <- rexplainerdashboard:::build_panel_card(title = "Left", shiny::p("one"))
-#' right <- rexplainerdashboard:::build_panel_card(title = "Right", shiny::p("two"))
+#' left <- rexplainerdashboard:::build_panel_card(
+#'   title = "Left",
+#'   shiny::p("one")
+#' )
+#' right <- rexplainerdashboard:::build_panel_card(
+#'   title = "Right",
+#'   shiny::p("two")
+#' )
 #' row <- rexplainerdashboard:::build_card_row(left, right, widths = c(7, 5))
 build_card_row <- function(..., widths = c(6, 6)) {
   result <- bslib::layout_columns(..., col_widths = bslib::breakpoints(sm = 12, lg = widths))
@@ -111,7 +117,13 @@ build_card_row <- function(..., widths = c(6, 6)) {
 #' @importFrom bslib card card_body
 #' @keywords internal
 #' @examples
-#' cutoff <- shiny::sliderInput(inputId = "cutoff", label = "Cutoff:", min = 0, max = 1, value = 0.5)
+#' cutoff <- shiny::sliderInput(
+#'   inputId = "cutoff",
+#'   label = "Cutoff:",
+#'   min = 0,
+#'   max = 1,
+#'   value = 0.5
+#' )
 #' bar <- rexplainerdashboard:::build_control_bar(cutoff)
 build_control_bar <- function(...) {
   result <- bslib::card(class = "ed-controls", bslib::card_body(...))
@@ -185,7 +197,9 @@ style_dashboard_figure <- function(fig) {
 #' explainer <- build_demo_explainer(type = "classifier")
 #' ui <- bslib::page_fluid(plotly::plotlyOutput(outputId = "plot"))
 #' server <- function(input, output, session) {
-#'   output$plot <- rexplainerdashboard:::render_figure(explainer$plot_importances(kind = "shap"))
+#'   output$plot <- rexplainerdashboard:::render_figure(
+#'     explainer$plot_importances(kind = "shap")
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 render_figure <- function(expr, env = parent.frame(), quoted = FALSE) {
@@ -214,7 +228,9 @@ render_figure <- function(expr, env = parent.frame(), quoted = FALSE) {
 #' explainer <- build_demo_explainer(type = "classifier")
 #' ui <- bslib::page_fluid(shiny::tableOutput(outputId = "table"))
 #' server <- function(input, output, session) {
-#'   output$table <- rexplainerdashboard:::render_table(expr = explainer$report_metrics(cutoff = 0.5))
+#'   output$table <- rexplainerdashboard:::render_table(
+#'     expr = explainer$report_metrics(cutoff = 0.5)
+#'   )
 #' }
 #' if (interactive()) shiny::shinyApp(ui = ui, server = server)
 render_table <- function(expr, env = parent.frame(), quoted = FALSE, html = FALSE) {

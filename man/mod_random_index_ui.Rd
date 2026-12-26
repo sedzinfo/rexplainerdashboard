@@ -28,7 +28,9 @@ left out when the explainer has no \code{y}.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-ui <- bslib::page_fluid(mod_random_index_ui(id = "index", explainer = explainer))
+ui <- bslib::page_fluid(
+  mod_random_index_ui(id = "index", explainer = explainer)
+)
 server <- function(input, output, session) {
   mod_random_index_server(id = "index", explainer = explainer)
 }

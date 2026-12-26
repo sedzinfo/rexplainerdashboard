@@ -67,7 +67,10 @@ get_n_trees <- function(model) {
 #' @export
 #' @examplesIf requireNamespace("ranger", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "ranger")
-#' tree_df <- get_tree_predictions(explainer = explainer, index = explainer$get_index(idx = 1))
+#' tree_df <- get_tree_predictions(
+#'   explainer = explainer,
+#'   index = explainer$get_index(idx = 1)
+#' )
 #' head(tree_df)
 get_tree_predictions <- function(explainer, index = NULL, X_row = NULL, pos_label = NULL) {
   model <- explainer$model
@@ -168,7 +171,11 @@ get_tree_table <- function(explainer, tree_idx, pos_label = NULL) {
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' get_decisionpath_df(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
+#' get_decisionpath_df(
+#'   explainer = explainer,
+#'   tree_idx = 1,
+#'   index = explainer$get_index(idx = 1)
+#' )
 get_decisionpath_df <- function(explainer, tree_idx, index = NULL, X_row = NULL, pos_label = NULL) {
   tt <- get_tree_table(explainer, tree_idx, pos_label)
   row <- explainer$get_X_row(index = index, X_row = X_row)
@@ -228,7 +235,11 @@ get_decisionpath_df <- function(explainer, tree_idx, index = NULL, X_row = NULL,
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' net <- build_tree_network(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
+#' net <- build_tree_network(
+#'   explainer = explainer,
+#'   tree_idx = 1,
+#'   index = explainer$get_index(idx = 1)
+#' )
 #' graph <- visNetwork::visNetwork(nodes = net$nodes, edges = net$edges)
 #' if (interactive()) graph
 build_tree_network <- function(explainer, tree_idx, index = NULL, X_row = NULL, pos_label = NULL) {
@@ -272,7 +283,11 @@ build_tree_network <- function(explainer, tree_idx, index = NULL, X_row = NULL, 
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' graph <- plot_decision_tree(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
+#' graph <- plot_decision_tree(
+#'   explainer = explainer,
+#'   tree_idx = 1,
+#'   index = explainer$get_index(idx = 1)
+#' )
 #' if (interactive()) graph
 plot_decision_tree <- function(explainer, tree_idx, index = NULL, X_row = NULL, pos_label = NULL,
                                height = "500px") {
@@ -302,7 +317,11 @@ plot_decision_tree <- function(explainer, tree_idx, index = NULL, X_row = NULL, 
 #' @export
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' get_decisionpath_summary_df(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
+#' get_decisionpath_summary_df(
+#'   explainer = explainer,
+#'   tree_idx = 1,
+#'   index = explainer$get_index(idx = 1)
+#' )
 get_decisionpath_summary_df <- function(explainer, tree_idx, index = NULL, X_row = NULL, round = 2,
                                         pos_label = NULL) {
   df <- get_decisionpath_df(explainer, tree_idx, index = index, X_row = X_row, pos_label = pos_label)
@@ -377,7 +396,12 @@ negate_op <- function(op) {
 #' @return tree number, from 0
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::get_booster_tree_id(tree_idx = 2, pl = 3, n_class = 3, trees_per_round = 3)
+#' rexplainerdashboard:::get_booster_tree_id(
+#'   tree_idx = 2,
+#'   pl = 3,
+#'   n_class = 3,
+#'   trees_per_round = 3
+#' )
 get_booster_tree_id <- function(tree_idx, pl, n_class, trees_per_round) {
   per_class <- trees_per_round %/% n_class
   result <- (tree_idx - 1) * trees_per_round + (pl - 1) * per_class
@@ -428,7 +452,10 @@ format_leaf_label <- function(value) {
 #' @keywords internal
 #' @examplesIf requireNamespace("xgboost", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-#' rexplainerdashboard:::get_xgboost_tree_table(explainer = explainer, tree_idx = 1)
+#' rexplainerdashboard:::get_xgboost_tree_table(
+#'   explainer = explainer,
+#'   tree_idx = 1
+#' )
 get_xgboost_tree_table <- function(explainer, tree_idx, pos_label = NULL) {
   model <- explainer$model
   if (is.null(explainer$cache[["xgb_dt"]])) {
@@ -464,7 +491,10 @@ get_xgboost_tree_table <- function(explainer, tree_idx, pos_label = NULL) {
 #' @keywords internal
 #' @examplesIf requireNamespace("lightgbm", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "lightgbm")
-#' rexplainerdashboard:::get_lightgbm_tree_table(explainer = explainer, tree_idx = 1)
+#' rexplainerdashboard:::get_lightgbm_tree_table(
+#'   explainer = explainer,
+#'   tree_idx = 1
+#' )
 get_lightgbm_tree_table <- function(explainer, tree_idx, pos_label = NULL) {
   model <- explainer$model
   if (is.null(explainer$cache[["lgb_dt"]])) {
@@ -554,7 +584,10 @@ get_ranger_class_column <- function(explainer, pl) {
 #' @keywords internal
 #' @examplesIf requireNamespace("ranger", quietly = TRUE)
 #' explainer <- build_demo_explainer(type = "classifier", model = "ranger")
-#' rexplainerdashboard:::get_ranger_tree_table(explainer = explainer, tree_idx = 1)
+#' rexplainerdashboard:::get_ranger_tree_table(
+#'   explainer = explainer,
+#'   tree_idx = 1
+#' )
 get_ranger_tree_table <- function(explainer, tree_idx, pos_label = NULL) {
   ti <- ranger::treeInfo(explainer$model, tree = tree_idx)
   leaf <- ti$terminal
@@ -591,8 +624,14 @@ get_ranger_tree_table <- function(explainer, tree_idx, pos_label = NULL) {
 #' @return data frame with one row per node
 #' @keywords internal
 #' @examplesIf requireNamespace("randomForest", quietly = TRUE)
-#' explainer <- build_demo_explainer(type = "classifier", model = "randomForest")
-#' rexplainerdashboard:::get_randomforest_tree_table(explainer = explainer, tree_idx = 1)
+#' explainer <- build_demo_explainer(
+#'   type = "classifier",
+#'   model = "randomForest"
+#' )
+#' rexplainerdashboard:::get_randomforest_tree_table(
+#'   explainer = explainer,
+#'   tree_idx = 1
+#' )
 get_randomforest_tree_table <- function(explainer, tree_idx, pos_label = NULL) {
   tr <- randomForest::getTree(explainer$model, tree_idx, labelVar = TRUE)
   leaf <- tr$status == -1

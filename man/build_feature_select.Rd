@@ -31,6 +31,10 @@ Builds a dropdown of the features, the most important first.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-rexplainerdashboard:::build_feature_select(input_id = "col", explainer = explainer, none = TRUE)
+rexplainerdashboard:::build_feature_select(
+  input_id = "col",
+  explainer = explainer,
+  none = TRUE
+)
 }
 \keyword{internal}

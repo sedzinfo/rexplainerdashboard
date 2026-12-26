@@ -239,7 +239,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return the explainer, invisibly
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
+    #' explainer$set_index_list_func(
+    #'   func = function() c(rownames(explainer$X), "new passenger")
+    #' )
     #' explainer$reset_index_list()
     reset_index_list = function() {
       private$.index_list <- NULL
@@ -253,7 +255,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return the explainer, invisibly
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
+    #' explainer$set_index_list_func(
+    #'   func = function() c(rownames(explainer$X), "new passenger")
+    #' )
     #' tail(explainer$get_index_list(), 2)
     set_index_list_func = function(func) {
       if (!is.function(func)) {
@@ -271,7 +275,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return the explainer, invisibly
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' explainer$set_index_exists_func(func = function(index) startsWith(index, "new"))
+    #' explainer$set_index_exists_func(
+    #'   func = function(index) startsWith(index, "new")
+    #' )
     #' explainer$check_index(index = "new passenger")
     set_index_exists_func = function(func) {
       if (!is.function(func)) {
@@ -289,8 +295,12 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return the explainer, invisibly
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
-    #' explainer$set_X_row_func(func = function(index) explainer$X[1, , drop = FALSE])
+    #' explainer$set_index_exists_func(
+    #'   func = function(index) identical(index, "new passenger")
+    #' )
+    #' explainer$set_X_row_func(
+    #'   func = function(index) explainer$X[1, , drop = FALSE]
+    #' )
     #' explainer$get_X_row(index = "new passenger")
     set_X_row_func = function(func) {
       if (!is.function(func)) {
@@ -304,7 +314,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return the explainer, invisibly
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
+    #' explainer$set_index_exists_func(
+    #'   func = function(index) identical(index, "new passenger")
+    #' )
     #' explainer$set_y_func(func = function(index) 1)
     #' explainer$get_y(index = "new passenger")
     set_y_func = function(func) {
@@ -382,7 +394,10 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return number
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' explainer$get_prediction(index = explainer$get_index(idx = 3), pos_label = "Survived")
+    #' explainer$get_prediction(
+    #'   index = explainer$get_index(idx = 3),
+    #'   pos_label = "Survived"
+    #' )
     get_prediction = function(index = NULL, X_row = NULL, pos_label = NULL) {
       if (is.null(X_row)) {
         if (private$check_stored_index(index)) {
@@ -507,7 +522,9 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return row name
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' explainer$get_random_index(feature_filters = list(Sex = "female", Age = list(min = 30)))
+    #' explainer$get_random_index(
+    #'   feature_filters = list(Sex = "female", Age = list(min = 30))
+    #' )
     get_random_index = function(feature_filters = NULL, ...) {
       cand <- which(check_feature_filters(self$X_cats, feature_filters, self$na_fill))
       if (length(cand) == 0) {
@@ -892,7 +909,10 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return array of rows by features by features
     #' @examples
     #' if (requireNamespace("xgboost", quietly = TRUE)) {
-    #'   explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+    #'   explainer <- build_demo_explainer(
+    #'     type = "classifier",
+    #'     model = "xgboost"
+    #'   )
     #'   A <- explainer$compute_shap_interactions_cats()
     #'   dim(A)
     #' }
@@ -926,7 +946,10 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return data frame with `Feature` and `MeanAbsInteraction`
     #' @examples
     #' if (requireNamespace("xgboost", quietly = TRUE)) {
-    #'   explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+    #'   explainer <- build_demo_explainer(
+    #'     type = "classifier",
+    #'     model = "xgboost"
+    #'   )
     #'   explainer$get_interactions_df(col = "Sex")
     #' }
     get_interactions_df = function(col, topx = NULL, pos_label = NULL) {
@@ -1002,7 +1025,11 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return plotly figure
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' fig <- explainer$plot_dependence(col = "Fare", color_col = "Sex", remove_outliers = TRUE)
+    #' fig <- explainer$plot_dependence(
+    #'   col = "Fare",
+    #'   color_col = "Sex",
+    #'   remove_outliers = TRUE
+    #' )
     #' if (interactive()) fig
     plot_dependence = function(col, color_col = NULL, highlight_index = NULL, pos_label = NULL,
                                max_points = 5000, topx = NULL, sort = c("alphabet", "freq", "shap"),
@@ -1034,7 +1061,10 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return plotly figure
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' fig <- explainer$plot_contributions(index = explainer$get_index(idx = 3), topx = 4)
+    #' fig <- explainer$plot_contributions(
+    #'   index = explainer$get_index(idx = 3),
+    #'   topx = 4
+    #' )
     #' if (interactive()) fig
     plot_contributions = function(index = NULL, X_row = NULL, topx = 10, sort = "abs", pos_label = NULL,
                                   orientation = c("horizontal", "vertical")) {
@@ -1058,7 +1088,10 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return plotly figure
     #' @examples
     #' explainer <- build_demo_explainer(type = "classifier")
-    #' fig <- explainer$plot_pdp(col = "Age", index = explainer$get_index(idx = 3))
+    #' fig <- explainer$plot_pdp(
+    #'   col = "Age",
+    #'   index = explainer$get_index(idx = 3)
+    #' )
     #' if (interactive()) fig
     plot_pdp = function(col, index = NULL, X_row = NULL, sample = 300, n_grid_points = 10, pos_label = NULL,
                         sort = c("freq", "alphabet"), drop_na = TRUE, n_ice = 100) {
@@ -1085,7 +1118,10 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return plotly figure
     #' @examples
     #' if (requireNamespace("xgboost", quietly = TRUE)) {
-    #'   explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+    #'   explainer <- build_demo_explainer(
+    #'     type = "classifier",
+    #'     model = "xgboost"
+    #'   )
     #'   fig <- explainer$plot_interactions(col = "Sex", detailed = TRUE)
     #' }
     plot_interactions = function(col, topx = 10, pos_label = NULL, detailed = FALSE, max_points = 2000,
@@ -1126,8 +1162,14 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @return plotly figure
     #' @examples
     #' if (requireNamespace("xgboost", quietly = TRUE)) {
-    #'   explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-    #'   fig <- explainer$plot_interaction_dependence(col = "Age", interact_col = "Sex")
+    #'   explainer <- build_demo_explainer(
+    #'     type = "classifier",
+    #'     model = "xgboost"
+    #'   )
+    #'   fig <- explainer$plot_interaction_dependence(
+    #'     col = "Age",
+    #'     interact_col = "Sex"
+    #'   )
     #' }
     plot_interaction_dependence = function(col, interact_col, highlight_index = NULL, pos_label = NULL,
                                            topx = NULL, sort = c("alphabet", "freq", "shap"),
@@ -1164,7 +1206,10 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
     #' @examples
     #' explainer <- build_demo_explainer(type = "regression")
     #' S <- shapviz::get_shap_values(explainer$shap)
-    #' explainer$set_shap_values(base_value = explainer$get_shap_base_value(), shap_values = S)
+    #' explainer$set_shap_values(
+    #'   base_value = explainer$get_shap_base_value(),
+    #'   shap_values = S
+    #' )
     set_shap_values = function(base_value, shap_values) {
       private$.shap <- private$build_shap(base_value, shap_values)
       private$clear_cache("^shap_cats ")
@@ -1583,7 +1628,11 @@ BaseExplainer <- R6::R6Class("BaseExplainer",
 #' @keywords internal
 #' @examples
 #' rows <- paste0("row", 1:10)
-#' rexplainerdashboard:::sample_plot_rows(rows = rows, max_points = 3, keep = "row2")
+#' rexplainerdashboard:::sample_plot_rows(
+#'   rows = rows,
+#'   max_points = 3,
+#'   keep = "row2"
+#' )
 sample_plot_rows <- function(rows, max_points = NULL, keep = NULL) {
   if (is.null(max_points) || length(rows) <= max_points) {
     return(rows)
@@ -1642,7 +1691,12 @@ check_inliers <- function(x, na_fill = NULL) {
 #'   cats = list(Sex = c("Sex_female", "Sex_male"))
 #' )
 #' X <- data.frame(Sex = factor(c("female", "male")), Alone = c(TRUE, FALSE))
-#' str(rexplainerdashboard:::set_feature_value(X = X, col = "Sex", values = "male", cats = list()))
+#' str(rexplainerdashboard:::set_feature_value(
+#'   X = X,
+#'   col = "Sex",
+#'   values = "male",
+#'   cats = list()
+#' ))
 set_feature_value <- function(X, col, values, cats) {
   if (!col %in% names(cats)) {
     old <- X[[col]]
@@ -1683,7 +1737,10 @@ set_feature_value <- function(X, col, values, cats) {
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
 #' sv <- explainer$get_shap_values_df_cats()$Age
-#' rexplainerdashboard:::compute_association_score(v = explainer$X_cats$Sex, sv = sv)
+#' rexplainerdashboard:::compute_association_score(
+#'   v = explainer$X_cats$Sex,
+#'   sv = sv
+#' )
 compute_association_score <- function(v, sv, na_fill = NULL) {
   ok <- !is.na(v) & !is.na(sv)
   if (is.numeric(v) && !is.null(na_fill)) {
@@ -1719,7 +1776,10 @@ compute_association_score <- function(v, sv, na_fill = NULL) {
 #' @examples
 #' cols <- c("Age", "Sex_female", "Sex_male")
 #' A <- array(1, dim = c(2, 3, 3), dimnames = list(NULL, cols, cols))
-#' M <- rexplainerdashboard:::merge_interaction_columns(A = A, cats = list(Sex = c("Sex_female", "Sex_male")))
+#' M <- rexplainerdashboard:::merge_interaction_columns(
+#'   A = A,
+#'   cats = list(Sex = c("Sex_female", "Sex_male"))
+#' )
 #' M[1, , ]
 merge_interaction_columns <- function(A, cats) {
   cols <- dimnames(A)[[2]]
@@ -1777,7 +1837,10 @@ check_in_range <- function(x, lo = NULL, hi = NULL) {
 #' @return logical vector, one value per row
 #' @keywords internal
 #' @examples
-#' X <- data.frame(Age = c(20, 35, -999, 50), Sex = factor(c("male", "female", "female", "male")))
+#' X <- data.frame(
+#'   Age = c(20, 35, -999, 50),
+#'   Sex = factor(c("male", "female", "female", "male"))
+#' )
 #' rexplainerdashboard:::check_feature_filters(
 #'   X_cats = X,
 #'   feature_filters = list(Age = list(min = 30), Sex = "male"),
@@ -1833,7 +1896,11 @@ check_feature_filters <- function(X_cats, feature_filters = NULL, na_fill = NULL
 #' @keywords internal
 #' @examples
 #' set.seed(1)
-#' rexplainerdashboard:::generate_cv_folds(y = c(0, 0, 0, 0, 1, 1, 1, 1), k = 2, stratify = TRUE)
+#' rexplainerdashboard:::generate_cv_folds(
+#'   y = c(0, 0, 0, 0, 1, 1, 1, 1),
+#'   k = 2,
+#'   stratify = TRUE
+#' )
 generate_cv_folds <- function(y, k, stratify = FALSE) {
   n <- length(y)
   ord <- if (stratify) order(as.character(y), stats::runif(n)) else sample.int(n)
@@ -1900,7 +1967,9 @@ normalize_show_metrics <- function(show_metrics, available) {
 #' @return named list of means
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::compute_mean_metrics(metrics = list(list(r2 = 0.5, mae = 2), list(r2 = 0.7, mae = NA)))
+#' rexplainerdashboard:::compute_mean_metrics(
+#'   metrics = list(list(r2 = 0.5, mae = 2), list(r2 = 0.7, mae = NA))
+#' )
 compute_mean_metrics <- function(metrics) {
   if (length(metrics) == 1) {
     return(metrics[[1]])

@@ -16,7 +16,9 @@
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' ui <- bslib::page_fluid(mod_importances_ui(id = "importances", explainer = explainer))
+#' ui <- bslib::page_fluid(
+#'   mod_importances_ui(id = "importances", explainer = explainer)
+#' )
 #' server <- function(input, output, session) {
 #'   mod_importances_server(id = "importances", explainer = explainer)
 #' }
@@ -47,11 +49,15 @@ mod_importances_ui <- function(id, explainer, no_permutations = FALSE) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_importances_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(kind = "permutation", depth = 5)
-#'   # the plot, as plotly JSON
-#'   json <- output$plot
-#' })
+#' shiny::testServer(
+#'   app = mod_importances_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(kind = "permutation", depth = 5)
+#'     # the plot, as plotly JSON
+#'     json <- output$plot
+#'   }
+#' )
 mod_importances_server <- function(id, explainer, pos_label = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     output$plot <- render_figure({
@@ -104,11 +110,15 @@ mod_feature_descriptions_ui <- function(id) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' shiny::testServer(app = mod_feature_descriptions_server, args = list(explainer = explainer), expr = {
-#'   session$setInputs(sort = "shap")
-#'   # the table, as HTML
-#'   html <- output$table
-#' })
+#' shiny::testServer(
+#'   app = mod_feature_descriptions_server,
+#'   args = list(explainer = explainer),
+#'   expr = {
+#'     session$setInputs(sort = "shap")
+#'     # the table, as HTML
+#'     html <- output$table
+#'   }
+#' )
 mod_feature_descriptions_server <- function(id, explainer, pos_label = NULL) {
   result <- shiny::moduleServer(id, function(input, output, session) {
     output$table <- render_table(
@@ -187,9 +197,18 @@ mod_pdp_ui <- function(id, explainer) {
 #' @export
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
+#' args <- list(
+#'   explainer = explainer,
+#'   index = shiny::reactive(explainer$get_index(idx = 3))
+#' )
 #' shiny::testServer(app = mod_pdp_server, args = args, expr = {
-#'   session$setInputs(col = "Age", sample = 50, gridpoints = 5, n_ice = 20, drop_na = TRUE)
+#'   session$setInputs(
+#'     col = "Age",
+#'     sample = 50,
+#'     gridpoints = 5,
+#'     n_ice = 20,
+#'     drop_na = TRUE
+#'   )
 #'   # the plot, as plotly JSON
 #'   json <- output$plot
 #' })

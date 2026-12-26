@@ -29,11 +29,18 @@ value and, if asked, the percentile of the prediction among all rows.
 }
 \examples{
 explainer <- build_demo_explainer(type = "regression")
-args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
-shiny::testServer(app = mod_regression_prediction_summary_server, args = args, expr = {
-  session$setInputs(percentile = TRUE)
-  # the large number and the table, as HTML
-  hero <- output$hero
-  html <- output$table
-})
+args <- list(
+  explainer = explainer,
+  index = shiny::reactive(explainer$get_index(idx = 3))
+)
+shiny::testServer(
+  app = mod_regression_prediction_summary_server,
+  args = args,
+  expr = {
+    session$setInputs(percentile = TRUE)
+    # the large number and the table, as HTML
+    hero <- output$hero
+    html <- output$table
+  }
+)
 }

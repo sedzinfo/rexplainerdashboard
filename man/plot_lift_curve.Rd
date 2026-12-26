@@ -32,6 +32,9 @@ The curve is drawn against a random order and, with \code{add_wizard=TRUE}, a pe
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-fig <- plot_lift_curve(lift_df = explainer$get_liftcurve_df(), percentile = 0.3)
+fig <- plot_lift_curve(
+  lift_df = explainer$get_liftcurve_df(),
+  percentile = 0.3
+)
 if (interactive()) fig
 }

@@ -25,10 +25,14 @@ diagram.
 \examples{
 \dontshow{if (requireNamespace("xgboost", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-shiny::testServer(app = mod_tab_trees_server, args = list(explainer = explainer), expr = {
-  session$setInputs("index-index" = explainer$get_index(idx = 3))
-  # the decision path, as HTML
-  html <- output[["path_table-table"]]
-})
+shiny::testServer(
+  app = mod_tab_trees_server,
+  args = list(explainer = explainer),
+  expr = {
+    session$setInputs("index-index" = explainer$get_index(idx = 3))
+    # the decision path, as HTML
+    html <- output[["path_table-table"]]
+  }
+)
 \dontshow{\}) # examplesIf}
 }

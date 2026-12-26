@@ -38,7 +38,10 @@ current selections of the dashboard.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+tabs <- rexplainerdashboard:::get_dashboard_tabs(
+  tabs = "importances",
+  explainer = explainer
+)
 handler <- rexplainerdashboard:::build_download_handler(
   tabs = tabs, states = list(),
   explainer = explainer, pos_label = NULL,

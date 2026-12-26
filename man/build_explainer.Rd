@@ -52,8 +52,12 @@ model <- stats::glm(y ~ Age + Fare + PassengerClass + Sex_female,
   family = stats::binomial()
 )
 explainer <- build_explainer(
-  model = model, X = d$X_test[1:50, cols], y = d$y_test[1:50],
-  type = "classifier", labels = c("Not survived", "Survived"), cats = c("Sex"),
+  model = model,
+  X = d$X_test[1:50, cols],
+  y = d$y_test[1:50],
+  type = "classifier",
+  labels = c("Not survived", "Survived"),
+  cats = c("Sex"),
   target = "Survival"
 )
 explainer$get_contrib_df(index = explainer$get_index(idx = 1))

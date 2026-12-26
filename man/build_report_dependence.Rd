@@ -27,7 +27,10 @@ dependence plots.
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
 state <- list(summary_type = "aggregate", col = c("Age", "Fare"))
-cards <- rexplainerdashboard:::build_report_dependence(explainer = explainer, state = state)
+cards <- rexplainerdashboard:::build_report_dependence(
+  explainer = explainer,
+  state = state
+)
 names(cards)
 }
 \keyword{internal}

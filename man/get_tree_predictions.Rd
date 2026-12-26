@@ -28,7 +28,10 @@ These are the data of the bar chart of the individual trees.
 \examples{
 \dontshow{if (requireNamespace("ranger", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 explainer <- build_demo_explainer(type = "classifier", model = "ranger")
-tree_df <- get_tree_predictions(explainer = explainer, index = explainer$get_index(idx = 1))
+tree_df <- get_tree_predictions(
+  explainer = explainer,
+  index = explainer$get_index(idx = 1)
+)
 head(tree_df)
 \dontshow{\}) # examplesIf}
 }

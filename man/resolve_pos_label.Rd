@@ -19,7 +19,13 @@ Turns a class label or number into the number of the class.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-rexplainerdashboard:::resolve_pos_label(explainer = explainer, pos_label = "Not survived")
-rexplainerdashboard:::resolve_pos_label(explainer = explainer, pos_label = NULL)
+rexplainerdashboard:::resolve_pos_label(
+  explainer = explainer,
+  pos_label = "Not survived"
+)
+rexplainerdashboard:::resolve_pos_label(
+  explainer = explainer,
+  pos_label = NULL
+)
 }
 \keyword{internal}

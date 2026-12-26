@@ -50,7 +50,10 @@
 #' )
 #' if (interactive()) app
 #' # a username and a password first
-#' app <- run_app(explainer = explainer, logins = list(c("ann", "secret-1"), c("bob", "secret-2")))
+#' app <- run_app(
+#'   explainer = explainer,
+#'   logins = list(c("ann", "secret-1"), c("bob", "secret-2"))
+#' )
 run_app <- function(explainer, tabs = NULL, title = "Model Explainer", bootstrap = NULL, simple = FALSE,
                     download = TRUE, logins = NULL, ...) {
   options <- get_tab_options(...)
@@ -118,7 +121,10 @@ run_app <- function(explainer, tabs = NULL, title = "Model Explainer", bootstrap
 #' @return named list of every option
 #' @keywords internal
 #' @examples
-#' str(rexplainerdashboard:::get_tab_options(cutoff = 0.3, orientation = "vertical"))
+#' str(rexplainerdashboard:::get_tab_options(
+#'   cutoff = 0.3,
+#'   orientation = "vertical"
+#' ))
 get_tab_options <- function(...) {
   options <- list(...)
   result <- list(
@@ -176,13 +182,20 @@ get_tab_options <- function(...) {
 #' }
 #' server <- function(id, explainer, pos_label) {
 #'   shiny::moduleServer(id, function(input, output, session) {
-#'     output$plot <- plotly::renderPlotly(explainer$plot_roc_auc(pos_label = pos_label()))
+#'     output$plot <- plotly::renderPlotly(
+#'       explainer$plot_roc_auc(pos_label = pos_label())
+#'     )
 #'   })
 #' }
 #' report <- function(explainer, state, pos_label) {
 #'   list("ROC curve" = explainer$plot_roc_auc(pos_label = pos_label))
 #' }
-#' tab <- build_tab(title = "ROC curve", ui = ui, server = server, report = report)
+#' tab <- build_tab(
+#'   title = "ROC curve",
+#'   ui = ui,
+#'   server = server,
+#'   report = report
+#' )
 #' app <- run_app(explainer = explainer, tabs = list("importances", tab))
 #' if (interactive()) app
 build_tab <- function(title, ui, server = NULL, report = NULL, id = NULL) {
@@ -295,7 +308,10 @@ get_dashboard_tabs <- function(tabs, explainer) {
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' tab <- rexplainerdashboard:::get_builtin_tab(tab_id = "importances", explainer = explainer)
+#' tab <- rexplainerdashboard:::get_builtin_tab(
+#'   tab_id = "importances",
+#'   explainer = explainer
+#' )
 #' tab$heading
 get_builtin_tab <- function(tab_id, explainer) {
   is_clf <- inherits(explainer, "ClassifierExplainer")
@@ -385,7 +401,10 @@ get_default_tabs <- function(explainer) {
 #' @return module server function
 #' @keywords internal
 #' @examples
-#' server <- rexplainerdashboard:::get_tab_server(tab_id = "importances", is_clf = TRUE)
+#' server <- rexplainerdashboard:::get_tab_server(
+#'   tab_id = "importances",
+#'   is_clf = TRUE
+#' )
 #' identical(server, mod_tab_importances_server)
 get_tab_server <- function(tab_id, is_clf) {
   stats_server <- if (is_clf) {
@@ -484,7 +503,10 @@ build_download_menu <- function(tabs) {
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+#' tabs <- rexplainerdashboard:::get_dashboard_tabs(
+#'   tabs = "importances",
+#'   explainer = explainer
+#' )
 #' server <- function(input, output, session) {
 #'   rexplainerdashboard:::serve_downloads(
 #'     output = output, tabs = tabs, states = list(),
@@ -536,7 +558,10 @@ serve_downloads <- function(output, tabs, states, explainer, pos_label, options,
 #' @keywords internal
 #' @examples
 #' explainer <- build_demo_explainer(type = "classifier")
-#' tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+#' tabs <- rexplainerdashboard:::get_dashboard_tabs(
+#'   tabs = "importances",
+#'   explainer = explainer
+#' )
 #' handler <- rexplainerdashboard:::build_download_handler(
 #'   tabs = tabs, states = list(),
 #'   explainer = explainer, pos_label = NULL,
@@ -583,7 +608,9 @@ build_download_handler <- function(tabs, states, explainer, pos_label, options, 
 #' @keywords internal
 #' @examples
 #' rexplainerdashboard:::read_tab_state(state = NULL)
-#' shiny::isolate(rexplainerdashboard:::read_tab_state(state = shiny::reactive(list(depth = 5))))
+#' shiny::isolate(rexplainerdashboard:::read_tab_state(
+#'   state = shiny::reactive(list(depth = 5))
+#' ))
 read_tab_state <- function(state) {
   if (!shiny::is.reactive(state)) {
     return(list())
@@ -606,7 +633,9 @@ read_tab_state <- function(state) {
 #' @importFrom jsonlite base64_enc
 #' @keywords internal
 #' @examples
-#' rexplainerdashboard:::check_logins(logins = list(c("ann", "secret-1"), c("bob", "secret-2")))
+#' rexplainerdashboard:::check_logins(
+#'   logins = list(c("ann", "secret-1"), c("bob", "secret-2"))
+#' )
 check_logins <- function(logins) {
   if (is.null(logins)) {
     return(NULL)
@@ -646,7 +675,11 @@ check_logins <- function(logins) {
 #' @keywords internal
 #' @examples
 #' auth <- rexplainerdashboard:::check_logins(logins = c("ann", "first-secret"))
-#' rexplainerdashboard:::check_login(req = list(HTTP_AUTHORIZATION = auth), auth = auth, secret = NULL)
+#' rexplainerdashboard:::check_login(
+#'   req = list(HTTP_AUTHORIZATION = auth),
+#'   auth = auth,
+#'   secret = NULL
+#' )
 #' rexplainerdashboard:::check_login(
 #'   req = list(HTTP_COOKIE = "rexplainerdashboard_login=abc"),
 #'   auth = auth, secret = "abc"

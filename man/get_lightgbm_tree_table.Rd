@@ -22,7 +22,10 @@ Gets one tree of a lightgbm model in the form of \code{\link[=get_tree_table]{ge
 \examples{
 \dontshow{if (requireNamespace("lightgbm", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 explainer <- build_demo_explainer(type = "classifier", model = "lightgbm")
-rexplainerdashboard:::get_lightgbm_tree_table(explainer = explainer, tree_idx = 1)
+rexplainerdashboard:::get_lightgbm_tree_table(
+  explainer = explainer,
+  tree_idx = 1
+)
 \dontshow{\}) # examplesIf}
 }
 \keyword{internal}

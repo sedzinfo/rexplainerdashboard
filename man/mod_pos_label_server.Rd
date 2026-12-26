@@ -19,8 +19,12 @@ Runs the class selector and returns the chosen class.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-shiny::testServer(app = mod_pos_label_server, args = list(explainer = explainer), expr = {
-  session$setInputs(pos_label = "Not survived")
-  session$returned()
-})
+shiny::testServer(
+  app = mod_pos_label_server,
+  args = list(explainer = explainer),
+  expr = {
+    session$setInputs(pos_label = "Not survived")
+    session$returned()
+  }
+)
 }

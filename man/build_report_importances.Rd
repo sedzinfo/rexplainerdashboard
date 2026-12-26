@@ -24,7 +24,10 @@ importances and the feature descriptions.
 }
 \examples{
 explainer <- build_demo_explainer(type = "classifier")
-cards <- rexplainerdashboard:::build_report_importances(explainer = explainer, state = list(depth = 4))
+cards <- rexplainerdashboard:::build_report_importances(
+  explainer = explainer,
+  state = list(depth = 4)
+)
 names(cards)
 }
 \keyword{internal}
