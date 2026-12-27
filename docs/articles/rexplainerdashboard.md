@@ -8,9 +8,9 @@ see them.
 
 ## A model and an explainer
 
-The bundled titanic data is one-hot encoded: `Sex_female`, `Sex_male`, …
-. `cats` turns each group of columns back into one feature for the
-explanation.
+The bundled titanic data is one-hot encoded: `Sex_female`, `Sex_male`
+and so on. `cats` turns each group of columns back into one feature for
+the explanation.
 
 ``` r
 library(rexplainerdashboard)

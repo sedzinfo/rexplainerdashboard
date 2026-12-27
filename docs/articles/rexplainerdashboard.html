@@ -13,7 +13,10 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Explaining a model with rexplainerdashboard">
-<meta name="description" content="Explaining a model with rexplainerdashboard – rexplainerdashboard: Interactive Model Explanation Dashboards">
+<meta name="description" content="Explain an xgboost classifier in R step by step: its metrics, SHAP and permutation importances, one prediction, a what-if change and partial dependence.">
+<meta property="og:description" content="Explain an xgboost classifier in R step by step: its metrics, SHAP and permutation importances, one prediction, a what-if change and partial dependence.">
+<meta property="og:image" content="https://sedzinfo.github.io/rexplainerdashboard/card.png">
+<meta property="og:image:alt" content="rexplainerdashboard: Interactive Model Explanation Dashboards, with the Dependence tab of a dashboard of a Titanic survival model: a SHAP summary and a SHAP dependence plot">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -70,8 +73,8 @@ run it in R to see them.</p>
 <h2 id="a-model-and-an-explainer">A model and an explainer<a class="anchor" aria-label="anchor" href="#a-model-and-an-explainer"></a>
 </h2>
 <p>The bundled titanic data is one-hot encoded: <code>Sex_female</code>,
-<code>Sex_male</code>, … . <code>cats</code> turns each group of columns
-back into one feature for the explanation.</p>
+<code>Sex_male</code> and so on. <code>cats</code> turns each group of
+columns back into one feature for the explanation.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://sedzinfo.github.io/rexplainerdashboard/">rexplainerdashboard</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/dmlc/xgboost" class="external-link">xgboost</a></span><span class="op">)</span></span>

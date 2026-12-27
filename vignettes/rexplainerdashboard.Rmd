@@ -1,5 +1,6 @@
 ---
 title: "Explaining a model with rexplainerdashboard"
+description: "Explain an xgboost classifier in R step by step: its metrics, SHAP and permutation importances, one prediction, a what-if change and partial dependence."
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Explaining a model with rexplainerdashboard}
@@ -18,7 +19,7 @@ shown but not run here, to keep this page small: run it in R to see them.
 
 ## A model and an explainer
 
-The bundled titanic data is one-hot encoded: `Sex_female`, `Sex_male`, ... .
+The bundled titanic data is one-hot encoded: `Sex_female`, `Sex_male` and so on.
 `cats` turns each group of columns back into one feature for the explanation.
 
 ```{r model}
