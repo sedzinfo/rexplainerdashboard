@@ -7,9 +7,8 @@
   `/mnt/WD4/Dropbox/Documents/workspace/code/explainerdashboard-before-2026-11-29.tar.gz`
   (on the Linux disk only, not on the Windows PC); restore them if you want them back.
   The `winsor` option of `plot_y_vs_feature()` now does what `winsorize()` did.
-- [ ] README line of links (live app, Help pages) and the R-universe badge: neither exists yet.
-  The Help pages have been live since 2026-12-22 (GitHub Pages), but there is no R-universe
-  build. The README title is `# rexplainerdashboard`, without the ": what it is" that
+- [ ] README line of links (live app, Help pages) and the R-universe badge: neither exists yet,
+  though the Help pages are live and R-universe builds the package. The README title is `# rexplainerdashboard`, without the ": what it is" that
   AGENTS.md's README layout asks for.
 - [ ] `R CMD check --as-cran` (2026-12-22, as the R-CMD-check workflow runs it): a NOTE, which
   does not fail the workflow. "CRAN incoming feasibility": two README links redirect
@@ -25,7 +24,7 @@
   still in the old compact style (`d<-get_titanic_survival()`), not in `styler::tidyverse_style()`.
 - [ ] Due now that the repository is public: the README line of links (Help pages), installing
   from R-universe and from the release tarball (`pak::pak("url::...")`, now that
-  `build-tarball.yml` makes one), and the R-universe registry entry. Then deploy the titanic
+  `build-tarball.yml` makes one). Then deploy the titanic
   demo next to the golem apps and add it to the CV and to the list of apps in the profile
   README (`sedzinfo/README.md`). The repository's About box has the site link but, unlike the
   other packages, no description and no topics.
