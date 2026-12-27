@@ -54,11 +54,6 @@
   of `\eqn{}` and `\deqn{}`). Start with the SHAP values, the permutation importances, the
   partial dependence and the performance metrics.
 
-## Articles
-
-- [ ] `rexplainerdashboard_0.2.0.tar.gz` still holds the article as it was before 2026-12-27,
-  without its `description`: `generate_package.R` makes it again.
-
 ## Ideas
 
 - [ ] Models from tidymodels, caret and mlr3 need a hand-written `predict_fn` today. Ready-made
