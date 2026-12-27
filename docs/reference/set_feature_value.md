@@ -49,7 +49,12 @@ rexplainerdashboard:::set_feature_value(
 #> Cumings, Mrs. John Bradley (Florence Briggs Thayer)  38          0        1
 #> Futrelle, Mrs. Jacques Heath (Lily May Peel)         35          1        0
 X <- data.frame(Sex = factor(c("female", "male")), Alone = c(TRUE, FALSE))
-str(rexplainerdashboard:::set_feature_value(X = X, col = "Sex", values = "male", cats = list()))
+str(rexplainerdashboard:::set_feature_value(
+  X = X,
+  col = "Sex",
+  values = "male",
+  cats = list()
+))
 #> 'data.frame':    2 obs. of  2 variables:
 #>  $ Sex  : Factor w/ 2 levels "female","male": 2 2
 #>  $ Alone: logi  TRUE FALSE

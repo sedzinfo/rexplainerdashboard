@@ -24,7 +24,11 @@ a shiny tag
 explainer <- build_demo_explainer(type = "classifier")
 ui <- bslib::page_fluid(mod_pr_auc_ui(id = "pr"))
 server <- function(input, output, session) {
-  mod_pr_auc_server(id = "pr", explainer = explainer, cutoff = shiny::reactive(0.5))
+  mod_pr_auc_server(
+    id = "pr",
+    explainer = explainer,
+    cutoff = shiny::reactive(0.5)
+  )
 }
 if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

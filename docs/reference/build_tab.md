@@ -64,13 +64,20 @@ ui <- function(id, explainer) {
 }
 server <- function(id, explainer, pos_label) {
   shiny::moduleServer(id, function(input, output, session) {
-    output$plot <- plotly::renderPlotly(explainer$plot_roc_auc(pos_label = pos_label()))
+    output$plot <- plotly::renderPlotly(
+      explainer$plot_roc_auc(pos_label = pos_label())
+    )
   })
 }
 report <- function(explainer, state, pos_label) {
   list("ROC curve" = explainer$plot_roc_auc(pos_label = pos_label))
 }
-tab <- build_tab(title = "ROC curve", ui = ui, server = server, report = report)
+tab <- build_tab(
+  title = "ROC curve",
+  ui = ui,
+  server = server,
+  report = report
+)
 app <- run_app(explainer = explainer, tabs = list("importances", tab))
 if (interactive()) app
 ```

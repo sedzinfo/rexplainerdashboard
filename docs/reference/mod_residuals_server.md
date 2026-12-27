@@ -26,9 +26,13 @@ nothing useful; the module fills `output$plot`
 
 ``` r
 explainer <- build_demo_explainer(type = "regression")
-shiny::testServer(app = mod_residuals_server, args = list(explainer = explainer), expr = {
-  session$setInputs(vs = "actual", kind = "ratio")
-  # the plot, as plotly JSON
-  json <- output$plot
-})
+shiny::testServer(
+  app = mod_residuals_server,
+  args = list(explainer = explainer),
+  expr = {
+    session$setInputs(vs = "actual", kind = "ratio")
+    # the plot, as plotly JSON
+    json <- output$plot
+  }
+)
 ```

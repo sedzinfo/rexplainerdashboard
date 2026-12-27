@@ -45,7 +45,11 @@ data frame with `Feature` ("Leaf" in the last row), `Split`, `Value`,
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-get_decisionpath_df(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
+get_decisionpath_df(
+  explainer = explainer,
+  tree_idx = 1,
+  index = explainer$get_index(idx = 1)
+)
 #>                                Feature   Split   Value Direction   LeafValue LeafLabel NodeID
 #> 1                           Sex_female       1  0.0000         <          NA      <NA>    0-0
 #> 2                                 Fare 15.2458 71.2833        >=          NA      <NA>    0-1

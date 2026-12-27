@@ -11,22 +11,31 @@ want them back. The `winsor` option of
 now does what `winsorize()` did.
 
 README line of links (live app, Help pages) and the R-universe badge:
-neither exists yet. The repository has been public since 2026-12-08, but
-it has no GitHub Pages site and no R-universe build. The README title is
-`# rexplainerdashboard`, without the “: what it is” that AGENTS.md’s
-README layout asks for.
+neither exists yet, though the Help pages are live and R-universe builds
+the package. The README title is `# rexplainerdashboard`, without the “:
+what it is” that AGENTS.md’s README layout asks for.
 
 `R CMD check --as-cran` (2026-12-22, as the R-CMD-check workflow runs
-it): 2 NOTEs, which do not fail the workflow. “Rd line widths”: 21 help
-pages have example lines wider than 100 characters (styler does not
-break long lines), for example
-[`build_report_header()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_report_header.md)
-and
-[`build_report_importances()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_report_importances.md).
-Break those lines in the roxygen examples. “CRAN incoming feasibility”:
-the site URL in DESCRIPTION gives 404 while GitHub Pages is off, and two
-README links redirect (sedzinfo/TODO.md). Without `--as-cran` the check
-gives Status OK.
+it): a NOTE, which does not fail the workflow. “CRAN incoming
+feasibility”: two README links redirect (sedzinfo/TODO.md). Without
+`--as-cran` the check gives Status OK.
+
+PDF manual (2026-12-26): 41 lines outside the examples run past the
+right margin, 10 of them by more than an inch, because LaTeX breaks code
+only at a space. The worst are `pr` of
+[`plot_pr_auc()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_pr_auc.md),
+`show_metrics` of `ClassifierExplainer`, the details of
+[`build_tab()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_tab.md),
+`cats` of
+[`build_explainer()`](https://sedzinfo.github.io/rexplainerdashboard/reference/build_explainer.md),
+the tab options of
+[`run_app()`](https://sedzinfo.github.io/rexplainerdashboard/reference/run_app.md)
+and `roc` of
+[`plot_roc_auc()`](https://sedzinfo.github.io/rexplainerdashboard/reference/plot_roc_auc.md).
+Fix: put spaces in the code, such as
+`list(Sex = c("Sex_female", "Sex_male"))`, and write “the method
+`compute_pr_auc_curve()`” for
+`ClassifierExplainer$compute_pr_auc_curve()`.
 
 The repository has been public since 2026-12-08, but the README still
 says “While the repository is private, this needs a GitHub token”:
@@ -36,21 +45,17 @@ remove that paragraph. The README code is still in the old compact style
 
 Due now that the repository is public: the README line of links (Help
 pages), installing from R-universe and from the release tarball
-(`pak::pak("url::...")`, now that `build-tarball.yml` makes one), GitHub
-Pages for `docs/`, and the R-universe registry entry. Then deploy the
-titanic demo next to the golem apps and add it to the CV and to the list
-of apps in the profile README (`sedzinfo/README.md`). GitHub Pages is
-off (checked 2026-12-22): the repository has no deployments, and the
-site URL in DESCRIPTION and `_pkgdown.yml` gives 404. `docs/` is
-committed, so Pages from `main`, `/docs` would publish it, as in rwf and
-golemworldbank. That would also publish `docs/TODO.html`, a copy of this
-file with the Evalion address in it (sedzinfo/TODO.md, “pkgdown
-builds”).
+(`pak::pak("url::...")`, now that `build-tarball.yml` makes one). Then
+deploy the titanic demo next to the golem apps and add it to the CV and
+to the list of apps in the profile README (`sedzinfo/README.md`). The
+repository’s About box has the site link but, unlike the other packages,
+no description and no topics.
 
 DESCRIPTION gives `dimitrios.zacharatos@evalion.gr`; the other packages
 give the Hotmail address. The repository, and so the email, has been
-public since 2026-12-08: the user decides whether this is their own
-repository or Evalion’s (sedzinfo/TODO.md).
+public since 2026-12-08, and the site’s TODO page (`docs/TODO.html`, a
+copy of this file) has shown it since 2026-12-22: the user decides
+whether this is their own repository or Evalion’s (sedzinfo/TODO.md).
 
 The help pages show the code of 48 figures but not the figures: their
 examples end with `if (interactive()) fig` (18 function pages and 30 R6
@@ -76,11 +81,12 @@ each). Before going public is the cheap moment, as it was for the
 rename. `%||%` is better left internal: base R has its own since 4.4,
 and exporting it would mask that one.
 
-License is MIT (`MIT + file LICENSE`); AGENTS.md says “I publish under
-GPL-3”, and the other packages give `License: GPL-3`. Oege Dijk’s MIT
-notice stays in `inst/COPYRIGHTS`, as AGENTS.md asks for MIT code and
-data. `LICENSE` holds the MIT template (YEAR, COPYRIGHT HOLDER), which
-GPL-3 does not use: the user decides whether to delete it.
+The license changed from MIT to GPL-3 on 2026-12-22, and the README
+acknowledgment now names the code too. The built files show the old ones
+until `generate_package.R` runs again: `docs/` (the live site’s license
+line and license page, and the home page), the PDF manual and the
+tarball. Once that is pushed, `build-tarball.yml` replaces the files of
+the `latest` release.
 
 The reference page of the site lists all exported functions in one
 alphabetical list: `_pkgdown.yml` has no `reference:` section. Groups

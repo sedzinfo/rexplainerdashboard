@@ -32,7 +32,9 @@ a shiny tag list
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
-ui <- bslib::page_fluid(mod_importances_ui(id = "importances", explainer = explainer))
+ui <- bslib::page_fluid(
+  mod_importances_ui(id = "importances", explainer = explainer)
+)
 server <- function(input, output, session) {
   mod_importances_server(id = "importances", explainer = explainer)
 }

@@ -403,7 +403,10 @@ row name
 
     explainer <- build_demo_explainer(type = "classifier")
     explainer$get_random_index(y_values = 1, pred_proba_min = 0.5)
-    explainer$get_random_index(pred_percentile_min = 0.9, feature_filters = list(Sex = "female"))
+    explainer$get_random_index(
+      pred_percentile_min = 0.9,
+      feature_filters = list(Sex = "female")
+    )
 
 ------------------------------------------------------------------------
 
@@ -918,7 +921,10 @@ plotly figure
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    fig <- explainer$plot_confusion_matrix(cutoff = 0.5, normalize = "observed")
+    fig <- explainer$plot_confusion_matrix(
+      cutoff = 0.5,
+      normalize = "observed"
+    )
     if (interactive()) fig
 
 ------------------------------------------------------------------------
@@ -967,7 +973,11 @@ plotly figure
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    fig <- explainer$plot_precision(cutoff = 0.5, quantiles = 8, multiclass = TRUE)
+    fig <- explainer$plot_precision(
+      cutoff = 0.5,
+      quantiles = 8,
+      multiclass = TRUE
+    )
     if (interactive()) fig
 
 ------------------------------------------------------------------------
@@ -1153,7 +1163,10 @@ head(explainer$get_y_binary(pos_label = "Survived"))
 explainer <- build_demo_explainer(type = "classifier")
 explainer$get_random_index(y_values = 1, pred_proba_min = 0.5)
 #> [1] "Healy, Miss. Hanora \"Nora\""
-explainer$get_random_index(pred_percentile_min = 0.9, feature_filters = list(Sex = "female"))
+explainer$get_random_index(
+  pred_percentile_min = 0.9,
+  feature_filters = list(Sex = "female")
+)
 #> [1] "Chibnall, Mrs. (Edith Martha Bowerman)"
 
 ## ------------------------------------------------
@@ -1324,7 +1337,10 @@ if (interactive()) fig
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-fig <- explainer$plot_confusion_matrix(cutoff = 0.5, normalize = "observed")
+fig <- explainer$plot_confusion_matrix(
+  cutoff = 0.5,
+  normalize = "observed"
+)
 if (interactive()) fig
 
 ## ------------------------------------------------
@@ -1332,7 +1348,11 @@ if (interactive()) fig
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-fig <- explainer$plot_precision(cutoff = 0.5, quantiles = 8, multiclass = TRUE)
+fig <- explainer$plot_precision(
+  cutoff = 0.5,
+  quantiles = 8,
+  multiclass = TRUE
+)
 if (interactive()) fig
 
 ## ------------------------------------------------

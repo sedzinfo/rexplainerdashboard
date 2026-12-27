@@ -36,6 +36,10 @@ drawn.
 
 ``` r
 rows <- paste0("row", 1:10)
-rexplainerdashboard:::sample_plot_rows(rows = rows, max_points = 3, keep = "row2")
+rexplainerdashboard:::sample_plot_rows(
+  rows = rows,
+  max_points = 3,
+  keep = "row2"
+)
 #> [1] "row1"  "row6"  "row10" "row2" 
 ```

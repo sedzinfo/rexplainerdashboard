@@ -70,8 +70,14 @@ and 0 otherwise.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span>, model <span class="op">=</span> <span class="st">"randomForest"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">rexplainerdashboard</span><span class="fu">:::</span><span class="fu">get_randomforest_tree_table</span><span class="op">(</span>explainer <span class="op">=</span> <span class="va">explainer</span>, tree_idx <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  type <span class="op">=</span> <span class="st">"classifier"</span>,</span></span>
+<span class="r-in"><span>  model <span class="op">=</span> <span class="st">"randomForest"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">rexplainerdashboard</span><span class="fu">:::</span><span class="fu">get_randomforest_tree_table</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  explainer <span class="op">=</span> <span class="va">explainer</span>,</span></span>
+<span class="r-in"><span>  tree_idx <span class="op">=</span> <span class="fl">1</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    id                              feature   split op yes no missing  leaf value label</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   1                           Sex_female     0.5 &lt;=   2  3    &lt;NA&gt; FALSE    NA  &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2   2 No_of_siblings_plus_spouses_on_board     1.5 &lt;=   4  5    &lt;NA&gt; FALSE    NA  &lt;NA&gt;</span>

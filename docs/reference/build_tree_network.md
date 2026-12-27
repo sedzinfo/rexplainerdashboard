@@ -50,7 +50,11 @@ Python library: an approximation, not the same picture.
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-net <- build_tree_network(explainer = explainer, tree_idx = 1, index = explainer$get_index(idx = 1))
+net <- build_tree_network(
+  explainer = explainer,
+  tree_idx = 1,
+  index = explainer$get_index(idx = 1)
+)
 graph <- visNetwork::visNetwork(nodes = net$nodes, edges = net$edges)
 if (interactive()) graph
 ```

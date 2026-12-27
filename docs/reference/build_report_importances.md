@@ -37,7 +37,10 @@ named list of plotly figures and data frames, one card each
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
-cards <- rexplainerdashboard:::build_report_importances(explainer = explainer, state = list(depth = 4))
+cards <- rexplainerdashboard:::build_report_importances(
+  explainer = explainer,
+  state = list(depth = 4)
+)
 names(cards)
 #> [1] "SHAP importances"        "Permutation importances" "Feature descriptions"   
 ```

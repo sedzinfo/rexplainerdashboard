@@ -43,10 +43,18 @@ nothing useful; the module fills `output$plot` and `output$plot_reverse`
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-shiny::testServer(app = mod_interaction_dependence_server, args = list(explainer = explainer), expr = {
-  session$setInputs(col = "Age", interact_col = "Sex", remove_outliers = TRUE)
-  # the plots, as plotly JSON
-  json <- output$plot
-  json_reverse <- output$plot_reverse
-})
+shiny::testServer(
+  app = mod_interaction_dependence_server,
+  args = list(explainer = explainer),
+  expr = {
+    session$setInputs(
+      col = "Age",
+      interact_col = "Sex",
+      remove_outliers = TRUE
+    )
+    # the plots, as plotly JSON
+    json <- output$plot
+    json_reverse <- output$plot_reverse
+  }
+)
 ```

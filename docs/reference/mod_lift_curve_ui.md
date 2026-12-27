@@ -25,7 +25,11 @@ a shiny tag list
 explainer <- build_demo_explainer(type = "classifier")
 ui <- bslib::page_fluid(mod_lift_curve_ui(id = "lift"))
 server <- function(input, output, session) {
-  mod_lift_curve_server(id = "lift", explainer = explainer, cutoff = shiny::reactive(0.5))
+  mod_lift_curve_server(
+    id = "lift",
+    explainer = explainer,
+    cutoff = shiny::reactive(0.5)
+  )
 }
 if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

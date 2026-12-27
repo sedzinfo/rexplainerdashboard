@@ -43,6 +43,11 @@ Rows without a ratio (an observed value of 0) are left out.
 
 ``` r
 explainer <- build_demo_explainer(type = "regression")
-fig <- plot_residuals(y = explainer$y, preds = explainer$preds, vs_actual = FALSE, residuals = "difference")
+fig <- plot_residuals(
+  y = explainer$y,
+  preds = explainer$preds,
+  vs_actual = FALSE,
+  residuals = "difference"
+)
 if (interactive()) fig
 ```

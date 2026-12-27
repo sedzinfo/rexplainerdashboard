@@ -41,7 +41,10 @@ named list of plotly figures and data frames, one card each
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
 state <- list(index = explainer$get_index(idx = 3), depth = 5)
-cards <- rexplainerdashboard:::build_report_predictions(explainer = explainer, state = state)
+cards <- rexplainerdashboard:::build_report_predictions(
+  explainer = explainer,
+  state = state
+)
 names(cards)
 #> [1] "Prediction (row Palsson, Master. Gosta Leonard)"                "Contributions (row Palsson, Master. Gosta Leonard)"             "Partial dependence of Sex (row Palsson, Master. Gosta Leonard)"
 #> [4] "Contributions table (row Palsson, Master. Gosta Leonard)"      

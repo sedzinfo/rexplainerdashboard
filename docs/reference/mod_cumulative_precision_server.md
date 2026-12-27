@@ -35,8 +35,12 @@ nothing useful; the module fills `output$plot`
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
 args <- list(explainer = explainer, cutoff = shiny::reactive(0.5))
-shiny::testServer(app = mod_cumulative_precision_server, args = args, expr = {
-  # the plot, as plotly JSON
-  json <- output$plot
-})
+shiny::testServer(
+  app = mod_cumulative_precision_server,
+  args = args,
+  expr = {
+    # the plot, as plotly JSON
+    json <- output$plot
+  }
+)
 ```

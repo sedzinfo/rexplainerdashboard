@@ -31,7 +31,10 @@ data frame with one row per node
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-rexplainerdashboard:::get_xgboost_tree_table(explainer = explainer, tree_idx = 1)
+rexplainerdashboard:::get_xgboost_tree_table(
+  explainer = explainer,
+  tree_idx = 1
+)
 #>      id                              feature   split op  yes   no missing  leaf       value    label
 #> 1   0-0                           Sex_female       1  <  0-1  0-2     0-2 FALSE          NA     <NA>
 #> 2   0-1                                 Fare 15.2458  <  0-3  0-4     0-4 FALSE          NA     <NA>

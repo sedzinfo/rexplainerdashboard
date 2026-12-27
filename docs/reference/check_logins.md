@@ -24,6 +24,8 @@ check_logins(logins)
 ## Examples
 
 ``` r
-rexplainerdashboard:::check_logins(logins = list(c("ann", "secret-1"), c("bob", "secret-2")))
+rexplainerdashboard:::check_logins(
+  logins = list(c("ann", "secret-1"), c("bob", "secret-2"))
+)
 #> [1] "Basic YW5uOnNlY3JldC0x" "Basic Ym9iOnNlY3JldC0y"
 ```

@@ -370,7 +370,10 @@ to keep; <code>NA</code> among them keeps the missing values</p></dd>
 <h4 id="examples-3">Examples<a class="anchor" aria-label="anchor" href="#examples-3"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>y_values <span class="op">=</span> <span class="fl">1</span>, pred_proba_min <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>pred_percentile_min <span class="op">=</span> <span class="fl">0.9</span>, feature_filters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="st">"female"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span></span>
+<span>  pred_percentile_min <span class="op">=</span> <span class="fl">0.9</span>,</span>
+<span>  feature_filters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="st">"female"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
 </div>
@@ -820,7 +823,10 @@ class</p></dd>
 </div><p></p><div class="section">
 <h4 id="examples-17">Examples<a class="anchor" aria-label="anchor" href="#examples-17"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_confusion_matrix</span><span class="op">(</span>cutoff <span class="op">=</span> <span class="fl">0.5</span>, normalize <span class="op">=</span> <span class="st">"observed"</span><span class="op">)</span></span>
+<span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_confusion_matrix</span><span class="op">(</span></span>
+<span>  cutoff <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  normalize <span class="op">=</span> <span class="st">"observed"</span></span>
+<span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -863,7 +869,11 @@ width</p></dd>
 </div><p></p><div class="section">
 <h4 id="examples-18">Examples<a class="anchor" aria-label="anchor" href="#examples-18"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_precision</span><span class="op">(</span>cutoff <span class="op">=</span> <span class="fl">0.5</span>, quantiles <span class="op">=</span> <span class="fl">8</span>, multiclass <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_precision</span><span class="op">(</span></span>
+<span>  cutoff <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  quantiles <span class="op">=</span> <span class="fl">8</span>,</span>
+<span>  multiclass <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -1042,7 +1052,10 @@ predictions are taken first.</p><div class="section">
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>y_values <span class="op">=</span> <span class="fl">1</span>, pred_proba_min <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Healy, Miss. Hanora \"Nora\""</span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>pred_percentile_min <span class="op">=</span> <span class="fl">0.9</span>, feature_filters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="st">"female"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  pred_percentile_min <span class="op">=</span> <span class="fl">0.9</span>,</span></span>
+<span class="r-in"><span>  feature_filters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="st">"female"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Chibnall, Mrs. (Edith Martha Bowerman)"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -1213,7 +1226,10 @@ predictions are taken first.</p><div class="section">
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_confusion_matrix</span><span class="op">(</span>cutoff <span class="op">=</span> <span class="fl">0.5</span>, normalize <span class="op">=</span> <span class="st">"observed"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_confusion_matrix</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  cutoff <span class="op">=</span> <span class="fl">0.5</span>,</span></span>
+<span class="r-in"><span>  normalize <span class="op">=</span> <span class="st">"observed"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -1221,7 +1237,11 @@ predictions are taken first.</p><div class="section">
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_precision</span><span class="op">(</span>cutoff <span class="op">=</span> <span class="fl">0.5</span>, quantiles <span class="op">=</span> <span class="fl">8</span>, multiclass <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_precision</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  cutoff <span class="op">=</span> <span class="fl">0.5</span>,</span></span>
+<span class="r-in"><span>  quantiles <span class="op">=</span> <span class="fl">8</span>,</span></span>
+<span class="r-in"><span>  multiclass <span class="op">=</span> <span class="cn">TRUE</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>

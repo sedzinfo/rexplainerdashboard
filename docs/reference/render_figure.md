@@ -41,7 +41,9 @@ first.
 explainer <- build_demo_explainer(type = "classifier")
 ui <- bslib::page_fluid(plotly::plotlyOutput(outputId = "plot"))
 server <- function(input, output, session) {
-  output$plot <- rexplainerdashboard:::render_figure(explainer$plot_importances(kind = "shap"))
+  output$plot <- rexplainerdashboard:::render_figure(
+    explainer$plot_importances(kind = "shap")
+  )
 }
 if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

@@ -37,6 +37,9 @@ categories: a cheap stand-in for SHAP interaction values.
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
 sv <- explainer$get_shap_values_df_cats()$Age
-rexplainerdashboard:::compute_association_score(v = explainer$X_cats$Sex, sv = sv)
+rexplainerdashboard:::compute_association_score(
+  v = explainer$X_cats$Sex,
+  sv = sv
+)
 #> [1] 0.002115177
 ```

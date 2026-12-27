@@ -74,11 +74,15 @@
 <span class="r-in"><span>  explainer <span class="op">=</span> <span class="va">explainer</span>, pos_label <span class="op">=</span> <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/reactive.html" class="external-link">reactive</a></span><span class="op">(</span><span class="st">"Survived"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  show_metrics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"accuracy"</span>, <span class="st">"roc_auc"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/testServer.html" class="external-link">testServer</a></span><span class="op">(</span>app <span class="op">=</span> <span class="va">mod_tab_classifier_performance_server</span>, args <span class="op">=</span> <span class="va">args</span>, expr <span class="op">=</span> <span class="op">{</span></span></span>
-<span class="r-in"><span>  <span class="va">session</span><span class="op">$</span><span class="fu">setInputs</span><span class="op">(</span><span class="st">"cutoff-cutoff"</span> <span class="op">=</span> <span class="fl">0.4</span>, <span class="st">"precision-bin_size"</span> <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="co"># the ROC curve, as plotly JSON</span></span></span>
-<span class="r-in"><span>  <span class="va">json</span> <span class="op">&lt;-</span> <span class="va">output</span><span class="op">[[</span><span class="st">"roc-plot"</span><span class="op">]</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="op">}</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/testServer.html" class="external-link">testServer</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  app <span class="op">=</span> <span class="va">mod_tab_classifier_performance_server</span>,</span></span>
+<span class="r-in"><span>  args <span class="op">=</span> <span class="va">args</span>,</span></span>
+<span class="r-in"><span>  expr <span class="op">=</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>    <span class="va">session</span><span class="op">$</span><span class="fu">setInputs</span><span class="op">(</span><span class="st">"cutoff-cutoff"</span> <span class="op">=</span> <span class="fl">0.4</span>, <span class="st">"precision-bin_size"</span> <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    <span class="co"># the ROC curve, as plotly JSON</span></span></span>
+<span class="r-in"><span>    <span class="va">json</span> <span class="op">&lt;-</span> <span class="va">output</span><span class="op">[[</span><span class="st">"roc-plot"</span><span class="op">]</span><span class="op">]</span></span></span>
+<span class="r-in"><span>  <span class="op">}</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

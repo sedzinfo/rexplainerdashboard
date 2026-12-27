@@ -37,12 +37,18 @@ menu
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
-shiny::testServer(app = mod_tab_dependence_server, args = list(explainer = explainer), expr = {
-  session$setInputs(
-    "summary-summary_type" = "detailed", "summary-depth" = 5, "dependence-col" = "Age",
-    "dependence-color_col" = "Sex"
-  )
-  # the dependence plot, as plotly JSON
-  json <- output[["dependence-plot"]]
-})
+shiny::testServer(
+  app = mod_tab_dependence_server,
+  args = list(explainer = explainer),
+  expr = {
+    session$setInputs(
+      "summary-summary_type" = "detailed",
+      "summary-depth" = 5,
+      "dependence-col" = "Age",
+      "dependence-color_col" = "Sex"
+    )
+    # the dependence plot, as plotly JSON
+    json <- output[["dependence-plot"]]
+  }
+)
 ```

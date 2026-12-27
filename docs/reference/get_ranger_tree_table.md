@@ -31,7 +31,10 @@ data frame with one row per node
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier", model = "ranger")
-rexplainerdashboard:::get_ranger_tree_table(explainer = explainer, tree_idx = 1)
+rexplainerdashboard:::get_ranger_tree_table(
+  explainer = explainer,
+  tree_idx = 1
+)
 #>    id        feature   split op  yes   no missing  leaf      value   label
 #> 1   0           Fare  10.825 <=    1    2    <NA> FALSE         NA    <NA>
 #> 2   1       Sex_male     0.5 <=    3    4    <NA> FALSE         NA    <NA>

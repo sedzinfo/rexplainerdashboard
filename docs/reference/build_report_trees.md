@@ -39,7 +39,10 @@ one card each
 ``` r
 explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
 state <- list(index = explainer$get_index(idx = 3), tree = 2)
-cards <- rexplainerdashboard:::build_report_trees(explainer = explainer, state = state)
+cards <- rexplainerdashboard:::build_report_trees(
+  explainer = explainer,
+  state = state
+)
 names(cards)
 #> [1] "Predictions of the individual trees (row Palsson, Master. Gosta Leonard)" "Decision path in tree 2"                                                 
 #> [3] "Tree 2"                                                                  

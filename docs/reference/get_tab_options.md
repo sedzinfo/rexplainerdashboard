@@ -24,7 +24,10 @@ named list of every option
 ## Examples
 
 ``` r
-str(rexplainerdashboard:::get_tab_options(cutoff = 0.3, orientation = "vertical"))
+str(rexplainerdashboard:::get_tab_options(
+  cutoff = 0.3,
+  orientation = "vertical"
+))
 #> List of 12
 #>  $ cutoff              : num 0.3
 #>  $ show_metrics        : NULL

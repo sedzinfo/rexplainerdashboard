@@ -28,7 +28,10 @@ array of rows by features by features
 ``` r
 cols <- c("Age", "Sex_female", "Sex_male")
 A <- array(1, dim = c(2, 3, 3), dimnames = list(NULL, cols, cols))
-M <- rexplainerdashboard:::merge_interaction_columns(A = A, cats = list(Sex = c("Sex_female", "Sex_male")))
+M <- rexplainerdashboard:::merge_interaction_columns(
+  A = A,
+  cats = list(Sex = c("Sex_female", "Sex_male"))
+)
 M[1, , ]
 #>     Age Sex
 #> Age   1   2

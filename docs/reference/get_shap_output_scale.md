@@ -31,8 +31,14 @@ methods explain the output of `predict_fn`.
 ## Examples
 
 ``` r
-rexplainerdashboard:::get_shap_output_scale(method = "xgboost", is_classifier = TRUE)
+rexplainerdashboard:::get_shap_output_scale(
+  method = "xgboost",
+  is_classifier = TRUE
+)
 #> [1] "logodds"
-rexplainerdashboard:::get_shap_output_scale(method = "kernel", is_classifier = TRUE)
+rexplainerdashboard:::get_shap_output_scale(
+  method = "kernel",
+  is_classifier = TRUE
+)
 #> [1] "probability"
 ```

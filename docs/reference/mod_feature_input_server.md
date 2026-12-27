@@ -39,11 +39,18 @@ and `get_prediction_result_df()`. `load_from` mirrors the
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
-shiny::testServer(app = mod_feature_input_server, args = list(explainer = explainer), expr = {
-  session$setInputs(
-    feat_Age = 30, feat_PassengerClass = 1, feat_Fare = 50, feat_Sex = "female",
-    feat_No_of_siblings_plus_spouses_on_board = 0
-  )
-  session$returned()
-})
+shiny::testServer(
+  app = mod_feature_input_server,
+  args = list(explainer = explainer),
+  expr = {
+    session$setInputs(
+      feat_Age = 30,
+      feat_PassengerClass = 1,
+      feat_Fare = 50,
+      feat_Sex = "female",
+      feat_No_of_siblings_plus_spouses_on_board = 0
+    )
+    session$returned()
+  }
+)
 ```

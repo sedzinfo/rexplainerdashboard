@@ -31,7 +31,10 @@ data frame with one row per node
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier", model = "lightgbm")
-rexplainerdashboard:::get_lightgbm_tree_table(explainer = explainer, tree_idx = 1)
+rexplainerdashboard:::get_lightgbm_tree_table(
+  explainer = explainer,
+  tree_idx = 1
+)
 #>    id                              feature   split   op  yes   no missing  leaf       value   label
 #> 1  S0                           Sex_female   1e-35   <=   S3   S1      S3 FALSE          NA    <NA>
 #> 2  S3                                 Fare 15.1479   <=   L0   S5      L0 FALSE          NA    <NA>

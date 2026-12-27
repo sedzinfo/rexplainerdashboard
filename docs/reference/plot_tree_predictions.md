@@ -45,7 +45,10 @@ plotly figure
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier", model = "ranger")
-tree_df <- get_tree_predictions(explainer = explainer, index = explainer$get_index(idx = 1))
+tree_df <- get_tree_predictions(
+  explainer = explainer,
+  index = explainer$get_index(idx = 1)
+)
 fig <- plot_tree_predictions(
   tree_df = tree_df, final_prediction = explainer$get_pred_probas()[1],
   highlight_tree = 3

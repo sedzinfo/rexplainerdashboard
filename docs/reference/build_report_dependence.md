@@ -40,7 +40,10 @@ named list of plotly figures, one card each
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
 state <- list(summary_type = "aggregate", col = c("Age", "Fare"))
-cards <- rexplainerdashboard:::build_report_dependence(explainer = explainer, state = state)
+cards <- rexplainerdashboard:::build_report_dependence(
+  explainer = explainer,
+  state = state
+)
 names(cards)
 #> [1] "SHAP summary"            "SHAP dependence of Age"  "SHAP dependence of Fare"
 ```

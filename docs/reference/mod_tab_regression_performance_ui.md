@@ -33,10 +33,16 @@ a shiny tag list
 
 ``` r
 explainer <- build_demo_explainer(type = "regression")
-tab <- mod_tab_regression_performance_ui(id = "performance", explainer = explainer)
+tab <- mod_tab_regression_performance_ui(
+  id = "performance",
+  explainer = explainer
+)
 ui <- bslib::page_fluid(theme = get_dashboard_theme(), tab)
 server <- function(input, output, session) {
-  mod_tab_regression_performance_server(id = "performance", explainer = explainer)
+  mod_tab_regression_performance_server(
+    id = "performance",
+    explainer = explainer
+  )
 }
 if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

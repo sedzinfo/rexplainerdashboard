@@ -459,7 +459,9 @@ of the function set by <code>set_index_list_func()</code>.</p><div class="sectio
 </div><p></p><div class="section">
 <h4 id="examples-6">Examples<a class="anchor" aria-label="anchor" href="#examples-6"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>, <span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span></span>
+<span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>, <span class="st">"new passenger"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">reset_index_list</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -488,7 +490,9 @@ first use; <code>reset_index_list()</code> reads it again.</p>
 </div><p></p><div class="section">
 <h4 id="examples-7">Examples<a class="anchor" aria-label="anchor" href="#examples-7"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>, <span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span></span>
+<span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>, <span class="st">"new passenger"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index_list</span><span class="op">(</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -517,7 +521,9 @@ another source.</p><div class="section">
 </div><p></p><div class="section">
 <h4 id="examples-8">Examples<a class="anchor" aria-label="anchor" href="#examples-8"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/startsWith.html" class="external-link">startsWith</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span></span>
+<span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/startsWith.html" class="external-link">startsWith</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">check_index</span><span class="op">(</span>index <span class="op">=</span> <span class="st">"new passenger"</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -547,8 +553,12 @@ a what-if row.</p>
 </div><p></p><div class="section">
 <h4 id="examples-9">Examples<a class="anchor" aria-label="anchor" href="#examples-9"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_X_row_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">[</span><span class="fl">1</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span></span>
+<span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new passenger"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_X_row_func</span><span class="op">(</span></span>
+<span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">[</span><span class="fl">1</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_X_row</span><span class="op">(</span>index <span class="op">=</span> <span class="st">"new passenger"</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -572,7 +582,9 @@ a what-if row.</p>
 </div><p></p><div class="section">
 <h4 id="examples-10">Examples<a class="anchor" aria-label="anchor" href="#examples-10"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span></span>
+<span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new passenger"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_y_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_y</span><span class="op">(</span>index <span class="op">=</span> <span class="st">"new passenger"</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -686,7 +698,10 @@ classifier, the predicted value for regression.</p><div class="section">
 </div><p></p><div class="section">
 <h4 id="examples-14">Examples<a class="anchor" aria-label="anchor" href="#examples-14"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_prediction</span><span class="op">(</span>index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>, pos_label <span class="op">=</span> <span class="st">"Survived"</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_prediction</span><span class="op">(</span></span>
+<span>  index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
+<span>  pos_label <span class="op">=</span> <span class="st">"Survived"</span></span>
+<span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
 </div>
@@ -915,7 +930,9 @@ be left out), or the values to keep; <code>NA</code> among them keeps the missin
 </div><p></p><div class="section">
 <h4 id="examples-22">Examples<a class="anchor" aria-label="anchor" href="#examples-22"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>feature_filters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="st">"female"</span>, Age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">30</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span></span>
+<span>  feature_filters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="st">"female"</span>, Age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">30</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
 </div>
@@ -1463,7 +1480,10 @@ evenly spaced rows of <code>X</code>.</p>
 </div><p></p><div class="section">
 <h4 id="examples-39">Examples<a class="anchor" aria-label="anchor" href="#examples-39"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span>, model <span class="op">=</span> <span class="st">"xgboost"</span><span class="op">)</span></span>
+<span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span></span>
+<span>    type <span class="op">=</span> <span class="st">"classifier"</span>,</span>
+<span>    model <span class="op">=</span> <span class="st">"xgboost"</span></span>
+<span>  <span class="op">)</span></span>
 <span>  <span class="va">A</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">compute_shap_interactions_cats</span><span class="op">(</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div><p></p></div>
@@ -1499,7 +1519,10 @@ largest first.</p><div class="section">
 </div><p></p><div class="section">
 <h4 id="examples-40">Examples<a class="anchor" aria-label="anchor" href="#examples-40"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span>, model <span class="op">=</span> <span class="st">"xgboost"</span><span class="op">)</span></span>
+<span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span></span>
+<span>    type <span class="op">=</span> <span class="st">"classifier"</span>,</span>
+<span>    model <span class="op">=</span> <span class="st">"xgboost"</span></span>
+<span>  <span class="op">)</span></span>
 <span>  <span class="va">explainer</span><span class="op">$</span><span class="fu">get_interactions_df</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"Sex"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div><p></p></div>
 </div>
@@ -1640,7 +1663,11 @@ dot.</p><div class="section">
 </div><p></p><div class="section">
 <h4 id="examples-43">Examples<a class="anchor" aria-label="anchor" href="#examples-43"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"Fare"</span>, color_col <span class="op">=</span> <span class="st">"Sex"</span>, remove_outliers <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span></span>
+<span>  col <span class="op">=</span> <span class="st">"Fare"</span>,</span>
+<span>  color_col <span class="op">=</span> <span class="st">"Sex"</span>,</span>
+<span>  remove_outliers <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -1686,7 +1713,10 @@ dot.</p><div class="section">
 </div><p></p><div class="section">
 <h4 id="examples-44">Examples<a class="anchor" aria-label="anchor" href="#examples-44"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_contributions</span><span class="op">(</span>index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>, topx <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_contributions</span><span class="op">(</span></span>
+<span>  index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
+<span>  topx <span class="op">=</span> <span class="fl">4</span></span>
+<span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -1744,7 +1774,10 @@ dot.</p><div class="section">
 </div><p></p><div class="section">
 <h4 id="examples-45">Examples<a class="anchor" aria-label="anchor" href="#examples-45"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span>
-<span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_pdp</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"Age"</span>, index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_pdp</span><span class="op">(</span></span>
+<span>  col <span class="op">=</span> <span class="st">"Age"</span>,</span>
+<span>  index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -1795,7 +1828,10 @@ values as bars, or every row as a dot.</p><div class="section">
 </div><p></p><div class="section">
 <h4 id="examples-46">Examples<a class="anchor" aria-label="anchor" href="#examples-46"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span>, model <span class="op">=</span> <span class="st">"xgboost"</span><span class="op">)</span></span>
+<span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span></span>
+<span>    type <span class="op">=</span> <span class="st">"classifier"</span>,</span>
+<span>    model <span class="op">=</span> <span class="st">"xgboost"</span></span>
+<span>  <span class="op">)</span></span>
 <span>  <span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"Sex"</span>, detailed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div><p></p></div>
 </div>
@@ -1852,8 +1888,14 @@ than 1.5 times the interquartile range beyond the quartiles</p></dd>
 </div><p></p><div class="section">
 <h4 id="examples-47">Examples<a class="anchor" aria-label="anchor" href="#examples-47"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span>, model <span class="op">=</span> <span class="st">"xgboost"</span><span class="op">)</span></span>
-<span>  <span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interaction_dependence</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"Age"</span>, interact_col <span class="op">=</span> <span class="st">"Sex"</span><span class="op">)</span></span>
+<span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span></span>
+<span>    type <span class="op">=</span> <span class="st">"classifier"</span>,</span>
+<span>    model <span class="op">=</span> <span class="st">"xgboost"</span></span>
+<span>  <span class="op">)</span></span>
+<span>  <span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interaction_dependence</span><span class="op">(</span></span>
+<span>    col <span class="op">=</span> <span class="st">"Age"</span>,</span>
+<span>    interact_col <span class="op">=</span> <span class="st">"Sex"</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -1888,7 +1930,10 @@ matrix and one base value, of the second class.</p>
 <h4 id="examples-48">Examples<a class="anchor" aria-label="anchor" href="#examples-48"></a></h4>
 <p></p><div class="r example copy"><div class="sourceCode"><pre><code><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"regression"</span><span class="op">)</span></span>
 <span><span class="va">S</span> <span class="op">&lt;-</span> <span class="fu">shapviz</span><span class="fu">::</span><span class="fu"><a href="https://modeloriented.github.io/shapviz/reference/extractors.html" class="external-link">get_shap_values</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">shap</span><span class="op">)</span></span>
-<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_shap_values</span><span class="op">(</span>base_value <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_base_value</span><span class="op">(</span><span class="op">)</span>, shap_values <span class="op">=</span> <span class="va">S</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_shap_values</span><span class="op">(</span></span>
+<span>  base_value <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_base_value</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  shap_values <span class="op">=</span> <span class="va">S</span></span>
+<span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
 </div>
@@ -2084,7 +2129,9 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>, <span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>, <span class="st">"new passenger"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">reset_index_list</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -2092,7 +2139,9 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>, <span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_list_func</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>, <span class="st">"new passenger"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_index_list</span><span class="op">(</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Gustafsson, Mr. Karl Gideon" "new passenger"              </span>
 <span class="r-in"><span></span></span>
@@ -2101,7 +2150,9 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/startsWith.html" class="external-link">startsWith</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/startsWith.html" class="external-link">startsWith</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">check_index</span><span class="op">(</span>index <span class="op">=</span> <span class="st">"new passenger"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span></span></span>
@@ -2110,8 +2161,12 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_X_row_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">[</span><span class="fl">1</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new passenger"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_X_row_func</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="va">explainer</span><span class="op">$</span><span class="va">X</span><span class="op">[</span><span class="fl">1</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_X_row</span><span class="op">(</span>index <span class="op">=</span> <span class="st">"new passenger"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               Age PassengerClass No_of_siblings_plus_spouses_on_board Sex_female Sex_male    Fare</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> new passenger  38              1                                    1          0        0 71.2833</span>
@@ -2121,7 +2176,9 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new passenger"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_index_exists_func</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">index</span>, <span class="st">"new passenger"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_y_func</span><span class="op">(</span>func <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">index</span><span class="op">)</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_y</span><span class="op">(</span>index <span class="op">=</span> <span class="st">"new passenger"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
@@ -2157,7 +2214,10 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_prediction</span><span class="op">(</span>index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>, pos_label <span class="op">=</span> <span class="st">"Survived"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_prediction</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  pos_label <span class="op">=</span> <span class="st">"Survived"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.05024988</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -2229,7 +2289,9 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span>feature_filters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="st">"female"</span>, Age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">30</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">get_random_index</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  feature_filters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="st">"female"</span>, Age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">30</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Andrews, Miss. Kornelia Theodosia"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -2410,7 +2472,10 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span>, model <span class="op">=</span> <span class="st">"xgboost"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    type <span class="op">=</span> <span class="st">"classifier"</span>,</span></span>
+<span class="r-in"><span>    model <span class="op">=</span> <span class="st">"xgboost"</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="va">A</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">compute_shap_interactions_cats</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
@@ -2421,7 +2486,10 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span>, model <span class="op">=</span> <span class="st">"xgboost"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    type <span class="op">=</span> <span class="st">"classifier"</span>,</span></span>
+<span class="r-in"><span>    model <span class="op">=</span> <span class="st">"xgboost"</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="va">explainer</span><span class="op">$</span><span class="fu">get_interactions_df</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"Sex"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                Feature MeanAbsInteraction</span>
@@ -2452,7 +2520,11 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"Fare"</span>, color_col <span class="op">=</span> <span class="st">"Sex"</span>, remove_outliers <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_dependence</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  col <span class="op">=</span> <span class="st">"Fare"</span>,</span></span>
+<span class="r-in"><span>  color_col <span class="op">=</span> <span class="st">"Sex"</span>,</span></span>
+<span class="r-in"><span>  remove_outliers <span class="op">=</span> <span class="cn">TRUE</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -2460,7 +2532,10 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_contributions</span><span class="op">(</span>index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>, topx <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_contributions</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  topx <span class="op">=</span> <span class="fl">4</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -2468,7 +2543,10 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_pdp</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"Age"</span>, index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_pdp</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  col <span class="op">=</span> <span class="st">"Age"</span>,</span></span>
+<span class="r-in"><span>  index <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_index</span><span class="op">(</span>idx <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="va">fig</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -2476,7 +2554,10 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span>, model <span class="op">=</span> <span class="st">"xgboost"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    type <span class="op">=</span> <span class="st">"classifier"</span>,</span></span>
+<span class="r-in"><span>    model <span class="op">=</span> <span class="st">"xgboost"</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interactions</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"Sex"</span>, detailed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span></span></span>
@@ -2485,8 +2566,14 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"xgboost"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span>, model <span class="op">=</span> <span class="st">"xgboost"</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interaction_dependence</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"Age"</span>, interact_col <span class="op">=</span> <span class="st">"Sex"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    type <span class="op">=</span> <span class="st">"classifier"</span>,</span></span>
+<span class="r-in"><span>    model <span class="op">=</span> <span class="st">"xgboost"</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="va">fig</span> <span class="op">&lt;-</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">plot_interaction_dependence</span><span class="op">(</span></span></span>
+<span class="r-in"><span>    col <span class="op">=</span> <span class="st">"Age"</span>,</span></span>
+<span class="r-in"><span>    interact_col <span class="op">=</span> <span class="st">"Sex"</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
@@ -2495,7 +2582,10 @@ array per class; a binary classifier also takes one array, of the second class.<
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"regression"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">S</span> <span class="op">&lt;-</span> <span class="fu">shapviz</span><span class="fu">::</span><span class="fu"><a href="https://modeloriented.github.io/shapviz/reference/extractors.html" class="external-link">get_shap_values</a></span><span class="op">(</span><span class="va">explainer</span><span class="op">$</span><span class="va">shap</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_shap_values</span><span class="op">(</span>base_value <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_base_value</span><span class="op">(</span><span class="op">)</span>, shap_values <span class="op">=</span> <span class="va">S</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">explainer</span><span class="op">$</span><span class="fu">set_shap_values</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  base_value <span class="op">=</span> <span class="va">explainer</span><span class="op">$</span><span class="fu">get_shap_base_value</span><span class="op">(</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  shap_values <span class="op">=</span> <span class="va">S</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## ------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co">## Method `BaseExplainer$set_shap_interaction_values()`</span></span></span>

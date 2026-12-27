@@ -37,7 +37,12 @@ widgets <- list(
   shiny::numericInput(inputId = "a", label = "a", value = 1),
   shiny::numericInput(inputId = "b", label = "b", value = 2)
 )
-rexplainerdashboard:::build_widget_column(widgets = widgets, i = 1, per_col = 1, n_cols = 2)
+rexplainerdashboard:::build_widget_column(
+  widgets = widgets,
+  i = 1,
+  per_col = 1,
+  n_cols = 2
+)
 #> <div class="col-sm-6">
 #>   <div class="form-group shiny-input-container">
 #>     <label class="control-label" id="a-label" for="a">a</label>

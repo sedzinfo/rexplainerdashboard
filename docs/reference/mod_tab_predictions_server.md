@@ -37,9 +37,16 @@ menu
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
-shiny::testServer(app = mod_tab_predictions_server, args = list(explainer = explainer), expr = {
-  session$setInputs("index-index" = explainer$get_index(idx = 3), "contrib_graph-depth" = 4)
-  # the contributions, as plotly JSON
-  json <- output[["contrib_graph-plot"]]
-})
+shiny::testServer(
+  app = mod_tab_predictions_server,
+  args = list(explainer = explainer),
+  expr = {
+    session$setInputs(
+      "index-index" = explainer$get_index(idx = 3),
+      "contrib_graph-depth" = 4
+    )
+    # the contributions, as plotly JSON
+    json <- output[["contrib_graph-plot"]]
+  }
+)
 ```

@@ -398,7 +398,11 @@ plotly figure
 #### Examples
 
     explainer <- build_demo_explainer(type = "regression")
-    fig <- explainer$plot_y_vs_feature(col = "PassengerClass", display = "observed", winsor = 2)
+    fig <- explainer$plot_y_vs_feature(
+      col = "PassengerClass",
+      display = "observed",
+      winsor = 2
+    )
     if (interactive()) fig
 
 ------------------------------------------------------------------------
@@ -516,6 +520,10 @@ if (interactive()) fig
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "regression")
-fig <- explainer$plot_y_vs_feature(col = "PassengerClass", display = "observed", winsor = 2)
+fig <- explainer$plot_y_vs_feature(
+  col = "PassengerClass",
+  display = "observed",
+  winsor = 2
+)
 if (interactive()) fig
 ```

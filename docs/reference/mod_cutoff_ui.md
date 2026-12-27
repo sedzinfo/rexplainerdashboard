@@ -39,7 +39,9 @@ positive (Python's CutoffPercentileComponent).
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
-ui <- bslib::page_fluid(mod_cutoff_ui(id = "cutoff", value = 0.5, explainer = explainer))
+ui <- bslib::page_fluid(
+  mod_cutoff_ui(id = "cutoff", value = 0.5, explainer = explainer)
+)
 server <- function(input, output, session) {
   mod_cutoff_server(id = "cutoff", explainer = explainer)
 }

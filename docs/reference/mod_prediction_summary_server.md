@@ -44,9 +44,16 @@ nothing useful; the module fills `output$hero` and `output$table`
 
 ``` r
 explainer <- build_demo_explainer(type = "regression")
-args <- list(explainer = explainer, index = shiny::reactive(explainer$get_index(idx = 3)))
-shiny::testServer(app = rexplainerdashboard:::mod_prediction_summary_server, args = args, expr = {
-  # the table, as HTML
-  html <- output$table
-})
+args <- list(
+  explainer = explainer,
+  index = shiny::reactive(explainer$get_index(idx = 3))
+)
+shiny::testServer(
+  app = rexplainerdashboard:::mod_prediction_summary_server,
+  args = args,
+  expr = {
+    # the table, as HTML
+    html <- output$table
+  }
+)
 ```

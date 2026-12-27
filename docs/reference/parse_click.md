@@ -26,7 +26,9 @@ importances only the feature.
 ## Examples
 
 ``` r
-rexplainerdashboard:::parse_click(customdata = "Age::Palsson, Master. Gosta Leonard")
+rexplainerdashboard:::parse_click(
+  customdata = "Age::Palsson, Master. Gosta Leonard"
+)
 #> $feature
 #> [1] "Age"
 #> 

@@ -35,8 +35,14 @@ A classification tree votes for one class: the value of a leaf is 1 for
 ## Examples
 
 ``` r
-explainer <- build_demo_explainer(type = "classifier", model = "randomForest")
-rexplainerdashboard:::get_randomforest_tree_table(explainer = explainer, tree_idx = 1)
+explainer <- build_demo_explainer(
+  type = "classifier",
+  model = "randomForest"
+)
+rexplainerdashboard:::get_randomforest_tree_table(
+  explainer = explainer,
+  tree_idx = 1
+)
 #>    id                              feature   split op yes no missing  leaf value label
 #> 1   1                           Sex_female     0.5 <=   2  3    <NA> FALSE    NA  <NA>
 #> 2   2 No_of_siblings_plus_spouses_on_board     1.5 <=   4  5    <NA> FALSE    NA  <NA>

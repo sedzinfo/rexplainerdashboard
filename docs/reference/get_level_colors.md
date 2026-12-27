@@ -24,7 +24,10 @@ character vector of colors, one per level
 ## Examples
 
 ``` r
-groups <- rexplainerdashboard:::fold_levels(x = c("a", "a", "b", "c", "d", NA), n = 2)
+groups <- rexplainerdashboard:::fold_levels(
+  x = c("a", "a", "b", "c", "d", NA),
+  n = 2
+)
 rexplainerdashboard:::get_level_colors(groups = groups)
 #> [1] "#257de0" "#f47230" "#c2c2c2" "#c2c2c2"
 ```

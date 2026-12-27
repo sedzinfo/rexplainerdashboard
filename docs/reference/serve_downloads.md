@@ -49,7 +49,10 @@ serve_downloads(output, tabs, states, explainer, pos_label, options, title)
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
-tabs <- rexplainerdashboard:::get_dashboard_tabs(tabs = "importances", explainer = explainer)
+tabs <- rexplainerdashboard:::get_dashboard_tabs(
+  tabs = "importances",
+  explainer = explainer
+)
 server <- function(input, output, session) {
   rexplainerdashboard:::serve_downloads(
     output = output, tabs = tabs, states = list(),

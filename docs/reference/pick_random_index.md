@@ -50,6 +50,9 @@ error.
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
 filters <- list(labels = "Survived", on = "proba", proba = c(0.5, 1))
-rexplainerdashboard:::pick_random_index(explainer = explainer, filters = filters)
+rexplainerdashboard:::pick_random_index(
+  explainer = explainer,
+  filters = filters
+)
 #> [1] "Devaney, Miss. Margaret Delia"
 ```

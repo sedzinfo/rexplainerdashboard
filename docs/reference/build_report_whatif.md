@@ -42,7 +42,10 @@ named list of plotly figures and data frames, one card each
 explainer <- build_demo_explainer(type = "classifier")
 X_row <- explainer$get_X_row(index = explainer$get_index(idx = 3))
 X_row$Age <- 60
-cards <- rexplainerdashboard:::build_report_whatif(explainer = explainer, state = list(X_row = X_row))
+cards <- rexplainerdashboard:::build_report_whatif(
+  explainer = explainer,
+  state = list(X_row = X_row)
+)
 cards[["Feature values"]]
 #>                                Feature  Value
 #> 1                                  Age     60

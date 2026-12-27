@@ -39,7 +39,9 @@ a render function for
 explainer <- build_demo_explainer(type = "classifier")
 ui <- bslib::page_fluid(shiny::tableOutput(outputId = "table"))
 server <- function(input, output, session) {
-  output$table <- rexplainerdashboard:::render_table(expr = explainer$report_metrics(cutoff = 0.5))
+  output$table <- rexplainerdashboard:::render_table(
+    expr = explainer$report_metrics(cutoff = 0.5)
+  )
 }
 if (interactive()) shiny::shinyApp(ui = ui, server = server)
 ```

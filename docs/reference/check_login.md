@@ -32,7 +32,11 @@ check_login(req, auth, secret = NULL)
 
 ``` r
 auth <- rexplainerdashboard:::check_logins(logins = c("ann", "first-secret"))
-rexplainerdashboard:::check_login(req = list(HTTP_AUTHORIZATION = auth), auth = auth, secret = NULL)
+rexplainerdashboard:::check_login(
+  req = list(HTTP_AUTHORIZATION = auth),
+  auth = auth,
+  secret = NULL
+)
 #> [1] TRUE
 rexplainerdashboard:::check_login(
   req = list(HTTP_COOKIE = "rexplainerdashboard_login=abc"),

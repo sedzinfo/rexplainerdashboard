@@ -197,7 +197,7 @@
 <col width="20%">
 <col width="20%">
 </colgroup>
-<thead><tr>
+<thead><tr class="header">
 <th>Model</th>
 <th>SHAP values</th>
 <th>SHAP scale (classifiers)</th>
@@ -205,7 +205,7 @@
 <th>Interactions tab</th>
 </tr></thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>
 <code>xgboost</code> (binary, multiclass, regression)</td>
 <td>native</td>
@@ -213,14 +213,14 @@
 <td>yes</td>
 <td>yes</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>lightgbm</code></td>
 <td>native</td>
 <td>log-odds</td>
 <td>yes</td>
 <td>no</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>
 <code>ranger</code> (<code>probability=TRUE</code> for classifiers)</td>
 <td><code>treeshap</code></td>
@@ -228,14 +228,14 @@
 <td>yes</td>
 <td>yes (binary, regression)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>randomForest</code></td>
 <td><code>treeshap</code></td>
 <td>probability</td>
 <td>yes</td>
 <td>yes (binary, regression)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>
 <code>lm</code>, gaussian <code>glm</code>
 </td>
@@ -244,7 +244,7 @@
 <td>no</td>
 <td>no</td>
 </tr>
-<tr>
+<tr class="even">
 <td>any other model (<code>glm</code> binomial, …)</td>
 <td>
 <code>kernelshap</code> (slower)</td>
@@ -272,7 +272,7 @@
 <div class="section level2">
 <h2 id="acknowledgments">Acknowledgments<a class="anchor" aria-label="anchor" href="#acknowledgments"></a>
 </h2>
-<p>The design, the titanic demo data and the feature descriptions come from the Python <a href="https://github.com/oegedijk/explainerdashboard" class="external-link">explainerdashboard</a> by Oege Dijk, released under the MIT license (see <code>inst/COPYRIGHTS</code>).</p>
+<p>The design and code, the titanic demo data and the feature descriptions come from the Python <a href="https://github.com/oegedijk/explainerdashboard" class="external-link">explainerdashboard</a> by Oege Dijk, released under the MIT license (see <code>inst/COPYRIGHTS</code>).</p>
 <hr>
 <!-- add the R-universe badge first, when the package is on R-universe --><p><img src="https://img.shields.io/github/stars/sedzinfo/rexplainerdashboard" alt="Stars"><img src="https://img.shields.io/github/watchers/sedzinfo/rexplainerdashboard" alt="Watchers"><img src="https://img.shields.io/github/repo-size/sedzinfo/rexplainerdashboard" alt="Repo Size"><img src="https://img.shields.io/github/issues/sedzinfo/rexplainerdashboard" alt="Open Issues"><img src="https://img.shields.io/github/forks/sedzinfo/rexplainerdashboard" alt="Forks"><img src="https://img.shields.io/github/last-commit/sedzinfo/rexplainerdashboard" alt="Last Commit"><img src="https://img.shields.io/github/contributors/sedzinfo/rexplainerdashboard" alt="Contributors"><img src="https://img.shields.io/github/license/sedzinfo/rexplainerdashboard" alt="License"><img src="https://img.shields.io/github/actions/workflow/status/sedzinfo/rexplainerdashboard/build-tarball.yml" alt="Workflow Status"><img src="https://github.com/sedzinfo/rexplainerdashboard/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></p>
 </div>
@@ -288,9 +288,7 @@
 <div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
-<li>
-<a href="https://opensource.org/licenses/mit-license.php" class="external-link">MIT</a> + file <a href="LICENSE-text.html">LICENSE</a>
-</li>
+<li><a href="https://www.r-project.org/Licenses/GPL-3" class="external-link">GPL-3</a></li>
 </ul>
 </div>
 

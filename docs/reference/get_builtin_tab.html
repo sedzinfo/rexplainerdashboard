@@ -66,7 +66,10 @@ and report.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">explainer</span> <span class="op">&lt;-</span> <span class="fu"><a href="build_demo_explainer.html">build_demo_explainer</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"classifier"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu">rexplainerdashboard</span><span class="fu">:::</span><span class="fu">get_builtin_tab</span><span class="op">(</span>tab_id <span class="op">=</span> <span class="st">"importances"</span>, explainer <span class="op">=</span> <span class="va">explainer</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu">rexplainerdashboard</span><span class="fu">:::</span><span class="fu">get_builtin_tab</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  tab_id <span class="op">=</span> <span class="st">"importances"</span>,</span></span>
+<span class="r-in"><span>  explainer <span class="op">=</span> <span class="va">explainer</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">tab</span><span class="op">$</span><span class="va">heading</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Feature importances"</span>
 </code></pre></div>

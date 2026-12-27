@@ -532,7 +532,9 @@ the explainer, invisibly
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
+    explainer$set_index_list_func(
+      func = function() c(rownames(explainer$X), "new passenger")
+    )
     explainer$reset_index_list()
 
 ------------------------------------------------------------------------
@@ -564,7 +566,9 @@ the explainer, invisibly
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
+    explainer$set_index_list_func(
+      func = function() c(rownames(explainer$X), "new passenger")
+    )
     tail(explainer$get_index_list(), 2)
 
 ------------------------------------------------------------------------
@@ -596,7 +600,9 @@ the explainer, invisibly
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    explainer$set_index_exists_func(func = function(index) startsWith(index, "new"))
+    explainer$set_index_exists_func(
+      func = function(index) startsWith(index, "new")
+    )
     explainer$check_index(index = "new passenger")
 
 ------------------------------------------------------------------------
@@ -630,8 +636,12 @@ the explainer, invisibly
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
-    explainer$set_X_row_func(func = function(index) explainer$X[1, , drop = FALSE])
+    explainer$set_index_exists_func(
+      func = function(index) identical(index, "new passenger")
+    )
+    explainer$set_X_row_func(
+      func = function(index) explainer$X[1, , drop = FALSE]
+    )
     explainer$get_X_row(index = "new passenger")
 
 ------------------------------------------------------------------------
@@ -658,7 +668,9 @@ the explainer, invisibly
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
+    explainer$set_index_exists_func(
+      func = function(index) identical(index, "new passenger")
+    )
     explainer$set_y_func(func = function(index) 1)
     explainer$get_y(index = "new passenger")
 
@@ -787,7 +799,10 @@ number
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    explainer$get_prediction(index = explainer$get_index(idx = 3), pos_label = "Survived")
+    explainer$get_prediction(
+      index = explainer$get_index(idx = 3),
+      pos_label = "Survived"
+    )
 
 ------------------------------------------------------------------------
 
@@ -1044,7 +1059,9 @@ row name
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    explainer$get_random_index(feature_filters = list(Sex = "female", Age = list(min = 30)))
+    explainer$get_random_index(
+      feature_filters = list(Sex = "female", Age = list(min = 30))
+    )
 
 ------------------------------------------------------------------------
 
@@ -1672,7 +1689,10 @@ array of rows by features by features
 #### Examples
 
     if (requireNamespace("xgboost", quietly = TRUE)) {
-      explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+      explainer <- build_demo_explainer(
+        type = "classifier",
+        model = "xgboost"
+      )
       A <- explainer$compute_shap_interactions_cats()
       dim(A)
     }
@@ -1713,7 +1733,10 @@ data frame with `Feature` and `MeanAbsInteraction`
 #### Examples
 
     if (requireNamespace("xgboost", quietly = TRUE)) {
-      explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+      explainer <- build_demo_explainer(
+        type = "classifier",
+        model = "xgboost"
+      )
       explainer$get_interactions_df(col = "Sex")
     }
 
@@ -1875,7 +1898,11 @@ plotly figure
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    fig <- explainer$plot_dependence(col = "Fare", color_col = "Sex", remove_outliers = TRUE)
+    fig <- explainer$plot_dependence(
+      col = "Fare",
+      color_col = "Sex",
+      remove_outliers = TRUE
+    )
     if (interactive()) fig
 
 ------------------------------------------------------------------------
@@ -1928,7 +1955,10 @@ plotly figure
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    fig <- explainer$plot_contributions(index = explainer$get_index(idx = 3), topx = 4)
+    fig <- explainer$plot_contributions(
+      index = explainer$get_index(idx = 3),
+      topx = 4
+    )
     if (interactive()) fig
 
 ------------------------------------------------------------------------
@@ -1996,7 +2026,10 @@ plotly figure
 #### Examples
 
     explainer <- build_demo_explainer(type = "classifier")
-    fig <- explainer$plot_pdp(col = "Age", index = explainer$get_index(idx = 3))
+    fig <- explainer$plot_pdp(
+      col = "Age",
+      index = explainer$get_index(idx = 3)
+    )
     if (interactive()) fig
 
 ------------------------------------------------------------------------
@@ -2055,7 +2088,10 @@ plotly figure
 #### Examples
 
     if (requireNamespace("xgboost", quietly = TRUE)) {
-      explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+      explainer <- build_demo_explainer(
+        type = "classifier",
+        model = "xgboost"
+      )
       fig <- explainer$plot_interactions(col = "Sex", detailed = TRUE)
     }
 
@@ -2121,8 +2157,14 @@ plotly figure
 #### Examples
 
     if (requireNamespace("xgboost", quietly = TRUE)) {
-      explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-      fig <- explainer$plot_interaction_dependence(col = "Age", interact_col = "Sex")
+      explainer <- build_demo_explainer(
+        type = "classifier",
+        model = "xgboost"
+      )
+      fig <- explainer$plot_interaction_dependence(
+        col = "Age",
+        interact_col = "Sex"
+      )
     }
 
 ------------------------------------------------------------------------
@@ -2163,7 +2205,10 @@ the explainer, invisibly
 
     explainer <- build_demo_explainer(type = "regression")
     S <- shapviz::get_shap_values(explainer$shap)
-    explainer$set_shap_values(base_value = explainer$get_shap_base_value(), shap_values = S)
+    explainer$set_shap_values(
+      base_value = explainer$get_shap_base_value(),
+      shap_values = S
+    )
 
 ------------------------------------------------------------------------
 
@@ -2368,7 +2413,9 @@ head(explainer$get_index_list())
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
+explainer$set_index_list_func(
+  func = function() c(rownames(explainer$X), "new passenger")
+)
 explainer$reset_index_list()
 
 ## ------------------------------------------------
@@ -2376,7 +2423,9 @@ explainer$reset_index_list()
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-explainer$set_index_list_func(func = function() c(rownames(explainer$X), "new passenger"))
+explainer$set_index_list_func(
+  func = function() c(rownames(explainer$X), "new passenger")
+)
 tail(explainer$get_index_list(), 2)
 #> [1] "Gustafsson, Mr. Karl Gideon" "new passenger"              
 
@@ -2385,7 +2434,9 @@ tail(explainer$get_index_list(), 2)
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-explainer$set_index_exists_func(func = function(index) startsWith(index, "new"))
+explainer$set_index_exists_func(
+  func = function(index) startsWith(index, "new")
+)
 explainer$check_index(index = "new passenger")
 #> [1] TRUE
 
@@ -2394,8 +2445,12 @@ explainer$check_index(index = "new passenger")
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
-explainer$set_X_row_func(func = function(index) explainer$X[1, , drop = FALSE])
+explainer$set_index_exists_func(
+  func = function(index) identical(index, "new passenger")
+)
+explainer$set_X_row_func(
+  func = function(index) explainer$X[1, , drop = FALSE]
+)
 explainer$get_X_row(index = "new passenger")
 #>               Age PassengerClass No_of_siblings_plus_spouses_on_board Sex_female Sex_male    Fare
 #> new passenger  38              1                                    1          0        0 71.2833
@@ -2405,7 +2460,9 @@ explainer$get_X_row(index = "new passenger")
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-explainer$set_index_exists_func(func = function(index) identical(index, "new passenger"))
+explainer$set_index_exists_func(
+  func = function(index) identical(index, "new passenger")
+)
 explainer$set_y_func(func = function(index) 1)
 explainer$get_y(index = "new passenger")
 #> [1] 1
@@ -2441,7 +2498,10 @@ explainer$get_y(index = explainer$get_index(idx = 3))
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-explainer$get_prediction(index = explainer$get_index(idx = 3), pos_label = "Survived")
+explainer$get_prediction(
+  index = explainer$get_index(idx = 3),
+  pos_label = "Survived"
+)
 #> [1] 0.05024988
 
 ## ------------------------------------------------
@@ -2513,7 +2573,9 @@ explainer$get_ordered_cats(col = "Sex", sort = "freq")
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-explainer$get_random_index(feature_filters = list(Sex = "female", Age = list(min = 30)))
+explainer$get_random_index(
+  feature_filters = list(Sex = "female", Age = list(min = 30))
+)
 #> [1] "Andrews, Miss. Kornelia Theodosia"
 
 ## ------------------------------------------------
@@ -2694,7 +2756,10 @@ explainer$check_interactions_available()
 ## ------------------------------------------------
 
 if (requireNamespace("xgboost", quietly = TRUE)) {
-  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  explainer <- build_demo_explainer(
+    type = "classifier",
+    model = "xgboost"
+  )
   A <- explainer$compute_shap_interactions_cats()
   dim(A)
 }
@@ -2705,7 +2770,10 @@ if (requireNamespace("xgboost", quietly = TRUE)) {
 ## ------------------------------------------------
 
 if (requireNamespace("xgboost", quietly = TRUE)) {
-  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  explainer <- build_demo_explainer(
+    type = "classifier",
+    model = "xgboost"
+  )
   explainer$get_interactions_df(col = "Sex")
 }
 #>                                Feature MeanAbsInteraction
@@ -2736,7 +2804,11 @@ if (interactive()) fig
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-fig <- explainer$plot_dependence(col = "Fare", color_col = "Sex", remove_outliers = TRUE)
+fig <- explainer$plot_dependence(
+  col = "Fare",
+  color_col = "Sex",
+  remove_outliers = TRUE
+)
 if (interactive()) fig
 
 ## ------------------------------------------------
@@ -2744,7 +2816,10 @@ if (interactive()) fig
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-fig <- explainer$plot_contributions(index = explainer$get_index(idx = 3), topx = 4)
+fig <- explainer$plot_contributions(
+  index = explainer$get_index(idx = 3),
+  topx = 4
+)
 if (interactive()) fig
 
 ## ------------------------------------------------
@@ -2752,7 +2827,10 @@ if (interactive()) fig
 ## ------------------------------------------------
 
 explainer <- build_demo_explainer(type = "classifier")
-fig <- explainer$plot_pdp(col = "Age", index = explainer$get_index(idx = 3))
+fig <- explainer$plot_pdp(
+  col = "Age",
+  index = explainer$get_index(idx = 3)
+)
 if (interactive()) fig
 
 ## ------------------------------------------------
@@ -2760,7 +2838,10 @@ if (interactive()) fig
 ## ------------------------------------------------
 
 if (requireNamespace("xgboost", quietly = TRUE)) {
-  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
+  explainer <- build_demo_explainer(
+    type = "classifier",
+    model = "xgboost"
+  )
   fig <- explainer$plot_interactions(col = "Sex", detailed = TRUE)
 }
 
@@ -2769,8 +2850,14 @@ if (requireNamespace("xgboost", quietly = TRUE)) {
 ## ------------------------------------------------
 
 if (requireNamespace("xgboost", quietly = TRUE)) {
-  explainer <- build_demo_explainer(type = "classifier", model = "xgboost")
-  fig <- explainer$plot_interaction_dependence(col = "Age", interact_col = "Sex")
+  explainer <- build_demo_explainer(
+    type = "classifier",
+    model = "xgboost"
+  )
+  fig <- explainer$plot_interaction_dependence(
+    col = "Age",
+    interact_col = "Sex"
+  )
 }
 
 ## ------------------------------------------------
@@ -2779,7 +2866,10 @@ if (requireNamespace("xgboost", quietly = TRUE)) {
 
 explainer <- build_demo_explainer(type = "regression")
 S <- shapviz::get_shap_values(explainer$shap)
-explainer$set_shap_values(base_value = explainer$get_shap_base_value(), shap_values = S)
+explainer$set_shap_values(
+  base_value = explainer$get_shap_base_value(),
+  shap_values = S
+)
 
 ## ------------------------------------------------
 ## Method `BaseExplainer$set_shap_interaction_values()`

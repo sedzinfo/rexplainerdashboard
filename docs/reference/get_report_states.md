@@ -47,7 +47,10 @@ named list with the selections of each tab, by tab id
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
 index <- rexplainerdashboard:::get_report_rows(explainer = explainer)
-str(rexplainerdashboard:::get_report_states(explainer = explainer, index = index))
+str(rexplainerdashboard:::get_report_states(
+  explainer = explainer,
+  index = index
+))
 #> List of 8
 #>  $ importances    :List of 1
 #>   ..$ depth: num 10

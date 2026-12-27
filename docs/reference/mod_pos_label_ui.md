@@ -27,7 +27,9 @@ a shiny tag, or `NULL` for a regression explainer
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
-ui <- bslib::page_fluid(mod_pos_label_ui(id = "pos_label", explainer = explainer))
+ui <- bslib::page_fluid(
+  mod_pos_label_ui(id = "pos_label", explainer = explainer)
+)
 server <- function(input, output, session) {
   mod_pos_label_server(id = "pos_label", explainer = explainer)
 }

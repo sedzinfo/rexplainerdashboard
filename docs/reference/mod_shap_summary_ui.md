@@ -31,7 +31,9 @@ The detailed summary also offers a row to mark in every feature.
 
 ``` r
 explainer <- build_demo_explainer(type = "classifier")
-ui <- bslib::page_fluid(mod_shap_summary_ui(id = "summary", explainer = explainer))
+ui <- bslib::page_fluid(
+  mod_shap_summary_ui(id = "summary", explainer = explainer)
+)
 server <- function(input, output, session) {
   mod_shap_summary_server(id = "summary", explainer = explainer)
 }
