@@ -72,21 +72,14 @@ The home pages of the other sites carry JSON-LD
 (`pkgdown/templates/content-home.html`, SoftwareSourceCode in rsnp);
 this site has none. Add it before going public.
 
-138 functions are internal (`@keywords internal`), 118 exported. Since
-2026-12-14 AGENTS.md asks to export every function, so users can run
-every documented function once they load the package (its `@noRd`
-exception is gone). Most internal ones are in `R/export.R` (22),
-`R/explainer_dashboard.R` (15), `R/utils.R` and `R/mod_shared.R` (14
-each). Before going public is the cheap moment, as it was for the
-rename. `%||%` is better left internal: base R has its own since 4.4,
-and exporting it would mask that one.
-
-The license changed from MIT to GPL-3 on 2026-12-22, and the README
-acknowledgment now names the code too. The built files show the old ones
-until `generate_package.R` runs again: `docs/` (the live site’s license
-line and license page, and the home page), the PDF manual and the
-tarball. Once that is pushed, `build-tarball.yml` replaces the files of
-the `latest` release.
+138 functions are internal (`@keywords internal`), 118 exported. The
+internal ones have a help page, but AGENTS.md asks that users can run
+every function with a help page once they load the package: export those
+that are useful on their own, and give the others `@noRd`. Most internal
+ones are in `R/export.R` (22), `R/explainer_dashboard.R` (15),
+`R/utils.R` and `R/mod_shared.R` (14 each). `%||%` is better left
+internal: base R has its own since 4.4, and exporting it would mask that
+one.
 
 The reference page of the site lists all exported functions in one
 alphabetical list: `_pkgdown.yml` has no `reference:` section. Groups
@@ -98,16 +91,6 @@ No help page has a formula, and AGENTS.md asks for them in `@details`
 (rwf has 117 lines of `\eqn{}` and `\deqn{}`). Start with the SHAP
 values, the permutation importances, the partial dependence and the
 performance metrics.
-
-## Articles
-
-`vignettes/rexplainerdashboard.Rmd` has no `description` in its front
-matter (lines 1-8), so the articles index lists it with an empty
-description and the page has no search snippet of its own.
-
-`vignettes/rexplainerdashboard.Rmd` line 21: “`Sex_female`, `Sex_male`,
-… .” has a stray ” .” after the ellipsis, which the page shows as
-“Sex_male, … .”.
 
 ## Ideas
 

@@ -18,7 +18,7 @@ character string of 40 letters and digits
 ``` r
 set.seed(1)
 rexplainerdashboard:::generate_login_secret()
-#> [1] "EN7uZhdZKWn0j8StaIOtmJFGool5bELMqE4EvDx7"
+#> [1] "uZq2lq1W7ho9nydqSLD9nsLcFX62AfG1dOVZaN2u"
 runif(1) # the same as right after set.seed(1)
 #> [1] 0.2655087
 ```

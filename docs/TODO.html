@@ -44,24 +44,17 @@
 <li><label><input type="checkbox">The help pages show the code of 48 figures but not the figures: their examples end with <code>if (interactive()) fig</code> (18 function pages and 30 R6 method examples), which pkgdown does not run. Showing them makes the reference pages heavier (plotly). The user’s call.</label></li>
 <li><label><input type="checkbox">The demo of <code><a href="reference/mod_feature_input_ui.html">mod_feature_input_ui()</a></code> shows the first passenger in “Load values from observation” but default values in the inputs until Load is clicked. In the dashboard the values follow the chosen passenger.</label></li>
 <li><label><input type="checkbox">The home pages of the other sites carry JSON-LD (<code>pkgdown/templates/content-home.html</code>, SoftwareSourceCode in rsnp); this site has none. Add it before going public.</label></li>
-<li><label><input type="checkbox">138 functions are internal (<code>@keywords internal</code>), 118 exported. Since 2026-12-14 AGENTS.md asks to export every function, so users can run every documented function once they load the package (its <code>@noRd</code> exception is gone). Most internal ones are in <code>R/export.R</code> (22), <code>R/explainer_dashboard.R</code> (15), <code>R/utils.R</code> and <code>R/mod_shared.R</code> (14 each). Before going public is the cheap moment, as it was for the rename. <code>%||%</code> is better left internal: base R has its own since 4.4, and exporting it would mask that one.</label></li>
-<li><label><input type="checkbox">The license changed from MIT to GPL-3 on 2026-12-22, and the README acknowledgment now names the code too. The built files show the old ones until <code>generate_package.R</code> runs again: <code>docs/</code> (the live site’s license line and license page, and the home page), the PDF manual and the tarball. Once that is pushed, <code>build-tarball.yml</code> replaces the files of the <code>latest</code> release.</label></li>
+<li><label><input type="checkbox">138 functions are internal (<code>@keywords internal</code>), 118 exported. The internal ones have a help page, but AGENTS.md asks that users can run every function with a help page once they load the package: export those that are useful on their own, and give the others <code>@noRd</code>. Most internal ones are in <code>R/export.R</code> (22), <code>R/explainer_dashboard.R</code> (15), <code>R/utils.R</code> and <code>R/mod_shared.R</code> (14 each). <code>%||%</code> is better left internal: base R has its own since 4.4, and exporting it would mask that one.</label></li>
 <li><label><input type="checkbox">The reference page of the site lists all exported functions in one alphabetical list: <code>_pkgdown.yml</code> has no <code>reference:</code> section. Groups would help: explainers, dashboard, charts, tab modules, modules and demo data. Exporting the 138 internal functions (above) would double the list.</label></li>
 <li><label><input type="checkbox">No help page has a formula, and AGENTS.md asks for them in <code>@details</code> (rwf has 117 lines of <code>\eqn{}</code> and <code>\deqn{}</code>). Start with the SHAP values, the permutation importances, the partial dependence and the performance metrics.</label></li>
 </ul><div class="section level2">
-<h2 id="articles">Articles<a class="anchor" aria-label="anchor" href="#articles"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><code>vignettes/rexplainerdashboard.Rmd</code> has no <code>description</code> in its front matter (lines 1-8), so the articles index lists it with an empty description and the page has no search snippet of its own.</label></li>
-<li><label><input type="checkbox"><code>vignettes/rexplainerdashboard.Rmd</code> line 21: “<code>Sex_female</code>, <code>Sex_male</code>, … .” has a stray ” .” after the ellipsis, which the page shows as “Sex_male, … .”.</label></li>
-</ul></div>
-<div class="section level2">
 <h2 id="ideas">Ideas<a class="anchor" aria-label="anchor" href="#ideas"></a></h2>
 <ul class="task-list"><li><label><input type="checkbox">Models from tidymodels, caret and mlr3 need a hand-written <code>predict_fn</code> today. Ready-made adapters would widen who can use the package; the factor-column work of 2026-12-12 was the groundwork.</label></li>
 <li><label><input type="checkbox">Dark mode: AGENTS.md gives every app link colors for dark mode, but the dashboard has no dark mode. <code><a href="https://rstudio.github.io/bslib/reference/input_dark_mode.html" class="external-link">bslib::input_dark_mode()</a></code> adds the switch. The shared stylesheet (<code>shared_css()</code>) suits the deployed demo, not the package: dashboards that others run on their own models should not load a stylesheet from your site.</label></li>
 </ul></div>
 </div>
 
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
-    </nav></aside></div>
+  </main></div>
 
 
     <footer><div class="pkgdown-footer-left">
