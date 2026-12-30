@@ -26,8 +26,8 @@
   from R-universe and from the release tarball (`pak::pak("url::...")`, now that
   `build-tarball.yml` makes one). Then deploy the titanic
   demo next to the golem apps and add it to the CV and to the list of apps in the profile
-  README (`sedzinfo/README.md`). The repository's About box has the site link but, unlike the
-  other packages, no description and no topics.
+  README (`sedzinfo/README.md`). The repository's About box has no topics, unlike those of the
+  other packages.
 - [ ] DESCRIPTION gives `dimitrios.zacharatos@evalion.gr`; the other packages give the
   Hotmail address. The repository, and so the email, has been public since 2026-12-08, and the
   site's TODO page (`docs/TODO.html`, a copy of this file) has shown it since 2026-12-22: the
